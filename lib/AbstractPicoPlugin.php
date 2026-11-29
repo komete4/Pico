@@ -136,14 +136,22 @@ abstract class AbstractPicoPlugin implements PicoPluginInterface
      */
     public function setEnabled($enabled, $recursive = true, $auto = false)
     {
+        $previousEnabled = $this->enabled;
+        $previousStatusChanged = $this->statusChanged;
         $this->statusChanged = (!$this->statusChanged) ? !$auto : true;
         $this->enabled = (bool) $enabled;
 
-        if ($enabled) {
-            $this->checkCompatibility();
-            $this->checkDependencies($recursive);
-        } else {
-            $this->checkDependants($recursive);
+        try {
+            if ($enabled) {
+                $this->checkCompatibility();
+                $this->checkDependencies($recursive);
+            } else {
+                $this->checkDependants($recursive);
+            }
+        } catch (Throwable $error) {
+            $this->enabled = $previousEnabled;
+            $this->statusChanged = $previousStatusChanged;
+            throw $error;
         }
     }
 
@@ -280,10 +288,12 @@ abstract class AbstractPicoPlugin implements PicoPluginInterface
      */
     protected function checkDependants($recursive)
     {
-        $dependants = $this->getDependants();
+        $dependants = array_filter($this->getDependants(), static function ($plugin) {
+            return $plugin->isEnabled();
+        });
         if ($dependants) {
             if ($recursive) {
-                foreach ($this->getDependants() as $pluginName => $plugin) {
+                foreach ($dependants as $pluginName => $plugin) {
                     if ($plugin->isEnabled()) {
                         if (!$plugin->isStatusChanged()) {
                             $plugin->setEnabled(false, true, true);
@@ -342,7 +352,7 @@ abstract class AbstractPicoPlugin implements PicoPluginInterface
      */
     protected function checkCompatibility()
     {
-        if ($this->nativePlugin === null) {
+        if ($this->nativePlugin !== true) {
             $picoClassName = get_class($this->pico);
             $picoApiVersion = defined($picoClassName . '::API_VERSION') ? $picoClassName::API_VERSION : 1;
             $pluginApiVersion = defined('static::API_VERSION') ? static::API_VERSION : 1;

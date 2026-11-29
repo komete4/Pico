@@ -1,12 +1,23 @@
+# Pico's flat installation contains private files beside index.php.
+# Fail closed if URL rewriting is unavailable; enable mod_rewrite to install.
+<IfModule !mod_rewrite.c>
+    Require all denied
+</IfModule>
+
 <IfModule mod_rewrite.c>
     RewriteEngine On
     # May be required to access sub directories
     #RewriteBase /
 
-    # Deny access to internal dirs and files by passing the URL to Pico
-    RewriteRule ^(config|content|content-sample|lib|vendor)(/|$) index.php [L]
-    RewriteRule ^(CHANGELOG\.md|SECURITY.md|composer\.(json|lock|phar))(/|$) index.php [L]
-    RewriteRule (^\.|/\.)(?!well-known(/|$)) index.php [L]
+    # Deny sources, configuration, dependencies, tests and build documentation.
+    RewriteRule ^(config|content|content-sample|lib|vendor|tests|docs|distribution|scripts)(/|$) - [F,L,NC]
+    RewriteRule ^(CHANGELOG\.md|SECURITY\.md|composer\.(json|lock|phar))(/|$) - [F,L,NC]
+    RewriteRule (^\.|/\.) - [F,L]
+    RewriteRule \.(twig|ya?ml|ini|log|sql|bak|old|dist|template)(/|$) - [F,L,NC]
+
+    # Only the root entry point may execute directly over HTTP.
+    # Plugins still execute through Pico; their static assets remain public.
+    RewriteRule ^(?!index\.php$).*\.(php[0-9]?|phtml|phar)(/|$) - [F,L,NC]
 
     # Enable URL rewriting
     RewriteCond %{REQUEST_FILENAME} !-f

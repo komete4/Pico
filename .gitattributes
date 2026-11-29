@@ -11,3 +11,11 @@
 /.phpdoc.xml        export-ignore
 /Makefile           export-ignore
 /tests              export-ignore
+/distribution       export-ignore
+/scripts            export-ignore
+*.sh text eol=lf
+*.py text eol=lf
+*.php text eol=lf
+*.twig text eol=lf
+*.yml text eol=lf
+*.json text eol=lf

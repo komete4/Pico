@@ -10,9 +10,10 @@
  * License-Filename: LICENSE
  */
 
-// disable E_DEPRECATED, E_USER_DEPRECATED, and E_STRICT error reporting
-error_reporting(error_reporting() & ~E_DEPRECATED & ~E_USER_DEPRECATED);
-error_reporting(error_reporting() & ~E_STRICT);
+// Keep diagnostics in the server log, never in public responses.
+error_reporting(E_ALL);
+ini_set('display_errors', '0');
+ini_set('log_errors', '1');
 
 // load dependencies
 if (is_file(__DIR__ . '/vendor/autoload.php')) {

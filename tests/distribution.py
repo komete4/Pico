@@ -1,0 +1,97 @@
+#!/usr/bin/env python3
+"""Exercise the actual ZIP/tar installation, manifest, publishing and rollback. MIT."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import re
+import socket
+import subprocess
+import tarfile
+import tempfile
+import time
+import urllib.error
+import urllib.request
+import zipfile
+
+
+def check_archive(archive, php):
+    with tempfile.TemporaryDirectory(prefix="pico-install-") as temp:
+        root = Path(temp)
+        if zipfile.is_zipfile(archive):
+            with zipfile.ZipFile(archive) as package:
+                package.extractall(root)
+        else:
+            with tarfile.open(archive) as package:
+                package.extractall(root, filter="data")
+        site = root / "pico"
+        manifest = json.loads((site / "build-manifest.json").read_text())
+        actual_files = {p.relative_to(site).as_posix() for p in site.rglob("*") if p.is_file()}
+        assert actual_files == set(manifest["files_sha256"]) | {"build-manifest.json"}
+        for name, expected in manifest["files_sha256"].items():
+            assert hashlib.sha256((site / name).read_bytes()).hexdigest() == expected, name
+        assert len(json.loads((site / "sbom.cdx.json").read_text())["components"]) == 7
+        assert not any((site / name).exists() for name in (".git", "tests", ".github", ".tools"))
+        with socket.socket() as probe:
+            probe.bind(("127.0.0.1", 0))
+            port = probe.getsockname()[1]
+        url = f"http://127.0.0.1:{port}/"
+        config = site / "config/config.yml"
+        config.write_text(re.sub(r"(?m)^base_url:.*$", "base_url: " + url, config.read_text()), newline="\n")
+        log_path = root / "server.log"
+        with log_path.open("w+") as log:
+            server = subprocess.Popen([php, "-S", f"127.0.0.1:{port}", "-t", str(site)],
+                                      stdout=log, stderr=log)
+            try:
+                def request(route, status, text):
+                    try:
+                        response = urllib.request.urlopen(url + route, timeout=10)
+                    except urllib.error.HTTPError as error:
+                        response = error
+                    with response:
+                        body = response.read().decode("utf-8")
+                        assert response.status == status, (route, response.status, body)
+                        assert text in body, (route, text, body)
+                        assert not any(term in body for term in ("Fatal error:", "Warning:", "Deprecated:"))
+                        return body
+                for attempt in range(50):
+                    if server.poll() is not None:
+                        raise RuntimeError(log_path.read_text())
+                    try:
+                        request("", 200, "Your words. Your files.")
+                        break
+                    except (OSError, urllib.error.URLError):
+                        time.sleep(.1)
+                else:
+                    raise RuntimeError("Preview server did not start")
+                request("?about", 200, "About this site")
+                request("?missing", 404, "Page not found")
+                request("?404", 404, "Page not found")
+                request("themes/default/style.css", 200, "color-scheme")
+                page = site / "content/hello.md"
+                page.write_text('---\nTitle: Hello & Café\n---\n\n# Published from Markdown\n\n**Works.**\n', encoding="utf-8")
+                body = request("?hello", 200, "<strong>Works.</strong>")
+                assert "Hello &amp; Café" in body and 'href="' + url + '?hello"' in body
+                (site / "content/0.md").write_text('---\nTitle: Zero\n---\n\n# Zero page\n')
+                request("?0", 200, "<h1>Zero page</h1>")
+                home = site / "content/index.md"
+                backup = home.read_bytes()
+                home.write_text('---\nTitle: Upgrade preview\n---\n\n# Changed site\n')
+                request("", 200, "<h1>Changed site</h1>")
+                home.write_bytes(backup)
+                request("", 200, "Your words. Your files.")
+            finally:
+                server.terminate()
+                server.wait(timeout=10)
+        log_text = log_path.read_text()
+        assert not any(term in log_text for term in ("Fatal error:", "Warning:", "Deprecated:")), log_text
+        print(f"PASS {Path(archive).name}: complete hashes/SBOM, clean install, 9 HTTP assertions, publish, rollback")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("archives", nargs="+")
+    parser.add_argument("--php", default="php")
+    args = parser.parse_args()
+    for name in args.archives:
+        check_archive(name, args.php)
