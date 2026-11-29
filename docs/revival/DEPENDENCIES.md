@@ -80,3 +80,36 @@ bash tests/legacy-profile.sh
 ```
 
 For the portable local runtime, prepend `.tools/php84` to PATH and set `COMPOSER_PHAR` to the absolute `.tools/composer.phar` path for the legacy script. CI can use its installed `php` and `composer` directly. No ignored platform requirements, advisory exclusions or package stubs are used.
+
+## Complete historical installation size baseline (R05)
+
+`scripts/baseline-size.py` implements an explicit, read-only assembly of the historical Composer starter recipe. It exports the exact original core **da78ecc3177e9435191ff100a63aa298ad27c22d**, downloads the theme/adapter/starter at the commits listed above, and performs a real production Composer install with installer **2.0.1**, optimized autoloading and no development packages. It retains the original **Parsedown 1.7.4 / Extra 0.8.1** pair and pins the same current Twig/YAML/Symfony patches used in the candidate. It does not invoke the inherited publisher/build shell script.
+
+The measured installation includes the core's sample content, original configuration template, original entry point, `.htaccess`, installed default theme/fonts, PicoDeprecated, installer, Composer metadata/autoloader, and all package licenses. The original core is installed inside vendor as in the starter model; its README/contribution/changelog/security documents are also copied to the install root, following the historical build. The default homepage was requested over an actual local PHP HTTP server and returned **200** with **Welcome to Pico**, exercising the original entry point, API 3 theme and adapter.
+
+| Historical complete installation | Measured value |
+| --- | ---: |
+| Extracted regular files | 466 |
+| Extracted file bytes | 2,649,128 |
+| ZIP bytes | 961,173 |
+| tar.gz bytes | 731,084 |
+| Composer packages including Pico core | 11 |
+| External packages excluding Pico core | 10 |
+| External runtime packages excluding core and Composer installer | 9 |
+
+The native candidate has seven external runtime packages; the historical package total additionally counts Pico itself as an installed Composer dependency, the old theme, adapter and install-time plugin. Compare these categories carefully.
+
+All source references, resolved versions, downloaded archive hashes, final archive hashes, platform/audit results and scope are recorded in `artifacts/baseline-dist-metrics.json`. Two independent assemblies in fresh directories produced identical full metrics and identical ZIP/tar SHA-256 hashes:
+
+- ZIP: `05c519d0c5df9e992d25fd4b73dfefb44f10f37f6467e67ed1e6373b20bad91d`
+- tar.gz: `5fef57f2bb17f87ad3286d92bc30305a94ef3cb979a13c11e945039e917a99df`
+
+The local archives and exact installing lock are in `.tools/baseline-dist`; the second independent output is `.tools/baseline-dist-repeat`. Reproduce from a fresh output path:
+
+```sh
+python scripts/baseline-size.py --php .tools/php84/php.exe --composer .tools/composer.phar --output .tools/baseline-dist-new
+```
+
+This is a complete, functional historical **composition baseline**, not a claim to reproduce the bytes of any previously published release. Both this script and the native builder use ZIP level 9 and USTAR/gzip level 9, normalized ownership/permissions and fixed timestamps. Source selection/content and assembly structure differ deliberately: the candidate replaces the old theme/adapter/installer composition and historical documentation bundle with its native theme, starter pages, install guidance and manifest/SBOM. Its measured artifact size should therefore be described as total installable-package size, not solely a parser or core-code improvement.
+
+For fidelity, the baseline restores the starter's published `^3.0` constraints after installation, as the historical build did. That leaves a stale distributed lock content hash; the exact lock used for installation is retained separately. This historical defect is recorded as a limitation of the comparison and is not inherited by the candidate's pinned distribution lock. The original entry point also suppresses deprecations. Baseline HTTP success and an empty advisory database result do not establish modern PHP support or safety for the old parser pair.

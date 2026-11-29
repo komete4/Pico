@@ -1,0 +1,116 @@
+{
+  "status": "measured historical composition, not a release or security claim",
+  "assembly_script": "scripts/baseline-size.py",
+  "baseline_commit": "da78ecc3177e9435191ff100a63aa298ad27c22d",
+  "source_date_epoch": 1766448797,
+  "sources": {
+    "core": {
+      "repository": "picocms/Pico",
+      "commit": "da78ecc3177e9435191ff100a63aa298ad27c22d"
+    },
+    "theme": {
+      "repository": "picocms/pico-theme",
+      "commit": "fbee9f7eb7400d2e04428ae38c24027d094e1e80",
+      "download_zip_sha256": "d28fafa617ae03876e10721206a089416fa2dfb6ac38ff1458def4b3db92da50"
+    },
+    "deprecated": {
+      "repository": "picocms/pico-deprecated",
+      "commit": "0edf3854590adb264635b61aa758968351a9e273",
+      "download_zip_sha256": "16ffcfe81a3fc78811ccb8036c3ac3e5c014861bc18aad963d3feff320a7ec37"
+    },
+    "starter": {
+      "repository": "picocms/pico-composer",
+      "commit": "ae051cd4602d7e08c7450740f8e655ffb2517535",
+      "download_zip_sha256": "40a0ee2557968612e5c6108d4a7d2e9befc59518b7735f6df1661bebf1d99fd9"
+    }
+  },
+  "runtime": "8.4.28",
+  "composer": "Composer version 2.11.3 2026-11-24 10:14:18",
+  "files": 466,
+  "extracted_bytes": 2649128,
+  "zip_bytes": 961173,
+  "tar_gz_bytes": 731084,
+  "dependencies": 11,
+  "external_dependencies_excluding_core": 10,
+  "external_runtime_dependencies_excluding_core_and_installer": 9,
+  "resolved_packages": [
+    {
+      "name": "erusev/parsedown",
+      "version": "1.7.4",
+      "reference": "cb17b6477dfff935958ba01325f2e8a2bfa6dab3"
+    },
+    {
+      "name": "erusev/parsedown-extra",
+      "version": "0.8.1",
+      "reference": "91ac3ff98f0cea243bdccc688df43810f044dcef"
+    },
+    {
+      "name": "picocms/composer-installer",
+      "version": "v2.0.1",
+      "reference": "4032bff45c006ac8dee74c3f99e5c8aee36dc2c8"
+    },
+    {
+      "name": "picocms/pico",
+      "version": "3.0.x-dev",
+      "reference": null
+    },
+    {
+      "name": "picocms/pico-deprecated",
+      "version": "3.0.x-dev",
+      "reference": null
+    },
+    {
+      "name": "picocms/pico-theme",
+      "version": "3.0.x-dev",
+      "reference": null
+    },
+    {
+      "name": "symfony/deprecation-contracts",
+      "version": "v3.8.1",
+      "reference": "feb1edf4e546af3b85c5caebe8359a20db230ca3"
+    },
+    {
+      "name": "symfony/polyfill-ctype",
+      "version": "v1.37.0",
+      "reference": "141046a8f9477948ff284fa65be2095baafb94f2"
+    },
+    {
+      "name": "symfony/polyfill-mbstring",
+      "version": "v1.43.3",
+      "reference": "122889ed24dc000165bcbfd77ec412f15cbdfc6a"
+    },
+    {
+      "name": "symfony/yaml",
+      "version": "v5.4.57",
+      "reference": "73f95622dbbab664af9db510424f267807bd1080"
+    },
+    {
+      "name": "twig/twig",
+      "version": "v3.31.1",
+      "reference": "6f6ec372231b53d1d564567a78beb8844cafa132"
+    }
+  ],
+  "audit": {
+    "advisories": [],
+    "abandoned": [],
+    "filter": [],
+    "cooldown": []
+  },
+  "http_smoke": {
+    "status": 200,
+    "assertion": "Welcome to Pico rendered through original entry point, API 3 theme and PicoDeprecated"
+  },
+  "install_lock_sha256": "ff6c685c72b8e3b3730e3b5c3ef134657e7864bc4d935463be3c1d7005ddbf8a",
+  "archives_sha256": {
+    "pico-historical-baseline.zip": "05c519d0c5df9e992d25fd4b73dfefb44f10f37f6467e67ed1e6373b20bad91d",
+    "pico-historical-baseline.tar.gz": "5fef57f2bb17f87ad3286d92bc30305a94ef3cb979a13c11e945039e917a99df"
+  },
+  "scope": [
+    "Actual pinned upstream core, default API 3 theme, PicoDeprecated and Composer 2 installer",
+    "Production Composer install, no dev packages, optimized autoloader; original parser pair retained",
+    "Core/runtime assets included from exported core archive inside vendor, root entry point and protections copied explicitly",
+    "Historical project constraints restored after installation; resulting distributed lock content hash is stale as in historical script",
+    "Explicit assembly comparable in installed purpose; not a byte-for-byte reproduction of a past published release",
+    "Archive encoding uses the same Python ZIP9/USTAR+gzip9 policy as scripts/build-dist.py"
+  ]
+}
