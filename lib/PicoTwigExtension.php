@@ -178,7 +178,7 @@ class PicoTwigExtension extends AbstractTwigExtension
         }
 
         $twigExtension = $this;
-        $varKeys = array_keys($var);
+        $varKeys = array_flip(array_keys($var));
         uksort($var, function ($a, $b) use ($twigExtension, $var, $varKeys, $sortKeyPath, $fallback) {
             $aSortValue = $twigExtension->getKeyOfVar($var[$a], $sortKeyPath);
             $aSortValueNull = ($aSortValue === null);
@@ -199,8 +199,8 @@ class PicoTwigExtension extends AbstractTwigExtension
             }
 
             // never assume equality; fallback to original order
-            $aIndex = array_search($a, $varKeys);
-            $bIndex = array_search($b, $varKeys);
+            $aIndex = $varKeys[$a];
+            $bIndex = $varKeys[$b];
             return ($aIndex > $bIndex) ? 1 : -1;
         });
 

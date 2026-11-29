@@ -28,8 +28,10 @@ twig_config:                        # Twig template engine config
 ##
 # Content
 #
-date_format: "%D %T"                # Pico's default date format;
-                                    #     See https://php.net/manual/en/function.strftime.php for more info
+date_format: 'php:m/d/y H:i:s'       # Prefix php: selects PHP DateTime formatting; preserves the old %D %T output
+                                    #     Example: 'php:Y-m-d' for 2026-11-29; old strftime formats must be migrated
+                                    #     https://php.net/manual/en/datetime.format.php (textual names are English)
+                                    #     Use single quotes and escape literal letters with a backslash
 pages_order_by_meta: author         # Sort pages by meta value "author" (set "pages_order_by" to "meta")
                                     #     Use '.' notation for nested meta keys (e.g. 'author.info')
 pages_order_by: alpha               # Change how Pico sorts pages ("alpha" for alphabetical order, "date", or "meta")
