@@ -4,6 +4,23 @@ Accepted input: `b920cece01459c446daf36ff6ff97dd7d41d903d` (M002).
 This continues the existing roadmap; it is not another general audit.
 No beta, release, public tag or K4 deployment is declared by this work.
 
+## Accepted integration
+
+[PR #6](https://github.com/komete4/Pico/pull/6) integrated this preparation into
+`revival` as `b506788cc6d7e8e7bf55c2b93829b0ba00b623eb`, after the PR #5 date
+correction. GitHub verification on 2026-11-30 confirms successful
+[functional/native-theme checks](https://github.com/komete4/Pico/actions/runs/46323049106),
+[Apache/Nginx/proxy checks](https://github.com/komete4/Pico/actions/runs/46323049123)
+and [beta preparation checks](https://github.com/komete4/Pico/actions/runs/46323049117)
+on that exact merge commit. All six jobs passed: PHP 8.3/8.4/8.5, `theme`,
+`apache-nginx` and `beta-local`.
+
+The compact measurements below remain anchored to clean `0393634`; they are
+not measurements of a newly built merge or documentation archive. Use each
+run's matching source, manifest and checksums when selecting an artifact.
+The [current status](STATUS.md) and [roadmap](../../ROADMAP.md) distinguish
+accepted technical evidence from the human and owner decision gates.
+
 ## Independent regression review
 
 [PR #5](https://github.com/komete4/Pico/pull/5), merged as `32f1c24`, restores

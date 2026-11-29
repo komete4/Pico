@@ -76,6 +76,14 @@ git show e21d750:lib/Pico.php > artifacts/date-baseline-core.php
 PICO_DATE_BASELINE_CORE="$PWD/artifacts/date-baseline-core.php" php tests/date-compat.php --baseline
 ```
 
-After the change, `php tests/date-compat.php` passed **45 assertions** under `E_ALL`, with every warning/deprecation converted to an exception. It exercises default and explicit formats, the actual loaded default, YAML/text dates, timestamp zero/negative values, explicit display overrides, invalid metadata/configuration, Unicode/literal escapes, ISO week boundaries, English names, Madrid summer/winter offsets, and requested/nonrequested error context with preserved YAML behavior. The 13 original core regressions, 14 Markdown checks and 8 real HTTP routes also passed locally. PHP 8.3/8.5 and the full artifact/deployment profiles are recorded by the parent mission's CI; local PHP 8.4 results alone are not a claim that those jobs have completed.
+At the M002 date change, `php tests/date-compat.php` passed **45 assertions** under `E_ALL`, with every warning/deprecation converted to an exception. It exercises default and explicit formats, the actual loaded default, YAML/text dates, timestamp zero/negative values, explicit display overrides, invalid metadata/configuration, Unicode/literal escapes, ISO week boundaries, English names, Madrid summer/winter offsets, and requested/nonrequested error context with preserved YAML behavior. The 13 original core regressions, 14 Markdown checks and 8 real HTTP routes also passed locally.
+
+M003 adds seven practical migration cases, bringing this suite to **52 assertions**;
+see the [date migration exercise](DATE-MIGRATION-EXERCISE.md). It separately
+restores historical automatic formatting for empty false/integer-zero/array
+`Formatted Date` values while preserving the explicit display string `'0'`.
+The [bounded regression review](M003-REVIEW.md) records the 12 targeted metadata
+checks. The [M003 evidence record](MISSION003.md) links successful PHP
+8.3/8.4/8.5 and artifact/server checks on accepted integration `b506788`.
 
 The core no longer invokes `strftime()` or suppresses its diagnostic. Historical audit notes from Mission 001 describe the previous accepted state and remain dated evidence.

@@ -1,3 +1,8 @@
+> Historical upstream changelog, preserved below. Its unreleased version names
+> are not recovery releases. For integrated independent work, read the
+> [revival change record](docs/revival/CHANGES.md) and
+> [current evidence](docs/revival/STATUS.md).
+
 Pico Changelog
 ==============
 
