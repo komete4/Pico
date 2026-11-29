@@ -5,17 +5,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ meta.title }}{% if meta.title %} · {% endif %}{{ site_title }}</title>
     {% if meta.description %}<meta name="description" content="{{ meta.description }}">{% endif %}
+    {% if meta.robots %}<meta name="robots" content="{{ meta.robots }}">{% endif %}
     <link rel="stylesheet" href="{{ theme_url }}/style.css">
 </head>
-<body>
-    <a class="skip" href="#content">Skip to content</a>
-    <header><a class="brand" href="{{ base_url }}">{{ site_title }}</a></header>
-    <nav aria-label="Main navigation">
-        {% for page in pages %}{% if not page.hidden %}
-            <a href="{{ page.url }}"{% if page.id == current_page.id %} aria-current="page"{% endif %}>{{ page.title }}</a>
-        {% endif %}{% endfor %}
-    </nav>
-    <main id="content">{{ content }}</main>
-    <footer>Published with Pico · Independent revival</footer>
+{% set current_id = current_page.id|default('') %}
+<body{% if current_id == 'index' %} class="home"{% endif %}>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <div class="site">
+        <header class="site-header">
+            <a class="brand" href="{{ base_url }}" aria-label="{{ site_title }} home"><span class="brand-mark" aria-hidden="true">p.</span>{{ site_title }}</a>
+            <nav aria-label="Main navigation"><ul>
+                {% for page in pages %}{% if not page.hidden %}
+                <li><a href="{{ page.url }}"{% if page.id == current_id %} aria-current="page"{% endif %}>{{ page.title|default(page.id) }}</a></li>
+                {% endif %}{% endfor %}
+            </ul></nav>
+        </header>
+        <main id="content" tabindex="-1"><article class="prose">{{ content }}</article></main>
+        <footer class="site-footer"><span>Your words. Your files.</span><a href="https://github.com/komete4/Pico">Pico · Independent revival</a></footer>
+    </div>
 </body>
 </html>

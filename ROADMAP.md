@@ -16,6 +16,43 @@ This document is the single ordered backlog. No official succession or public re
 - R05 evidence is committed in [metrics/](docs/revival/metrics): historical composition 2,649,128 bytes / 466 files; initial native candidate about 1.63 MB / 379 Linux or 380 Windows files (the extra generated Composer `.bat` wrapper is platform-specific), seven dependencies. Exact accepted archive hashes are in each build's `SHA256SUMS` and manifest. Timing samples retain all runs/output hashes; no universal speed claim.
 - No official succession, stable/public release, tag or production deployment. Remaining decisions include historic strftime format migration, broader plugin/site migration, hosting portability and a real beginner/pilot trial.
 
+## Mission 002 — stabilization and publication experience
+
+Accepted starting point: `e21d750e858aa005acfcf89ab14427bf45ada4b7`.
+The ordered backlog below continues; Mission 001's initial audit was not repeated.
+
+- [PR #3](https://github.com/komete4/Pico/pull/3) merged as `9adba74` after the
+  [PHP 8.3/8.4/8.5 matrix](https://github.com/komete4/Pico/actions/runs/46317549347)
+  and [Apache/Nginx/proxy checks](https://github.com/komete4/Pico/actions/runs/46317549314)
+  passed. Forty-five date assertions pass with E_ALL and no deprecation suppression.
+  `date_format` now requires explicit `php:` DateTime syntax; the default output
+  is preserved. Custom historic/locale formats have a documented migration,
+  including `Formatted Date` overrides. See [DATES.md](docs/revival/DATES.md).
+- Thirteen path/configuration groups cover real Windows junction or Unix
+  symlink cycles, legitimate aliases, traversal, zero-named directories,
+  malformed YAML and explicit configuration diagnostics. The existing error
+  handling contract is preserved; date errors identify their page/file.
+- The [representative migration](docs/revival/MIGRATION.md) passes 37 HTTP
+  requests through one server and `old -> new -> old` directory switches.
+  Real API 3 theme/adapter, an API 4 plugin, Unicode/nested content, metadata,
+  navigation and assets survive; original release files and HTML match after
+  rollback (477 Windows / 476 Linux files, including platform launchers).
+  This is a synthetic representative site, not a real-user adoption trial.
+- [Profiling](docs/revival/STABILIZATION.md) against fixed `e21d750` fixtures
+  found repeated stable-sort position searches. A three-line position map
+  improves the 5000-page tied-author profile from 1095 to 576 ms warm median
+  on WIN11-WORK; the isolated filter goes from 504 to 24 ms. HTML/order hashes
+  match at 10/100/1000/5000 pages; largest complete-render peak stays 22 MiB.
+  Plain rendering remains dominated by discovery and timing noise, so no
+  further unproven cache/parser rewrite was added.
+- Native welcome/theme, optional loopback preview, human/agent examples and
+  launcher-only package trimming are being accepted separately. Manual Chrome
+  checks passed at 360/320 CSS px, with keyboard skip navigation and local CSS
+  only. Light/dark/reflow/axe acceptance and final size comparison remain to be
+  recorded before those gates are checked.
+- No upstream write, public release/tag or K4 LAB deployment. A genuine beginner
+  trial and production-site adoption remain separate human acceptance gates.
+
 ## Product contract
 
 Publish files, not a platform. A beginner should be able to install a prepared package, add a Markdown file, and open the resulting page without learning PHP, Composer, a database or an admin interface. The engine renders human- or agent-written files; no AI vendor, model, API keys, agent runtime or network calls required. Git is optional for a beginner; recommended for automation and review. Preserve readable Markdown, YAML metadata, paths and Twig compatibility where practical. No mandatory database, build step, admin UI, accounts, background workers, analytics, JS framework or external service. Keep attribution and MIT notices. New features must demonstrably improve the basic publishing experience or be optional external integrations.
@@ -34,16 +71,16 @@ Do not chase Grav feature parity. Compare against Grav Core and simple static pu
 ## M1 — usable compatibility release candidate (P0/P1)
 
 - [x] R06 — fix known regressions in theme API parsing, sort_by remove, zero keys and direct 404 routing using tests against original core. Validate missing, invalid and numeric theme API versions, array keys, sort ties, root and nested 404, hidden navigation.
-- [ ] R07 — align declared PHP/extensions/build policy. Provisional matrix: PHP 8.3–8.5, with newer supported releases reviewed periodically. Do not silently claim support for PHP 7.x or rewrite historical branches. Document transition before raising minimum. Update Parsedown and Extra together only after rendering compatibility tests; resolve supported Twig/YAML patches; consider major changes only for measurable benefit.
+- [x] R07 — align declared PHP/extensions/build policy. Provisional matrix: PHP 8.3–8.5, with newer supported releases reviewed periodically. Do not silently claim support for PHP 7.x or rewrite historical branches. Document transition before raising minimum. Update Parsedown and Extra together only after rendering compatibility tests; resolve supported Twig/YAML patches; consider major changes only for measurable benefit. DateTime migration is explicit and regression-tested; no formatter dependency or global deprecation suppression remains.
 - [x] R08 — package a minimal native API 4 theme with one ready-to-run distribution; keep upstream theme + PicoDeprecated integration as a separate compatibility test profile, not necessarily part of the minimal package. Test installation, old content, links, plugins and migration; explicitly document unsupported cases. Complete for the native and pinned historical profiles; arbitrary legacy sites require their own preview.
 - [x] R09 — test actual deployment protection on Apache and Nginx/reverse proxy; explicit public URL, trusted proxy handling, protected private files, read-only code, no public debug. Content/themes/plugins have different trust boundaries. Do not expose secrets to rendering or add write endpoints to the engine. Complete for tested root-domain configurations; TLS/IIS/subdirectory/hosting-panel acceptance remains outside this profile.
-- [ ] R10 — clean ZIP/tar build, reproducible dependencies, checksums, release manifest/SBOM, clean install and upgrade/rollback. Test real packaged artifact, not only source checkout. Release process must be fork-owned, with explicit approval before tags/public release. Keep upstream EOL notice until accurately superseded for our own line.
+- [x] R10 — clean ZIP/tar build, reproducible dependencies, checksums, release manifest/SBOM, clean install and upgrade/rollback. Test real packaged artifact, not only source checkout. Release process must be fork-owned, with explicit approval before tags/public release. Keep upstream EOL notice until accurately superseded for our own line. Complete for the native package and representative historical directory-switch migration; public release remains R19 and is not authorized.
 - [ ] R11 — concise install and upgrade guide, known limitations, support scope and reporting/security procedure owned by the fork. Pilot one real site and invite interested existing users to test only when gates are green.
 
 ## M2 — measurable simplicity and speed (P2; only after M1)
 
 - [x] R12 — remove quadratic membership lookup in readPages; benchmark and compare output on nested/conflicting/hidden pages.
-- [ ] R13 — profile file enumeration, metadata parsing, sorting, and Twig cache; optimize the highest-cost operation without changing visible behavior. Avoid extra infrastructure by default.
+- [x] R13 — profile file enumeration, metadata parsing, sorting, and Twig cache; optimize the highest-cost operation without changing visible behavior. Avoid extra infrastructure by default. Initial profile and measured tied-sort optimization complete; ordinary discovery remains the largest cost and requires new evidence before further changes.
 - [ ] R14 — reduce release bytes, dependencies and files based on measured data. Preserve security and compatibility; optionalize legacy adapter and dev artifacts where valid. Evaluate alternative Markdown/Twig/YAML choices only with compatibility, size and maintenance evidence.
 - [ ] R15 — improve default theme: accessibility, mobile, zoom, semantic navigation, automatic metadata. Start with one theme; up to two more later if justified. No theme platform or JS framework.
 - [ ] R16 — beginner test: fresh prepared install, edit or copy one Markdown file, open page, back up and restore site. Target under five minutes on a preconfigured supported host; record steps, time, failed attempts and required expertise. Not a marketing claim until demonstrated.
@@ -55,10 +92,10 @@ Do not chase Grav feature parity. Compare against Grav Core and simple static pu
 - [ ] R19 — publish release only after M0/M1 evidence and approval: correct ownership, licenses, version naming, docs, supported runtime, tested artifact, dependency audit, upgrade/rollback, security reporting and maintenance scope. No stable label before acceptance.
 - [ ] R20 — establish small sustainable cadence: review security updates, regressions, reports, contributions and supported runtimes. No promised response SLA without capacity. Assess real adoption through user feedback, not stars.
 
-## Remaining acceptance work after Mission 001
+## Remaining acceptance work after Mission 002 stabilization
 
-- R07: runtime policy, DOM declaration and paired parser update are implemented and matrix-tested. The legacy strftime date-format contract still emits its explicitly tested deprecation; migrate without silently changing existing formats.
-- R10: local archives, pinned lock, SBOM, checksums, clean install, publishing/file restore and reproducibility are implemented and tested. A representative existing-site upgrade and directory-switch rollback remain to be observed; no tag/release is authorized.
+- R07: runtime policy, DOM declaration, paired parser update and explicit date-format migration are implemented and matrix-tested. Old custom date formats must be converted before site migration; automatic locale translation is not promised.
+- R10: local archive and representative historical upgrade/rollback acceptance is complete. Broader existing-site adoption, zero-downtime operations and third-party ecosystem coverage are not inferred; no tag/release is authorized.
 - R11/R15/R16: installation/upgrade/security guidance and a semantic native theme exist. Complete the real beginner/pilot exercise and accessibility/mobile/zoom review before stable/public positioning. K4 LAB deployment is a later phase.
 - R14: measured native packaging already omits the optional historical theme, adapter and install-time plugin. Keep parser/Twig/YAML libraries; further byte reduction needs measured benefit. Do not claim arbitrary plugin/theme compatibility or general security certification.
 

@@ -1,26 +1,49 @@
 ---
-Title: About
-Description: A page you can replace with your own story.
+Title: Publish
+Description: Publish your first Pico page in three small steps.
 ---
 
-# About this site
+# Your first page, in three steps.
 
-Replace this text with your own story.
+You need a text editor and the `content` folder. Nothing else to sign into.
 
-## Publishing a page
+## 1. Create a file
 
-Create **hello.md** in the **content** folder:
+In `content`, create a plain text file named `hello.md`. Make sure the extension
+is `.md`, not `.md.txt`.
+
+## 2. Write a few words
+
+Copy this example into your file. The first three lines give the page its title;
+the rest is your content.
 
 ```markdown
 ---
 Title: Hello
 ---
 
-# Hello, world
+# Hello, world.
 
-This is my first page.
+This is my first page. **And it is already mine.**
 ```
 
-Open **?hello** on your site to read it. Back up the whole site folder before
-making changes. Markdown and YAML files are plain text and can be edited with
-any text editor.
+Save the file as UTF-8.
+
+## 3. Open your page
+
+Refresh this site. **Hello** now appears in the navigation. You can also open
+`?hello` after your site's address.
+
+Change a sentence, save, refresh. There is no publish button or build to run.
+
+---
+
+## A few useful habits
+
+- **Back up first.** Copy the whole site folder before a large change.
+- **Keep filenames simple.** Use lowercase words and hyphens: `my-story.md`.
+- **Keep drafts elsewhere.** Anything placed in `content` is for publication.
+  An underscore hides a page from navigation; it is not a place for secrets.
+- **Make it your site.** Change `site_title` in `config/config.yml`.
+
+[See the Markdown examples →](%base_url%?markdown)

@@ -1,25 +1,52 @@
-# Pico independent revival — experimental installation candidate
+# Start with Pico
 
 An independent continuation of Pico. Original authorship and MIT licensing are
 preserved in LICENSE.md. This is not an official Pico release or a stable release.
 
-## Install
+## Install on a prepared PHP host
 
-1. Use a host with PHP 8.3, 8.4 or 8.5, DOM and mbstring. Install the latest
-   security patch of your chosen PHP branch. This archive already contains its
-   dependencies; you do not need Composer or a build step on your host.
-2. Extract the archive into a new directory. Set `base_url` in
-   `config/config.yml` to your complete public URL, ending in `/`.
-3. Configure Apache with AllowOverride All, mod_authz_core and mod_rewrite, or
-   use the Nginx configuration in the source repository's deployment guide.
-   Check private file protection before exposing the site. Keep PHP display_errors
-   off and the code read-only for the webserver. No directory needs HTTP write access.
-4. Open the site. Edit `content/index.md`, then copy `content/about.md` to
-   `content/hello.md`, change its title/text, and visit `?hello`.
+You need PHP 8.3, 8.4 or 8.5 with DOM and native mbstring. Use current PHP security
+patches. The prepared archive includes all libraries: no Composer, database,
+account or build step is needed on your host.
 
-For a local preview only, run `php -S localhost:8080` in this directory and open
-http://localhost:8080/. PHP's development server does not enforce .htaccess;
-never expose this preview server to the network or use it for production.
+1. **Unzip.** Extract the `pico` folder into a new site directory.
+2. **Set the address.** In `config/config.yml`, replace `base_url` with the
+   complete public address, ending in `/`, for example `https://example.com/`.
+   You can also change `site_title` from `Pico` to your site's name.
+3. **Open your site.** The welcome page explains how to edit a page and publish
+   a new one. Start by changing a sentence in `content/index.md`, save, refresh.
+
+The host must protect private files before the site goes online. For Apache,
+keep `.htaccess` and enable AllowOverride All, mod_authz_core and mod_rewrite.
+For Nginx, use the fork's [tested deployment configuration](https://github.com/komete4/Pico/blob/revival/docs/revival/DEPLOYMENT.md).
+Ask your hosting provider if these are not already configured. Check that
+`/config/config.yml`, `/content/index.md` and `/vendor/autoload.php` return
+403/404 without their contents. Keep PHP display_errors off and the code
+read-only for the webserver. No folder needs HTTP write access.
+
+For a loopback-only preview from the source repository, run
+`php -S 127.0.0.1:8080 -t dist/pico scripts/preview.php` and open
+http://127.0.0.1:8080/. Set this address as `base_url` in the preview copy.
+The optional router denies private files. PHP's development server is for
+local evaluation only; use the tested Apache/Nginx setup for hosting.
+
+## Publish your first page
+
+Create `content/hello.md` in a plain text editor, paste this and save as UTF-8:
+
+```markdown
+---
+Title: Hello
+---
+
+# Hello, world.
+
+This is my first page.
+```
+
+Refresh the site. **Hello** appears in navigation; `?hello` opens the page.
+No publish button or cache-clearing step is needed. If the page is missing,
+check that the filename ends in `.md`, not `.md.txt`, and the `---` lines match.
 
 ## Your files
 
@@ -38,6 +65,11 @@ remains 4. Parsedown 1.8/Extra 0.9 fixes PHP 8 deprecations and parsing issues;
 some ambiguous lists, blockquotes and HTML render differently from the old pair.
 
 ## Upgrade, backup and rollback
+
+The date-format setting now uses PHP DateTime syntax with a `php:` prefix.
+For example, change `%Y-%m-%d` to `php:Y-m-d`; the default output stays the same.
+Localized POSIX/strftime formats need an explicit translation or `Formatted Date`
+metadata. See the [date migration table](https://github.com/komete4/Pico/blob/revival/docs/revival/DATES.md).
 
 Back up the entire site directory first, including config, content, assets,
 custom themes and plugins. Extract a new candidate into a separate directory,

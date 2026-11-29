@@ -1,0 +1,110 @@
+#!/usr/bin/env python3
+"""Real loopback preview requests must protect canonical targets of directory aliases. MIT."""
+import argparse
+import os
+from pathlib import Path
+import re
+import shutil
+import socket
+import subprocess
+import tempfile
+import time
+import urllib.error
+import urllib.request
+
+ROOT = Path(__file__).resolve().parents[1]
+PRIVATE = b"PICO_PREVIEW_PRIVATE_ALIAS_SENTINEL"
+OUTSIDE = b"PICO_PREVIEW_OUTSIDE_ALIAS_SENTINEL"
+PUBLIC = b"PICO_PREVIEW_PUBLIC_ALIAS_SENTINEL"
+
+
+def link_directory(target, alias):
+    if os.name == "nt":
+        quote = lambda value: "'" + str(value).replace("'", "''") + "'"
+        command = "New-Item -ItemType Junction -Path " + quote(alias) + " -Target " + quote(target)
+        command += " -ErrorAction Stop | Out-Null"
+        subprocess.run(["powershell.exe", "-NoProfile", "-NonInteractive", "-Command", command],
+                       check=True, capture_output=True, text=True)
+    else:
+        alias.symlink_to(target, target_is_directory=True)
+
+
+def main(args):
+    source = Path(args.site).resolve()
+    if not (source / "index.php").is_file() or not (source / "vendor/autoload.php").is_file():
+        raise SystemExit("--site must be an assembled installation with real dependencies")
+    php = str(Path(args.php).resolve()) if Path(args.php).exists() else args.php
+    with tempfile.TemporaryDirectory(prefix="pico-preview-paths-") as temporary:
+        root = Path(temporary)
+        site = root / "pico"
+        shutil.copytree(source, site)
+        (site / "content/preview-private.txt").write_bytes(PRIVATE)
+        public = site / "assets/preview-public"
+        public.mkdir()
+        (public / "probe.txt").write_bytes(PUBLIC)
+        outside = root / "outside"
+        outside.mkdir()
+        (outside / "probe.txt").write_bytes(OUTSIDE)
+        aliases = []
+        try:
+            for target, alias in ((site / "content", site / "assets/preview-private"),
+                                  (outside, site / "assets/preview-outside"),
+                                  (public, site / "assets/preview-alias")):
+                link_directory(target, alias)
+                aliases.append(alias)
+            with socket.socket() as probe:
+                probe.bind(("127.0.0.1", 0))
+                port = probe.getsockname()[1]
+            url = f"http://127.0.0.1:{port}/"
+            config = site / "config/config.yml"
+            config.write_text(re.sub(r"(?m)^base_url:.*$", "base_url: " + url,
+                                     config.read_text(encoding="utf-8")), encoding="utf-8", newline="\n")
+            log_path = root / "server.log"
+            with log_path.open("w+") as log:
+                server = subprocess.Popen([php, "-S", f"127.0.0.1:{port}", "-t", str(site),
+                                           str(ROOT / "scripts/preview.php")], stdout=log, stderr=log)
+                try:
+                    def request(route, status, marker=None):
+                        try:
+                            response = urllib.request.urlopen(url + route, timeout=10)
+                        except urllib.error.HTTPError as error:
+                            response = error
+                        with response:
+                            body = response.read()
+                            assert response.status == status, (route, response.status, body[:500])
+                            assert PRIVATE not in body and OUTSIDE not in body, (route, "private alias disclosed")
+                            if marker is not None:
+                                assert marker in body, (route, "expected public content missing")
+                            assert not any(value in body for value in (b"Warning:", b"Fatal error:", b"Deprecated:"))
+                    for attempt in range(50):
+                        if server.poll() is not None:
+                            raise RuntimeError(log_path.read_text())
+                        try:
+                            request("", 200)
+                            break
+                        except (OSError, urllib.error.URLError):
+                            time.sleep(.1)
+                    else:
+                        raise RuntimeError("Preview server did not start")
+                    request("content/preview-private.txt", 403)
+                    request("assets/preview-private/preview-private.txt", 403)
+                    request("assets/preview-outside/probe.txt", 403)
+                    request("assets/preview-public/probe.txt", 200, PUBLIC)
+                    request("assets/preview-alias/probe.txt", 200, PUBLIC)
+                    request("themes/default/style.css", 200, b"color-scheme")
+                finally:
+                    server.terminate()
+                    server.wait(timeout=10)
+            assert not any(value in log_path.read_text() for value in ("Warning:", "Fatal error:", "Deprecated:"))
+        finally:
+            # Remove junctions explicitly before TemporaryDirectory's recursive cleanup.
+            for alias in reversed(aliases):
+                os.rmdir(alias) if os.name == "nt" else alias.unlink()
+    print("PASS 7 real preview HTTP checks: private/outside aliases denied; public alias preserved")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--site", required=True, help="Prepared package tree; copied into an isolated temporary directory")
+    parser.add_argument("--php", default="php")
+    main(parser.parse_args())
