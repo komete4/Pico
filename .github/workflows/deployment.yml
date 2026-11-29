@@ -1,0 +1,41 @@
+name: Revival deployment checks
+on:
+  push:
+    branches: [revival, 'revival-*']
+  pull_request:
+    branches: [revival]
+permissions:
+  contents: read
+jobs:
+  apache-nginx:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@d52fc211a0436f8839a587b3b5b8efddab4744ea # v2
+        with:
+          php-version: '8.3'
+          extensions: dom, mbstring
+          tools: composer:v2
+          coverage: none
+      - name: Install actual Apache, Nginx and PHP-FPM
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y apache2 nginx libapache2-mod-php8.3 php8.3-fpm php8.3-mbstring php8.3-xml
+      - name: Build the installable distribution
+        run: python3 scripts/build-dist.py --php php8.3 --composer composer
+      - name: Test deployed read-only package over HTTP
+        run: bash tests/deployment/run.sh dist/pico
+      - name: Preserve server evidence
+        if: always()
+        run: |
+          mkdir -p deployment-evidence
+          sudo cat /var/log/apache2/pico-deployment-error.log > deployment-evidence/apache-error.log || true
+          sudo cat /var/log/nginx/error.log > deployment-evidence/nginx-error.log || true
+          dpkg-query -W apache2 nginx php8.3-fpm libapache2-mod-php8.3 > deployment-evidence/versions.txt || true
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: deployment-evidence
+          path: deployment-evidence
