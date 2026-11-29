@@ -10,7 +10,8 @@ import {chromium} from 'playwright';
 
 const require = createRequire(import.meta.url);
 const root = fileURLToPath(new URL('../../', import.meta.url));
-const {values} = parseArgs({options: {url: {type: 'string'}, output: {type: 'string'}}});
+const {values} = parseArgs({options: {url: {type: 'string'}, output: {type: 'string'}, profile: {type: 'string', default:'native'}}});
+assert(['native','lab'].includes(values.profile), 'Use native or lab content profile');
 assert(values.url, 'Pass --url http://127.0.0.1:PORT/ for the prepared native package');
 const base = new URL(values.url);
 assert(['http:', 'https:'].includes(base.protocol), 'Preview URL must use HTTP(S)');
@@ -27,14 +28,20 @@ const profiles = [
   {name: 'reflow-200', width: 640, height: 450, equivalentZoom: '1280x900 at 200%'},
   {name: 'reflow-400', width: 320, height: 225, equivalentZoom: '1280x900 at 400%'},
 ];
-const pages = [
+const pages = values.profile === 'lab' ? [
+  {name:'home',route:'',status:200,current:true},
+  {name:'publish',route:'publicar',status:200,current:true},
+  {name:'journal',route:'cuaderno',status:200,current:true},
+  {name:'project',route:'proyecto',status:200,current:true},
+  {name:'missing',route:'not-a-real-page',status:404,current:false},
+] : [
   {name: 'home', route: '', status: 200, current: true},
   {name: 'publish', route: '?about', status: 200, current: true},
   {name: 'markdown', route: '?markdown', status: 200, current: true},
   {name: 'missing', route: '?missing', status: 404, current: false},
 ];
 const report = {
-  status: 'running', url: base.href,
+  status: 'running', url: base.href, contentProfile: values.profile,
   toolVersions: {node: process.version, playwright: require('playwright/package.json').version,
     axe: require('axe-core/package.json').version},
   reflowMethod: 'Reduced CSS viewport at deviceScaleFactor 1; not a browser zoom or text-only resize claim',
@@ -78,6 +85,8 @@ async function semantics(page, entry, url) {
   if (entry.current) assert.equal(new URL(await current.getAttribute('href'), base).href, url.href);
   assert(await page.title(), 'Document has a title');
   assert(await page.locator('html').getAttribute('lang'), 'Document declares language');
+  assert.equal(await page.locator('.site-footer a').getAttribute('href'),
+    'https://github.com/komete4/Pico/tree/revival', 'Footer points at the independent recovery line');
 }
 
 async function keyboard(page) {
@@ -225,8 +234,9 @@ try {
     assert(await page.locator('.skip-link').evaluate(el => el === document.activeElement));
     await page.keyboard.press('Enter');
     assert(await page.locator('#content').evaluate(el => el === document.activeElement));
-    await page.locator('nav a').filter({hasText: 'Publish'}).click();
-    assert.equal(new URL(page.url()).search, '?about');
+    await page.locator('nav a').filter({hasText: values.profile === 'lab' ? 'Publicar' : 'Publish'}).click();
+    if (values.profile === 'lab') assert.equal(new URL(page.url()).pathname, '/publicar');
+    else assert.equal(new URL(page.url()).search, '?about');
     assert(await page.locator('h1').isVisible());
     assert.deepEqual(externalRequests, [], 'No external resources with JavaScript disabled');
     report.javascriptDisabled = {status: 'passed', viewportWidth: 320, externalRequests,

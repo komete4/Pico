@@ -133,6 +133,19 @@ try {
     $numeric = ['date_format' => 'php:Y-m-d H:i:s'];
     dateCheck('2026-11-29 00:00:00', dateMeta('Date: 2026-11-29', $numeric)['date_formatted'], 'unquoted YAML Date');
     dateCheck('2026-11-29 13:14:15', dateMeta("Date: '2026-11-29 13:14:15 UTC'", $numeric)['date_formatted'], 'quoted date and time');
+    $migrationDate = "Date: '2026-11-29 13:14:15 UTC'";
+    foreach ([
+        ['php:Y-m-d H:i', '2026-11-29 13:14', 'numeric minute format'],
+        ['php:d/m/Y', '29/11/2026', 'numeric day/month order'],
+        ['php:Y-m-d\\TH:i:sO', '2026-11-29T13:14:15+0000', 'ISO-like offset shape retained'],
+        ['php:c', '2026-11-29T13:14:15+00:00', 'native ISO offset choice'],
+        ['php:l d F Y', 'Sunday 29 November 2026', 'English named date choice'],
+        ['php:Y-m-d \\a\\t H:i', '2026-11-29 at 13:14', 'escaped English literal'],
+    ] as [$format, $expected, $label]) {
+        dateCheck($expected, dateMeta($migrationDate, ['date_format' => $format])['date_formatted'], $label);
+    }
+    dateCheck('29 de noviembre de 2026', dateMeta($migrationDate . "\nFormatted Date: '29 de noviembre de 2026'",
+        ['date_format' => 'php:Y-m-d'])['date_formatted'], 'localized editorial migration choice');
     dateCheck('11/29/26 00:00:00', dateMeta('Date: 2026-11-29')['date_formatted'], 'default retains old intended output');
     dateCheck('php:m/d/y H:i:s', datePico([], true)->getConfig('date_format'), 'loaded core default uses explicit syntax');
     $epoch = dateMeta('Time: 0', $numeric);
