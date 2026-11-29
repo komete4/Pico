@@ -6,6 +6,26 @@ This is an independent, experimental continuation in the `komete4/Pico` fork. Up
 
 Do not use this working branch in production yet. No public release has been made.
 
+## Install the revival candidate
+
+The prepared candidate contains an API 4 theme and all seven pinned runtime
+libraries. It requires **PHP 8.3–8.5**, DOM and native mbstring; use current PHP
+security patches. There is no database, admin interface, AI service or required
+JavaScript. Extract the candidate archive, set your public `base_url` in
+`config/config.yml`, configure private-file protection, and edit `content/index.md`.
+See the [installation guide](distribution/site/INSTALL.md) and
+[deployment profiles](docs/revival/DEPLOYMENT.md).
+
+Developers can build the local ZIP/tar candidate from a clean checkout with
+`python scripts/build-dist.py` (Python 3.12+, Composer 2 and supported PHP).
+The build uses `distribution/composer.lock`, runs platform/security checks and
+has no publish option. [Build and verification](docs/revival/BUILD.md) describes
+the artifacts and known limits. The original library manifest keeps version
+ranges; the distribution owns its release lock.
+
+The inherited documentation below describes historical upstream releases.
+Its Composer starter and download links are not the revival installation path.
+
 ---
 
 > :exclamation: :exclamation: **END OF LIFE NOTICE** :exclamation: :exclamation:
@@ -39,7 +59,8 @@ Install
 
 Installing Pico is dead simple - and done in seconds! If you have access to a shell on your server (i.e. SSH access), we recommend using [Composer][]. If not, use a pre-bundled release. If you don't know what "SSH access" is, head over to the pre-bundled release. 😇
 
-Pico requires PHP 5.3.6+ and the PHP extensions `dom` and `mbstring` to be enabled.
+The historical Pico 2 instructions required PHP 5.3.6+ with `dom` and `mbstring`.
+The revival candidate above requires PHP 8.3–8.5.
 
 ### I want to use Composer
 

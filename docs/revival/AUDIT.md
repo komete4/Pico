@@ -2,6 +2,24 @@
 
 Date: 2026-11-29. Baseline: `da78ecc3177e9435191ff100a63aa298ad27c22d` from `picocms/Pico:pico-3.0`.
 
+## Mission 001 follow-up
+
+The initial environment limitation below is historical. The repository is now
+cloned on WIN11-WORK, with portable PHP 8.4.28, native DOM/mbstring and verified
+Composer 2.11.3. Original branch heads were checked unchanged. PR #1 was reviewed,
+reproduced against the exact baseline and merged (`6f7f1dd`). Additional core
+defects were reproduced and fixed with real file/parser/plugin tests; see
+[CORE-REVIEW.md](CORE-REVIEW.md). Dependency updates and the separately tested
+historical theme/adapter/installer are recorded in [DEPENDENCIES.md](DEPENDENCIES.md).
+
+The native API 4 package has a separate committed lock, reproducible local
+archives, complete file hashes and SBOM; both extracted archive formats passed
+real HTTP install/publish/restore checks. [BUILD.md](BUILD.md) gives commands and
+limits; [DEPLOYMENT.md](DEPLOYMENT.md) owns actual webserver evidence. The
+[roadmap](../../ROADMAP.md) records current acceptance, rather than changing
+these original audit observations into retrospective claims. Known strftime
+deprecation and broader hosting/plugin/usability gates remain explicit.
+
 ## Verified repository inventory
 
 All four fork branch tips matched upstream at review: master 5e8e0a03f4a14d4f70a109e8f5d905fbbad897f6; pico-3.0 da78ecc3177e9435191ff100a63aa298ad27c22d; pico-3.0-alpha f7637ad335a97a639d69f9e7a1ef500762bad6f7; feature/bootstrap-theme cdf54b5a42f5d80c3b497200df00c9edd8c2038d. No open fork PRs at review. Fork issues were disabled. No upstream write, transfer or release is assumed.

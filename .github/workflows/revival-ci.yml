@@ -14,11 +14,11 @@ jobs:
       matrix:
         php: ['8.3', '8.4', '8.5']
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
           fetch-depth: 0
-      - uses: shivammathur/setup-php@v2
+      - uses: shivammathur/setup-php@d52fc211a0436f8839a587b3b5b8efddab4744ea # v2
         with:
           php-version: ${{ matrix.php }}
           extensions: dom, mbstring
@@ -29,27 +29,55 @@ jobs:
           composer validate --no-check-publish
           composer install --no-interaction --prefer-dist --no-progress --no-plugins --no-scripts
           composer check-platform-reqs
-          composer show --locked --format=json > resolved-dependencies.json
+          mkdir -p artifacts
+          composer show --locked --format=json > artifacts/resolved-dependencies.json
       - name: PHP syntax checks
         run: find lib tests -name '*.php' -print0 | xargs -0 -n1 php -l
       - name: Core regression tests
-        run: php tests/regressions.php
+        run: |
+          php tests/regressions.php
+          php tests/core-edge-cases.php
+          php tests/page-discovery.php
+          php tests/theme-api.php
+          php tests/date-compat.php
+          php tests/markdown-compat.php
       - name: Real HTTP rendering
         run: bash tests/http-smoke.sh
       - name: Reproduce known bugs on pinned upstream baseline
         if: ${{ matrix.php == '8.4' }}
         run: bash tests/baseline-red.sh
+      - name: Historical theme, adapter and real Composer installer
+        run: bash tests/legacy-profile.sh
+      - name: Build, install and verify actual archives
+        run: |
+          python3 scripts/build-dist.py
+          python3 tests/distribution.py dist/pico-revival-candidate.zip dist/pico-revival-candidate.tar.gz
+          python3 scripts/build-dist.py --output artifacts/rebuild
+          cmp dist/pico-revival-candidate.zip artifacts/rebuild/pico-revival-candidate.zip
+          cmp dist/pico-revival-candidate.tar.gz artifacts/rebuild/pico-revival-candidate.tar.gz
+      - name: Real rendering benchmark
+        if: ${{ matrix.php == '8.4' }}
+        run: |
+          mkdir -p artifacts/benchmark-baseline
+          git archive da78ecc3177e9435191ff100a63aa298ad27c22d lib | tar -x -C artifacts/benchmark-baseline
+          for n in 10 100 1000 5000; do
+            php scripts/benchmark.php artifacts/benchmark-baseline "$n" "$PWD/vendor/autoload.php" > "artifacts/baseline-$n.json"
+            php scripts/benchmark.php . "$n" "$PWD/vendor/autoload.php" > "artifacts/candidate-$n.json"
+          done
       - name: Audit resolved dependencies
         if: ${{ always() && hashFiles('composer.lock') != '' }}
         shell: bash
-        run: composer audit --locked --format=json | tee composer-audit.json
+        run: composer audit --locked --format=json | tee artifacts/composer-audit.json
       - name: Preserve dependency evidence
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: revival-dependencies-php-${{ matrix.php }}
           path: |
             composer.lock
-            resolved-dependencies.json
-            composer-audit.json
+            dist/*.zip
+            dist/*.tar.gz
+            dist/SHA256SUMS
+            dist/metrics.json
+            artifacts/*.json
           if-no-files-found: ignore

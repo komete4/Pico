@@ -21,3 +21,8 @@ desktop.ini
 # phpDocumentor
 /.build/phpdoc
 /.build/phpdoc.cache
+
+# Local candidate archives, evidence and portable toolchain
+/.tools/
+/dist/
+/artifacts/

@@ -8,8 +8,11 @@ This document is the single ordered backlog. No official succession or public re
 
 - R00/R01: complete; revival branch and audit created.
 - R02: upstream publication and stale-bot jobs guarded in revival; original branches/default branch intentionally untouched, repository-wide/default-branch settings still need review before public release.
-- [PR #1](https://github.com/komete4/Pico/pull/1): R03/R06 candidate green on PHP 8.3/8.4/8.5; exact baseline reproduced four defects on 8.4. [CI results](https://github.com/komete4/Pico/actions/runs/46307404417). R04 core dependency inventory and audit green; release lock still pending. R07 DOM requirement aligned in candidate. PR remains open for review; do not mark merged.
-- Next: review/merge PR #1, measure R05 baseline and establish R08/R10 a minimal, coherent installable package. No official succession or stable release yet.
+- [PR #1](https://github.com/komete4/Pico/pull/1): reviewed, repeated on WIN11-WORK PHP 8.4.28 (13 core checks + 8 HTTP requests and four original defects), then merged as `6f7f1dd`. Its [PHP 8.3/8.4/8.5 CI](https://github.com/komete4/Pico/actions/runs/46307404417) was verified against the exact head.
+- Mission 001: complete source review of all four core files; fixes for numeric IDs, Windows paths, plugin state/compatibility and conflict lookup. Real new regressions pass locally. Parsedown/Extra updated together; Twig/YAML patched floors retained without major replacement. See [core review](docs/revival/CORE-REVIEW.md) and [dependency evidence](docs/revival/DEPENDENCIES.md).
+- A native API 4 installation package, separate committed dependency lock, ZIP/tar builder, hashes/SBOM, real archive installation/publishing/restore tests and double-build repeatability are implemented and locally checked. Pinned historical theme/API 3 + PicoDeprecated + Composer installer profile also passes locally.
+- Apache/Nginx/proxy acceptance and the expanded supported PHP matrix are awaiting this mission's CI. Do not mark their gates complete from local syntax checks. Package size and 10/100/1000/5000-page baseline/R12 samples have been measured; final evidence will be linked after acceptance.
+- No official succession, stable/public release, tag or production deployment. Remaining decisions include historic strftime format migration, broader plugin/site migration, hosting portability and a real beginner/pilot trial.
 
 ## Product contract
 
