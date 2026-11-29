@@ -1,0 +1,18 @@
+{
+  "type": "automated_rehearsal_not_human_evidence",
+  "status": "passed",
+  "http_checks": 6,
+  "source_commit": "039363477f0f322c70991bccd3dc0c5b5b1928b8",
+  "archive_sha256": "59a4225902d26be75707201e335ce82ac6bb42d4179360c2d48683fb9cbd6c02",
+  "stages": [
+    "empty directory",
+    "extract",
+    "configure URL",
+    "edit",
+    "publish",
+    "restore",
+    "private denial"
+  ],
+  "human_result_unchanged": true,
+  "human_session_completed": false
+}

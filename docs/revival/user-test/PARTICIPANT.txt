@@ -1,0 +1,40 @@
+PICO — TU PRIMERA WEB
+
+Esta es una prueba del producto, no de ti. Si algo no está claro, dilo.
+No necesitas saber PHP, Composer o Git. La persona observadora ya ha preparado
+el servidor local; no tienes que instalar programas ni crear una cuenta.
+
+Tu carpeta de trabajo es la que contiene este archivo.
+Tu dirección de prueba: {{URL}}
+
+1. INSTALA
+   Extrae Pico.zip dentro de la carpeta tu-sitio. Al terminar debe existir:
+   tu-sitio/pico/index.php
+
+   Abre tu-sitio/pico/config/config.yml en un editor de texto.
+   Cambia sólo la línea base_url para que diga:
+   base_url: {{URL}}
+
+   Guarda y abre tu dirección de prueba en el navegador. La bienvenida del
+   paquete está en inglés (Home / Publish); estas tareas están en español.
+
+2. HAZ TU PRIMER CAMBIO
+   Copia content/index.md desde tu-sitio/pico a la carpeta copia-segura.
+   Esa copia queda fuera de la web.
+   En el archivo original content/index.md, sustituye una frase por:
+   Esta web ya tiene mis palabras.
+   Guarda y refresca el navegador. Comprueba que aparece tu frase.
+
+3. PUBLICA OTRA PÁGINA
+   En content crea un archivo de texto llamado hola.md.
+   Copia el contenido de EJEMPLO.txt y cambia la última frase por una tuya.
+   Guárdalo en UTF-8. Comprueba que no se llame hola.md.txt.
+   Refresca la web y abre «Mi primera página» desde la navegación.
+
+4. DESHAZ UN CAMBIO
+   Restaura content/index.md desde copia-segura.
+   Refresca la página de inicio y comprueba que vuelve el texto anterior.
+
+Cuando termines, explica con tus palabras cómo publicarías otra página y
+dónde guardarías un borrador privado. Si pediste ayuda, está bien: se registrará
+para mejorar el producto. No pongas información personal ni contraseñas aquí.

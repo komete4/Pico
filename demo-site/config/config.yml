@@ -1,0 +1,13 @@
+site_title: Pico Lab
+# Deployment target only. The local demo builder overrides this in its copy.
+base_url: https://pico.gks.es/
+rewrite_url: true
+debug: false
+timezone: Europe/Madrid
+language: es
+date_format: 'php:d/m/Y'
+theme: lab
+twig_config:
+    autoescape: html
+    debug: false
+    cache: false

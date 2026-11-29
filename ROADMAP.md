@@ -68,6 +68,50 @@ The ordered backlog below continues; Mission 001's initial audit was not repeate
 - No upstream write, public release/tag or K4 LAB deployment. A genuine beginner
   trial and production-site adoption remain separate human acceptance gates.
 
+## Mission 003 — validation and beta preparation (2026-11-30)
+
+Accepted starting point: `b920cec`. See the bounded
+[Mission 003 evidence record](docs/revival/MISSION003.md).
+
+- [PR #5](https://github.com/komete4/Pico/pull/5), merged as `32f1c24`, closes
+  the independently reproduced M002 empty `Formatted Date` regression. The
+  historical core passes 10 checks, M002 reproduces six failures and the fix
+  passes 12. PHP 8.3/8.4/8.5, native-theme and server CI passed on `a2d1e3c`.
+- A real Spanish project demo now uses only Pico, Markdown, YAML and Twig,
+  sharing native CSS. Five pages/404, navigation, metadata date, local resources,
+  no-JavaScript publishing instructions and 50 light/dark/reflow browser cases
+  pass locally. No new runtime dependency or product feature is added.
+- R16 has a fresh-archive [participant kit and observation protocol](docs/revival/user-test/OBSERVER.md).
+  Six real HTTP checks rehearse extract/configure/edit/publish/restore; the human
+  result is deliberately blank. **R16 remains open** until an actual person is
+  observed. The English starter welcome is an explicit language variable.
+- [Date migration examples](docs/revival/DATE-MIGRATION-EXERCISE.md) now have
+  52 real assertions: numeric/ISO migration is a one-setting path, while exact
+  localized wording can require per-page overrides. No human completion time
+  or automatic locale conversion is claimed.
+- Actual Chrome zoom and GUI editing remain unobserved: Windows control stopped
+  before input because it could not confidently identify the browser URL. The
+  passing reduced-viewport tests are reflow evidence only. Assistive-technology
+  user acceptance also remains open.
+- [Coolify preparation](docs/revival/K4-LAB.md) targets a new isolated service
+  under proposed `pico.gks.es`, with a pinned official PHP/Apache base, UID 33,
+  read-only code/content, no host ports/persistence and the existing TLS proxy.
+  Git-bound clean inputs and ignored-file regressions protect the context.
+  [Docker runtime acceptance](https://github.com/komete4/Pico/actions/runs/46322393478)
+  passed 29 HTTP checks on a disposable linux/amd64 CI host, never K4 LAB.
+  The 514,543,307-byte image includes PHP/Apache/Debian; one post-smoke memory
+  snapshot is 23.39 MiB, not a peak/load measurement. Native M003 has 379 files /
+  1,640,706 extracted bytes (+155 versus M002); seven libraries and all nine
+  license/notice hashes remain unchanged. Windows/Linux native archives and
+  the deployment context tar.gz match byte-for-byte at `0393634`.
+  Deployment still requires explicit authorization after the artifact is frozen.
+- Fork-owned contribution/PR/issue guidance and [minimum beta gates](docs/revival/BETA.md)
+  are prepared. Read-only inspection found historical `master` still default,
+  Issues disabled and `revival` unprotected. The concrete settings proposal is
+  unexecuted; reporting/default-branch intake remains a beta blocker. Original
+  refs, MIT/DCO text and the seven-library runtime lock are preserved.
+- No beta/release/tag, upstream write or K4 deployment has been performed.
+
 ## Product contract
 
 Publish files, not a platform. A beginner should be able to install a prepared package, add a Markdown file, and open the resulting page without learning PHP, Composer, a database or an admin interface. The engine renders human- or agent-written files; no AI vendor, model, API keys, agent runtime or network calls required. Git is optional for a beginner; recommended for automation and review. Preserve readable Markdown, YAML metadata, paths and Twig compatibility where practical. No mandatory database, build step, admin UI, accounts, background workers, analytics, JS framework or external service. Keep attribution and MIT notices. New features must demonstrably improve the basic publishing experience or be optional external integrations.

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a suspected vulnerability privately
+    url: https://github.com/komete4/Pico/security/advisories/new
+    about: Use the independent fork's private reporting route; do not disclose exploits in public issues.
+  - name: Candidate scope and beta gates
+    url: https://github.com/komete4/Pico/blob/revival/docs/revival/BETA.md
+    about: Check supported runtimes, known limits and whether external testing intake is open.

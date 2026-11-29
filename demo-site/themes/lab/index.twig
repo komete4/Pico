@@ -1,0 +1,32 @@
+{# Based on the native Pico revival theme; MIT, original notices in LICENSE.md. #}
+<!doctype html>
+<html lang="{{ config.language|default('es') }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ meta.title }}{% if meta.title %} · {% endif %}{{ site_title }}</title>
+    {% if meta.description %}<meta name="description" content="{{ meta.description }}">{% endif %}
+    {% if meta.robots %}<meta name="robots" content="{{ meta.robots }}">{% endif %}
+    <link rel="stylesheet" href="{{ themes_url }}/default/style.css">
+    <link rel="stylesheet" href="{{ theme_url }}/style.css">
+</head>
+{% set current_id = current_page.id|default('') %}
+<body{% if current_id == 'index' %} class="home"{% endif %}>
+    <a class="skip-link" href="#content">Saltar al contenido</a>
+    <div class="site">
+        <header class="site-header">
+            <a class="brand" href="{{ base_url }}"><span class="brand-mark" aria-hidden="true">p.</span>{{ site_title }}</a>
+            <nav aria-label="Navegación principal"><ul>
+                {% for page in pages %}{% if not page.hidden %}
+                <li><a href="{{ page.url }}"{% if page.id == current_id %} aria-current="page"{% endif %}>{{ page.title|default(page.id) }}</a></li>
+                {% endif %}{% endfor %}
+            </ul></nav>
+        </header>
+        <main id="content" tabindex="-1"><article class="prose">
+            {% if meta.date_formatted %}<p class="page-meta"><time datetime="{{ meta.time|date('c') }}">{{ meta.date_formatted }}</time>{% if meta.author %} · {{ meta.author }}{% endif %}</p>{% endif %}
+            {{ content }}
+        </article></main>
+        <footer class="site-footer"><span>Tus palabras. Tus archivos.</span><a href="https://github.com/komete4/Pico/tree/revival">Pico · Recuperación independiente</a></footer>
+    </div>
+</body>
+</html>

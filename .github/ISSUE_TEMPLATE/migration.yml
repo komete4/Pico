@@ -1,0 +1,59 @@
+name: Candidate testing or migration
+description: Record installation, publishing, date-format migration or rollback outcomes.
+title: "[Testing] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Report an actual test of the independent recovery candidate. This form does not imply a public beta or stable release.
+        Read the [current scope](https://github.com/komete4/Pico/blob/revival/docs/revival/BETA.md) and
+        [date migration exercise](https://github.com/komete4/Pico/blob/revival/docs/revival/DATE-MIGRATION-EXERCISE.md).
+        Keep secrets/private sites out of the report. Suspected vulnerabilities use [private reporting](https://github.com/komete4/Pico/security/advisories/new).
+  - type: input
+    id: source
+    attributes:
+      label: Candidate and previous installation
+      description: Give the candidate commit/archive SHA-256; for migration also give the previous Pico version and theme/plugins.
+    validations:
+      required: true
+  - type: dropdown
+    id: activity
+    attributes:
+      label: Activity
+      options:
+        - Fresh installation and Markdown publishing
+        - Existing-site migration and rollback
+        - Numeric or ISO date-format migration
+        - Localized dates or literal text in dates
+        - Keyboard, mobile or accessibility review
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment and experience
+      description: Include PHP/server/OS, root or subdirectory, relevant browser, and your previous Pico/technical experience. Unknown values are acceptable when stated.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Tasks attempted and observed outcome
+      description: Record the actual steps, result and any help/workaround needed. For dates include old/new format, timezone, a sanitized Date value, and old/new displayed text.
+      placeholder: "Task: …\nCompleted/failed: …\nObserved output: …\nHelp or workaround: …"
+    validations:
+      required: true
+  - type: textarea
+    id: friction
+    attributes:
+      label: Difficulty or regression
+      description: Say which instruction was unclear, any failed attempt, whether the result matched expectations, and what you expected. Optional timing is an observation, not a target to satisfy.
+    validations:
+      required: true
+  - type: textarea
+    id: restore
+    attributes:
+      label: Backup or rollback result
+      description: For a migration, describe whether the old directory and content were restored and verified. Otherwise say not attempted/not applicable. Do not test on a live production site for this report.
+    validations:
+      required: true

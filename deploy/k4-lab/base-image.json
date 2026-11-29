@@ -1,0 +1,16 @@
+{
+  "verified_on_client_date": "2026-11-30",
+  "reference": "php:8.4.28-apache-bookworm@sha256:4920870fe522bc33b79781364545992d5a2c7f2a80ae06ff3ac657c486f2b8fb",
+  "registry": "registry-1.docker.io",
+  "repository": "library/php",
+  "tag": "8.4.28-apache-bookworm",
+  "index_digest": "sha256:4920870fe522bc33b79781364545992d5a2c7f2a80ae06ff3ac657c486f2b8fb",
+  "verification": "OCI index bytes SHA256 matched the registry Docker-Content-Digest header and the pinned value",
+  "platforms": [
+    {"os": "linux", "architecture": "amd64", "digest": "sha256:2e43e341f1cf73ca233b1c4b4dc478c25faf4aef7cf6fdfe760f6b9ebae91104"},
+    {"os": "linux", "architecture": "arm", "variant": "v7", "digest": "sha256:118e84d86b559b73decb4b08d4ed6734a89c66c50afbef98ec3c0e35e1a31cab"},
+    {"os": "linux", "architecture": "arm64", "variant": "v8", "digest": "sha256:c650c5920b1954e35fdafeb2b6e941b3494e0d720abeb40a39208b227d130d46"},
+    {"os": "linux", "architecture": "386", "digest": "sha256:df7c9aaf230555794279a03fd801b74f05617cd9a21a803bb14ee235c993a3b7"},
+    {"os": "linux", "architecture": "ppc64le", "digest": "sha256:62c67bec6562d5ff4aa6432bcc24d82b66161e52a9541920116cb00cbcbf5f9a"}
+  ]
+}
