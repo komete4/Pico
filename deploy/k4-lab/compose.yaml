@@ -1,0 +1,27 @@
+# Runtime template: prepare.py replaces the three SHA placeholders.
+# Build/load the reviewed image separately; Coolify adds its proxy connection.
+# No host ports, external network names, server paths or persistent mounts.
+services:
+  pico:
+    image: pico-k4-lab:SOURCE_SHORT-ARTIFACT_SHORT-DEMO_SHORT
+    pull_policy: never
+    expose:
+      - "8080"
+    user: "33:33"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=16m,mode=1777
+      - /var/run/apache2:rw,noexec,nosuid,size=8m,uid=33,gid=33,mode=0755
+      - /var/lock/apache2:rw,noexec,nosuid,size=8m,uid=33,gid=33,mode=0755
+    mem_limit: 256m
+    pids_limit: 64
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"

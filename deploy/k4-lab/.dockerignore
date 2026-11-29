@@ -1,0 +1,10 @@
+*
+!Dockerfile
+!.dockerignore
+!apache.conf
+!php.ini
+!healthcheck.php
+!provenance.json
+!candidate-build-manifest.json
+!pico/
+!pico/**

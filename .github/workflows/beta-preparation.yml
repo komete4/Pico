@@ -1,0 +1,147 @@
+name: Beta preparation checks
+
+on:
+  push:
+    branches: [revival, 'revival-*']
+  pull_request:
+    branches: [revival]
+
+permissions:
+  contents: read
+
+jobs:
+  beta-local:
+    # Disposable hosted runner only: no K4 destination, registry push or deployment.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@d52fc211a0436f8839a587b3b5b8efddab4744ea # v2
+        with:
+          php-version: '8.4'
+          extensions: dom, mbstring
+          tools: composer:v2
+          coverage: none
+
+      - name: Build the clean native candidate
+        run: python3 scripts/build-dist.py
+
+      - name: Prepare a reviewable context from the clean archive and demo commit
+        shell: bash
+        run: |
+          archive=dist/pico-revival-candidate.zip
+          artifact_sha=$(sha256sum "$archive" | cut -d' ' -f1)
+          python3 deploy/k4-lab/prepare.py \
+            --archive "$archive" --artifact-sha256 "$artifact_sha" \
+            --demo demo-site --php php --output artifacts/k4-lab
+          python3 - <<'PY'
+          import json
+          import subprocess
+          from pathlib import Path
+          review = json.loads(Path('artifacts/k4-lab/review.json').read_text(encoding='utf-8'))
+          source = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+          assert review['candidate_source_commit'] == source
+          assert review['demo_source_commit'] == source
+          assert review['candidate_source_dirty'] is False
+          assert review['demo_source_dirty'] is False
+          PY
+
+      - name: Regress ignored, dirty and unsupported demo inputs in an isolated Git fixture
+        run: |
+          python3 tests/k4-lab-inputs.py --archive dist/pico-revival-candidate.zip \
+            --php php --output artifacts/k4-lab-inputs.json
+
+      - name: Build and exercise the prepared container on local Docker only
+        run: |
+          python3 tests/k4-lab.py --context artifacts/k4-lab/context \
+            --output artifacts/k4-lab-smoke.json
+
+      - name: Rehearse the beginner kit without claiming a human session
+        run: |
+          python3 tests/user-test-kit.py --archive dist/pico-revival-candidate.zip \
+            --php php --output artifacts/user-test-rehearsal.json
+
+      - name: Install exact locked development browser tools
+        working-directory: tests/browser
+        run: |
+          node --version
+          npm ci --ignore-scripts
+          npm audit --audit-level=high
+          npx playwright install --with-deps chromium
+
+      - name: Copy the lab site and change only the preview copy's base URL
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import re
+          import shutil
+          from pathlib import Path
+          source = Path('artifacts/k4-lab/context/pico')
+          preview = Path('artifacts/lab-preview')
+          provenance = json.loads(Path('artifacts/k4-lab/context/provenance.json').read_text(encoding='utf-8'))
+          def tree(directory):
+              return {path.relative_to(directory).as_posix(): hashlib.sha256(path.read_bytes()).hexdigest()
+                      for path in directory.rglob('*') if path.is_file()}
+          original = tree(source)
+          assert original == provenance['webroot_files_sha256']
+          shutil.copytree(source, preview)
+          config = preview / 'config/config.yml'
+          text = config.read_text(encoding='utf-8')
+          assert len(re.findall(r'(?m)^base_url:', text)) == 1
+          text, changed = re.subn(r'(?m)^base_url:.*$', 'base_url: http://localhost:8090/', text)
+          assert changed == 1
+          config.write_text(text, encoding='utf-8', newline='\n')
+          copied = tree(preview)
+          assert set(copied) == set(original)
+          changed_files = [name for name in sorted(original) if original[name] != copied[name]]
+          assert changed_files == ['config/config.yml']
+          assert tree(source) == original
+          evidence = {'status': 'local browser preview only; original prepared context unchanged',
+                      'preview_url': 'http://localhost:8090/', 'changed_copy_files': changed_files,
+                      'original_config_sha256': original['config/config.yml'],
+                      'preview_config_sha256': copied['config/config.yml'],
+                      'candidate_archive_sha256': provenance['candidate_archive_sha256'],
+                      'demo_tree_sha256': provenance['demo_tree_sha256']}
+          Path('artifacts/lab-preview-binding.json').write_text(json.dumps(evidence, indent=2) + '\n',
+                                                               encoding='utf-8', newline='\n')
+          PY
+
+      - name: Check 50 lab theme scenarios over loopback with the preview router
+        shell: bash
+        run: |
+          mkdir -p artifacts/lab-theme
+          php -S 127.0.0.1:8090 -t artifacts/lab-preview scripts/preview.php > artifacts/lab-theme/server.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true; wait "$server_pid" 2>/dev/null || true' EXIT
+          ready=0
+          for _ in {1..50}; do
+            if ! kill -0 "$server_pid" 2>/dev/null; then cat artifacts/lab-theme/server.log; exit 1; fi
+            if curl --silent --fail http://localhost:8090/ >/dev/null; then ready=1; break; fi
+            sleep 0.1
+          done
+          if [ "$ready" -ne 1 ]; then cat artifacts/lab-theme/server.log; exit 1; fi
+          node tests/browser/theme.mjs --profile lab --url http://localhost:8090/ --output artifacts/lab-theme
+
+      - name: Retain local review inputs and test evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: beta-preparation-evidence
+          compression-level: 0
+          path: |
+            dist/metrics.json
+            dist/SHA256SUMS
+            artifacts/k4-lab/pico-k4-lab-context.tar.gz
+            artifacts/k4-lab/review.json
+            artifacts/k4-lab/context/provenance.json
+            artifacts/k4-lab/context/candidate-build-manifest.json
+            artifacts/k4-lab/context/build-command.json
+            artifacts/k4-lab-inputs.json
+            artifacts/k4-lab-smoke.json
+            artifacts/user-test-rehearsal.json
+            artifacts/lab-preview-binding.json
+            artifacts/lab-theme
+          if-no-files-found: warn
