@@ -12,6 +12,9 @@ Pico Lab es el lugar de prueba de la recuperación independiente de Pico.
 Aquí mostramos el producto funcionando: páginas, enlaces, fechas y contenido
 editable con un editor de texto.
 
+El trabajo M003 está integrado en `revival` como `b506788`. Sigue siendo
+experimental; todavía no hay una beta ni una versión estable publicada.
+
 [Publica una página de prueba →](%base_url%?publicar)
 
 ## Una carpeta, una web
@@ -31,6 +34,9 @@ no implica una sucesión oficial.
 
 [Conoce el proyecto](%base_url%?proyecto) o consulta el [cuaderno de trabajo](%base_url%?cuaderno).
 
+La documentación principal del mantenedor está en inglés. Esta demostración
+se conserva en español para la evaluación local de publicación.
+
 ## Qué estamos comprobando
 
 - Que una persona pueda instalar, editar y publicar sin aprender PHP o Composer.
@@ -39,3 +45,7 @@ no implica una sucesión oficial.
 
 La demostración se evalúa primero en local. `pico.gks.es` es el destino propuesto
 para una copia aislada en K4 LAB; su despliegue requiere una autorización aparte.
+
+Consulta el [estado con sus evidencias](https://github.com/komete4/Pico/blob/revival/docs/revival/STATUS.md)
+y la única [hoja de ruta](https://github.com/komete4/Pico/blob/revival/ROADMAP.md)
+para saber qué está comprobado y qué queda pendiente.

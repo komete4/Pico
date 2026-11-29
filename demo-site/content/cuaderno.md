@@ -31,12 +31,27 @@ Estas pruebas técnicas no sustituyen la observación de una persona sin experie
 
 ## Misión 003: preparar una beta honesta
 
-Revisamos el candidato de forma independiente, preparamos una prueba de uso
-y esta web real de demostración. La beta seguirá siendo experimental: antes
-de publicarla necesitamos cerrar los bloqueos y tener un canal de errores operativo.
+La [PR #5](https://github.com/komete4/Pico/pull/5) corrigió una regresión de M002:
+los valores vacíos de `Formatted Date` vuelven al formato automático histórico,
+mientras que el texto explícito `'0'` se conserva. La
+[PR #6](https://github.com/komete4/Pico/pull/6) integró la preparación de beta,
+esta demostración y el contexto aislado de despliegue. El resultado integrado
+es `b506788`.
+
+El [registro M003](https://github.com/komete4/Pico/blob/revival/docs/revival/MISSION003.md)
+reúne las pruebas y sus límites. Las medidas de archivos reproducibles y del
+contenedor corresponden a `0393634`; no se atribuyen a todos los commits
+posteriores. Las comprobaciones se ejecutaron en entornos locales o de CI,
+sin desplegar en K4 LAB.
+
+La prueba de instalación y publicación con una persona sigue pendiente, igual
+que las observaciones reales de ampliación del navegador, edición gráfica y
+tecnologías de apoyo. Las pruebas automáticas de reflujo no sustituyen esas
+observaciones. También falta activar y verificar el canal público de errores
+del fork. No se ha publicado una beta, una release ni una etiqueta.
 
 La fecha que aparece sobre este artículo procede de sus metadatos Markdown.
 El formato del sitio es `php:d/m/Y`; no depende de `strftime()` ni de una traducción
 automática de la configuración antigua.
 
-[Ver el código y las pruebas](https://github.com/komete4/Pico/tree/revival) · [Leer sobre el proyecto](%base_url%?proyecto)
+[Estado y cifras exactas](https://github.com/komete4/Pico/blob/revival/docs/revival/STATUS.md) · [Hoja de ruta única](https://github.com/komete4/Pico/blob/revival/ROADMAP.md) · [Leer sobre el proyecto](%base_url%?proyecto)

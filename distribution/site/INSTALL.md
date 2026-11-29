@@ -3,6 +3,12 @@
 An independent continuation of Pico. Original authorship and MIT licensing are
 preserved in LICENSE.md. This is not an official Pico release or a stable release.
 
+Evaluate the candidate against its own `build-manifest.json` source commit and
+`SHA256SUMS`. There is no published recovery release yet. The
+[current evidence and support limits](https://github.com/komete4/Pico/blob/revival/docs/revival/STATUS.md)
+distinguish integrated source from measured historical artifacts; a beginner
+installation/publishing observation and real-site pilot remain open.
+
 ## Install on a prepared PHP host
 
 You need PHP 8.3, 8.4 or 8.5 with DOM and native mbstring. Use current PHP security
@@ -78,5 +84,9 @@ in a live site. Switch the web root only after checking links, 404 responses,
 private-file denial and your plugins. Roll back by restoring the previous
 directory/web root. Keep the archive and SHA256SUMS with your backup.
 
-Support scope, source, deployment configurations and security reporting:
-https://github.com/komete4/Pico/tree/revival (independent fork).
+For [documentation](https://github.com/komete4/Pico/blob/revival/docs/revival/README.md),
+[contribution/reporting guidance](https://github.com/komete4/Pico/blob/revival/CONTRIBUTING.md)
+and [private security reporting](https://github.com/komete4/Pico/blob/revival/SECURITY.md),
+use the independent fork's `revival` branch. Historical `master` is still the
+default and Issues were disabled at the 2026-11-30 inspection; operational
+contributor intake remains pending. No response time is promised.

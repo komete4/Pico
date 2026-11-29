@@ -2,10 +2,25 @@
 
 This is a preparation and decision record for **komete4/Pico**, not a beta
 announcement, public tag, stable release or claim of official Pico succession.
-The accepted development baseline is `b920cece01459c446daf36ff6ff97dd7d41d903d`.
-Its [functional/theme checks](https://github.com/komete4/Pico/actions/runs/46319100520)
-and [Apache/Nginx checks](https://github.com/komete4/Pico/actions/runs/46319100540)
-passed. A later candidate needs evidence for its own exact final commit.
+M002 `b920cece01459c446daf36ff6ff97dd7d41d903d` was the input to this work.
+The accepted M003 integration is now `b506788cc6d7e8e7bf55c2b93829b0ba00b623eb`
+via [PR #6](https://github.com/komete4/Pico/pull/6), including the
+[PR #5 correction](https://github.com/komete4/Pico/pull/5).
+
+## Current acceptance
+
+GitHub verification on 2026-11-30 confirms all six jobs passed on `b506788`:
+[PHP 8.3/8.4/8.5 and native theme](https://github.com/komete4/Pico/actions/runs/46323049106),
+[Apache/Nginx/proxy](https://github.com/komete4/Pico/actions/runs/46323049123)
+and [beta preparation](https://github.com/komete4/Pico/actions/runs/46323049117).
+The measured package and cross-platform comparison remain tied to `0393634`;
+see the [M003 evidence record](MISSION003.md). A later candidate needs evidence
+for its own exact final commit and artifact.
+
+The observed beginner session, actual zoom/editor observations, verified
+fork-owned reporting intake and owner selection of the concrete beta artifact
+and communication remain open. Green automation does not close these gates.
+See [current status](STATUS.md) and the single [roadmap](../../ROADMAP.md).
 
 ## Intended experimental beta scope
 
@@ -65,12 +80,15 @@ plugin compatibility, accessibility certification or an upstream handover.
 
 ## Repository settings observed, without changing them
 
-Read-only `gh api` inspection for Mission 003 on **2026-11-30** returned:
+Read-only `gh api` inspection for Mission 003 on **2026-11-30** returned the
+historical settings snapshot below, before M003 integration. Its branch head is
+the inspected M002 head, not the current accepted head recorded above. Settings
+must be read back before changing them or calling the reporting gate complete.
 
 | Area | Observed state | Consequence |
 | --- | --- | --- |
 | Repository | Public fork of `picocms/Pico`; default **master** at `5e8e0a03f4a14d4f70a109e8f5d905fbbad897f6` | New visitors/PR defaults still start on the historical line. |
-| Recovery branch | `revival` at accepted `b920cec`; unprotected | No server-enforced review/check gate currently guards integration. |
+| Recovery branch | `revival` at inspected `b920cec`; unprotected | No server-enforced review/check gate was present at inspection. |
 | Issues | `has_issues: false`; Discussions also disabled | **External reporting/intake is blocked.** No public issue was created for this inspection. |
 | Community files on default | Historical contribution/PR/security guidance | The visible default security policy still directs reports to the original maintainer and contains an old response promise. It is not this fork's policy. |
 | Private vulnerability reporting | `enabled: true` | The fork's private route is enabled; retain it and surface the correct policy. |

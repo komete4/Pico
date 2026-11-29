@@ -47,4 +47,9 @@ deben permanecer fuera de la carpeta pública.
 Pico no recibe claves ni llama a un modelo. El agente escribe Markdown;
 Pico se ocupa de mostrarlo.
 
+La [guía completa de publicación](https://github.com/komete4/Pico/blob/revival/docs/revival/PUBLISHING.md)
+explica rutas, metadatos, vista previa y restauración. La prueba de esta guía
+con una persona sin experiencia sigue pendiente; no hay un tiempo de primera
+publicación medido.
+
 [Volver al inicio](%base_url%) · [Cómo cuidamos esta recuperación](%base_url%?proyecto)
