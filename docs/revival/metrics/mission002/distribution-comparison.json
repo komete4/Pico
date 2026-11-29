@@ -1,0 +1,143 @@
+{
+  "comparison": "Accepted e21d750 distribution versus last code-change candidate, same WIN11-WORK toolchain",
+  "before_source": "e21d750e858aa005acfcf89ab14427bf45ada4b7",
+  "after_source": "7a0620eb918ce3aff41f6d271786e12c6823a89b",
+  "after_source_dirty": false,
+  "before": {
+    "files": 380,
+    "extracted_bytes": 1632792,
+    "zip_bytes": 517342,
+    "tar_gz_bytes": 321301,
+    "dependencies": 7,
+    "archives_sha256": {
+      "pico-revival-candidate.zip": "3743a90a3f9fd50d0b4f9700ab4643d915d1d512f75beaa616a9504adaf0786b",
+      "pico-revival-candidate.tar.gz": "00d5e23ce63776ca5d86ada31a6cadfd3d84c9ecc7a4e1429e8028ea5a2ad897"
+    }
+  },
+  "after": {
+    "files": 379,
+    "extracted_bytes": 1640551,
+    "zip_bytes": 520186,
+    "tar_gz_bytes": 325094,
+    "dependencies": 7,
+    "archives_sha256": {
+      "pico-revival-candidate.zip": "24751fc5b64c6702bb37ccd64342ea97d0b0eccd32ebb0d1d6048938df9d8758",
+      "pico-revival-candidate.tar.gz": "7b5a1ccfff9aba2da2abf0bfbcccd231d4c3aced46bf380acf61c95aa2706c81"
+    }
+  },
+  "delta": {
+    "files": {
+      "absolute": -1,
+      "percent": -0.263
+    },
+    "extracted_bytes": {
+      "absolute": 7759,
+      "percent": 0.475
+    },
+    "zip_bytes": {
+      "absolute": 2844,
+      "percent": 0.55
+    },
+    "tar_gz_bytes": {
+      "absolute": 3793,
+      "percent": 1.181
+    },
+    "dependencies": {
+      "absolute": 0,
+      "percent": 0.0
+    }
+  },
+  "component_before": {
+    "core": {
+      "files": 4,
+      "bytes": 138154
+    },
+    "vendor": {
+      "files": 359,
+      "bytes": 1411617
+    },
+    "theme": {
+      "files": 3,
+      "bytes": 2061
+    },
+    "starter_content": {
+      "files": 3,
+      "bytes": 1031
+    },
+    "install_guide": {
+      "files": 1,
+      "bytes": 2860
+    }
+  },
+  "component_after": {
+    "core": {
+      "files": 4,
+      "bytes": 141335
+    },
+    "vendor": {
+      "files": 357,
+      "bytes": 1408111
+    },
+    "theme": {
+      "files": 3,
+      "bytes": 5807
+    },
+    "starter_content": {
+      "files": 4,
+      "bytes": 4109
+    },
+    "install_guide": {
+      "files": 1,
+      "bytes": 4134
+    }
+  },
+  "identical_license_notice_hashes": {
+    "pico/LICENSE.md": "9390e60e59ca59db6c8763dcc372bb96bf7bf9c09540d15bdde9685a475df97d",
+    "pico/vendor/composer/LICENSE": "c8cce4b6b9729f264ffdf9296d505d63432497feeed1f586d1902b942197e024",
+    "pico/vendor/erusev/parsedown-extra/LICENSE.txt": "e8cffbb6785a8fb1f5424475e73ec41efb79fe015a9d7156d620ba87af01bfd8",
+    "pico/vendor/erusev/parsedown/LICENSE.txt": "d76b34cb4a026e7d8f9e13e2c4e56e985bff8749659c90456d13bea99713a1bc",
+    "pico/vendor/symfony/deprecation-contracts/LICENSE": "b92809182501f0fa422167ea44484b41877e1736e8283d0377fdc9664bb9a02d",
+    "pico/vendor/symfony/polyfill-ctype/LICENSE": "375396ec5755e9c27dd9c513c0eb4c2923881aba98b941f156e92ed6ec1cfa19",
+    "pico/vendor/symfony/polyfill-mbstring/LICENSE": "eaa5d6e59ff1d5322ae36d3ab9124460df72d2d0c8af60a99222e8a90dcbdf31",
+    "pico/vendor/symfony/yaml/LICENSE": "18da7e490d2aa77197a0619b25bcc771a0110132a9d76071665718d3295e73cb",
+    "pico/vendor/twig/twig/LICENSE": "316323176f9305a06009399e36725413f7e3ef69858c9ef5213a39dc8e914609"
+  },
+  "identical_locked_runtime_dependencies": [
+    {
+      "name": "erusev/parsedown",
+      "version": "1.8.0",
+      "reference": "96baaad00f71ba04d76e45b4620f54d3beabd6f7"
+    },
+    {
+      "name": "erusev/parsedown-extra",
+      "version": "0.9.0",
+      "reference": "5b5b9b9d000792c7ac631aec23a6688e0b6d3dc5"
+    },
+    {
+      "name": "symfony/deprecation-contracts",
+      "version": "v3.8.1",
+      "reference": "feb1edf4e546af3b85c5caebe8359a20db230ca3"
+    },
+    {
+      "name": "symfony/polyfill-ctype",
+      "version": "v1.37.0",
+      "reference": "141046a8f9477948ff284fa65be2095baafb94f2"
+    },
+    {
+      "name": "symfony/polyfill-mbstring",
+      "version": "v1.43.3",
+      "reference": "122889ed24dc000165bcbfd77ec412f15cbdfc6a"
+    },
+    {
+      "name": "symfony/yaml",
+      "version": "v5.4.57",
+      "reference": "73f95622dbbab664af9db510424f267807bd1080"
+    },
+    {
+      "name": "twig/twig",
+      "version": "v3.31.1",
+      "reference": "6f6ec372231b53d1d564567a78beb8844cafa132"
+    }
+  ],
+  "interpretation": "Net package grows by about 0.48% extracted for core diagnostics, welcome copy and native CSS; one fewer file. Only generated YAML launchers removed (3506 bytes on Windows). No vendor code, license, metadata or package docs pruning. Compressed hashes depend on source metadata/toolchain; final documentation-only commits can change compressed bytes."
+}

@@ -1,0 +1,14 @@
+{
+  "name": "pico-theme-browser-checks",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "Development-only native theme acceptance against a prepared Pico package",
+  "license": "MIT",
+  "engines": {"node": ">=20"},
+  "scripts": {"test": "node theme.mjs"},
+  "devDependencies": {
+    "axe-core": "4.14.1",
+    "playwright": "1.65.1"
+  }
+}

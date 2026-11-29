@@ -54,6 +54,8 @@ jobs:
         run: |
           python3 scripts/build-dist.py
           python3 tests/distribution.py dist/pico-revival-candidate.zip dist/pico-revival-candidate.tar.gz
+          python3 tests/distribution.py dist/pico-revival-candidate.zip --router scripts/preview.php
+          python3 tests/preview-paths.py --site dist/pico
           python3 tests/reproducible.py
       - name: Representative historical migration and directory rollback
         if: ${{ matrix.php == '8.4' }}
@@ -92,3 +94,41 @@ jobs:
             dist/metrics.json
             artifacts/*.json
           if-no-files-found: ignore
+  theme:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@d52fc211a0436f8839a587b3b5b8efddab4744ea # v2
+        with:
+          php-version: '8.4'
+          extensions: dom, mbstring
+          tools: composer:v2
+          coverage: none
+      - name: Install pinned browser test tools
+        working-directory: tests/browser
+        run: |
+          node --version
+          npm ci --ignore-scripts
+          npm audit --audit-level=high
+          npx playwright install --with-deps chromium
+      - name: Build real native package
+        run: python3 scripts/build-dist.py
+      - name: Light, dark, keyboard and responsive accessibility checks
+        shell: bash
+        run: |
+          mkdir -p artifacts/theme
+          php -S 127.0.0.1:8080 -t dist/pico scripts/preview.php > artifacts/theme/server.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for _ in {1..30}; do
+            if curl --silent --fail http://localhost:8080/ >/dev/null; then break; fi
+            sleep 0.1
+          done
+          node tests/browser/theme.mjs --url http://localhost:8080/ --output artifacts/theme
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: native-theme-evidence
+          path: artifacts/theme

@@ -23,6 +23,12 @@ has no publish option. [Build and verification](docs/revival/BUILD.md) describes
 the artifacts and known limits. The original library manifest keeps version
 ranges; the distribution owns its release lock.
 
+The native welcome pages show how to publish with a text editor. See the
+[human/agent publishing contract](docs/revival/PUBLISHING.md) for examples and
+preview, and the [historical-site migration](docs/revival/MIGRATION.md) for
+upgrade/rollback evidence. Existing custom date formats require the explicit
+[DateTime migration](docs/revival/DATES.md); the default output is preserved.
+
 The inherited documentation below describes historical upstream releases.
 Its Composer starter and download links are not the revival installation path.
 

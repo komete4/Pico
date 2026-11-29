@@ -13,6 +13,7 @@ import tempfile
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
+OMITTED_GENERATED_FILES = ["vendor/bin/yaml-lint", "vendor/bin/yaml-lint.bat"]
 
 
 def sha256(path):
@@ -83,6 +84,13 @@ def build(args):
         subprocess.run(composer + ["check-platform-reqs", "--no-dev"], cwd=stage, env=environment, check=True)
         audit = subprocess.run(composer + ["audit", "--locked", "--no-dev", "--format=json"],
                                cwd=stage, env=environment, check=True, capture_output=True, text=True)
+        # Generated developer CLI launchers are not needed by the web runtime.
+        # Keep the YAML package itself, Composer metadata and every license intact.
+        for relative in OMITTED_GENERATED_FILES:
+            (stage / relative).unlink(missing_ok=True)
+        bin_dir = stage / "vendor/bin"
+        if bin_dir.is_dir() and not any(bin_dir.iterdir()):
+            bin_dir.rmdir()
         write_json(stage / "dependency-audit.json", json.loads(audit.stdout))
         lock = json.loads((stage / "composer.lock").read_text(encoding="utf-8"))
         components = []
@@ -94,11 +102,13 @@ def build(args):
                                                        + "#" + package["source"]["reference"]}]})
         write_json(stage / "sbom.cdx.json", {"bomFormat": "CycloneDX", "specVersion": "1.6", "version": 1,
                                            "components": components})
-        files = {p.relative_to(stage).as_posix(): sha256(p) for p in sorted(stage.rglob("*")) if p.is_file()}
+        files = {p.relative_to(stage).as_posix(): sha256(p)
+                 for p in sorted(stage.rglob("*"), key=lambda p: p.relative_to(stage).as_posix()) if p.is_file()}
         write_json(stage / "build-manifest.json", {
             "status": "experimental independent candidate; not a public release",
             "source_commit": ref, "source_date_epoch": epoch,
             "source_dirty": dirty,
+            "omitted_generated_files": OMITTED_GENERATED_FILES,
             "lock_sha256": sha256(stage / "composer.lock"),
             "dependencies": [{"name": p["name"], "version": p["version"], "reference": p["source"]["reference"]}
                              for p in lock["packages"]],
@@ -112,11 +122,12 @@ def build(args):
         # Hashes must describe normalized source files.
         manifest = json.loads((stage / "build-manifest.json").read_text(encoding="utf-8"))
         manifest["lock_sha256"] = sha256(stage / "composer.lock")
-        manifest["files_sha256"] = {p.relative_to(stage).as_posix(): sha256(p) for p in sorted(stage.rglob("*"))
+        manifest["files_sha256"] = {p.relative_to(stage).as_posix(): sha256(p)
+                                    for p in sorted(stage.rglob("*"), key=lambda p: p.relative_to(stage).as_posix())
                                     if p.is_file() and p.name != "build-manifest.json"}
         write_json(stage / "build-manifest.json", manifest)
         shutil.copytree(stage, target)
-    entries = [target] + sorted(target.rglob("*"))
+    entries = [target] + sorted(target.rglob("*"), key=lambda p: p.relative_to(target).as_posix())
     zip_path = output / "pico-revival-candidate.zip"
     import time
     zip_time = time.gmtime(max(epoch, 315532800))[:6]

@@ -1,4 +1,4 @@
-site_title: My Pico site
+site_title: Pico
 # Set the complete public URL before deploying, including a trailing slash.
 base_url: http://localhost:8080/
 rewrite_url: false

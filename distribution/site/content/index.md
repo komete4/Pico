@@ -1,16 +1,30 @@
 ---
-Title: Welcome
-Description: A small website made with Markdown and Pico.
+Title: Home
+Description: A small home for your words. Made with plain text and Pico.
 ---
 
-# Your words. Your files.
+# A small home for your words.
 
-Welcome to Pico, the little CMS for the AI era.
+A website can be this simple: write a text file, save it, and your page is ready.
 
-Edit **content/index.md** to change this page. Add a Markdown file to the
-**content** folder to publish another page. No account or database is required.
+This is Pico. A little CMS that turns Markdown files into a website.
+No database, account or administration panel to look after. Just your content,
+in a folder you own.
 
-Humans and agents can work with the same files. Pico renders them without an
-AI service or a network connection.
+[Publish your first page →](%base_url%?about)
 
-[Read the example page](%base_url%?about).
+## Start with this page
+
+Open `content/index.md` in a text editor. Replace these words with your own,
+save the file, then refresh your browser. That's your first edit.
+
+To add a page, create another `.md` file in `content`. Pico adds it to the
+navigation automatically.
+
+## Yours to keep
+
+Your pages are ordinary files. Copy the site folder to make a backup. Move it
+to another supported host when you need to. Use Git if it helps; it is optional.
+
+You can write by hand or work with an AI agent. Both use the same Markdown.
+Pico itself runs without an AI service, API key or network connection.

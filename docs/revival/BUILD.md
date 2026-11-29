@@ -36,6 +36,12 @@ strict Composer validation, actual platform checks and advisory audit. The
 historical theme, adapter and installer are absent from the native archive.
 They remain separately exercised by `tests/legacy-profile.sh`.
 
+The runtime package omits only Composer's generated `vendor/bin/yaml-lint` and
+`yaml-lint.bat` launchers. The YAML library, package metadata, documentation and
+all licenses remain intact. The manifest records this omission; source and
+archive entries are ordered identically on Windows and Unix. This removes an
+install-time platform difference without adding a dependency or custom parser.
+
 Outputs in `dist/`:
 
 - `pico/`: directly installable tree with `index.php`, config, content and vendor.
@@ -72,9 +78,10 @@ Parser rendering differences and the tested historical profile are documented
 in [DEPENDENCIES.md](DEPENDENCIES.md). Use the install guide's separate-directory
 upgrade/rollback procedure rather than overwriting a live vendor tree.
 
-The historic `%`-based `date_format` uses deprecated `strftime()`. Output is
-explicitly tested; the known deprecation is logged with public error display off.
-A format migration remains open. Arbitrary third-party plugins/themes, TLS,
+Date formatting uses PHP DateTime with an explicit `php:` prefix. The default
+preserves the previous output without deprecations. Existing `%`-based formats
+must follow the [date migration guide](DATES.md); locale names are not silently
+translated. Arbitrary third-party plugins/themes, TLS,
 Windows IIS, hosting panels and subdirectory deployments are outside the current
 server acceptance profile. A real nontechnical user trial and pilot site remain
 required before a stable/public release. No K4 LAB deployment is part of this build.

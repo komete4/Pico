@@ -1,0 +1,35 @@
+{
+  "status": "passed representative historical migration and directory-switch rollback",
+  "baseline_core_commit": "da78ecc3177e9435191ff100a63aa298ad27c22d",
+  "baseline_source_check": "All four core files match pinned Git blobs after CRLF/LF normalization; actual input bytes hashed unchanged",
+  "historical_components": {
+    "theme": "fbee9f7eb7400d2e04428ae38c24027d094e1e80",
+    "deprecated": "0edf3854590adb264635b61aa758968351a9e273"
+  },
+  "candidate_source_commit": "ce4d80f03021777c2dbf79b919b43c040853111e",
+  "candidate_source_dirty": false,
+  "runtime": "8.4.28",
+  "switch": "Windows directory junction",
+  "requests": 37,
+  "release_old_files": 477,
+  "release_old_tree_sha256_before": "2ad56ea049d79cc22092ea7dd3a8baef65311c52ab0cc322f6b699b886598305",
+  "release_old_tree_sha256_after": "2ad56ea049d79cc22092ea7dd3a8baef65311c52ab0cc322f6b699b886598305",
+  "baseline_input_tree_sha256": "a2af27ebe7e21d46f3a1c8cd064f87eb9c4290556b8b061740bf997f3636b6e6",
+  "candidate_input_tree_sha256": "e4395166e2a563cff3fb018bffdcf11f5f2cc0086b08b5309f00e79740c0cb22",
+  "preserved_file_trees": [
+    "content",
+    "themes",
+    "plugins",
+    "assets"
+  ],
+  "explicit_changes": [
+    "date_format: %Y-%m-%d %H:%M -> php:Y-m-d H:i",
+    "Composer autoload rules registered for optional historical PicoDeprecated adapter"
+  ],
+  "intentional_behavior_change": "Direct /?404 and /?docs/404 return 404 in candidate, historical returns 200; missing-page routes remain 404",
+  "limits": [
+    "Synthetic representative site using real pinned historical theme/adapter/core and actual candidate libraries",
+    "Stable local PHP server, directory switch while idle; no atomic or zero-downtime claim",
+    "No production proxy/TLS/cache, third-party plugin ecosystem, content ambiguity or all historic versions covered"
+  ]
+}

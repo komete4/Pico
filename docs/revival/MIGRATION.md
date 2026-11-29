@@ -45,6 +45,8 @@ The baseline assembler refuses an existing output directory; reuse a previously 
 
 Local development acceptance on Windows/PHP 8.4.28 passed on 2026-11-29 against `artifacts/mission002-ux-dev/pico`, containing the DateTime and path fixes plus the updated native theme. All 37 requests passed: 477 files in the original release remained unchanged; content, metadata, dates, navigation and links matched across migration; original HTML matched after rollback. `artifacts/migration-ux-dev.json` records this development candidate as dirty. The migration preserves the historical theme intentionally; it does not render the candidate's native theme. Final committed-candidate acceptance must be recorded separately before marking this gate complete.
 
+Subsequent clean-candidate acceptance passed on WIN11-WORK for committed candidate `ce4d80f` (`source_dirty: false`), with all 37 requests and 477 original files unchanged. The compact [migration evidence](metrics/mission002/migration-summary.json) records both input-tree hashes, the before/after rollback hash and scope. The [PHP 8.4 CI at `7a0620e`](https://github.com/komete4/Pico/actions/runs/46318196056) also passed with a real POSIX directory symlink and 476 original files (one fewer platform launcher). Native presentation changes do not replace the historical theme in this test.
+
 This representative site does not cover arbitrary third-party plugins, all legacy APIs, ambiguous Markdown changed by parser upgrades, translations of every historical date pattern, TLS, proxies or production hosting. The minimal native theme has separate acceptance; this test preserves the historical theme intentionally.
 
 ## Distribution size decision

@@ -1,0 +1,43 @@
+<?php
+declare(strict_types=1);
+
+// Optional loopback-only PHP development-server router. Not a production server.
+// Start: php -S 127.0.0.1:8080 -t dist/pico scripts/preview.php
+if (PHP_SAPI !== 'cli-server' || !in_array($_SERVER['REMOTE_ADDR'] ?? '', ['127.0.0.1', '::1'], true)) {
+    http_response_code(403);
+    exit;
+}
+
+$path = str_replace('\\', '/', rawurldecode(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) ?: '/'));
+$privatePath = '~(?:^/(?:config|content|content-sample|lib|vendor|tests|docs|distribution|scripts)(?:/|$)|(?:^|/)\.)~i';
+if (strpos($path, "\0") !== false || preg_match($privatePath, $path)
+    || preg_match('~\.(?:php[0-9]?|phtml|phar|twig|ya?ml|ini|md|json|lock|log|bak|dist|template)(?:/|$)~i', $path)
+       && $path !== '/index.php') {
+    http_response_code(403);
+    echo 'Private file';
+    return true;
+}
+
+$root = realpath($_SERVER['DOCUMENT_ROOT']);
+$file = realpath($root . $path);
+$rootPrefix = str_replace('\\', '/', $root) . '/';
+$normalizedFile = $file !== false ? str_replace('\\', '/', $file) : '';
+$inside = $file !== false && str_starts_with($normalizedFile, $rootPrefix);
+$isPublicAsset = static function (string $candidate) use ($privatePath): bool {
+    return !preg_match($privatePath, $candidate)
+        && preg_match('~^/(?:assets|themes|plugins)/~', $candidate)
+        && preg_match('~\.(?:css|js|png|jpe?g|gif|svg|webp|avif|ico|woff2?|txt|pdf|mp4|webm|mp3|ogg)$~i', $candidate);
+};
+if ($file !== false && is_file($file) && $isPublicAsset($path)) {
+    $canonicalPath = $inside ? '/' . substr($normalizedFile, strlen($rootPrefix)) : '';
+    if (!$inside || !$isPublicAsset($canonicalPath)) {
+        http_response_code(403);
+        echo 'Private file';
+        return true;
+    }
+    return false;
+}
+
+$_SERVER['SCRIPT_NAME'] = '/index.php';
+$_SERVER['SCRIPT_FILENAME'] = $root . '/index.php';
+require $root . '/index.php';
