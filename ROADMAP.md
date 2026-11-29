@@ -7,11 +7,13 @@ This document is the single ordered backlog. No official succession or public re
 ## Progress — 2026-11-29
 
 - R00/R01: complete; revival branch and audit created.
-- R02: upstream publication and stale-bot jobs guarded in revival; original branches/default branch intentionally untouched, repository-wide/default-branch settings still need review before public release.
+- R02: upstream publication and stale-bot jobs guarded in revival; active revival workflows use read-only permissions and actions pinned by SHA. Original branches/default branch remain untouched; their settings need review before a public release.
 - [PR #1](https://github.com/komete4/Pico/pull/1): reviewed, repeated on WIN11-WORK PHP 8.4.28 (13 core checks + 8 HTTP requests and four original defects), then merged as `6f7f1dd`. Its [PHP 8.3/8.4/8.5 CI](https://github.com/komete4/Pico/actions/runs/46307404417) was verified against the exact head.
 - Mission 001: complete source review of all four core files; fixes for numeric IDs, Windows paths, plugin state/compatibility and conflict lookup. Real new regressions pass locally. Parsedown/Extra updated together; Twig/YAML patched floors retained without major replacement. See [core review](docs/revival/CORE-REVIEW.md) and [dependency evidence](docs/revival/DEPENDENCIES.md).
 - A native API 4 installation package, separate committed dependency lock, ZIP/tar builder, hashes/SBOM, real archive installation/publishing/restore tests and double-build repeatability are implemented and locally checked. Pinned historical theme/API 3 + PicoDeprecated + Composer installer profile also passes locally.
-- Apache/Nginx/proxy acceptance and the expanded supported PHP matrix are awaiting this mission's CI. Do not mark their gates complete from local syntax checks. Package size and 10/100/1000/5000-page baseline/R12 samples have been measured; final evidence will be linked after acceptance.
+- [PR #2](https://github.com/komete4/Pico/pull/2), tested head `e7bf6fb`: [functional CI](https://github.com/komete4/Pico/actions/runs/46312170858) and [PR matrix](https://github.com/komete4/Pico/actions/runs/46312198349) passed PHP 8.3/8.4/8.5: 13 original regressions, 14 portable edge-case groups, 20 discovery checks, 11 descriptor cases, 14 Markdown checks, date compatibility, 8 HTTP routes, 3 historical-profile renders and 9 install/publish/restore requests per archive. Two clean builds matched per runtime. WIN11-WORK adds two Windows-specific path groups.
+- [Apache/Nginx/proxy CI](https://github.com/komete4/Pico/actions/runs/46312171197) passed 109 actual requests against a read-only install, including private-file denial, spoofed forwarding headers and exceptions without public details. Source-only reproducibility received an additional final regression before acceptance.
+- R05 evidence is committed in [metrics/](docs/revival/metrics): historical composition 2,649,128 bytes / 466 files; initial native candidate about 1.63 MB / 379 Linux or 380 Windows files (the extra generated Composer `.bat` wrapper is platform-specific), seven dependencies. Exact accepted archive hashes are in each build's `SHA256SUMS` and manifest. Timing samples retain all runs/output hashes; no universal speed claim.
 - No official succession, stable/public release, tag or production deployment. Remaining decisions include historic strftime format migration, broader plugin/site migration, hosting portability and a real beginner/pilot trial.
 
 ## Product contract
@@ -24,23 +26,23 @@ Do not chase Grav feature parity. Compare against Grav Core and simple static pu
 
 - [x] R00 — pin upstream baseline and preserve original branch history; verify fork and upstream heads.
 - [x] R01 — document product contract, audit evidence, release gates and prioritized backlog.
-- [ ] R02 — isolate inherited upstream publishing automation; never publish to upstream website, Packagist or organization from fork workflows. Review CI permissions and action pinning.
-- [ ] R03 — get real HTTP smoke checks and core regression checks running on PHP 8.3/8.4/8.5. Install the real dependencies; no stubs for acceptance. Verify fixtures on a clean runner.
-- [ ] R04 — record installed dependency versions, Composer validate/check-platform-reqs/audit, CI results and hashes; no ignored platform requirements or advisory bypass. Pin release distribution lock separately from library requirements.
-- [ ] R05 — capture baseline with measured package bytes (compressed and extracted including vendor/theme), file count, dependency count, render latency and peak memory for 10/100/1000/5000 pages. Record machine/runtime, cold and warm runs and scripts; no unmeasured speed claims.
+- [x] R02 — isolate inherited upstream publishing automation; never publish to upstream website, Packagist or organization from fork workflows. Review CI permissions and action pinning. Completed for revival; original/default-branch publication settings stay a public-release gate.
+- [x] R03 — get real HTTP smoke checks and core regression checks running on PHP 8.3/8.4/8.5. Install the real dependencies; no stubs for acceptance. Verify fixtures on a clean runner.
+- [x] R04 — record installed dependency versions, Composer validate/check-platform-reqs/audit, CI results and hashes; no ignored platform requirements or advisory bypass. Pin release distribution lock separately from library requirements.
+- [x] R05 — capture baseline with measured package bytes (compressed and extracted including vendor/theme), file count, dependency count, render latency and peak memory for 10/100/1000/5000 pages. Record machine/runtime, cold and warm runs and scripts; no unmeasured speed claims.
 
 ## M1 — usable compatibility release candidate (P0/P1)
 
-- [ ] R06 — fix known regressions in theme API parsing, sort_by remove, zero keys and direct 404 routing using tests against original core. Validate missing, invalid and numeric theme API versions, array keys, sort ties, root and nested 404, hidden navigation.
+- [x] R06 — fix known regressions in theme API parsing, sort_by remove, zero keys and direct 404 routing using tests against original core. Validate missing, invalid and numeric theme API versions, array keys, sort ties, root and nested 404, hidden navigation.
 - [ ] R07 — align declared PHP/extensions/build policy. Provisional matrix: PHP 8.3–8.5, with newer supported releases reviewed periodically. Do not silently claim support for PHP 7.x or rewrite historical branches. Document transition before raising minimum. Update Parsedown and Extra together only after rendering compatibility tests; resolve supported Twig/YAML patches; consider major changes only for measurable benefit.
-- [ ] R08 — package a minimal native API 4 theme with one ready-to-run distribution; keep upstream theme + PicoDeprecated integration as a separate compatibility test profile, not necessarily part of the minimal package. Test installation, old content, links, plugins and migration; explicitly document unsupported cases.
-- [ ] R09 — test actual deployment protection on Apache and Nginx/reverse proxy; explicit public URL, trusted proxy handling, protected private files, read-only code, no public debug. Content/themes/plugins have different trust boundaries. Do not expose secrets to rendering or add write endpoints to the engine.
+- [x] R08 — package a minimal native API 4 theme with one ready-to-run distribution; keep upstream theme + PicoDeprecated integration as a separate compatibility test profile, not necessarily part of the minimal package. Test installation, old content, links, plugins and migration; explicitly document unsupported cases. Complete for the native and pinned historical profiles; arbitrary legacy sites require their own preview.
+- [x] R09 — test actual deployment protection on Apache and Nginx/reverse proxy; explicit public URL, trusted proxy handling, protected private files, read-only code, no public debug. Content/themes/plugins have different trust boundaries. Do not expose secrets to rendering or add write endpoints to the engine. Complete for tested root-domain configurations; TLS/IIS/subdirectory/hosting-panel acceptance remains outside this profile.
 - [ ] R10 — clean ZIP/tar build, reproducible dependencies, checksums, release manifest/SBOM, clean install and upgrade/rollback. Test real packaged artifact, not only source checkout. Release process must be fork-owned, with explicit approval before tags/public release. Keep upstream EOL notice until accurately superseded for our own line.
 - [ ] R11 — concise install and upgrade guide, known limitations, support scope and reporting/security procedure owned by the fork. Pilot one real site and invite interested existing users to test only when gates are green.
 
 ## M2 — measurable simplicity and speed (P2; only after M1)
 
-- [ ] R12 — remove quadratic membership lookup in readPages; benchmark and compare output on nested/conflicting/hidden pages.
+- [x] R12 — remove quadratic membership lookup in readPages; benchmark and compare output on nested/conflicting/hidden pages.
 - [ ] R13 — profile file enumeration, metadata parsing, sorting, and Twig cache; optimize the highest-cost operation without changing visible behavior. Avoid extra infrastructure by default.
 - [ ] R14 — reduce release bytes, dependencies and files based on measured data. Preserve security and compatibility; optionalize legacy adapter and dev artifacts where valid. Evaluate alternative Markdown/Twig/YAML choices only with compatibility, size and maintenance evidence.
 - [ ] R15 — improve default theme: accessibility, mobile, zoom, semantic navigation, automatic metadata. Start with one theme; up to two more later if justified. No theme platform or JS framework.
@@ -52,6 +54,13 @@ Do not chase Grav feature parity. Compare against Grav Core and simple static pu
 - [ ] R18 — decide compatibility commitments with upstream/community based on tests, no-response status and feedback. If official handover is not agreed, name/describe independent fork unambiguously; do not claim upstream assets.
 - [ ] R19 — publish release only after M0/M1 evidence and approval: correct ownership, licenses, version naming, docs, supported runtime, tested artifact, dependency audit, upgrade/rollback, security reporting and maintenance scope. No stable label before acceptance.
 - [ ] R20 — establish small sustainable cadence: review security updates, regressions, reports, contributions and supported runtimes. No promised response SLA without capacity. Assess real adoption through user feedback, not stars.
+
+## Remaining acceptance work after Mission 001
+
+- R07: runtime policy, DOM declaration and paired parser update are implemented and matrix-tested. The legacy strftime date-format contract still emits its explicitly tested deprecation; migrate without silently changing existing formats.
+- R10: local archives, pinned lock, SBOM, checksums, clean install, publishing/file restore and reproducibility are implemented and tested. A representative existing-site upgrade and directory-switch rollback remain to be observed; no tag/release is authorized.
+- R11/R15/R16: installation/upgrade/security guidance and a semantic native theme exist. Complete the real beginner/pilot exercise and accessibility/mobile/zoom review before stable/public positioning. K4 LAB deployment is a later phase.
+- R14: measured native packaging already omits the optional historical theme, adapter and install-time plugin. Keep parser/Twig/YAML libraries; further byte reduction needs measured benefit. Do not claim arbitrary plugin/theme compatibility or general security certification.
 
 ## Operating rules
 

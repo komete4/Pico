@@ -1,0 +1,401 @@
+{
+  "source_commit": "e7bf6fb78e6818a8e182db72b4a8c39dd21fc6a2",
+  "ci": "https://github.com/komete4/Pico/actions/runs/46312170858",
+  "scope": "Ubuntu runner, PHP8.4.28, same dependencies/theme for baseline and candidate, OPcache CLI disabled; OS caches not flushed",
+  "baseline": {
+    "10": {
+      "php": "8.4.28",
+      "os": "Linux",
+      "pages": 10,
+      "opcache_cli": "0",
+      "jit": "1235",
+      "twig_disk_cache": false,
+      "cold_definition": "first render in fresh PHP process; OS cache not flushed",
+      "cold": {
+        "ms": 22.817,
+        "peak_bytes": 6291456
+      },
+      "warm_median_ms": 0.645,
+      "runs": [
+        {
+          "ms": 22.817,
+          "peak_bytes": 6291456
+        },
+        {
+          "ms": 0.703,
+          "peak_bytes": 6291456
+        },
+        {
+          "ms": 0.675,
+          "peak_bytes": 6291456
+        },
+        {
+          "ms": 0.661,
+          "peak_bytes": 6291456
+        },
+        {
+          "ms": 0.62,
+          "peak_bytes": 6291456
+        },
+        {
+          "ms": 0.642,
+          "peak_bytes": 6291456
+        },
+        {
+          "ms": 0.645,
+          "peak_bytes": 6291456
+        },
+        {
+          "ms": 0.609,
+          "peak_bytes": 6291456
+        }
+      ],
+      "html_sha256": "133911c110f52338b102dba3ffe3ed8b2afcd4d3286b21cd1be79cf1f9fa8b85"
+    },
+    "100": {
+      "php": "8.4.28",
+      "os": "Linux",
+      "pages": 100,
+      "opcache_cli": "0",
+      "jit": "1235",
+      "twig_disk_cache": false,
+      "cold_definition": "first render in fresh PHP process; OS cache not flushed",
+      "cold": {
+        "ms": 26.765,
+        "peak_bytes": 6291456
+      },
+      "warm_median_ms": 3.989,
+      "runs": [
+        {
+          "ms": 26.765,
+          "peak_bytes": 6291456
+        },
+        {
+          "ms": 4.131,
+          "peak_bytes": 6291456
+        },
+        {
+          "ms": 3.982,
+          "peak_bytes": 6291456
+        },
+        {
+          "ms": 3.989,
+          "peak_bytes": 6291456
+        },
+        {
+          "ms": 4.003,
+          "peak_bytes": 6291456
+        },
+        {
+          "ms": 3.972,
+          "peak_bytes": 6291456
+        },
+        {
+          "ms": 4.003,
+          "peak_bytes": 6291456
+        },
+        {
+          "ms": 3.974,
+          "peak_bytes": 6291456
+        }
+      ],
+      "html_sha256": "de2cffed185fbb94eb9f81df22e41680275cbc2dbbab250b5ff294a2c06e7b34"
+    },
+    "1000": {
+      "php": "8.4.28",
+      "os": "Linux",
+      "pages": 1000,
+      "opcache_cli": "0",
+      "jit": "1235",
+      "twig_disk_cache": false,
+      "cold_definition": "first render in fresh PHP process; OS cache not flushed",
+      "cold": {
+        "ms": 73.766,
+        "peak_bytes": 8388608
+      },
+      "warm_median_ms": 41.979,
+      "runs": [
+        {
+          "ms": 73.766,
+          "peak_bytes": 8388608
+        },
+        {
+          "ms": 43.621,
+          "peak_bytes": 8388608
+        },
+        {
+          "ms": 41.939,
+          "peak_bytes": 8388608
+        },
+        {
+          "ms": 42.52,
+          "peak_bytes": 8388608
+        },
+        {
+          "ms": 42.625,
+          "peak_bytes": 8388608
+        },
+        {
+          "ms": 41.912,
+          "peak_bytes": 8388608
+        },
+        {
+          "ms": 41.803,
+          "peak_bytes": 8388608
+        },
+        {
+          "ms": 41.979,
+          "peak_bytes": 8388608
+        }
+      ],
+      "html_sha256": "711098d8efe8461cf35d860209266491ed60a5ee985538a3085602d91024c3bb"
+    },
+    "5000": {
+      "php": "8.4.28",
+      "os": "Linux",
+      "pages": 5000,
+      "opcache_cli": "0",
+      "jit": "1235",
+      "twig_disk_cache": false,
+      "cold_definition": "first render in fresh PHP process; OS cache not flushed",
+      "cold": {
+        "ms": 375.691,
+        "peak_bytes": 20971520
+      },
+      "warm_median_ms": 316.394,
+      "runs": [
+        {
+          "ms": 375.691,
+          "peak_bytes": 20971520
+        },
+        {
+          "ms": 317.428,
+          "peak_bytes": 20971520
+        },
+        {
+          "ms": 315.119,
+          "peak_bytes": 20971520
+        },
+        {
+          "ms": 315.046,
+          "peak_bytes": 20971520
+        },
+        {
+          "ms": 316.84,
+          "peak_bytes": 20971520
+        },
+        {
+          "ms": 316.394,
+          "peak_bytes": 20971520
+        },
+        {
+          "ms": 316.234,
+          "peak_bytes": 20971520
+        },
+        {
+          "ms": 319.446,
+          "peak_bytes": 20971520
+        }
+      ],
+      "html_sha256": "518c784a3df01c25f6f3da7065e3a4737f800f7f18fbd89400a8265cb66b84ae"
+    }
+  },
+  "candidate": {
+    "10": {
+      "php": "8.4.28",
+      "os": "Linux",
+      "pages": 10,
+      "opcache_cli": "0",
+      "jit": "1235",
+      "twig_disk_cache": false,
+      "cold_definition": "first render in fresh PHP process; OS cache not flushed",
+      "cold": {
+        "ms": 22.831,
+        "peak_bytes": 6291456
+      },
+      "warm_median_ms": 0.638,
+      "runs": [
+        {
+          "ms": 22.831,
+          "peak_bytes": 6291456
+        },
+        {
+          "ms": 0.695,
+          "peak_bytes": 6291456
+        },
+        {
+          "ms": 0.685,
+          "peak_bytes": 6291456
+        },
+        {
+          "ms": 0.661,
+          "peak_bytes": 6291456
+        },
+        {
+          "ms": 0.63,
+          "peak_bytes": 6291456
+        },
+        {
+          "ms": 0.638,
+          "peak_bytes": 6291456
+        },
+        {
+          "ms": 0.635,
+          "peak_bytes": 6291456
+        },
+        {
+          "ms": 0.61,
+          "peak_bytes": 6291456
+        }
+      ],
+      "html_sha256": "133911c110f52338b102dba3ffe3ed8b2afcd4d3286b21cd1be79cf1f9fa8b85"
+    },
+    "100": {
+      "php": "8.4.28",
+      "os": "Linux",
+      "pages": 100,
+      "opcache_cli": "0",
+      "jit": "1235",
+      "twig_disk_cache": false,
+      "cold_definition": "first render in fresh PHP process; OS cache not flushed",
+      "cold": {
+        "ms": 26.671,
+        "peak_bytes": 6291456
+      },
+      "warm_median_ms": 3.984,
+      "runs": [
+        {
+          "ms": 26.671,
+          "peak_bytes": 6291456
+        },
+        {
+          "ms": 4.132,
+          "peak_bytes": 6291456
+        },
+        {
+          "ms": 4.438,
+          "peak_bytes": 6291456
+        },
+        {
+          "ms": 3.984,
+          "peak_bytes": 6291456
+        },
+        {
+          "ms": 3.966,
+          "peak_bytes": 6291456
+        },
+        {
+          "ms": 3.98,
+          "peak_bytes": 6291456
+        },
+        {
+          "ms": 3.937,
+          "peak_bytes": 6291456
+        },
+        {
+          "ms": 4.07,
+          "peak_bytes": 6291456
+        }
+      ],
+      "html_sha256": "de2cffed185fbb94eb9f81df22e41680275cbc2dbbab250b5ff294a2c06e7b34"
+    },
+    "1000": {
+      "php": "8.4.28",
+      "os": "Linux",
+      "pages": 1000,
+      "opcache_cli": "0",
+      "jit": "1235",
+      "twig_disk_cache": false,
+      "cold_definition": "first render in fresh PHP process; OS cache not flushed",
+      "cold": {
+        "ms": 67.689,
+        "peak_bytes": 8388608
+      },
+      "warm_median_ms": 37.122,
+      "runs": [
+        {
+          "ms": 67.689,
+          "peak_bytes": 8388608
+        },
+        {
+          "ms": 37.344,
+          "peak_bytes": 8388608
+        },
+        {
+          "ms": 36.476,
+          "peak_bytes": 8388608
+        },
+        {
+          "ms": 36.899,
+          "peak_bytes": 8388608
+        },
+        {
+          "ms": 37.187,
+          "peak_bytes": 8388608
+        },
+        {
+          "ms": 37.122,
+          "peak_bytes": 8388608
+        },
+        {
+          "ms": 36.89,
+          "peak_bytes": 8388608
+        },
+        {
+          "ms": 37.702,
+          "peak_bytes": 8388608
+        }
+      ],
+      "html_sha256": "711098d8efe8461cf35d860209266491ed60a5ee985538a3085602d91024c3bb"
+    },
+    "5000": {
+      "php": "8.4.28",
+      "os": "Linux",
+      "pages": 5000,
+      "opcache_cli": "0",
+      "jit": "1235",
+      "twig_disk_cache": false,
+      "cold_definition": "first render in fresh PHP process; OS cache not flushed",
+      "cold": {
+        "ms": 254.822,
+        "peak_bytes": 20971520
+      },
+      "warm_median_ms": 197.778,
+      "runs": [
+        {
+          "ms": 254.822,
+          "peak_bytes": 20971520
+        },
+        {
+          "ms": 196.862,
+          "peak_bytes": 23068672
+        },
+        {
+          "ms": 197.933,
+          "peak_bytes": 23068672
+        },
+        {
+          "ms": 197.693,
+          "peak_bytes": 23068672
+        },
+        {
+          "ms": 197.814,
+          "peak_bytes": 23068672
+        },
+        {
+          "ms": 200.928,
+          "peak_bytes": 23068672
+        },
+        {
+          "ms": 195.313,
+          "peak_bytes": 23068672
+        },
+        {
+          "ms": 197.778,
+          "peak_bytes": 23068672
+        }
+      ],
+      "html_sha256": "518c784a3df01c25f6f3da7065e3a4737f800f7f18fbd89400a8265cb66b84ae"
+    }
+  }
+}
