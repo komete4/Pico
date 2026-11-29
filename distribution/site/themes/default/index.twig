@@ -13,7 +13,7 @@
     <a class="skip-link" href="#content">Skip to content</a>
     <div class="site">
         <header class="site-header">
-            <a class="brand" href="{{ base_url }}" aria-label="{{ site_title }} home"><span class="brand-mark" aria-hidden="true">p.</span>{{ site_title }}</a>
+            <a class="brand" href="{{ base_url }}"><span class="brand-mark" aria-hidden="true">p.</span>{{ site_title }}</a>
             <nav aria-label="Main navigation"><ul>
                 {% for page in pages %}{% if not page.hidden %}
                 <li><a href="{{ page.url }}"{% if page.id == current_id %} aria-current="page"{% endif %}>{{ page.title|default(page.id) }}</a></li>

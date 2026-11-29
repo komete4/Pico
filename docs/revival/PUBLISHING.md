@@ -103,3 +103,8 @@ absence of external resources/product JavaScript, and navigation with JavaScript
 disabled. CI preserves per-case screenshots and JSON, including incomplete
 accessibility checks for human review. Automated results do not certify every
 possible authored page or replace assistive-technology/user testing.
+
+The first automated pass caught a redundant brand label that did not match its
+visible name and nonfocusable horizontal code scroll regions. The label was
+removed and code now wraps without changing its copyable text. Those fixes
+retain the same acceptance rules; no accessibility rule was disabled.

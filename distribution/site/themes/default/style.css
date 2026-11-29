@@ -39,8 +39,8 @@ strong { font-weight: 650; }
 hr { margin: 2.5rem 0; border: 0; border-top: 1px solid var(--line); }
 code { font: .88em/1.6 ui-monospace, "Cascadia Code", Consolas, monospace; }
 :not(pre) > code { padding: .12em .32em; border: 1px solid var(--line); border-radius: .2rem; background: var(--surface); }
-pre { padding: 1.1rem 1.25rem; border: 1px solid var(--line); border-radius: .45rem; background: var(--surface); overflow-x: auto; }
-pre code { display: block; overflow-wrap: normal; }
+pre { padding: 1.1rem 1.25rem; border: 1px solid var(--line); border-radius: .45rem; background: var(--surface); white-space: pre-wrap; overflow-x: auto; }
+pre code { display: block; overflow-wrap: anywhere; }
 blockquote { margin-inline: 0; padding: .15rem 0 .15rem 1.1rem; border-inline-start: 3px solid var(--accent); color: var(--muted); }
 blockquote > :last-child { margin-bottom: 0; }
 img, video, svg { max-width: 100%; height: auto; }
