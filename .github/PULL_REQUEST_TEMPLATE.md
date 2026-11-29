@@ -1,9 +1,36 @@
-<!--
+## Problem and resulting behavior
 
+Describe the concrete trigger and what this change makes Pico do. This PR targets
+`komete4/Pico:revival`, the experimental independent recovery line.
+
+## Verification
+
+List the commands/tests actually run, the source/runtime used and their results.
+Include a small before/after reproduction for a behavior fix; state what remains
+untested. For documentation/forms, describe example/link/schema checks instead.
+
+## Compatibility and rollback
+
+Describe any content, config, theme/plugin or installation change and how an
+existing site previews or restores the previous behavior. Link date migration or
+other affected guidance. Omit this section when there is no compatibility impact.
+
+- [ ] The PR has one reviewable purpose and targets `revival`.
+- [ ] Relevant tests/evidence and user guidance reflect the resulting behavior.
+- [ ] Original attribution, MIT/third-party notices and the DCO terms are preserved.
+- [ ] I can certify this contribution under the [Developer Certificate of Origin](https://github.com/komete4/Pico/blob/revival/CONTRIBUTING.md#developer-certificate-of-origin).
+
+Do not include credentials, private site data or suspected vulnerability details.
+Use the fork's [private reporting route](https://github.com/komete4/Pico/security/advisories/new)
+for a security-sensitive change before public discussion. No release, tag or
+production deployment is implied by this PR.
+
+<!--
 Developer Certificate of Origin
 ===============================
 
-By contributing to Pico, you accept and agree to the following terms and conditions (the *Developer Certificate of Origin*) for your present and future contributions submitted to Pico. Please refer to the *Developer Certificate of Origin* section in Pico's [`CONTRIBUTING.md`](https://github.com/picocms/Pico/blob/master/CONTRIBUTING.md#developer-certificate-of-origin) for details.
+The following certificate is retained verbatim from Pico's historical PR template.
+See this fork's CONTRIBUTING.md for the unchanged contribution/license terms.
 
 ```
 Developer Certificate of Origin

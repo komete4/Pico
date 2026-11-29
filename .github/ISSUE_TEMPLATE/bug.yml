@@ -1,0 +1,54 @@
+name: Recovery-line bug
+description: Report a reproducible problem in the independent Pico revival.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This is the experimental **komete4/Pico** recovery line, not the upstream project.
+        Do not post credentials, private content or security-sensitive exploit details.
+        Suspected vulnerabilities: [report privately](https://github.com/komete4/Pico/security/advisories/new).
+  - type: input
+    id: source
+    attributes:
+      label: Exact source or installation
+      description: Give the commit from build-manifest.json or the archive name and SHA-256; add an old Pico version if relevant.
+      placeholder: "Commit … / archive … / SHA-256 …"
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: PHP, server and configuration
+      description: Include OS, PHP patch version, webserver/hosting, root or subdirectory, URL rewriting, theme and plugins. Say unknown if the hosting panel does not show a value.
+      placeholder: "PHP …; OS …; server …; root/subdirectory …; theme …; plugins …"
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal reproduction
+      description: Number the steps. Add only the small Markdown/config/plugin example needed to reproduce it, with secrets removed.
+      placeholder: "1. Install …\n2. Create content/example.md with …\n3. Open …"
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual result
+      description: Describe both results, including the URL/HTTP status or exact error where available.
+      placeholder: "Expected: …\nActual: …"
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Checks and additional evidence
+      description: List commands actually run and their results, or explain where you got stuck. Sanitized logs/screenshots are optional; do not paste full private sites.
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Public report
+      options:
+        - label: I removed credentials/private material and this report does not disclose a suspected vulnerability publicly.
+          required: true
