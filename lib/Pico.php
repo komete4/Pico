@@ -179,6 +179,9 @@ class Pico
      */
     protected $enableLocalPlugins = true;
 
+    /** @var array<string,bool> Real directories active in recursive file discovery. */
+    private $fileSearchPaths = [];
+
     /**
      * Current configuration of this Pico instance
      *
@@ -497,7 +500,19 @@ class Pico
 
         // parse file meta
         $this->triggerEvent('onMetaParsing');
-        $this->meta = $this->parseFileMeta($this->rawContent, $this->getMetaHeaders());
+        try {
+            $this->meta = $this->parseFileMeta($this->rawContent, $this->getMetaHeaders());
+        } catch (YamlParseException $e) {
+            throw $e;
+        } catch (RuntimeException $e) {
+            throw new RuntimeException(
+                'Unable to parse metadata for requested page "' . $requestedPageId . '" (request file "'
+                . $this->requestFile . ($this->is404Content ? '", serving 404 content): ' : '"): ')
+                . $e->getMessage(),
+                0,
+                $e
+            );
+        }
         $this->triggerEvent('onMetaParsed', [ &$this->meta ]);
 
         // parse file content
@@ -961,7 +976,7 @@ class Pico
             'theme_meta' => null,
             'themes_url' => null,
             'twig_config' => null,
-            'date_format' => '%D %T',
+            'date_format' => 'php:m/d/y H:i:s',
             'pages_order_by_meta' => 'author',
             'pages_order_by' => 'alpha',
             'pages_order' => 'asc',
@@ -972,6 +987,25 @@ class Pico
             'assets_url' => null,
             'plugins_url' => null,
         ];
+
+        foreach (['content_dir', 'assets_dir'] as $key) {
+            $value = $this->config[$key];
+            if (($value !== null) && ($value !== false) && !is_string($value)) {
+                throw new RuntimeException('Invalid configuration "' . $key . '": expected a path string or null');
+            }
+        }
+        foreach (['rewrite_url', 'debug'] as $key) {
+            if (($this->config[$key] !== null) && !is_bool($this->config[$key])) {
+                throw new RuntimeException('Invalid configuration "' . $key . '": expected true, false or null');
+            }
+        }
+        if (!is_string($this->config['theme']) || ($this->config['theme'] === '')) {
+            throw new RuntimeException('Invalid configuration "theme": expected a nonempty theme name');
+        }
+        $extension = $this->config['content_ext'];
+        if (!is_string($extension) || ($extension === '') || (strpbrk($extension, "/\\\0") !== false)) {
+            throw new RuntimeException('Invalid configuration "content_ext": expected a nonempty file extension without path separators');
+        }
 
         if (!$this->config['base_url']) {
             $this->config['base_url'] = $this->getBaseUrl();
@@ -1010,7 +1044,7 @@ class Pico
             $this->config['themes_url'] = $this->getAbsoluteUrl($this->config['themes_url']);
         }
 
-        if (!$this->config['content_dir']) {
+        if (in_array($this->config['content_dir'], [null, false, ''], true)) {
             // try to guess the content directory
             if (is_file($this->getRootDir() . 'content/index' . $this->config['content_ext'])) {
                 $this->config['content_dir'] = $this->getRootDir() . 'content/';
@@ -1030,7 +1064,7 @@ class Pico
             $this->config['content_config'] += $defaultContentConfig;
         }
 
-        if (!$this->config['assets_dir']) {
+        if (in_array($this->config['assets_dir'], [null, false, ''], true)) {
             $this->config['assets_dir'] = $this->getRootDir() . 'assets/';
         } else {
             $this->config['assets_dir'] = $this->getAbsolutePath($this->config['assets_dir']);
@@ -1526,37 +1560,44 @@ class Pico
                 }
             }
 
-            if (!empty($meta['date']) || !empty($meta['time'])) {
-                // workaround for issue #336
-                // Symfony YAML interprets ISO-8601 datetime strings and returns timestamps instead of the string
-                // this behavior conforms to the YAML standard, i.e. this is no bug of Symfony YAML
-                if (is_int($meta['date'])) {
-                    $meta['time'] = $meta['date'];
-                    $meta['date'] = '';
-                }
-
-                if (empty($meta['time'])) {
-                    $meta['time'] = strtotime($meta['date']) ?: '';
-                } elseif (empty($meta['date'])) {
-                    $rawDateFormat = (date('H:i:s', $meta['time']) === '00:00:00') ? 'Y-m-d' : 'Y-m-d H:i:s';
-                    $meta['date'] = date($rawDateFormat, $meta['time']);
-                }
-            } else {
-                $meta['date'] = $meta['time'] = '';
+            $date = $meta['date'] ?? '';
+            $time = $meta['time'] ?? '';
+            if (($time !== '') && !is_int($time)) {
+                throw new RuntimeException('Invalid Time metadata: expected an integer Unix timestamp');
             }
+            // Symfony YAML can parse an ISO-8601 Date into an integer timestamp.
+            if (is_int($date)) {
+                $time = $date;
+                $date = '';
+            }
+            if (($date !== '') && !is_string($date)) {
+                throw new RuntimeException('Invalid Date metadata: expected a date string or integer Unix timestamp');
+            }
+            if (($time === '') && ($date !== '')) {
+                $time = strtotime($date);
+                if ($time === false) {
+                    throw new RuntimeException('Invalid Date metadata: cannot parse the date string');
+                }
+            }
+            if (($time !== '') && ($date === '')) {
+                $rawDateFormat = (date('H:i:s', $time) === '00:00:00') ? 'Y-m-d' : 'Y-m-d H:i:s';
+                $date = date($rawDateFormat, $time);
+            }
+            $meta['date'] = $date;
+            $meta['time'] = $time;
 
-            if (empty($meta['date_formatted'])) {
-                if ($meta['time']) {
-                    $encodingList = mb_detect_order();
-                    if ($encodingList === array('ASCII', 'UTF-8')) {
-                        $encodingList[] = 'Windows-1252';
+            if (($meta['date_formatted'] ?? '') === '') {
+                if ($time !== '') {
+                    $format = $this->getConfig('date_format', 'php:m/d/y H:i:s');
+                    if (!is_string($format) || !str_starts_with($format, 'php:')) {
+                        throw new RuntimeException(
+                            "Invalid date_format: expected 'php:' followed by a PHP DateTime format, "
+                            . "e.g. 'php:Y-m-d H:i:s'; legacy strftime formats require migration"
+                        );
                     }
-
-                    // phpcs:disable Generic.PHP.DeprecatedFunctions
-                    $rawFormattedDate = strftime($this->getConfig('date_format'), $meta['time']);
-                    // phpcs:enable
-
-                    $meta['date_formatted'] = mb_convert_encoding($rawFormattedDate, 'UTF-8', $encodingList);
+                    $dateTime = (new DateTimeImmutable('@' . $time))
+                        ->setTimezone(new DateTimeZone(date_default_timezone_get()));
+                    $meta['date_formatted'] = $dateTime->format(substr($format, 4));
                 } else {
                     $meta['date_formatted'] = '';
                 }
@@ -1814,6 +1855,12 @@ class Pico
                 } catch (YamlParseException $e) {
                     $meta = $this->parseFileMeta('', $headers);
                     $meta['YAML_ParseError'] = $e->getMessage();
+                } catch (RuntimeException $e) {
+                    throw new RuntimeException(
+                        'Unable to parse metadata for page "' . $id . '" (file "' . $file . '"): ' . $e->getMessage(),
+                        0,
+                        $e
+                    );
                 }
             } else {
                 $rawContent = &$this->rawContent;
@@ -2662,26 +2709,41 @@ class Pico
      */
     public function getFiles(string $directory, string $fileExtension = '', int $order = self::SORT_ASC): array
     {
+        if ($directory === '') {
+            throw new InvalidArgumentException('The directory passed to getFiles() must not be empty');
+        }
         $directory = rtrim($directory, '/');
+        if (($directory === '') || preg_match('/^[a-zA-Z]:$/', $directory)) {
+            $directory .= '/';
+        }
+        $realDirectory = realpath($directory) ?: $directory;
+        if (isset($this->fileSearchPaths[$realDirectory])) {
+            return [];
+        }
+        $this->fileSearchPaths[$realDirectory] = true;
         $fileExtensionLength = strlen($fileExtension);
         $result = [];
 
-        $files = scandir($directory, $order);
-        if ($files !== false) {
-            foreach ($files as $file) {
-                // exclude hidden files/dirs starting with a .; this also excludes the special dirs . and ..
-                // exclude files ending with a ~ (vim/nano backup) or # (emacs backup)
-                if (($file[0] === '.') || in_array(substr($file, -1), [ '~', '#' ], true)) {
-                    continue;
-                }
+        try {
+            $files = scandir($directory, $order);
+            if ($files !== false) {
+                foreach ($files as $file) {
+                    // exclude hidden files/dirs starting with a .; this also excludes the special dirs . and ..
+                    // exclude files ending with a ~ (vim/nano backup) or # (emacs backup)
+                    if (($file[0] === '.') || in_array(substr($file, -1), [ '~', '#' ], true)) {
+                        continue;
+                    }
 
-                if (is_dir($directory . '/' . $file)) {
-                    // get files recursively
-                    $result = array_merge($result, $this->getFiles($directory . '/' . $file, $fileExtension, $order));
-                } elseif (!$fileExtension || (substr_compare($file, $fileExtension, -$fileExtensionLength) === 0)) {
-                    $result[] = $directory . '/' . $file;
+                    if (is_dir($directory . '/' . $file)) {
+                        // Keep logical aliases, but never revisit an active real ancestor.
+                        $result = array_merge($result, $this->getFiles($directory . '/' . $file, $fileExtension, $order));
+                    } elseif (!$fileExtension || (substr_compare($file, $fileExtension, -$fileExtensionLength) === 0)) {
+                        $result[] = $directory . '/' . $file;
+                    }
                 }
             }
+        } finally {
+            unset($this->fileSearchPaths[$realDirectory]);
         }
 
         return $result;

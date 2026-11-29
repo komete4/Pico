@@ -1,0 +1,2373 @@
+{
+  "date": "2026-11-29",
+  "host": "WIN11-WORK, Windows 11 x64, Intel Core i7-14700",
+  "baseline": "e21d750 (Mission 001 accepted revival)",
+  "method": "Final dataset measured sequentially by page count; each source/profile starts a fresh process, then seven warm complete renders; no OS cache flush. Same real dependencies and fixed baseline theme(s).",
+  "profiles": {
+    "baseline/candidate": "Unmodified e21d750 native Twig fixture; generated metadata includes 20 author groups",
+    "baseline-sort/candidate-sort": "Same fixed Twig fixture with pages|sort_by(author)",
+    "baseline-filter/candidate-filter": "Real PicoTwigExtension sort_by isolated from filesystem, 20 author groups"
+  },
+  "samples": {
+    "baseline-10": {
+      "php": "8.4.28",
+      "os": "Windows",
+      "pages": 10,
+      "core_sha256": "8af5ae24e74daaa95ef15b0d401735edfc83e74dc5e96df0e63f783383bad743",
+      "theme_sha256": "39faa7d08fca842d559111c2a852add80a8c4afe181fe25894b31a5877c64315",
+      "phase_definition": "inclusive readPages includes getFiles; twigRender includes getTwig setup; total includes profiler overhead",
+      "opcache_cli": false,
+      "jit": false,
+      "twig_disk_cache": false,
+      "cold_definition": "first render in fresh PHP process; OS cache not flushed",
+      "cold": {
+        "ms": 31.122,
+        "peak_bytes": 6291456,
+        "phase_ms": {
+          "getFiles": 0.441,
+          "readPages": 1.233,
+          "sortPages": 0.014,
+          "buildPageTree": 0.011,
+          "getTwig": 4.887,
+          "twigRender": 24.492
+        }
+      },
+      "warm_median_ms": 1.23,
+      "runs": [
+        {
+          "ms": 31.122,
+          "peak_bytes": 6291456,
+          "phase_ms": {
+            "getFiles": 0.441,
+            "readPages": 1.233,
+            "sortPages": 0.014,
+            "buildPageTree": 0.011,
+            "getTwig": 4.887,
+            "twigRender": 24.492
+          }
+        },
+        {
+          "ms": 1.371,
+          "peak_bytes": 6291456,
+          "phase_ms": {
+            "getFiles": 0.255,
+            "readPages": 0.733,
+            "sortPages": 0.007,
+            "buildPageTree": 0.009,
+            "getTwig": 0.034,
+            "twigRender": 0.106
+          }
+        },
+        {
+          "ms": 1.221,
+          "peak_bytes": 6291456,
+          "phase_ms": {
+            "getFiles": 0.231,
+            "readPages": 0.693,
+            "sortPages": 0.005,
+            "buildPageTree": 0.008,
+            "getTwig": 0.032,
+            "twigRender": 0.101
+          }
+        },
+        {
+          "ms": 1.216,
+          "peak_bytes": 6291456,
+          "phase_ms": {
+            "getFiles": 0.242,
+            "readPages": 0.71,
+            "sortPages": 0.005,
+            "buildPageTree": 0.009,
+            "getTwig": 0.03,
+            "twigRender": 0.099
+          }
+        },
+        {
+          "ms": 1.242,
+          "peak_bytes": 6291456,
+          "phase_ms": {
+            "getFiles": 0.265,
+            "readPages": 0.722,
+            "sortPages": 0.005,
+            "buildPageTree": 0.008,
+            "getTwig": 0.036,
+            "twigRender": 0.113
+          }
+        },
+        {
+          "ms": 1.23,
+          "peak_bytes": 6291456,
+          "phase_ms": {
+            "getFiles": 0.246,
+            "readPages": 0.734,
+            "sortPages": 0.005,
+            "buildPageTree": 0.008,
+            "getTwig": 0.032,
+            "twigRender": 0.102
+          }
+        },
+        {
+          "ms": 1.323,
+          "peak_bytes": 6291456,
+          "phase_ms": {
+            "getFiles": 0.285,
+            "readPages": 0.789,
+            "sortPages": 0.005,
+            "buildPageTree": 0.008,
+            "getTwig": 0.031,
+            "twigRender": 0.103
+          }
+        },
+        {
+          "ms": 1.218,
+          "peak_bytes": 6291456,
+          "phase_ms": {
+            "getFiles": 0.232,
+            "readPages": 0.709,
+            "sortPages": 0.005,
+            "buildPageTree": 0.008,
+            "getTwig": 0.031,
+            "twigRender": 0.105
+          }
+        }
+      ],
+      "html_sha256": "133911c110f52338b102dba3ffe3ed8b2afcd4d3286b21cd1be79cf1f9fa8b85"
+    },
+    "baseline-100": {
+      "php": "8.4.28",
+      "os": "Windows",
+      "pages": 100,
+      "core_sha256": "8af5ae24e74daaa95ef15b0d401735edfc83e74dc5e96df0e63f783383bad743",
+      "theme_sha256": "39faa7d08fca842d559111c2a852add80a8c4afe181fe25894b31a5877c64315",
+      "phase_definition": "inclusive readPages includes getFiles; twigRender includes getTwig setup; total includes profiler overhead",
+      "opcache_cli": false,
+      "jit": false,
+      "twig_disk_cache": false,
+      "cold_definition": "first render in fresh PHP process; OS cache not flushed",
+      "cold": {
+        "ms": 40.526,
+        "peak_bytes": 6291456,
+        "phase_ms": {
+          "getFiles": 1.975,
+          "readPages": 9.798,
+          "sortPages": 0.091,
+          "buildPageTree": 0.06,
+          "getTwig": 5.004,
+          "twigRender": 25.046
+        }
+      },
+      "warm_median_ms": 7.735,
+      "runs": [
+        {
+          "ms": 40.526,
+          "peak_bytes": 6291456,
+          "phase_ms": {
+            "getFiles": 1.975,
+            "readPages": 9.798,
+            "sortPages": 0.091,
+            "buildPageTree": 0.06,
+            "getTwig": 5.004,
+            "twigRender": 25.046
+          }
+        },
+        {
+          "ms": 8.356,
+          "peak_bytes": 6291456,
+          "phase_ms": {
+            "getFiles": 1.988,
+            "readPages": 7.281,
+            "sortPages": 0.077,
+            "buildPageTree": 0.053,
+            "getTwig": 0.053,
+            "twigRender": 0.329
+          }
+        },
+        {
+          "ms": 7.632,
+          "peak_bytes": 6291456,
+          "phase_ms": {
+            "getFiles": 1.654,
+            "readPages": 6.691,
+            "sortPages": 0.07,
+            "buildPageTree": 0.052,
+            "getTwig": 0.047,
+            "twigRender": 0.328
+          }
+        },
+        {
+          "ms": 9.986,
+          "peak_bytes": 6291456,
+          "phase_ms": {
+            "getFiles": 2.342,
+            "readPages": 8.835,
+            "sortPages": 0.077,
+            "buildPageTree": 0.056,
+            "getTwig": 0.062,
+            "twigRender": 0.34
+          }
+        },
+        {
+          "ms": 8.335,
+          "peak_bytes": 6291456,
+          "phase_ms": {
+            "getFiles": 1.645,
+            "readPages": 7.412,
+            "sortPages": 0.069,
+            "buildPageTree": 0.052,
+            "getTwig": 0.048,
+            "twigRender": 0.319
+          }
+        },
+        {
+          "ms": 7.735,
+          "peak_bytes": 6291456,
+          "phase_ms": {
+            "getFiles": 1.579,
+            "readPages": 6.791,
+            "sortPages": 0.07,
+            "buildPageTree": 0.051,
+            "getTwig": 0.04,
+            "twigRender": 0.299
+          }
+        },
+        {
+          "ms": 7.399,
+          "peak_bytes": 6291456,
+          "phase_ms": {
+            "getFiles": 1.555,
+            "readPages": 6.454,
+            "sortPages": 0.073,
+            "buildPageTree": 0.052,
+            "getTwig": 0.053,
+            "twigRender": 0.37
+          }
+        },
+        {
+          "ms": 7.486,
+          "peak_bytes": 6291456,
+          "phase_ms": {
+            "getFiles": 1.728,
+            "readPages": 6.555,
+            "sortPages": 0.072,
+            "buildPageTree": 0.051,
+            "getTwig": 0.039,
+            "twigRender": 0.301
+          }
+        }
+      ],
+      "html_sha256": "de2cffed185fbb94eb9f81df22e41680275cbc2dbbab250b5ff294a2c06e7b34"
+    },
+    "baseline-1000": {
+      "php": "8.4.28",
+      "os": "Windows",
+      "pages": 1000,
+      "core_sha256": "8af5ae24e74daaa95ef15b0d401735edfc83e74dc5e96df0e63f783383bad743",
+      "theme_sha256": "39faa7d08fca842d559111c2a852add80a8c4afe181fe25894b31a5877c64315",
+      "phase_definition": "inclusive readPages includes getFiles; twigRender includes getTwig setup; total includes profiler overhead",
+      "opcache_cli": false,
+      "jit": false,
+      "twig_disk_cache": false,
+      "cold_definition": "first render in fresh PHP process; OS cache not flushed",
+      "cold": {
+        "ms": 137.861,
+        "peak_bytes": 8388608,
+        "phase_ms": {
+          "getFiles": 18.856,
+          "readPages": 96.793,
+          "sortPages": 1.927,
+          "buildPageTree": 0.528,
+          "getTwig": 5.1,
+          "twigRender": 26.069
+        }
+      },
+      "warm_median_ms": 74.004,
+      "runs": [
+        {
+          "ms": 137.861,
+          "peak_bytes": 8388608,
+          "phase_ms": {
+            "getFiles": 18.856,
+            "readPages": 96.793,
+            "sortPages": 1.927,
+            "buildPageTree": 0.528,
+            "getTwig": 5.1,
+            "twigRender": 26.069
+          }
+        },
+        {
+          "ms": 74.004,
+          "peak_bytes": 8388608,
+          "phase_ms": {
+            "getFiles": 17.391,
+            "readPages": 69.327,
+            "sortPages": 1.168,
+            "buildPageTree": 0.483,
+            "getTwig": 0.076,
+            "twigRender": 2.279
+          }
+        },
+        {
+          "ms": 79.754,
+          "peak_bytes": 8388608,
+          "phase_ms": {
+            "getFiles": 16.968,
+            "readPages": 75.188,
+            "sortPages": 1.168,
+            "buildPageTree": 0.5,
+            "getTwig": 0.084,
+            "twigRender": 2.216
+          }
+        },
+        {
+          "ms": 74.213,
+          "peak_bytes": 8388608,
+          "phase_ms": {
+            "getFiles": 17.54,
+            "readPages": 69.677,
+            "sortPages": 1.19,
+            "buildPageTree": 0.476,
+            "getTwig": 0.067,
+            "twigRender": 2.188
+          }
+        },
+        {
+          "ms": 73.389,
+          "peak_bytes": 8388608,
+          "phase_ms": {
+            "getFiles": 17.148,
+            "readPages": 68.772,
+            "sortPages": 1.175,
+            "buildPageTree": 0.499,
+            "getTwig": 0.087,
+            "twigRender": 2.229
+          }
+        },
+        {
+          "ms": 72.656,
+          "peak_bytes": 8388608,
+          "phase_ms": {
+            "getFiles": 16.782,
+            "readPages": 68.082,
+            "sortPages": 1.185,
+            "buildPageTree": 0.492,
+            "getTwig": 0.066,
+            "twigRender": 2.25
+          }
+        },
+        {
+          "ms": 73.024,
+          "peak_bytes": 8388608,
+          "phase_ms": {
+            "getFiles": 16.637,
+            "readPages": 68.438,
+            "sortPages": 1.212,
+            "buildPageTree": 0.481,
+            "getTwig": 0.074,
+            "twigRender": 2.233
+          }
+        },
+        {
+          "ms": 78.778,
+          "peak_bytes": 8388608,
+          "phase_ms": {
+            "getFiles": 17.649,
+            "readPages": 74.294,
+            "sortPages": 1.166,
+            "buildPageTree": 0.495,
+            "getTwig": 0.067,
+            "twigRender": 2.218
+          }
+        }
+      ],
+      "html_sha256": "711098d8efe8461cf35d860209266491ed60a5ee985538a3085602d91024c3bb"
+    },
+    "baseline-5000": {
+      "php": "8.4.28",
+      "os": "Windows",
+      "pages": 5000,
+      "core_sha256": "8af5ae24e74daaa95ef15b0d401735edfc83e74dc5e96df0e63f783383bad743",
+      "theme_sha256": "39faa7d08fca842d559111c2a852add80a8c4afe181fe25894b31a5877c64315",
+      "phase_definition": "inclusive readPages includes getFiles; twigRender includes getTwig setup; total includes profiler overhead",
+      "opcache_cli": false,
+      "jit": false,
+      "twig_disk_cache": false,
+      "cold_definition": "first render in fresh PHP process; OS cache not flushed",
+      "cold": {
+        "ms": 948.264,
+        "peak_bytes": 20971520,
+        "phase_ms": {
+          "getFiles": 138.088,
+          "readPages": 819.442,
+          "sortPages": 35.803,
+          "buildPageTree": 3.97,
+          "getTwig": 9.918,
+          "twigRender": 79.83
+        }
+      },
+      "warm_median_ms": 434.94,
+      "runs": [
+        {
+          "ms": 948.264,
+          "peak_bytes": 20971520,
+          "phase_ms": {
+            "getFiles": 138.088,
+            "readPages": 819.442,
+            "sortPages": 35.803,
+            "buildPageTree": 3.97,
+            "getTwig": 9.918,
+            "twigRender": 79.83
+          }
+        },
+        {
+          "ms": 478.577,
+          "peak_bytes": 23068672,
+          "phase_ms": {
+            "getFiles": 110.64,
+            "readPages": 451.593,
+            "sortPages": 9.779,
+            "buildPageTree": 2.918,
+            "getTwig": 0.175,
+            "twigRender": 12.444
+          }
+        },
+        {
+          "ms": 435.22,
+          "peak_bytes": 23068672,
+          "phase_ms": {
+            "getFiles": 101.067,
+            "readPages": 409.236,
+            "sortPages": 9.682,
+            "buildPageTree": 2.79,
+            "getTwig": 0.115,
+            "twigRender": 12.003
+          }
+        },
+        {
+          "ms": 434.94,
+          "peak_bytes": 23068672,
+          "phase_ms": {
+            "getFiles": 94.318,
+            "readPages": 408.742,
+            "sortPages": 9.712,
+            "buildPageTree": 2.999,
+            "getTwig": 0.118,
+            "twigRender": 11.958
+          }
+        },
+        {
+          "ms": 433.621,
+          "peak_bytes": 23068672,
+          "phase_ms": {
+            "getFiles": 100.803,
+            "readPages": 408.08,
+            "sortPages": 9.413,
+            "buildPageTree": 2.998,
+            "getTwig": 0.149,
+            "twigRender": 11.585
+          }
+        },
+        {
+          "ms": 424.87,
+          "peak_bytes": 23068672,
+          "phase_ms": {
+            "getFiles": 99.126,
+            "readPages": 397.967,
+            "sortPages": 10.476,
+            "buildPageTree": 3.01,
+            "getTwig": 0.11,
+            "twigRender": 11.858
+          }
+        },
+        {
+          "ms": 445.963,
+          "peak_bytes": 23068672,
+          "phase_ms": {
+            "getFiles": 101.332,
+            "readPages": 417.236,
+            "sortPages": 11.373,
+            "buildPageTree": 3.191,
+            "getTwig": 0.129,
+            "twigRender": 11.558
+          }
+        },
+        {
+          "ms": 431.162,
+          "peak_bytes": 23068672,
+          "phase_ms": {
+            "getFiles": 93.015,
+            "readPages": 404.348,
+            "sortPages": 9.651,
+            "buildPageTree": 3.498,
+            "getTwig": 0.158,
+            "twigRender": 11.873
+          }
+        }
+      ],
+      "html_sha256": "518c784a3df01c25f6f3da7065e3a4737f800f7f18fbd89400a8265cb66b84ae"
+    },
+    "baseline-filter-10": {
+      "php": "8.4.28",
+      "os": "Windows",
+      "pages": 10,
+      "author_groups": 20,
+      "extension_sha256": "86ed587770c333d82cee7b375e2a0e6d7433170c4ab276ddf2b0402167e33cd7",
+      "cold": {
+        "ms": 0.018,
+        "peak_bytes": 2097152
+      },
+      "warm_median_ms": 0.004,
+      "runs": [
+        {
+          "ms": 0.018,
+          "peak_bytes": 2097152
+        },
+        {
+          "ms": 0.004,
+          "peak_bytes": 2097152
+        },
+        {
+          "ms": 0.004,
+          "peak_bytes": 2097152
+        },
+        {
+          "ms": 0.004,
+          "peak_bytes": 2097152
+        },
+        {
+          "ms": 0.004,
+          "peak_bytes": 2097152
+        },
+        {
+          "ms": 0.004,
+          "peak_bytes": 2097152
+        },
+        {
+          "ms": 0.004,
+          "peak_bytes": 2097152
+        },
+        {
+          "ms": 0.004,
+          "peak_bytes": 2097152
+        }
+      ],
+      "order_sha256": "85293456302b91a662bcbdc5b0edc99e147ef3fda19200aa6d7a8f994267567c"
+    },
+    "baseline-filter-100": {
+      "php": "8.4.28",
+      "os": "Windows",
+      "pages": 100,
+      "author_groups": 20,
+      "extension_sha256": "86ed587770c333d82cee7b375e2a0e6d7433170c4ab276ddf2b0402167e33cd7",
+      "cold": {
+        "ms": 0.293,
+        "peak_bytes": 2097152
+      },
+      "warm_median_ms": 0.261,
+      "runs": [
+        {
+          "ms": 0.293,
+          "peak_bytes": 2097152
+        },
+        {
+          "ms": 0.267,
+          "peak_bytes": 2097152
+        },
+        {
+          "ms": 0.351,
+          "peak_bytes": 2097152
+        },
+        {
+          "ms": 0.255,
+          "peak_bytes": 2097152
+        },
+        {
+          "ms": 0.253,
+          "peak_bytes": 2097152
+        },
+        {
+          "ms": 0.27,
+          "peak_bytes": 2097152
+        },
+        {
+          "ms": 0.259,
+          "peak_bytes": 2097152
+        },
+        {
+          "ms": 0.261,
+          "peak_bytes": 2097152
+        }
+      ],
+      "order_sha256": "71d06210c0b533f314fdda07b8519c81a15caafa4885e6a8f951d58e617667e1"
+    },
+    "baseline-filter-1000": {
+      "php": "8.4.28",
+      "os": "Windows",
+      "pages": 1000,
+      "author_groups": 20,
+      "extension_sha256": "86ed587770c333d82cee7b375e2a0e6d7433170c4ab276ddf2b0402167e33cd7",
+      "cold": {
+        "ms": 17.212,
+        "peak_bytes": 2097152
+      },
+      "warm_median_ms": 17.236,
+      "runs": [
+        {
+          "ms": 17.212,
+          "peak_bytes": 2097152
+        },
+        {
+          "ms": 18.78,
+          "peak_bytes": 2097152
+        },
+        {
+          "ms": 17.166,
+          "peak_bytes": 2097152
+        },
+        {
+          "ms": 17.236,
+          "peak_bytes": 2097152
+        },
+        {
+          "ms": 17.467,
+          "peak_bytes": 2097152
+        },
+        {
+          "ms": 17.017,
+          "peak_bytes": 2097152
+        },
+        {
+          "ms": 17.262,
+          "peak_bytes": 2097152
+        },
+        {
+          "ms": 17.232,
+          "peak_bytes": 2097152
+        }
+      ],
+      "order_sha256": "b78164099d80c168140e92aef5120e26b1a1511f6bc3b364c6371e7106921e61"
+    },
+    "baseline-filter-5000": {
+      "php": "8.4.28",
+      "os": "Windows",
+      "pages": 5000,
+      "author_groups": 20,
+      "extension_sha256": "86ed587770c333d82cee7b375e2a0e6d7433170c4ab276ddf2b0402167e33cd7",
+      "cold": {
+        "ms": 498.835,
+        "peak_bytes": 6291456
+      },
+      "warm_median_ms": 504.355,
+      "runs": [
+        {
+          "ms": 498.835,
+          "peak_bytes": 6291456
+        },
+        {
+          "ms": 523.194,
+          "peak_bytes": 6291456
+        },
+        {
+          "ms": 500.485,
+          "peak_bytes": 6291456
+        },
+        {
+          "ms": 497.977,
+          "peak_bytes": 6291456
+        },
+        {
+          "ms": 504.713,
+          "peak_bytes": 6291456
+        },
+        {
+          "ms": 496.807,
+          "peak_bytes": 6291456
+        },
+        {
+          "ms": 507.93,
+          "peak_bytes": 6291456
+        },
+        {
+          "ms": 504.355,
+          "peak_bytes": 6291456
+        }
+      ],
+      "order_sha256": "f592574f3965535e8b6ba15d50984041d847114d7661fa2fb662ff020c19780b"
+    },
+    "baseline-sort-10": {
+      "php": "8.4.28",
+      "os": "Windows",
+      "pages": 10,
+      "core_sha256": "8af5ae24e74daaa95ef15b0d401735edfc83e74dc5e96df0e63f783383bad743",
+      "theme_sha256": "d62a884b4ef2bbb8b46d0603e433963fc846487c0f342879ad63cba596784a46",
+      "phase_definition": "inclusive readPages includes getFiles; twigRender includes getTwig setup; total includes profiler overhead",
+      "opcache_cli": false,
+      "jit": false,
+      "twig_disk_cache": false,
+      "cold_definition": "first render in fresh PHP process; OS cache not flushed",
+      "cold": {
+        "ms": 30.453,
+        "peak_bytes": 6291456,
+        "phase_ms": {
+          "getFiles": 0.326,
+          "readPages": 1.199,
+          "sortPages": 0.012,
+          "buildPageTree": 0.01,
+          "getTwig": 5.968,
+          "twigRender": 24.054
+        }
+      },
+      "warm_median_ms": 1.218,
+      "runs": [
+        {
+          "ms": 30.453,
+          "peak_bytes": 6291456,
+          "phase_ms": {
+            "getFiles": 0.326,
+            "readPages": 1.199,
+            "sortPages": 0.012,
+            "buildPageTree": 0.01,
+            "getTwig": 5.968,
+            "twigRender": 24.054
+          }
+        },
+        {
+          "ms": 1.418,
+          "peak_bytes": 6291456,
+          "phase_ms": {
+            "getFiles": 0.281,
+            "readPages": 0.753,
+            "sortPages": 0.006,
+            "buildPageTree": 0.009,
+            "getTwig": 0.034,
+            "twigRender": 0.114
+          }
+        },
+        {
+          "ms": 1.248,
+          "peak_bytes": 6291456,
+          "phase_ms": {
+            "getFiles": 0.234,
+            "readPages": 0.706,
+            "sortPages": 0.006,
+            "buildPageTree": 0.009,
+            "getTwig": 0.031,
+            "twigRender": 0.107
+          }
+        },
+        {
+          "ms": 1.187,
+          "peak_bytes": 6291456,
+          "phase_ms": {
+            "getFiles": 0.232,
+            "readPages": 0.699,
+            "sortPages": 0.005,
+            "buildPageTree": 0.009,
+            "getTwig": 0.03,
+            "twigRender": 0.106
+          }
+        },
+        {
+          "ms": 1.192,
+          "peak_bytes": 6291456,
+          "phase_ms": {
+            "getFiles": 0.226,
+            "readPages": 0.684,
+            "sortPages": 0.005,
+            "buildPageTree": 0.008,
+            "getTwig": 0.03,
+            "twigRender": 0.106
+          }
+        },
+        {
+          "ms": 1.218,
+          "peak_bytes": 6291456,
+          "phase_ms": {
+            "getFiles": 0.229,
+            "readPages": 0.696,
+            "sortPages": 0.006,
+            "buildPageTree": 0.008,
+            "getTwig": 0.031,
+            "twigRender": 0.108
+          }
+        },
+        {
+          "ms": 1.193,
+          "peak_bytes": 6291456,
+          "phase_ms": {
+            "getFiles": 0.229,
+            "readPages": 0.69,
+            "sortPages": 0.005,
+            "buildPageTree": 0.008,
+            "getTwig": 0.03,
+            "twigRender": 0.104
+          }
+        },
+        {
+          "ms": 1.218,
+          "peak_bytes": 6291456,
+          "phase_ms": {
+            "getFiles": 0.237,
+            "readPages": 0.703,
+            "sortPages": 0.006,
+            "buildPageTree": 0.008,
+            "getTwig": 0.03,
+            "twigRender": 0.106
+          }
+        }
+      ],
+      "html_sha256": "133911c110f52338b102dba3ffe3ed8b2afcd4d3286b21cd1be79cf1f9fa8b85"
+    },
+    "baseline-sort-100": {
+      "php": "8.4.28",
+      "os": "Windows",
+      "pages": 100,
+      "core_sha256": "8af5ae24e74daaa95ef15b0d401735edfc83e74dc5e96df0e63f783383bad743",
+      "theme_sha256": "d62a884b4ef2bbb8b46d0603e433963fc846487c0f342879ad63cba596784a46",
+      "phase_definition": "inclusive readPages includes getFiles; twigRender includes getTwig setup; total includes profiler overhead",
+      "opcache_cli": false,
+      "jit": false,
+      "twig_disk_cache": false,
+      "cold_definition": "first render in fresh PHP process; OS cache not flushed",
+      "cold": {
+        "ms": 44.194,
+        "peak_bytes": 6291456,
+        "phase_ms": {
+          "getFiles": 2.007,
+          "readPages": 11.78,
+          "sortPages": 0.081,
+          "buildPageTree": 0.059,
+          "getTwig": 5.061,
+          "twigRender": 26.602
+        }
+      },
+      "warm_median_ms": 8.068,
+      "runs": [
+        {
+          "ms": 44.194,
+          "peak_bytes": 6291456,
+          "phase_ms": {
+            "getFiles": 2.007,
+            "readPages": 11.78,
+            "sortPages": 0.081,
+            "buildPageTree": 0.059,
+            "getTwig": 5.061,
+            "twigRender": 26.602
+          }
+        },
+        {
+          "ms": 8.393,
+          "peak_bytes": 6291456,
+          "phase_ms": {
+            "getFiles": 1.742,
+            "readPages": 7.046,
+            "sortPages": 0.076,
+            "buildPageTree": 0.057,
+            "getTwig": 0.049,
+            "twigRender": 0.626
+          }
+        },
+        {
+          "ms": 9.368,
+          "peak_bytes": 6291456,
+          "phase_ms": {
+            "getFiles": 1.671,
+            "readPages": 8.121,
+            "sortPages": 0.072,
+            "buildPageTree": 0.054,
+            "getTwig": 0.053,
+            "twigRender": 0.614
+          }
+        },
+        {
+          "ms": 8.12,
+          "peak_bytes": 6291456,
+          "phase_ms": {
+            "getFiles": 1.814,
+            "readPages": 6.911,
+            "sortPages": 0.073,
+            "buildPageTree": 0.052,
+            "getTwig": 0.049,
+            "twigRender": 0.606
+          }
+        },
+        {
+          "ms": 7.698,
+          "peak_bytes": 6291456,
+          "phase_ms": {
+            "getFiles": 1.626,
+            "readPages": 6.513,
+            "sortPages": 0.07,
+            "buildPageTree": 0.059,
+            "getTwig": 0.04,
+            "twigRender": 0.593
+          }
+        },
+        {
+          "ms": 7.611,
+          "peak_bytes": 6291456,
+          "phase_ms": {
+            "getFiles": 1.57,
+            "readPages": 6.434,
+            "sortPages": 0.068,
+            "buildPageTree": 0.051,
+            "getTwig": 0.043,
+            "twigRender": 0.605
+          }
+        },
+        {
+          "ms": 7.546,
+          "peak_bytes": 6291456,
+          "phase_ms": {
+            "getFiles": 1.591,
+            "readPages": 6.36,
+            "sortPages": 0.068,
+            "buildPageTree": 0.051,
+            "getTwig": 0.039,
+            "twigRender": 0.598
+          }
+        },
+        {
+          "ms": 8.068,
+          "peak_bytes": 6291456,
+          "phase_ms": {
+            "getFiles": 1.791,
+            "readPages": 6.771,
+            "sortPages": 0.093,
+            "buildPageTree": 0.088,
+            "getTwig": 0.074,
+            "twigRender": 0.648
+          }
+        }
+      ],
+      "html_sha256": "4ca975b89ee23003e799eba3ec604f5933e61c5cf94d830d6a81ad7584ce6759"
+    },
+    "baseline-sort-1000": {
+      "php": "8.4.28",
+      "os": "Windows",
+      "pages": 1000,
+      "core_sha256": "8af5ae24e74daaa95ef15b0d401735edfc83e74dc5e96df0e63f783383bad743",
+      "theme_sha256": "d62a884b4ef2bbb8b46d0603e433963fc846487c0f342879ad63cba596784a46",
+      "phase_definition": "inclusive readPages includes getFiles; twigRender includes getTwig setup; total includes profiler overhead",
+      "opcache_cli": false,
+      "jit": false,
+      "twig_disk_cache": false,
+      "cold_definition": "first render in fresh PHP process; OS cache not flushed",
+      "cold": {
+        "ms": 188.66,
+        "peak_bytes": 8388608,
+        "phase_ms": {
+          "getFiles": 24.84,
+          "readPages": 123.794,
+          "sortPages": 1.416,
+          "buildPageTree": 0.644,
+          "getTwig": 6.515,
+          "twigRender": 54.232
+        }
+      },
+      "warm_median_ms": 113.779,
+      "runs": [
+        {
+          "ms": 188.66,
+          "peak_bytes": 8388608,
+          "phase_ms": {
+            "getFiles": 24.84,
+            "readPages": 123.794,
+            "sortPages": 1.416,
+            "buildPageTree": 0.644,
+            "getTwig": 6.515,
+            "twigRender": 54.232
+          }
+        },
+        {
+          "ms": 113.779,
+          "peak_bytes": 8388608,
+          "phase_ms": {
+            "getFiles": 20.475,
+            "readPages": 85.709,
+            "sortPages": 2.101,
+            "buildPageTree": 0.567,
+            "getTwig": 0.114,
+            "twigRender": 24.464
+          }
+        },
+        {
+          "ms": 109.447,
+          "peak_bytes": 8388608,
+          "phase_ms": {
+            "getFiles": 20.667,
+            "readPages": 83.585,
+            "sortPages": 1.346,
+            "buildPageTree": 0.518,
+            "getTwig": 0.084,
+            "twigRender": 23.045
+          }
+        },
+        {
+          "ms": 99.074,
+          "peak_bytes": 8388608,
+          "phase_ms": {
+            "getFiles": 18.184,
+            "readPages": 73.985,
+            "sortPages": 1.264,
+            "buildPageTree": 0.524,
+            "getTwig": 0.087,
+            "twigRender": 22.45
+          }
+        },
+        {
+          "ms": 114.738,
+          "peak_bytes": 8388608,
+          "phase_ms": {
+            "getFiles": 20.182,
+            "readPages": 86.404,
+            "sortPages": 1.353,
+            "buildPageTree": 0.568,
+            "getTwig": 0.098,
+            "twigRender": 25.6
+          }
+        },
+        {
+          "ms": 121.284,
+          "peak_bytes": 8388608,
+          "phase_ms": {
+            "getFiles": 20.429,
+            "readPages": 93.028,
+            "sortPages": 1.471,
+            "buildPageTree": 0.577,
+            "getTwig": 0.1,
+            "twigRender": 25.087
+          }
+        },
+        {
+          "ms": 112.567,
+          "peak_bytes": 8388608,
+          "phase_ms": {
+            "getFiles": 20.699,
+            "readPages": 82.781,
+            "sortPages": 1.369,
+            "buildPageTree": 0.576,
+            "getTwig": 0.107,
+            "twigRender": 26.714
+          }
+        },
+        {
+          "ms": 122.346,
+          "peak_bytes": 8388608,
+          "phase_ms": {
+            "getFiles": 22.334,
+            "readPages": 91.109,
+            "sortPages": 1.463,
+            "buildPageTree": 0.637,
+            "getTwig": 0.11,
+            "twigRender": 28.082
+          }
+        }
+      ],
+      "html_sha256": "9d151c0993651ff969c1d91766dd8873abe5cff742e3cae6ab865bc3097d5e89"
+    },
+    "baseline-sort-5000": {
+      "php": "8.4.28",
+      "os": "Windows",
+      "pages": 5000,
+      "core_sha256": "8af5ae24e74daaa95ef15b0d401735edfc83e74dc5e96df0e63f783383bad743",
+      "theme_sha256": "d62a884b4ef2bbb8b46d0603e433963fc846487c0f342879ad63cba596784a46",
+      "phase_definition": "inclusive readPages includes getFiles; twigRender includes getTwig setup; total includes profiler overhead",
+      "opcache_cli": false,
+      "jit": false,
+      "twig_disk_cache": false,
+      "cold_definition": "first render in fresh PHP process; OS cache not flushed",
+      "cold": {
+        "ms": 1414.944,
+        "peak_bytes": 20971520,
+        "phase_ms": {
+          "getFiles": 156.18,
+          "readPages": 713.421,
+          "sortPages": 9.349,
+          "buildPageTree": 3.162,
+          "getTwig": 5.931,
+          "twigRender": 652.956
+        }
+      },
+      "warm_median_ms": 1094.654,
+      "runs": [
+        {
+          "ms": 1414.944,
+          "peak_bytes": 20971520,
+          "phase_ms": {
+            "getFiles": 156.18,
+            "readPages": 713.421,
+            "sortPages": 9.349,
+            "buildPageTree": 3.162,
+            "getTwig": 5.931,
+            "twigRender": 652.956
+          }
+        },
+        {
+          "ms": 1094.654,
+          "peak_bytes": 23068672,
+          "phase_ms": {
+            "getFiles": 100.07,
+            "readPages": 439.084,
+            "sortPages": 11.684,
+            "buildPageTree": 3.073,
+            "getTwig": 0.143,
+            "twigRender": 639.027
+          }
+        },
+        {
+          "ms": 1203.61,
+          "peak_bytes": 23068672,
+          "phase_ms": {
+            "getFiles": 132.943,
+            "readPages": 541.47,
+            "sortPages": 11.261,
+            "buildPageTree": 3.283,
+            "getTwig": 0.136,
+            "twigRender": 645.831
+          }
+        },
+        {
+          "ms": 1107.56,
+          "peak_bytes": 23068672,
+          "phase_ms": {
+            "getFiles": 86.839,
+            "readPages": 400.754,
+            "sortPages": 9.456,
+            "buildPageTree": 2.8,
+            "getTwig": 0.167,
+            "twigRender": 692.911
+          }
+        },
+        {
+          "ms": 1065.14,
+          "peak_bytes": 23068672,
+          "phase_ms": {
+            "getFiles": 111.165,
+            "readPages": 428.741,
+            "sortPages": 9.41,
+            "buildPageTree": 2.957,
+            "getTwig": 0.186,
+            "twigRender": 622.176
+          }
+        },
+        {
+          "ms": 993.255,
+          "peak_bytes": 23068672,
+          "phase_ms": {
+            "getFiles": 97.536,
+            "readPages": 399.438,
+            "sortPages": 9.011,
+            "buildPageTree": 2.817,
+            "getTwig": 0.138,
+            "twigRender": 580.359
+          }
+        },
+        {
+          "ms": 1073.467,
+          "peak_bytes": 23068672,
+          "phase_ms": {
+            "getFiles": 101.774,
+            "readPages": 414.829,
+            "sortPages": 10.75,
+            "buildPageTree": 3.336,
+            "getTwig": 0.169,
+            "twigRender": 642.851
+          }
+        },
+        {
+          "ms": 1370.782,
+          "peak_bytes": 23068672,
+          "phase_ms": {
+            "getFiles": 108.813,
+            "readPages": 471.264,
+            "sortPages": 11.678,
+            "buildPageTree": 4.036,
+            "getTwig": 0.226,
+            "twigRender": 881.444
+          }
+        }
+      ],
+      "html_sha256": "d573a523d462c591d025f0618e175b20523427f700d1986002121fe83f6686ab"
+    },
+    "candidate-10": {
+      "php": "8.4.28",
+      "os": "Windows",
+      "pages": 10,
+      "core_sha256": "3c01b34625a9713563da23597afeb246a4d9f929c4e0fc9404f45827249514c9",
+      "theme_sha256": "39faa7d08fca842d559111c2a852add80a8c4afe181fe25894b31a5877c64315",
+      "phase_definition": "inclusive readPages includes getFiles; twigRender includes getTwig setup; total includes profiler overhead",
+      "opcache_cli": false,
+      "jit": false,
+      "twig_disk_cache": false,
+      "cold_definition": "first render in fresh PHP process; OS cache not flushed",
+      "cold": {
+        "ms": 29.097,
+        "peak_bytes": 6291456,
+        "phase_ms": {
+          "getFiles": 0.35,
+          "readPages": 1.086,
+          "sortPages": 0.012,
+          "buildPageTree": 0.009,
+          "getTwig": 4.66,
+          "twigRender": 22.917
+        }
+      },
+      "warm_median_ms": 1.209,
+      "runs": [
+        {
+          "ms": 29.097,
+          "peak_bytes": 6291456,
+          "phase_ms": {
+            "getFiles": 0.35,
+            "readPages": 1.086,
+            "sortPages": 0.012,
+            "buildPageTree": 0.009,
+            "getTwig": 4.66,
+            "twigRender": 22.917
+          }
+        },
+        {
+          "ms": 1.333,
+          "peak_bytes": 6291456,
+          "phase_ms": {
+            "getFiles": 0.241,
+            "readPages": 0.722,
+            "sortPages": 0.006,
+            "buildPageTree": 0.009,
+            "getTwig": 0.034,
+            "twigRender": 0.106
+          }
+        },
+        {
+          "ms": 1.209,
+          "peak_bytes": 6291456,
+          "phase_ms": {
+            "getFiles": 0.233,
+            "readPages": 0.702,
+            "sortPages": 0.006,
+            "buildPageTree": 0.008,
+            "getTwig": 0.03,
+            "twigRender": 0.1
+          }
+        },
+        {
+          "ms": 1.184,
+          "peak_bytes": 6291456,
+          "phase_ms": {
+            "getFiles": 0.227,
+            "readPages": 0.709,
+            "sortPages": 0.005,
+            "buildPageTree": 0.009,
+            "getTwig": 0.03,
+            "twigRender": 0.099
+          }
+        },
+        {
+          "ms": 1.186,
+          "peak_bytes": 6291456,
+          "phase_ms": {
+            "getFiles": 0.234,
+            "readPages": 0.692,
+            "sortPages": 0.005,
+            "buildPageTree": 0.008,
+            "getTwig": 0.03,
+            "twigRender": 0.099
+          }
+        },
+        {
+          "ms": 1.171,
+          "peak_bytes": 6291456,
+          "phase_ms": {
+            "getFiles": 0.239,
+            "readPages": 0.698,
+            "sortPages": 0.006,
+            "buildPageTree": 0.009,
+            "getTwig": 0.03,
+            "twigRender": 0.098
+          }
+        },
+        {
+          "ms": 1.53,
+          "peak_bytes": 6291456,
+          "phase_ms": {
+            "getFiles": 0.336,
+            "readPages": 0.871,
+            "sortPages": 0.008,
+            "buildPageTree": 0.01,
+            "getTwig": 0.047,
+            "twigRender": 0.138
+          }
+        },
+        {
+          "ms": 1.408,
+          "peak_bytes": 6291456,
+          "phase_ms": {
+            "getFiles": 0.298,
+            "readPages": 0.838,
+            "sortPages": 0.007,
+            "buildPageTree": 0.009,
+            "getTwig": 0.041,
+            "twigRender": 0.122
+          }
+        }
+      ],
+      "html_sha256": "133911c110f52338b102dba3ffe3ed8b2afcd4d3286b21cd1be79cf1f9fa8b85"
+    },
+    "candidate-100": {
+      "php": "8.4.28",
+      "os": "Windows",
+      "pages": 100,
+      "core_sha256": "3c01b34625a9713563da23597afeb246a4d9f929c4e0fc9404f45827249514c9",
+      "theme_sha256": "39faa7d08fca842d559111c2a852add80a8c4afe181fe25894b31a5877c64315",
+      "phase_definition": "inclusive readPages includes getFiles; twigRender includes getTwig setup; total includes profiler overhead",
+      "opcache_cli": false,
+      "jit": false,
+      "twig_disk_cache": false,
+      "cold_definition": "first render in fresh PHP process; OS cache not flushed",
+      "cold": {
+        "ms": 37.946,
+        "peak_bytes": 6291456,
+        "phase_ms": {
+          "getFiles": 1.944,
+          "readPages": 9.043,
+          "sortPages": 0.077,
+          "buildPageTree": 0.054,
+          "getTwig": 4.675,
+          "twigRender": 23.52
+        }
+      },
+      "warm_median_ms": 7.293,
+      "runs": [
+        {
+          "ms": 37.946,
+          "peak_bytes": 6291456,
+          "phase_ms": {
+            "getFiles": 1.944,
+            "readPages": 9.043,
+            "sortPages": 0.077,
+            "buildPageTree": 0.054,
+            "getTwig": 4.675,
+            "twigRender": 23.52
+          }
+        },
+        {
+          "ms": 7.798,
+          "peak_bytes": 6291456,
+          "phase_ms": {
+            "getFiles": 1.895,
+            "readPages": 6.794,
+            "sortPages": 0.072,
+            "buildPageTree": 0.054,
+            "getTwig": 0.042,
+            "twigRender": 0.302
+          }
+        },
+        {
+          "ms": 7.748,
+          "peak_bytes": 6291456,
+          "phase_ms": {
+            "getFiles": 1.558,
+            "readPages": 6.878,
+            "sortPages": 0.072,
+            "buildPageTree": 0.051,
+            "getTwig": 0.044,
+            "twigRender": 0.309
+          }
+        },
+        {
+          "ms": 7.358,
+          "peak_bytes": 6291456,
+          "phase_ms": {
+            "getFiles": 1.637,
+            "readPages": 6.49,
+            "sortPages": 0.068,
+            "buildPageTree": 0.051,
+            "getTwig": 0.037,
+            "twigRender": 0.295
+          }
+        },
+        {
+          "ms": 7.293,
+          "peak_bytes": 6291456,
+          "phase_ms": {
+            "getFiles": 1.525,
+            "readPages": 6.429,
+            "sortPages": 0.067,
+            "buildPageTree": 0.051,
+            "getTwig": 0.039,
+            "twigRender": 0.297
+          }
+        },
+        {
+          "ms": 7.273,
+          "peak_bytes": 6291456,
+          "phase_ms": {
+            "getFiles": 1.649,
+            "readPages": 6.435,
+            "sortPages": 0.069,
+            "buildPageTree": 0.052,
+            "getTwig": 0.038,
+            "twigRender": 0.298
+          }
+        },
+        {
+          "ms": 7.094,
+          "peak_bytes": 6291456,
+          "phase_ms": {
+            "getFiles": 1.547,
+            "readPages": 6.271,
+            "sortPages": 0.069,
+            "buildPageTree": 0.049,
+            "getTwig": 0.035,
+            "twigRender": 0.282
+          }
+        },
+        {
+          "ms": 7.259,
+          "peak_bytes": 6291456,
+          "phase_ms": {
+            "getFiles": 1.675,
+            "readPages": 6.439,
+            "sortPages": 0.067,
+            "buildPageTree": 0.05,
+            "getTwig": 0.034,
+            "twigRender": 0.285
+          }
+        }
+      ],
+      "html_sha256": "de2cffed185fbb94eb9f81df22e41680275cbc2dbbab250b5ff294a2c06e7b34"
+    },
+    "candidate-1000": {
+      "php": "8.4.28",
+      "os": "Windows",
+      "pages": 1000,
+      "core_sha256": "3c01b34625a9713563da23597afeb246a4d9f929c4e0fc9404f45827249514c9",
+      "theme_sha256": "39faa7d08fca842d559111c2a852add80a8c4afe181fe25894b31a5877c64315",
+      "phase_definition": "inclusive readPages includes getFiles; twigRender includes getTwig setup; total includes profiler overhead",
+      "opcache_cli": false,
+      "jit": false,
+      "twig_disk_cache": false,
+      "cold_definition": "first render in fresh PHP process; OS cache not flushed",
+      "cold": {
+        "ms": 125.98,
+        "peak_bytes": 8388608,
+        "phase_ms": {
+          "getFiles": 17.077,
+          "readPages": 91.729,
+          "sortPages": 1.203,
+          "buildPageTree": 0.519,
+          "getTwig": 5.202,
+          "twigRender": 26.995
+        }
+      },
+      "warm_median_ms": 77.057,
+      "runs": [
+        {
+          "ms": 125.98,
+          "peak_bytes": 8388608,
+          "phase_ms": {
+            "getFiles": 17.077,
+            "readPages": 91.729,
+            "sortPages": 1.203,
+            "buildPageTree": 0.519,
+            "getTwig": 5.202,
+            "twigRender": 26.995
+          }
+        },
+        {
+          "ms": 74.5,
+          "peak_bytes": 8388608,
+          "phase_ms": {
+            "getFiles": 17.195,
+            "readPages": 69.963,
+            "sortPages": 1.172,
+            "buildPageTree": 0.466,
+            "getTwig": 0.077,
+            "twigRender": 2.219
+          }
+        },
+        {
+          "ms": 74.12,
+          "peak_bytes": 8388608,
+          "phase_ms": {
+            "getFiles": 18.385,
+            "readPages": 69.506,
+            "sortPages": 1.23,
+            "buildPageTree": 0.491,
+            "getTwig": 0.102,
+            "twigRender": 2.246
+          }
+        },
+        {
+          "ms": 77.057,
+          "peak_bytes": 8388608,
+          "phase_ms": {
+            "getFiles": 17.104,
+            "readPages": 72.09,
+            "sortPages": 1.476,
+            "buildPageTree": 0.486,
+            "getTwig": 0.084,
+            "twigRender": 2.266
+          }
+        },
+        {
+          "ms": 74.575,
+          "peak_bytes": 8388608,
+          "phase_ms": {
+            "getFiles": 19.046,
+            "readPages": 69.889,
+            "sortPages": 1.199,
+            "buildPageTree": 0.478,
+            "getTwig": 0.081,
+            "twigRender": 2.264
+          }
+        },
+        {
+          "ms": 80.805,
+          "peak_bytes": 8388608,
+          "phase_ms": {
+            "getFiles": 18.04,
+            "readPages": 75.843,
+            "sortPages": 1.285,
+            "buildPageTree": 0.536,
+            "getTwig": 0.073,
+            "twigRender": 2.423
+          }
+        },
+        {
+          "ms": 81.141,
+          "peak_bytes": 8388608,
+          "phase_ms": {
+            "getFiles": 18.079,
+            "readPages": 76.035,
+            "sortPages": 1.333,
+            "buildPageTree": 0.544,
+            "getTwig": 0.095,
+            "twigRender": 2.516
+          }
+        },
+        {
+          "ms": 83.492,
+          "peak_bytes": 8388608,
+          "phase_ms": {
+            "getFiles": 18.423,
+            "readPages": 78.341,
+            "sortPages": 1.333,
+            "buildPageTree": 0.548,
+            "getTwig": 0.088,
+            "twigRender": 2.51
+          }
+        }
+      ],
+      "html_sha256": "711098d8efe8461cf35d860209266491ed60a5ee985538a3085602d91024c3bb"
+    },
+    "candidate-5000": {
+      "php": "8.4.28",
+      "os": "Windows",
+      "pages": 5000,
+      "core_sha256": "3c01b34625a9713563da23597afeb246a4d9f929c4e0fc9404f45827249514c9",
+      "theme_sha256": "39faa7d08fca842d559111c2a852add80a8c4afe181fe25894b31a5877c64315",
+      "phase_definition": "inclusive readPages includes getFiles; twigRender includes getTwig setup; total includes profiler overhead",
+      "opcache_cli": false,
+      "jit": false,
+      "twig_disk_cache": false,
+      "cold_definition": "first render in fresh PHP process; OS cache not flushed",
+      "cold": {
+        "ms": 590.946,
+        "peak_bytes": 20971520,
+        "phase_ms": {
+          "getFiles": 109.093,
+          "readPages": 531.979,
+          "sortPages": 9.003,
+          "buildPageTree": 2.85,
+          "getTwig": 5.448,
+          "twigRender": 37.887
+        }
+      },
+      "warm_median_ms": 419.275,
+      "runs": [
+        {
+          "ms": 590.946,
+          "peak_bytes": 20971520,
+          "phase_ms": {
+            "getFiles": 109.093,
+            "readPages": 531.979,
+            "sortPages": 9.003,
+            "buildPageTree": 2.85,
+            "getTwig": 5.448,
+            "twigRender": 37.887
+          }
+        },
+        {
+          "ms": 424.683,
+          "peak_bytes": 23068672,
+          "phase_ms": {
+            "getFiles": 94.404,
+            "readPages": 398.682,
+            "sortPages": 9.649,
+            "buildPageTree": 2.839,
+            "getTwig": 0.159,
+            "twigRender": 12.066
+          }
+        },
+        {
+          "ms": 434.334,
+          "peak_bytes": 23068672,
+          "phase_ms": {
+            "getFiles": 95.938,
+            "readPages": 406.637,
+            "sortPages": 9.654,
+            "buildPageTree": 2.722,
+            "getTwig": 0.128,
+            "twigRender": 13.63
+          }
+        },
+        {
+          "ms": 427.452,
+          "peak_bytes": 23068672,
+          "phase_ms": {
+            "getFiles": 97.362,
+            "readPages": 401.329,
+            "sortPages": 9.617,
+            "buildPageTree": 2.965,
+            "getTwig": 0.167,
+            "twigRender": 12.021
+          }
+        },
+        {
+          "ms": 419.275,
+          "peak_bytes": 23068672,
+          "phase_ms": {
+            "getFiles": 92.498,
+            "readPages": 394.771,
+            "sortPages": 9.066,
+            "buildPageTree": 2.728,
+            "getTwig": 0.111,
+            "twigRender": 11.044
+          }
+        },
+        {
+          "ms": 397.56,
+          "peak_bytes": 23068672,
+          "phase_ms": {
+            "getFiles": 87.417,
+            "readPages": 372.488,
+            "sortPages": 9.504,
+            "buildPageTree": 2.886,
+            "getTwig": 0.145,
+            "twigRender": 10.843
+          }
+        },
+        {
+          "ms": 417.771,
+          "peak_bytes": 23068672,
+          "phase_ms": {
+            "getFiles": 85.331,
+            "readPages": 391.905,
+            "sortPages": 9.847,
+            "buildPageTree": 2.869,
+            "getTwig": 0.128,
+            "twigRender": 11.512
+          }
+        },
+        {
+          "ms": 393.088,
+          "peak_bytes": 23068672,
+          "phase_ms": {
+            "getFiles": 87.846,
+            "readPages": 363.983,
+            "sortPages": 11.013,
+            "buildPageTree": 3.44,
+            "getTwig": 0.169,
+            "twigRender": 12.96
+          }
+        }
+      ],
+      "html_sha256": "518c784a3df01c25f6f3da7065e3a4737f800f7f18fbd89400a8265cb66b84ae"
+    },
+    "candidate-filter-10": {
+      "php": "8.4.28",
+      "os": "Windows",
+      "pages": 10,
+      "author_groups": 20,
+      "extension_sha256": "e2047c4348ec7f0338f6613866d916147d61542a6e7ce85582df0913148b8e6f",
+      "cold": {
+        "ms": 0.019,
+        "peak_bytes": 2097152
+      },
+      "warm_median_ms": 0.004,
+      "runs": [
+        {
+          "ms": 0.019,
+          "peak_bytes": 2097152
+        },
+        {
+          "ms": 0.005,
+          "peak_bytes": 2097152
+        },
+        {
+          "ms": 0.004,
+          "peak_bytes": 2097152
+        },
+        {
+          "ms": 0.004,
+          "peak_bytes": 2097152
+        },
+        {
+          "ms": 0.004,
+          "peak_bytes": 2097152
+        },
+        {
+          "ms": 0.004,
+          "peak_bytes": 2097152
+        },
+        {
+          "ms": 0.003,
+          "peak_bytes": 2097152
+        },
+        {
+          "ms": 0.004,
+          "peak_bytes": 2097152
+        }
+      ],
+      "order_sha256": "85293456302b91a662bcbdc5b0edc99e147ef3fda19200aa6d7a8f994267567c"
+    },
+    "candidate-filter-100": {
+      "php": "8.4.28",
+      "os": "Windows",
+      "pages": 100,
+      "author_groups": 20,
+      "extension_sha256": "e2047c4348ec7f0338f6613866d916147d61542a6e7ce85582df0913148b8e6f",
+      "cold": {
+        "ms": 0.33,
+        "peak_bytes": 2097152
+      },
+      "warm_median_ms": 0.221,
+      "runs": [
+        {
+          "ms": 0.33,
+          "peak_bytes": 2097152
+        },
+        {
+          "ms": 0.276,
+          "peak_bytes": 2097152
+        },
+        {
+          "ms": 0.214,
+          "peak_bytes": 2097152
+        },
+        {
+          "ms": 0.215,
+          "peak_bytes": 2097152
+        },
+        {
+          "ms": 0.22,
+          "peak_bytes": 2097152
+        },
+        {
+          "ms": 0.221,
+          "peak_bytes": 2097152
+        },
+        {
+          "ms": 0.224,
+          "peak_bytes": 2097152
+        },
+        {
+          "ms": 0.225,
+          "peak_bytes": 2097152
+        }
+      ],
+      "order_sha256": "71d06210c0b533f314fdda07b8519c81a15caafa4885e6a8f951d58e617667e1"
+    },
+    "candidate-filter-1000": {
+      "php": "8.4.28",
+      "os": "Windows",
+      "pages": 1000,
+      "author_groups": 20,
+      "extension_sha256": "e2047c4348ec7f0338f6613866d916147d61542a6e7ce85582df0913148b8e6f",
+      "cold": {
+        "ms": 3.936,
+        "peak_bytes": 4194304
+      },
+      "warm_median_ms": 3.645,
+      "runs": [
+        {
+          "ms": 3.936,
+          "peak_bytes": 4194304
+        },
+        {
+          "ms": 3.731,
+          "peak_bytes": 4194304
+        },
+        {
+          "ms": 3.532,
+          "peak_bytes": 4194304
+        },
+        {
+          "ms": 3.609,
+          "peak_bytes": 4194304
+        },
+        {
+          "ms": 3.602,
+          "peak_bytes": 4194304
+        },
+        {
+          "ms": 3.645,
+          "peak_bytes": 4194304
+        },
+        {
+          "ms": 3.724,
+          "peak_bytes": 4194304
+        },
+        {
+          "ms": 3.695,
+          "peak_bytes": 4194304
+        }
+      ],
+      "order_sha256": "b78164099d80c168140e92aef5120e26b1a1511f6bc3b364c6371e7106921e61"
+    },
+    "candidate-filter-5000": {
+      "php": "8.4.28",
+      "os": "Windows",
+      "pages": 5000,
+      "author_groups": 20,
+      "extension_sha256": "e2047c4348ec7f0338f6613866d916147d61542a6e7ce85582df0913148b8e6f",
+      "cold": {
+        "ms": 22.711,
+        "peak_bytes": 6291456
+      },
+      "warm_median_ms": 24.266,
+      "runs": [
+        {
+          "ms": 22.711,
+          "peak_bytes": 6291456
+        },
+        {
+          "ms": 26.759,
+          "peak_bytes": 6291456
+        },
+        {
+          "ms": 25.161,
+          "peak_bytes": 6291456
+        },
+        {
+          "ms": 22.43,
+          "peak_bytes": 6291456
+        },
+        {
+          "ms": 22.557,
+          "peak_bytes": 6291456
+        },
+        {
+          "ms": 24.43,
+          "peak_bytes": 6291456
+        },
+        {
+          "ms": 24.266,
+          "peak_bytes": 6291456
+        },
+        {
+          "ms": 23.939,
+          "peak_bytes": 6291456
+        }
+      ],
+      "order_sha256": "f592574f3965535e8b6ba15d50984041d847114d7661fa2fb662ff020c19780b"
+    },
+    "candidate-sort-10": {
+      "php": "8.4.28",
+      "os": "Windows",
+      "pages": 10,
+      "core_sha256": "3c01b34625a9713563da23597afeb246a4d9f929c4e0fc9404f45827249514c9",
+      "theme_sha256": "d62a884b4ef2bbb8b46d0603e433963fc846487c0f342879ad63cba596784a46",
+      "phase_definition": "inclusive readPages includes getFiles; twigRender includes getTwig setup; total includes profiler overhead",
+      "opcache_cli": false,
+      "jit": false,
+      "twig_disk_cache": false,
+      "cold_definition": "first render in fresh PHP process; OS cache not flushed",
+      "cold": {
+        "ms": 30.232,
+        "peak_bytes": 6291456,
+        "phase_ms": {
+          "getFiles": 0.307,
+          "readPages": 1.123,
+          "sortPages": 0.013,
+          "buildPageTree": 0.01,
+          "getTwig": 4.791,
+          "twigRender": 23.287
+        }
+      },
+      "warm_median_ms": 1.211,
+      "runs": [
+        {
+          "ms": 30.232,
+          "peak_bytes": 6291456,
+          "phase_ms": {
+            "getFiles": 0.307,
+            "readPages": 1.123,
+            "sortPages": 0.013,
+            "buildPageTree": 0.01,
+            "getTwig": 4.791,
+            "twigRender": 23.287
+          }
+        },
+        {
+          "ms": 1.483,
+          "peak_bytes": 6291456,
+          "phase_ms": {
+            "getFiles": 0.264,
+            "readPages": 0.749,
+            "sortPages": 0.006,
+            "buildPageTree": 0.009,
+            "getTwig": 0.035,
+            "twigRender": 0.115
+          }
+        },
+        {
+          "ms": 1.211,
+          "peak_bytes": 6291456,
+          "phase_ms": {
+            "getFiles": 0.223,
+            "readPages": 0.716,
+            "sortPages": 0.005,
+            "buildPageTree": 0.009,
+            "getTwig": 0.031,
+            "twigRender": 0.107
+          }
+        },
+        {
+          "ms": 1.2,
+          "peak_bytes": 6291456,
+          "phase_ms": {
+            "getFiles": 0.232,
+            "readPages": 0.697,
+            "sortPages": 0.005,
+            "buildPageTree": 0.008,
+            "getTwig": 0.03,
+            "twigRender": 0.106
+          }
+        },
+        {
+          "ms": 1.237,
+          "peak_bytes": 6291456,
+          "phase_ms": {
+            "getFiles": 0.229,
+            "readPages": 0.693,
+            "sortPages": 0.005,
+            "buildPageTree": 0.008,
+            "getTwig": 0.034,
+            "twigRender": 0.116
+          }
+        },
+        {
+          "ms": 1.197,
+          "peak_bytes": 6291456,
+          "phase_ms": {
+            "getFiles": 0.228,
+            "readPages": 0.709,
+            "sortPages": 0.005,
+            "buildPageTree": 0.008,
+            "getTwig": 0.03,
+            "twigRender": 0.106
+          }
+        },
+        {
+          "ms": 1.183,
+          "peak_bytes": 6291456,
+          "phase_ms": {
+            "getFiles": 0.229,
+            "readPages": 0.693,
+            "sortPages": 0.005,
+            "buildPageTree": 0.008,
+            "getTwig": 0.03,
+            "twigRender": 0.107
+          }
+        },
+        {
+          "ms": 1.536,
+          "peak_bytes": 6291456,
+          "phase_ms": {
+            "getFiles": 0.276,
+            "readPages": 0.91,
+            "sortPages": 0.006,
+            "buildPageTree": 0.009,
+            "getTwig": 0.035,
+            "twigRender": 0.121
+          }
+        }
+      ],
+      "html_sha256": "133911c110f52338b102dba3ffe3ed8b2afcd4d3286b21cd1be79cf1f9fa8b85"
+    },
+    "candidate-sort-100": {
+      "php": "8.4.28",
+      "os": "Windows",
+      "pages": 100,
+      "core_sha256": "3c01b34625a9713563da23597afeb246a4d9f929c4e0fc9404f45827249514c9",
+      "theme_sha256": "d62a884b4ef2bbb8b46d0603e433963fc846487c0f342879ad63cba596784a46",
+      "phase_definition": "inclusive readPages includes getFiles; twigRender includes getTwig setup; total includes profiler overhead",
+      "opcache_cli": false,
+      "jit": false,
+      "twig_disk_cache": false,
+      "cold_definition": "first render in fresh PHP process; OS cache not flushed",
+      "cold": {
+        "ms": 41.057,
+        "peak_bytes": 6291456,
+        "phase_ms": {
+          "getFiles": 3.057,
+          "readPages": 11.662,
+          "sortPages": 0.078,
+          "buildPageTree": 0.056,
+          "getTwig": 5.089,
+          "twigRender": 23.835
+        }
+      },
+      "warm_median_ms": 7.583,
+      "runs": [
+        {
+          "ms": 41.057,
+          "peak_bytes": 6291456,
+          "phase_ms": {
+            "getFiles": 3.057,
+            "readPages": 11.662,
+            "sortPages": 0.078,
+            "buildPageTree": 0.056,
+            "getTwig": 5.089,
+            "twigRender": 23.835
+          }
+        },
+        {
+          "ms": 7.862,
+          "peak_bytes": 6291456,
+          "phase_ms": {
+            "getFiles": 1.717,
+            "readPages": 6.687,
+            "sortPages": 0.069,
+            "buildPageTree": 0.051,
+            "getTwig": 0.04,
+            "twigRender": 0.53
+          }
+        },
+        {
+          "ms": 7.435,
+          "peak_bytes": 6291456,
+          "phase_ms": {
+            "getFiles": 1.54,
+            "readPages": 6.337,
+            "sortPages": 0.076,
+            "buildPageTree": 0.05,
+            "getTwig": 0.037,
+            "twigRender": 0.528
+          }
+        },
+        {
+          "ms": 7.583,
+          "peak_bytes": 6291456,
+          "phase_ms": {
+            "getFiles": 1.591,
+            "readPages": 6.432,
+            "sortPages": 0.071,
+            "buildPageTree": 0.058,
+            "getTwig": 0.049,
+            "twigRender": 0.535
+          }
+        },
+        {
+          "ms": 7.556,
+          "peak_bytes": 6291456,
+          "phase_ms": {
+            "getFiles": 1.566,
+            "readPages": 6.431,
+            "sortPages": 0.069,
+            "buildPageTree": 0.051,
+            "getTwig": 0.037,
+            "twigRender": 0.547
+          }
+        },
+        {
+          "ms": 7.593,
+          "peak_bytes": 6291456,
+          "phase_ms": {
+            "getFiles": 1.671,
+            "readPages": 6.517,
+            "sortPages": 0.067,
+            "buildPageTree": 0.05,
+            "getTwig": 0.039,
+            "twigRender": 0.527
+          }
+        },
+        {
+          "ms": 7.383,
+          "peak_bytes": 6291456,
+          "phase_ms": {
+            "getFiles": 1.539,
+            "readPages": 6.312,
+            "sortPages": 0.067,
+            "buildPageTree": 0.049,
+            "getTwig": 0.036,
+            "twigRender": 0.519
+          }
+        },
+        {
+          "ms": 9.895,
+          "peak_bytes": 6291456,
+          "phase_ms": {
+            "getFiles": 1.767,
+            "readPages": 8.28,
+            "sortPages": 0.134,
+            "buildPageTree": 0.119,
+            "getTwig": 0.127,
+            "twigRender": 0.903
+          }
+        }
+      ],
+      "html_sha256": "4ca975b89ee23003e799eba3ec604f5933e61c5cf94d830d6a81ad7584ce6759"
+    },
+    "candidate-sort-1000": {
+      "php": "8.4.28",
+      "os": "Windows",
+      "pages": 1000,
+      "core_sha256": "3c01b34625a9713563da23597afeb246a4d9f929c4e0fc9404f45827249514c9",
+      "theme_sha256": "d62a884b4ef2bbb8b46d0603e433963fc846487c0f342879ad63cba596784a46",
+      "phase_definition": "inclusive readPages includes getFiles; twigRender includes getTwig setup; total includes profiler overhead",
+      "opcache_cli": false,
+      "jit": false,
+      "twig_disk_cache": false,
+      "cold_definition": "first render in fresh PHP process; OS cache not flushed",
+      "cold": {
+        "ms": 166.543,
+        "peak_bytes": 8388608,
+        "phase_ms": {
+          "getFiles": 24.199,
+          "readPages": 119.003,
+          "sortPages": 1.394,
+          "buildPageTree": 0.609,
+          "getTwig": 6.789,
+          "twigRender": 37.716
+        }
+      },
+      "warm_median_ms": 98.098,
+      "runs": [
+        {
+          "ms": 166.543,
+          "peak_bytes": 8388608,
+          "phase_ms": {
+            "getFiles": 24.199,
+            "readPages": 119.003,
+            "sortPages": 1.394,
+            "buildPageTree": 0.609,
+            "getTwig": 6.789,
+            "twigRender": 37.716
+          }
+        },
+        {
+          "ms": 91.881,
+          "peak_bytes": 8388608,
+          "phase_ms": {
+            "getFiles": 19.79,
+            "readPages": 81.829,
+            "sortPages": 1.329,
+            "buildPageTree": 0.552,
+            "getTwig": 0.091,
+            "twigRender": 7.261
+          }
+        },
+        {
+          "ms": 92.153,
+          "peak_bytes": 8388608,
+          "phase_ms": {
+            "getFiles": 21.167,
+            "readPages": 82.387,
+            "sortPages": 1.344,
+            "buildPageTree": 0.543,
+            "getTwig": 0.088,
+            "twigRender": 7.035
+          }
+        },
+        {
+          "ms": 99.839,
+          "peak_bytes": 8388608,
+          "phase_ms": {
+            "getFiles": 20.065,
+            "readPages": 89.52,
+            "sortPages": 1.485,
+            "buildPageTree": 0.739,
+            "getTwig": 0.15,
+            "twigRender": 7.207
+          }
+        },
+        {
+          "ms": 105.179,
+          "peak_bytes": 8388608,
+          "phase_ms": {
+            "getFiles": 21.989,
+            "readPages": 95.065,
+            "sortPages": 1.511,
+            "buildPageTree": 0.563,
+            "getTwig": 0.114,
+            "twigRender": 7.092
+          }
+        },
+        {
+          "ms": 99.821,
+          "peak_bytes": 8388608,
+          "phase_ms": {
+            "getFiles": 20.427,
+            "readPages": 90.167,
+            "sortPages": 1.428,
+            "buildPageTree": 0.591,
+            "getTwig": 0.1,
+            "twigRender": 6.72
+          }
+        },
+        {
+          "ms": 98.098,
+          "peak_bytes": 8388608,
+          "phase_ms": {
+            "getFiles": 19.974,
+            "readPages": 88.185,
+            "sortPages": 1.47,
+            "buildPageTree": 0.574,
+            "getTwig": 0.097,
+            "twigRender": 7.011
+          }
+        },
+        {
+          "ms": 93.271,
+          "peak_bytes": 8388608,
+          "phase_ms": {
+            "getFiles": 20.521,
+            "readPages": 83.297,
+            "sortPages": 1.35,
+            "buildPageTree": 0.567,
+            "getTwig": 0.105,
+            "twigRender": 7.223
+          }
+        }
+      ],
+      "html_sha256": "9d151c0993651ff969c1d91766dd8873abe5cff742e3cae6ab865bc3097d5e89"
+    },
+    "candidate-sort-5000": {
+      "php": "8.4.28",
+      "os": "Windows",
+      "pages": 5000,
+      "core_sha256": "3c01b34625a9713563da23597afeb246a4d9f929c4e0fc9404f45827249514c9",
+      "theme_sha256": "d62a884b4ef2bbb8b46d0603e433963fc846487c0f342879ad63cba596784a46",
+      "phase_definition": "inclusive readPages includes getFiles; twigRender includes getTwig setup; total includes profiler overhead",
+      "opcache_cli": false,
+      "jit": false,
+      "twig_disk_cache": false,
+      "cold_definition": "first render in fresh PHP process; OS cache not flushed",
+      "cold": {
+        "ms": 1330.608,
+        "peak_bytes": 20971520,
+        "phase_ms": {
+          "getFiles": 265.024,
+          "readPages": 1161.481,
+          "sortPages": 12.029,
+          "buildPageTree": 3.924,
+          "getTwig": 8.448,
+          "twigRender": 142.788
+        }
+      },
+      "warm_median_ms": 576.379,
+      "runs": [
+        {
+          "ms": 1330.608,
+          "peak_bytes": 20971520,
+          "phase_ms": {
+            "getFiles": 265.024,
+            "readPages": 1161.481,
+            "sortPages": 12.029,
+            "buildPageTree": 3.924,
+            "getTwig": 8.448,
+            "twigRender": 142.788
+          }
+        },
+        {
+          "ms": 710.989,
+          "peak_bytes": 23068672,
+          "phase_ms": {
+            "getFiles": 152.13,
+            "readPages": 641.951,
+            "sortPages": 11.233,
+            "buildPageTree": 3.338,
+            "getTwig": 0.139,
+            "twigRender": 52.433
+          }
+        },
+        {
+          "ms": 709.987,
+          "peak_bytes": 23068672,
+          "phase_ms": {
+            "getFiles": 131.488,
+            "readPages": 624.292,
+            "sortPages": 14.787,
+            "buildPageTree": 4.309,
+            "getTwig": 0.208,
+            "twigRender": 64.131
+          }
+        },
+        {
+          "ms": 814.173,
+          "peak_bytes": 23068672,
+          "phase_ms": {
+            "getFiles": 139.36,
+            "readPages": 743.654,
+            "sortPages": 11.64,
+            "buildPageTree": 3.285,
+            "getTwig": 0.16,
+            "twigRender": 53.421
+          }
+        },
+        {
+          "ms": 525.535,
+          "peak_bytes": 23068672,
+          "phase_ms": {
+            "getFiles": 107.861,
+            "readPages": 463.926,
+            "sortPages": 10.464,
+            "buildPageTree": 3.36,
+            "getTwig": 0.14,
+            "twigRender": 45.873
+          }
+        },
+        {
+          "ms": 525.479,
+          "peak_bytes": 23068672,
+          "phase_ms": {
+            "getFiles": 100.489,
+            "readPages": 460.262,
+            "sortPages": 10.653,
+            "buildPageTree": 3.19,
+            "getTwig": 0.133,
+            "twigRender": 49.546
+          }
+        },
+        {
+          "ms": 576.379,
+          "peak_bytes": 23068672,
+          "phase_ms": {
+            "getFiles": 121.814,
+            "readPages": 512.111,
+            "sortPages": 10.822,
+            "buildPageTree": 3.791,
+            "getTwig": 0.135,
+            "twigRender": 47.6
+          }
+        },
+        {
+          "ms": 536.665,
+          "peak_bytes": 23068672,
+          "phase_ms": {
+            "getFiles": 120.385,
+            "readPages": 470.373,
+            "sortPages": 11.185,
+            "buildPageTree": 4.222,
+            "getTwig": 0.141,
+            "twigRender": 48.936
+          }
+        }
+      ],
+      "html_sha256": "d573a523d462c591d025f0618e175b20523427f700d1986002121fe83f6686ab"
+    }
+  }
+}
