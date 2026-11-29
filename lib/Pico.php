@@ -477,8 +477,9 @@ class Pico
         $this->triggerEvent('onContentLoading');
 
         $requestedPageId = $this->getPageId($this->requestFile) ?: $this->requestFile;
-        $hiddenFileRegex = '/(?:^|\/)(?:_|404' . preg_quote($this->getConfig('content_ext'), '/') . '$)/';
-        if (is_file($this->requestFile) && !preg_match($hiddenFileRegex, $requestedPageId)) {
+        $hiddenFileRegex = '/(?:^|\/)_/';
+        $isErrorFile = basename($this->requestFile) === '404' . $this->getConfig('content_ext');
+        if (is_file($this->requestFile) && !$isErrorFile && !preg_match($hiddenFileRegex, $requestedPageId)) {
             $this->rawContent = $this->loadFileContent($this->requestFile);
         } else {
             $this->triggerEvent('on404ContentLoading');
@@ -1125,8 +1126,9 @@ class Pico
         ];
 
         // theme API version
-        if (is_int($themeConfig['api_version']) || preg_match('/^[0-9]+$/', $themeConfig['api_version'])) {
-            $this->themeApiVersion = (int) $themeConfig['api_version'];
+        $apiVersion = $themeConfig['api_version'];
+        if (is_int($apiVersion) || (is_string($apiVersion) && preg_match('/^[0-9]+$/', $apiVersion))) {
+            $this->themeApiVersion = (int) $apiVersion;
         } else {
             $this->themeApiVersion = 0;
         }

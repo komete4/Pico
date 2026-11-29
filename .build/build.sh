@@ -286,6 +286,7 @@ if [ "$VERSION_STABILITY" == "dev" ]; then
     echo "Creating clean working tree copy of '$BUILD_PROJECT'..."
     rsync -a \
         --exclude="/.build" \
+        --exclude="/tests" \
         --exclude="/.git" \
         --exclude="/.github" \
         --exclude="/assets/.gitignore" \
