@@ -4,6 +4,13 @@ Status: experimental independent development in komete4/Pico, 2026-11-29.
 Baseline: upstream pico-3.0 @ da78ecc3177e9435191ff100a63aa298ad27c22d. Original master and pico-3.0 remain mirrors.
 This document is the single ordered backlog. No official succession or public release is implied.
 
+## Progress — 2026-11-29
+
+- R00/R01: complete; revival branch and audit created.
+- R02: upstream publication and stale-bot jobs guarded in revival; original branches/default branch intentionally untouched, repository-wide/default-branch settings still need review before public release.
+- [PR #1](https://github.com/komete4/Pico/pull/1): R03/R06 candidate green on PHP 8.3/8.4/8.5; exact baseline reproduced four defects on 8.4. [CI results](https://github.com/komete4/Pico/actions/runs/46307404417). R04 core dependency inventory and audit green; release lock still pending. R07 DOM requirement aligned in candidate. PR remains open for review; do not mark merged.
+- Next: review/merge PR #1, measure R05 baseline and establish R08/R10 a minimal, coherent installable package. No official succession or stable release yet.
+
 ## Product contract
 
 Publish files, not a platform. A beginner should be able to install a prepared package, add a Markdown file, and open the resulting page without learning PHP, Composer, a database or an admin interface. The engine renders human- or agent-written files; no AI vendor, model, API keys, agent runtime or network calls required. Git is optional for a beginner; recommended for automation and review. Preserve readable Markdown, YAML metadata, paths and Twig compatibility where practical. No mandatory database, build step, admin UI, accounts, background workers, analytics, JS framework or external service. Keep attribution and MIT notices. New features must demonstrably improve the basic publishing experience or be optional external integrations.
