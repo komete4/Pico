@@ -31,13 +31,13 @@
         "source": "https://github.com/picocms/Pico"
     },
     "require": {
-        "php": ">=7.2.5",
+        "php": ">=8.3",
         "ext-dom": "*",
         "ext-mbstring": "*",
-        "twig/twig": "^3.11.3",
-        "symfony/yaml" : "^5.4.35",
-        "erusev/parsedown": "1.7.4",
-        "erusev/parsedown-extra": "0.8.1"
+        "twig/twig": "^3.31.1",
+        "symfony/yaml" : "^5.4.57",
+        "erusev/parsedown": "^1.8",
+        "erusev/parsedown-extra": "^0.9"
     },
     "suggest": {
         "picocms/pico-theme": "Pico requires a theme to actually display the contents of your website. This is Pico's official default theme.",
