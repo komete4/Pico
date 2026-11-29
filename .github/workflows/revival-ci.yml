@@ -17,6 +17,7 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php }}
@@ -35,6 +36,9 @@ jobs:
         run: php tests/regressions.php
       - name: Real HTTP rendering
         run: bash tests/http-smoke.sh
+      - name: Reproduce known bugs on pinned upstream baseline
+        if: ${{ matrix.php == '8.4' }}
+        run: bash tests/baseline-red.sh
       - name: Audit resolved dependencies
         if: ${{ always() && hashFiles('composer.lock') != '' }}
         shell: bash

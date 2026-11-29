@@ -2,6 +2,12 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 tmp="$(mktemp -d)"
+mode="${1:-candidate}"
+case "$mode" in
+    candidate) direct_404=404 ;;
+    baseline) direct_404=200 ;;
+    *) echo "Unknown mode: $mode" >&2; exit 2 ;;
+esac
 port=8765
 base="http://127.0.0.1:$port"
 pid=""
@@ -39,7 +45,7 @@ request "?sub/page" 200 '<strong>Markdown</strong>'
 request "?sub" 200 '<h1>Section index</h1>'
 request "?missing" 404 '<h1>Root not found</h1>'
 request "?sub/missing" 404 '<h1>Section not found</h1>'
-request "?404" 404 '<h1>Root not found</h1>'
-request "?sub/404" 404 '<h1>Section not found</h1>'
+request "?404" "$direct_404" '<h1>Root not found</h1>'
+request "?sub/404" "$direct_404" '<h1>Section not found</h1>'
 request "?_draft" 404 '<h1>Root not found</h1>'
 echo "HTTP smoke checks passed"
