@@ -12,9 +12,17 @@ readable files and existing parser/template libraries, and explain any user-visi
 compatibility change. The ordered backlog is [ROADMAP.md](ROADMAP.md); current
 candidate scope and outstanding beta gates are in [BETA.md](docs/revival/BETA.md).
 
+Public documentation is primarily English; Spanish working discussion and
+evaluation records are welcome. Start from the [documentation index](docs/revival/README.md)
+and [current evidence](docs/revival/STATUS.md). Keep future work in the single
+roadmap and dated results in their mission records. See
+[maintenance and governance](docs/revival/MAINTENANCE.md) for ownership and
+inherited workflow/default-branch limits.
+
 ## Report a problem or testing result
 
-Use this fork's [issues](https://github.com/komete4/Pico/issues), when enabled, for
+Issues were **disabled at the 2026-11-30 inspection**. Use this fork's
+[issues](https://github.com/komete4/Pico/issues), when enabled, for
 reproducible recovery-line bugs and installation/migration feedback. Include the
 exact commit or archive hash, PHP/server versions, minimal content/configuration,
 steps, expected/observed output and commands actually run. Remove credentials,

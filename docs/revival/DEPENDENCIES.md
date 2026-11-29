@@ -65,7 +65,13 @@ Installer 2.0 introduced Composer 2 support; 2.0.1 fixes nullable deprecations. 
 
 `bash tests/legacy-profile.sh` creates a constrained temporary directory in this workspace's `.build`, clones the two pinned historical components read-only, mirrors the actual current core, and installs them using the real **2.0.1 Composer installer** in a separate Composer project. It checks generated plugin discovery and the installed API 3 theme, then renders home, a nested Markdown page and missing-page fallback through actual PicoDeprecated. It uses `E_ALL` with warnings/deprecations as exceptions. No legacy files enter the native artifact and the main vendor tree is untouched.
 
-On PHP **8.4.28** this profile passed all **3 route/render checks**, confirmed PicoDeprecated enabled and API 3 active, passed Composer platform requirements and returned no dependency advisories. It resolved eleven packages including Pico and the three historical components. This proves the chosen theme/adapter/installer profile, not arbitrary old third-party plugins or all historical APIs. PHP 8.3/8.5 legacy execution, broad migration testing and actual webserver protection remain separate gates.
+At the initial local inspection, PHP **8.4.28** passed all **3 route/render checks**, confirmed PicoDeprecated enabled and API 3 active, passed Composer platform requirements and returned no dependency advisories. It resolved eleven packages including Pico and the three historical components. This proves the chosen theme/adapter/installer profile, not arbitrary old third-party plugins or all historical APIs.
+
+Subsequent accepted-head [CI](STATUS.md) passes this historical profile on PHP
+8.3/8.4/8.5, the [synthetic migration/rollback](MIGRATION.md) and the separate
+[Apache/Nginx/proxy protection profile](DEPLOYMENT.md). Real-site adoption and
+broader third-party/hosting compatibility remain open; the original local result
+alone did not establish them.
 
 Reproduce native checks after a clean `composer install --no-plugins --no-scripts`:
 

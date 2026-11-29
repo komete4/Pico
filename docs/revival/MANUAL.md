@@ -15,11 +15,13 @@ for acceptance gates. Technical checks below do not close the human/pilot gates.
 - [Installation instructions](../../demo-site/INSTALAR.md): manual installation
   into a fresh hosting directory, URL configuration, hash verification and
   directory-level rollback. No GKS or other server is contacted by this work.
-- [PR #7](https://github.com/komete4/Pico/pull/7) is a separate maintainer
-  documentation change based on `b506788`. Its branch/worktree is preserved;
-  overlapping existing demo pages and roadmap additions must be reconciled when
-  the two content changes are integrated. Neither PR implies a release or
-  repository-settings approval.
+- [PR #7](https://github.com/komete4/Pico/pull/7) was inspected before writing,
+  then merged independently into `revival` as `3f64044` while this manual was
+  being prepared. That base is integrated here; its maintainer/security/status
+  corrections and single roadmap are preserved in the expanded demo.
+  [PR #8](https://github.com/komete4/Pico/pull/8) changes four other Markdown
+  files and explicitly leaves the parallel handbook alone. No maintainer-docs
+  worktree, runtime, native theme, settings, release or server was modified.
 
 ## Reproducible lab package
 

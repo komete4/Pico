@@ -69,7 +69,7 @@ una instalación observada y una vuelta atrás comprobada. Publicar una beta o
 desplegar en K4 LAB serán decisiones explícitas; esta web no las da por hechas.
 
 La [hoja de ruta única](https://github.com/komete4/Pico/blob/revival/ROADMAP.md)
-ordena el trabajo. El [estado actual](https://github.com/komete4/Pico/blob/revival/docs/revival/MISSION003.md)
+ordena el trabajo. El [estado actual](https://github.com/komete4/Pico/blob/revival/docs/revival/STATUS.md)
 separa los resultados medidos de la prueba humana y los canales todavía pendientes.
 
 R11 conserva el piloto real; R16, la prueba de principiante observada. R18 trata

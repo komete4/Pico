@@ -66,4 +66,4 @@ describe construcción y validación de este trabajo. Las cifras de M003
 permanecen vinculadas a su propio commit; no son medidas del ZIP ampliado.
 Tu instalación manual y tus observaciones se registrarán cuando ocurran.
 
-[Evidencias M003](https://github.com/komete4/Pico/blob/revival/docs/revival/MISSION003.md) · [Hoja de ruta única](https://github.com/komete4/Pico/blob/revival/ROADMAP.md) · [Leer sobre el proyecto](%base_url%?proyecto)
+[Estado y cifras exactas](https://github.com/komete4/Pico/blob/revival/docs/revival/STATUS.md) · [Evidencias M003](https://github.com/komete4/Pico/blob/revival/docs/revival/MISSION003.md) · [Hoja de ruta única](https://github.com/komete4/Pico/blob/revival/ROADMAP.md) · [Leer sobre el proyecto](%base_url%?proyecto)

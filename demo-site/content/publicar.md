@@ -54,4 +54,9 @@ añade publicación, retirada, restauración y una nota de lo que has observado.
 Puedes continuar con [Markdown](%base_url%?aprender/markdown),
 [YAML](%base_url%?aprender/yaml) o los [ejemplos editables](%base_url%?ejemplos).
 
+La [guía técnica de publicación](https://github.com/komete4/Pico/blob/revival/docs/revival/PUBLISHING.md)
+conserva el contrato de rutas, metadatos, vista previa y restauración. Su prueba
+con una persona sin experiencia sigue pendiente; no hay un tiempo de primera
+publicación medido.
+
 [Volver al inicio](%base_url%) · [Cómo cuidamos esta recuperación](%base_url%?proyecto)
