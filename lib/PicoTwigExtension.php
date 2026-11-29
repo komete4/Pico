@@ -236,9 +236,9 @@ class PicoTwigExtension extends AbstractTwigExtension
                 } elseif (isset($var->{$key})) {
                     $var = $var->{$key};
                     continue;
-                } elseif (is_callable([ $var, 'get' . ucfirst($key) ])) {
+                } elseif (is_callable([ $var, 'get' . ucfirst((string) $key) ])) {
                     try {
-                        $var = call_user_func([ $var, 'get' . ucfirst($key) ]);
+                        $var = call_user_func([ $var, 'get' . ucfirst((string) $key) ]);
                         continue;
                     } catch (BadMethodCallException $e) {
                         return null;

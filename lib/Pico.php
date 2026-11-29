@@ -476,7 +476,7 @@ class Pico
         // load raw file content
         $this->triggerEvent('onContentLoading');
 
-        $requestedPageId = $this->getPageId($this->requestFile) ?: $this->requestFile;
+        $requestedPageId = $this->getPageId($this->requestFile) ?? $this->requestFile;
         $hiddenFileRegex = '/(?:^|\/)_/';
         $isErrorFile = basename($this->requestFile) === '404' . $this->getConfig('content_ext');
         if (is_file($this->requestFile) && !$isErrorFile && !preg_match($hiddenFileRegex, $requestedPageId)) {
@@ -1246,8 +1246,11 @@ class Pico
     {
         // use QUERY_STRING; e.g. /pico/?sub/page
         $pathComponent = isset($_SERVER['QUERY_STRING']) ? $_SERVER['QUERY_STRING'] : '';
-        if ($pathComponent) {
-            $pathComponent = strstr($pathComponent, '&', true) ?: $pathComponent;
+        if ($pathComponent !== '') {
+            $querySeparator = strpos($pathComponent, '&');
+            if ($querySeparator !== false) {
+                $pathComponent = substr($pathComponent, 0, $querySeparator);
+            }
             if (strpos($pathComponent, '=') === false) {
                 $this->requestUrl = trim(rawurldecode($pathComponent), '/');
             }
@@ -1262,12 +1265,12 @@ class Pico
             $basePathLength = strlen($basePath);
 
             $requestUri = isset($_SERVER['REQUEST_URI']) ? $_SERVER['REQUEST_URI'] : '';
-            if ($requestUri && (substr_compare($requestUri, $basePath, 0, $basePathLength) === 0)) {
+            if (($requestUri !== '') && (substr_compare($requestUri, $basePath, 0, $basePathLength) === 0)) {
                 $requestUri = substr($requestUri, $basePathLength);
-                if ($requestUri && (($queryStringPos = strpos($requestUri, '?')) !== false)) {
+                if (($requestUri !== '') && (($queryStringPos = strpos($requestUri, '?')) !== false)) {
                     $requestUri = substr($requestUri, 0, $queryStringPos);
                 }
-                if ($requestUri && ($requestUri !== basename($scriptName))) {
+                if (($requestUri !== '') && ($requestUri !== basename($scriptName))) {
                     $this->requestUrl = rtrim(rawurldecode($requestUri), '/');
                 }
             }
@@ -1311,14 +1314,14 @@ class Pico
         $contentDir = $this->getConfig('content_dir');
         $contentExt = $this->getConfig('content_ext');
 
-        if (!$requestUrl) {
+        if ($requestUrl === '') {
             return $contentDir . 'index' . $contentExt;
         } else {
             // normalize path and prevent content_dir breakouts
             $requestFile = $this->getNormalizedPath($requestUrl, false, false);
 
             // discover the content file to serve
-            if (!$requestFile) {
+            if ($requestFile === '') {
                 return $contentDir . 'index' . $contentExt;
             } elseif (is_dir($contentDir . $requestFile)) {
                 // if no index file is found, try a accordingly named file in the previous dir
@@ -1778,6 +1781,7 @@ class Pico
 
         $this->pages = [];
         $files = $this->getFiles($contentDir, $contentExt, self::SORT_NONE);
+        $fileSet = array_fill_keys($files, true);
         foreach ($files as $i => $file) {
             // skip 404 page
             if (basename($file) === '404' . $contentExt) {
@@ -1790,7 +1794,7 @@ class Pico
             // trigger onSinglePageLoading event
             // skip inaccessible pages (e.g. drop "sub.md" if "sub/index.md" exists) by default
             $conflictFile = $contentDir . $id . '/index' . $contentExt;
-            $skipFile = in_array($conflictFile, $files, true) ?: null;
+            $skipFile = isset($fileSet[$conflictFile]) ?: null;
             $this->triggerEvent('onSinglePageLoading', [ $id, &$skipFile ]);
 
             if ($skipFile) {
@@ -1992,7 +1996,7 @@ class Pico
     protected function discoverCurrentPage(): void
     {
         $currentPageId = $this->getPageId($this->requestFile);
-        if ($currentPageId && isset($this->pages[$currentPageId])) {
+        if (($currentPageId !== null) && isset($this->pages[$currentPageId])) {
             $this->currentPage = &$this->pages[$currentPageId];
             $this->previousPage = &$this->pages[$currentPageId]['previous_page'];
             $this->nextPage = &$this->pages[$currentPageId]['next_page'];
@@ -2079,6 +2083,9 @@ class Pico
     {
         $this->pageTree = [];
         foreach ($this->pages as $id => &$pageData) {
+            // PHP converts numeric string array keys to integers.
+            $id = (string) $id;
+
             // main index page
             if ($id === 'index') {
                 $this->pageTree['']['/']['id'] = '/';
@@ -2113,7 +2120,7 @@ class Pico
             $pageData['tree_node'] = &$this->pageTree[$branch][$node];
 
             // add parent nodes to page tree, if necessary
-            while ($isNewBranch && $branch) {
+            while ($isNewBranch && ($branch !== '')) {
                 $parentNode = $branch;
                 $parentBranch = ($branch !== '/') ? dirname($parentNode) : '';
                 $parentBranch = ($parentBranch !== '.') ? $parentBranch : '/';
@@ -2376,12 +2383,12 @@ class Pico
         }
 
         if ($queryData) {
-            $queryData = ($this->isUrlRewritingEnabled() || !$page) ? '?' . $queryData : '&' . $queryData;
+            $queryData = ($this->isUrlRewritingEnabled() || ($page === '')) ? '?' . $queryData : '&' . $queryData;
         } else {
             $queryData = '';
         }
 
-        if (!$page) {
+        if ($page === '') {
             return $this->getBaseUrl() . $queryData;
         } elseif (!$this->isUrlRewritingEnabled()) {
             return $this->getBaseUrl() . '?' . rawurlencode($page) . $queryData;
@@ -2411,7 +2418,8 @@ class Pico
             return null;
         }
 
-        return substr($path, $contentDirLength, -$contentExtLength) ?: null;
+        $pageId = substr($path, $contentDirLength, -$contentExtLength);
+        return ($pageId !== '') ? $pageId : null;
     }
 
     /**
@@ -2481,8 +2489,9 @@ class Pico
         $absolutePath = str_replace('\\', '/', $absolutePath);
 
         $basePath = '';
-        if (isset($_SERVER['SCRIPT_FILENAME']) && strrpos($_SERVER['SCRIPT_FILENAME'], '/')) {
-            $basePath = dirname($_SERVER['SCRIPT_FILENAME']);
+        $scriptFilename = isset($_SERVER['SCRIPT_FILENAME']) ? str_replace('\\', '/', $_SERVER['SCRIPT_FILENAME']) : '';
+        if (strrpos($scriptFilename, '/') !== false) {
+            $basePath = dirname($scriptFilename);
             $basePath = !in_array($basePath, [ '.', '/', '\\' ], true) ? $basePath . '/' : '/';
             $basePathLength = strlen($basePath);
 
@@ -2491,8 +2500,9 @@ class Pico
             }
         }
 
-        if ($basePath !== $this->getRootDir()) {
-            $basePath = $this->getRootDir();
+        $rootDir = str_replace('\\', '/', $this->getRootDir());
+        if ($basePath !== $rootDir) {
+            $basePath = $rootDir;
             $basePathLength = strlen($basePath);
 
             if (substr_compare($absolutePath, $basePath, 0, $basePathLength) === 0) {
@@ -2730,11 +2740,11 @@ class Pico
         }
 
         if (DIRECTORY_SEPARATOR === '\\') {
-            if (preg_match('/^(?>[a-zA-Z]:\\\\|\\\\\\\\)/', $path) !== 1) {
+            if (preg_match('~^(?>[a-zA-Z]:[\\\\/]|[\\\\/]{2})~', $path) !== 1) {
                 $path = $basePath . $path;
             }
         } else {
-            if ($path[0] !== '/') {
+            if (($path === '') || ($path[0] !== '/')) {
                 $path = $basePath . $path;
             }
         }
@@ -2759,12 +2769,12 @@ class Pico
     {
         $absolutePath = '';
         if (DIRECTORY_SEPARATOR === '\\') {
-            if (preg_match('/^(?>[a-zA-Z]:\\\\|\\\\\\\\)/', $path, $pathMatches) === 1) {
+            if (preg_match('~^(?>[a-zA-Z]:[\\\\/]|[\\\\/]{2})~', $path, $pathMatches) === 1) {
                 $absolutePath = $pathMatches[0];
                 $path = substr($path, strlen($absolutePath));
             }
         } else {
-            if ($path[0] === '/') {
+            if (($path !== '') && ($path[0] === '/')) {
                 $absolutePath = '/';
                 $path = substr($path, 1);
             }
@@ -2791,7 +2801,7 @@ class Pico
         }
 
         if (!$resultParts) {
-            return $absolutePath ?: '/';
+            return $absolutePath ?: ($endSlash ? '/' : '');
         }
 
         return $absolutePath . implode('/', $resultParts) . ($endSlash ? '/' : '');
@@ -2813,7 +2823,7 @@ class Pico
      */
     public function getAbsoluteUrl(string $url, ?string $baseUrl = null, bool $endSlash = true): string
     {
-        if (($url[0] !== '/') && !preg_match('#^[A-Za-z][A-Za-z0-9+\-.]*://#', $url)) {
+        if ((($url === '') || ($url[0] !== '/')) && !preg_match('#^[A-Za-z][A-Za-z0-9+\-.]*://#', $url)) {
             $url = (($baseUrl !== null) ? $baseUrl : $this->getBaseUrl()) . $url;
         }
 
