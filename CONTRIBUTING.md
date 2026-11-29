@@ -19,6 +19,13 @@ roadmap and dated results in their mission records. See
 [maintenance and governance](docs/revival/MAINTENANCE.md) for ownership and
 inherited workflow/default-branch limits.
 
+## A small contribution is enough
+
+A clearer explanation, a reproducible bug report, a tested fix or a migration
+experience can be useful. Start with one concrete problem; use the existing
+[roadmap](ROADMAP.md) if it already covers that work. No new feature proposal
+or large refactor is required to help.
+
 ## Report a problem or testing result
 
 Issues were **disabled at the 2026-11-30 inspection**. Use this fork's

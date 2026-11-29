@@ -1,52 +1,59 @@
-# Pico revival documentation
+# Pico documentation
 
-An independent, experimental continuation of Pico. English is the primary public
-language; Spanish discussion and the existing evaluation demo are intentional.
-[Start here](../../README.md) · [Current evidence](STATUS.md) ·
-[Single roadmap](../../ROADMAP.md) · [Revival changes](CHANGES.md)
+[Home](../../README.md) · [Status](STATUS.md) · [Roadmap](../../ROADMAP.md) ·
+[Changes](CHANGES.md)
 
-## Use Pico
+Start with the handbook to build a site. Use the development section if you
+want to build, test or maintain Pico itself.
 
-| Need | Guide |
+## Handbook · Use Pico
+
+| I want to… | Start here |
 | --- | --- |
-| Install a prepared package | [Quick installation](../../distribution/site/INSTALL.md) |
-| Write a page, by hand or with an external agent | [Publishing contract and examples](PUBLISHING.md) |
-| Update an existing site and restore it | [Migration and rollback](MIGRATION.md) |
-| Convert old date formats | [Date policy](DATES.md) and [practical exercise](DATE-MIGRATION-EXERCISE.md) |
-| Configure a real webserver | [Tested Apache/Nginx/proxy profiles and limits](DEPLOYMENT.md) |
-| Understand package/runtime changes | [Dependency and parser decisions](DEPENDENCIES.md) |
+| Install Pico | [Quick installation](../../distribution/site/INSTALL.md) |
+| Create my first page | [Publishing with files](PUBLISHING.md) |
+| Organize pages, links and images | [Paths and metadata](PUBLISHING.md#paths-and-metadata) |
+| Publish with an external AI agent | [A bounded agent request](PUBLISHING.md#a-bounded-agent-request) |
+| Configure a webserver | [Deployment protection](DEPLOYMENT.md) |
+| Update or restore an existing site | [Migration and rollback](MIGRATION.md) |
+| Convert old date formats | [Date policy](DATES.md) · [Practice](DATE-MIGRATION-EXERCISE.md) |
+| Explore a site made with Pico | [Pico Lab — Spanish demo sources](../../demo-site/README.md) |
 
-## Maintain Pico
+The prepared native package uses PHP 8.3–8.5 with native DOM/mbstring.
+It needs no Composer, database or administration panel to publish. This is
+an experimental independent continuation; the first public beta is still
+pending. The demo is a repository-owned evaluation site, not a live hosting
+claim. English is the primary public language; Spanish discussion and local
+evaluation material are welcome.
 
-| Need | Guide |
+## Development · Maintain Pico
+
+| I want to… | Start here |
 | --- | --- |
-| Build local ZIP/tar and verify source/hashes | [Build and reproducibility](BUILD.md) |
-| Contribute or report a reproducible problem | [Contribution guide](../../CONTRIBUTING.md) |
-| Report a vulnerability privately | [Fork security policy](../../SECURITY.md) |
-| Understand ownership and inherited automation risks | [Maintenance and governance](MAINTENANCE.md) |
-| Decide whether an experimental beta is ready | [Beta evidence and unexecuted settings proposal](BETA.md) |
-| Find source/archive/browser acceptance commands | [Tests](../../tests/README.md) and [browser checks](../../tests/browser/README.md) |
-| Observe first publication by a person | [Observer protocol](user-test/OBSERVER.md), [participant instructions](user-test/PARTICIPANT.txt), [example](user-test/hola.md) |
+| Build and verify a package | [Build and reproducibility](BUILD.md) |
+| Understand libraries and compatibility | [Dependency decisions](DEPENDENCIES.md) |
+| Run the tests | [Core and archive tests](../../tests/README.md) · [Browser checks](../../tests/browser/README.md) |
+| Contribute a fix or improvement | [Contribution guide](../../CONTRIBUTING.md) |
+| Report a vulnerability privately | [Security policy](../../SECURITY.md) |
+| Review ownership and maintenance | [Governance and workflow boundaries](MAINTENANCE.md) |
+| Prepare the beta | [Beta gates and settings proposal](BETA.md) |
+| Observe a first publication session | [Observer protocol](user-test/OBSERVER.md) · [Participant kit](user-test/PARTICIPANT.txt) · [Example](user-test/hola.md) |
+| Prepare an isolated lab deployment | [K4 LAB plan](K4-LAB.md) (not deployed) |
 
-## Inspect the evidence
+## Evidence and history
 
-[STATUS.md](STATUS.md) is the current commit-bound overview. The dated records
-below retain their original scope; a green historical run is not a newer artifact.
+[STATUS](STATUS.md) is the commit-bound overview; [ROADMAP](../../ROADMAP.md)
+is the only ordered backlog. [CHANGES](CHANGES.md) records integrated work,
+not public releases.
 
-- M001: [initial audit](AUDIT.md), [core review](CORE-REVIEW.md),
-  [dependency decisions](DEPENDENCIES.md).
-- M002: [stabilization and measured sorting](STABILIZATION.md),
-  [migration](MIGRATION.md), [metrics](metrics/mission002).
+- M001: [audit](AUDIT.md), [core review](CORE-REVIEW.md), [dependencies](DEPENDENCIES.md).
+- M002: [stabilization](STABILIZATION.md), [migration](MIGRATION.md),
+  [metrics](metrics/mission002).
 - M003: [validation and beta preparation](MISSION003.md),
   [regression review](M003-REVIEW.md), [metrics](metrics/mission003).
-- [All committed metrics](metrics), [revival change record](CHANGES.md),
-  [historical upstream changelog](../../CHANGELOG.md),
-  [archived upstream README/end-of-life notice](history/UPSTREAM-README.md).
+- [All committed metrics](metrics), [historical changelog](../../CHANGELOG.md),
+  [archived upstream README and end-of-life notice](history/UPSTREAM-README.md).
 
-## Repository-owned demonstration
-
-The [Spanish demo sources](../../demo-site/README.md) are an existing Pico site,
-not a separate product. The theme reuses local native light/dark CSS. Its proposed
-host is not evidence of a live website. [K4-LAB.md](K4-LAB.md) records isolated
-container preparation and local CI only; deployment remains a separate decision.
-No infrastructure is created by this documentation.
+Dated evidence retains its original scope: green tests for an earlier commit
+do not establish a later artifact. No official handover, production acceptance
+or stable support is implied by this documentation.
