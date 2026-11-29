@@ -16,6 +16,7 @@ python tests/distribution.py dist/pico-revival-candidate.zip dist/pico-revival-c
 python scripts/build-dist.py --output artifacts/rebuild
 cmp dist/pico-revival-candidate.zip artifacts/rebuild/pico-revival-candidate.zip
 cmp dist/pico-revival-candidate.tar.gz artifacts/rebuild/pico-revival-candidate.tar.gz
+python tests/reproducible.py
 ```
 
 On WIN11-WORK the portable PHP binary is `.tools/php84/php.exe` and Composer is
@@ -26,7 +27,9 @@ after verifying the official installer SHA384. Native DOM and mbstring were
 checked explicitly, beyond Composer's polyfill provider resolution.
 
 `distribution/composer.json` declares the tested PHP range; its committed lock
-pins all seven dependency versions/references. The builder copies a curated
+pins all seven dependency versions/references. Clean builds read only blobs from
+the recorded commit; development builds read only versioned working-tree paths.
+Ignored local files cannot enter either package. The builder stages a curated
 set of core files, the fork's native API 4 theme, starter content and original
 MIT license. It installs dependencies with plugins/scripts disabled and runs
 strict Composer validation, actual platform checks and advisory audit. The
@@ -44,7 +47,9 @@ Outputs in `dist/`:
 Archives use sorted entries, fixed modes, normalized maintained text, Git's
 commit timestamp (or `SOURCE_DATE_EPOCH`), no absolute build paths and gzip
 without a varying filename/time. Repeatability is checked by two complete
-independent builds with the same toolchain and source. Cross-toolchain archive
+independent builds with the same toolchain and source.
+The regression also introduces an ignored local file containing a synthetic
+secret between builds and checks it cannot enter the archive. Cross-toolchain archive
 identity is not assumed; Python/zlib or Composer updates can affect bytes.
 An advisory database change can also change the audit JSON or block a build.
 The lock and file manifest let each dependency/file be independently inspected.

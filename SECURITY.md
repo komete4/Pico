@@ -21,4 +21,4 @@ Pico assumes trusted Markdown authors, Twig themes, PHP plugins and local
 configuration. It is not an HTML sanitizer or a tenant isolation boundary.
 Use an explicit public `base_url`, deny HTTP access to private files, keep code
 read-only for the server, and keep secrets/drafts outside the public site tree.
-See [deployment guidance](docs/revival/DEPLOYMENT.md) for the tested profiles.
+See [deployment guidance](https://github.com/komete4/Pico/blob/revival/docs/revival/DEPLOYMENT.md) for the tested profiles.

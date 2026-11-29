@@ -23,6 +23,34 @@ def write_json(path, value):
     path.write_text(json.dumps(value, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
 
 
+def stage_sources(stage, ref, dirty):
+    # git archive honors export-ignore, which intentionally hides distribution/.
+    # Read tracked blobs explicitly so ignored local files can never enter a build.
+    selected = ["distribution/site", "lib", "distribution/composer.json", "distribution/composer.lock",
+                "index.php.dist", ".htaccess", "LICENSE.md", "SECURITY.md"]
+    command = ["git", "ls-files", "-z"] if dirty else ["git", "ls-tree", "-r", "--name-only", "-z", ref]
+    names = subprocess.check_output(command + ["--"] + selected, cwd=ROOT).split(b"\0")
+    for raw_name in names:
+        if not raw_name:
+            continue
+        name = raw_name.decode("utf-8")
+        if name.startswith("distribution/site/"):
+            destination = name[len("distribution/site/"):]
+        elif name.startswith("distribution/"):
+            destination = name[len("distribution/"):]
+        elif name == "index.php.dist":
+            destination = "index.php"
+        else:
+            destination = name
+        source = ROOT / name
+        if dirty and not source.is_file():
+            continue
+        data = source.read_bytes() if dirty else subprocess.check_output(["git", "show", ref + ":" + name], cwd=ROOT)
+        target = stage / destination
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(data)
+
+
 def build(args):
     args.php = str(Path(args.php).resolve()) if Path(args.php).exists() else args.php
     args.composer = str(Path(args.composer).resolve()) if Path(args.composer).exists() else args.composer
@@ -37,7 +65,7 @@ def build(args):
     if dirty and not args.allow_dirty:
         raise SystemExit("Build from a clean committed checkout, or pass --allow-dirty for a development build.")
     epoch = int(os.environ.get("SOURCE_DATE_EPOCH") or subprocess.check_output(
-        ["git", "show", "-s", "--format=%ct", "HEAD"], cwd=ROOT, text=True).strip())
+        ["git", "show", "-s", "--format=%ct", ref], cwd=ROOT, text=True).strip())
     composer = [args.php, args.composer] if args.composer.endswith(".phar") else [args.composer]
     subprocess.run([args.php, "-r", "exit(extension_loaded('dom') && extension_loaded('mbstring') ? 0 : 1);"],
                    check=True)
@@ -45,13 +73,8 @@ def build(args):
     # A transient staging directory prevents partially built packages looking installable.
     with tempfile.TemporaryDirectory(prefix="pico-build-") as tmp:
         stage = Path(tmp) / "pico"
-        shutil.copytree(ROOT / "distribution/site", stage)
-        shutil.copytree(ROOT / "lib", stage / "lib")
-        for name in ("composer.json", "composer.lock"):
-            shutil.copyfile(ROOT / "distribution" / name, stage / name)
-        for source, dest in (("index.php.dist", "index.php"), (".htaccess", ".htaccess"),
-                             ("LICENSE.md", "LICENSE.md"), ("SECURITY.md", "SECURITY.md")):
-            shutil.copyfile(ROOT / source, stage / dest)
+        stage.mkdir()
+        stage_sources(stage, ref, dirty)
         for name in ("plugins", "assets"):
             (stage / name).mkdir(exist_ok=True)
         subprocess.run(composer + ["validate", "--strict", "--no-check-publish"], cwd=stage, env=environment, check=True)

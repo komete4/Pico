@@ -52,9 +52,7 @@ jobs:
         run: |
           python3 scripts/build-dist.py
           python3 tests/distribution.py dist/pico-revival-candidate.zip dist/pico-revival-candidate.tar.gz
-          python3 scripts/build-dist.py --output artifacts/rebuild
-          cmp dist/pico-revival-candidate.zip artifacts/rebuild/pico-revival-candidate.zip
-          cmp dist/pico-revival-candidate.tar.gz artifacts/rebuild/pico-revival-candidate.tar.gz
+          python3 tests/reproducible.py
       - name: Real rendering benchmark
         if: ${{ matrix.php == '8.4' }}
         run: |
