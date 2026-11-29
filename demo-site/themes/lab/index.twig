@@ -7,23 +7,46 @@
     <title>{{ meta.title }}{% if meta.title %} · {% endif %}{{ site_title }}</title>
     {% if meta.description %}<meta name="description" content="{{ meta.description }}">{% endif %}
     {% if meta.robots %}<meta name="robots" content="{{ meta.robots }}">{% endif %}
+    {% if current_page and current_page.content is defined %}<link rel="canonical" href="{{ current_page.url }}">{% endif %}
     <link rel="stylesheet" href="{{ themes_url }}/default/style.css">
     <link rel="stylesheet" href="{{ theme_url }}/style.css">
 </head>
-{% set current_id = current_page.id|default('') %}
+{% set current_id = current_page.content is defined ? current_page.id : '' %}
 <body{% if current_id == 'index' %} class="home"{% endif %}>
     <a class="skip-link" href="#content">Saltar al contenido</a>
     <div class="site">
         <header class="site-header">
             <a class="brand" href="{{ base_url }}"><span class="brand-mark" aria-hidden="true">p.</span>{{ site_title }}</a>
-            <nav aria-label="Navegación principal"><ul>
-                {% for page in pages %}{% if not page.hidden %}
-                <li><a href="{{ page.url }}"{% if page.id == current_id %} aria-current="page"{% endif %}>{{ page.title|default(page.id) }}</a></li>
+            <nav aria-label="Manual de Pico">
+                <ul class="primary-pages">
+                    <li><a href="{{ base_url }}"{% if current_id == 'index' %} aria-current="page"{% endif %}>Inicio</a></li>
+                    {% for page in pages %}{% if not page.hidden and '/' not in page.id and page.id != 'index' %}
+                    <li><a href="{{ page.url }}"{% if page.id == current_id %} aria-current="page"{% endif %}>{{ page.meta.Nav|default(page.title)|default(page.id) }}</a></li>
+                    {% endif %}{% endfor %}
+                </ul>
+                {% set sections = {} %}
+                {% for page in pages %}{% if not page.hidden and '/' in page.id %}
+                    {% set section = page.id|split('/')|first %}
+                    {% set sections = sections|merge({(section): true}) %}
                 {% endif %}{% endfor %}
-            </ul></nav>
+                <div class="manual-sections">
+                {% for section in sections|keys %}
+                    {% set section_index = pages[section ~ '/index']|default(null) %}
+                    <details{% if current_id starts with section ~ '/' %} open{% endif %}>
+                        <summary>{{ section_index.title|default(section|capitalize) }}</summary>
+                        <ul>
+                            {% if section_index and not section_index.hidden %}<li><a href="{{ section_index.url }}"{% if current_id == section_index.id %} aria-current="page"{% endif %}>Vista general</a></li>{% endif %}
+                            {% for page in pages %}{% if not page.hidden and page.id starts with section ~ '/' and page.id != section ~ '/index' %}
+                            <li><a href="{{ page.url }}"{% if current_id == page.id %} aria-current="page"{% endif %}>{{ page.title|default(page.id) }}</a></li>
+                            {% endif %}{% endfor %}
+                        </ul>
+                    </details>
+                {% endfor %}
+                </div>
+            </nav>
         </header>
         <main id="content" tabindex="-1"><article class="prose">
-            {% if meta.date_formatted %}<p class="page-meta"><time datetime="{{ meta.time|date('c') }}">{{ meta.date_formatted }}</time>{% if meta.author %} · {{ meta.author }}{% endif %}</p>{% endif %}
+            {% if meta.date_formatted is not empty %}<p class="page-meta">{% if meta.time is not same as('') %}<time datetime="{{ meta.time|date('c') }}">{{ meta.date_formatted }}</time>{% else %}{{ meta.date_formatted }}{% endif %}{% if meta.author %} · {{ meta.author }}{% endif %}</p>{% endif %}
             {{ content }}
         </article></main>
         <footer class="site-footer"><span>Tus palabras. Tus archivos.</span><a href="https://github.com/komete4/Pico/tree/revival">Pico · Recuperación independiente</a></footer>

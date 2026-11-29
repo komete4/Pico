@@ -114,6 +114,15 @@ Accepted starting point: `b920cec`. See the bounded
 
 ## Product contract
 
+Manual expansion: the existing Spanish demo is becoming a real reference site
+with a separate manual ZIP, preserving the minimal native installation and
+seven-library engine. See [manual scope, packaging and evidence](docs/revival/MANUAL.md).
+The concurrent maintainer-docs [PR #7](https://github.com/komete4/Pico/pull/7)
+remains separate. Installation instructions, examples and automated checks do
+not close R11/R16: the user's manual installation is a future observed session,
+with technical experience recorded honestly. R18/R19/R20 and reporting/zoom/pilot
+decisions stay open; no deployment, release or repository setting is implied.
+
 Publish files, not a platform. A beginner should be able to install a prepared package, add a Markdown file, and open the resulting page without learning PHP, Composer, a database or an admin interface. The engine renders human- or agent-written files; no AI vendor, model, API keys, agent runtime or network calls required. Git is optional for a beginner; recommended for automation and review. Preserve readable Markdown, YAML metadata, paths and Twig compatibility where practical. No mandatory database, build step, admin UI, accounts, background workers, analytics, JS framework or external service. Keep attribution and MIT notices. New features must demonstrably improve the basic publishing experience or be optional external integrations.
 
 Do not chase Grav feature parity. Compare against Grav Core and simple static publishing only when a real usability or footprint difference can be measured. A smaller core is not a win if it creates more deployment, security or maintenance complexity. No custom parser or framework rewrite merely to reduce bytes.

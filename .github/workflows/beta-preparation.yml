@@ -28,6 +28,18 @@ jobs:
       - name: Build the clean native candidate
         run: python3 scripts/build-dist.py
 
+      - name: Build and verify the separate manual ZIP without changing the native package
+        shell: bash
+        run: |
+          native_sha=$(sha256sum dist/pico-revival-candidate.zip | cut -d' ' -f1)
+          python3 scripts/build-lab.py --archive dist/pico-revival-candidate.zip \
+            --artifact-sha256 "$native_sha" --output artifacts/manual-lab
+          python3 tests/manual-site.py --archive artifacts/manual-lab/pico-lab-manual.zip \
+            --output artifacts/manual-site.json
+          python3 scripts/build-lab.py --archive dist/pico-revival-candidate.zip \
+            --artifact-sha256 "$native_sha" --output artifacts/manual-lab-repeat
+          cmp artifacts/manual-lab/pico-lab-manual.zip artifacts/manual-lab-repeat/pico-lab-manual.zip
+
       - name: Prepare a reviewable context from the clean archive and demo commit
         shell: bash
         run: |
@@ -109,7 +121,7 @@ jobs:
                                                                encoding='utf-8', newline='\n')
           PY
 
-      - name: Check 50 lab theme scenarios over loopback with the preview router
+      - name: Check 100 lab theme scenarios over loopback with the preview router
         shell: bash
         run: |
           mkdir -p artifacts/lab-theme
@@ -144,4 +156,9 @@ jobs:
             artifacts/user-test-rehearsal.json
             artifacts/lab-preview-binding.json
             artifacts/lab-theme
+            artifacts/manual-lab/pico-lab-manual.zip
+            artifacts/manual-lab/SHA256SUMS
+            artifacts/manual-lab/metrics.json
+            artifacts/manual-lab/unpacked/lab-manifest.json
+            artifacts/manual-site.json
           if-no-files-found: warn
