@@ -40,6 +40,8 @@ jobs:
           php tests/page-discovery.php
           php tests/theme-api.php
           php tests/date-compat.php
+          php tests/path-config.php
+          php tests/sort-stability.php
           php tests/markdown-compat.php
       - name: Real HTTP rendering
         run: bash tests/http-smoke.sh
@@ -53,15 +55,26 @@ jobs:
           python3 scripts/build-dist.py
           python3 tests/distribution.py dist/pico-revival-candidate.zip dist/pico-revival-candidate.tar.gz
           python3 tests/reproducible.py
-      - name: Real rendering benchmark
+      - name: Representative historical migration and directory rollback
+        if: ${{ matrix.php == '8.4' }}
+        run: |
+          python3 scripts/baseline-size.py --output artifacts/historical
+          python3 tests/migration.py --baseline artifacts/historical/pico --candidate dist/pico --output artifacts/migration.json
+      - name: Compare rendering and sorting with accepted Mission 001 core
         if: ${{ matrix.php == '8.4' }}
         run: |
           mkdir -p artifacts/benchmark-baseline
-          git archive da78ecc3177e9435191ff100a63aa298ad27c22d lib | tar -x -C artifacts/benchmark-baseline
+          git archive e21d750e858aa005acfcf89ab14427bf45ada4b7 lib | tar -x -C artifacts/benchmark-baseline
+          PICO_DATE_BASELINE_CORE="$PWD/artifacts/benchmark-baseline/lib/Pico.php" php tests/date-compat.php --baseline
           for n in 10 100 1000 5000; do
             php scripts/benchmark.php artifacts/benchmark-baseline "$n" "$PWD/vendor/autoload.php" > "artifacts/baseline-$n.json"
             php scripts/benchmark.php . "$n" "$PWD/vendor/autoload.php" > "artifacts/candidate-$n.json"
+            php scripts/benchmark.php artifacts/benchmark-baseline "$n" "$PWD/vendor/autoload.php" tests/fixtures/benchmark/sort-author.twig > "artifacts/baseline-sorted-$n.json"
+            php scripts/benchmark.php . "$n" "$PWD/vendor/autoload.php" tests/fixtures/benchmark/sort-author.twig > "artifacts/candidate-sorted-$n.json"
+            php scripts/benchmark-sort.php artifacts/benchmark-baseline "$n" "$PWD/vendor/autoload.php" > "artifacts/baseline-filter-$n.json"
+            php scripts/benchmark-sort.php . "$n" "$PWD/vendor/autoload.php" > "artifacts/candidate-filter-$n.json"
           done
+          python3 tests/compare-benchmarks.py artifacts
       - name: Audit resolved dependencies
         if: ${{ always() && hashFiles('composer.lock') != '' }}
         shell: bash
