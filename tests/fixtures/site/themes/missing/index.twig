@@ -1,0 +1,4 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>{{ meta.title }}</title></head>
+<body><nav>{% for page in pages %}{% if not page.hidden %}<a href="{{ page.url }}">{{ page.title }}</a>{% endif %}{% endfor %}</nav>
+<main>{{ content }}</main></body></html>

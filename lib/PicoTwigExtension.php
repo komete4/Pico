@@ -168,25 +168,25 @@ class PicoTwigExtension extends AbstractTwigExtension
             );
         }
 
+        // Filtering must not depend on how often the sort comparator is called.
+        if ($fallback === 'remove') {
+            foreach ($var as $key => $item) {
+                if ($this->getKeyOfVar($item, $sortKeyPath) === null) {
+                    unset($var[$key]);
+                }
+            }
+        }
+
         $twigExtension = $this;
         $varKeys = array_keys($var);
-        $removeItems = [];
-        uksort($var, function ($a, $b) use ($twigExtension, $var, $varKeys, $sortKeyPath, $fallback, &$removeItems) {
+        uksort($var, function ($a, $b) use ($twigExtension, $var, $varKeys, $sortKeyPath, $fallback) {
             $aSortValue = $twigExtension->getKeyOfVar($var[$a], $sortKeyPath);
             $aSortValueNull = ($aSortValue === null);
 
             $bSortValue = $twigExtension->getKeyOfVar($var[$b], $sortKeyPath);
             $bSortValueNull = ($bSortValue === null);
 
-            if (($fallback === 'remove') && ($aSortValueNull || $bSortValueNull)) {
-                if ($aSortValueNull) {
-                    $removeItems[$a] = $var[$a];
-                }
-                if ($bSortValueNull) {
-                    $removeItems[$b] = $var[$b];
-                }
-                return ($aSortValueNull - $bSortValueNull);
-            } elseif ($aSortValueNull xor $bSortValueNull) {
+            if ($aSortValueNull xor $bSortValueNull) {
                 if ($fallback === 'top') {
                     return ($aSortValueNull - $bSortValueNull) * -1;
                 } elseif ($fallback === 'bottom') {
@@ -203,10 +203,6 @@ class PicoTwigExtension extends AbstractTwigExtension
             $bIndex = array_search($b, $varKeys);
             return ($aIndex > $bIndex) ? 1 : -1;
         });
-
-        if ($removeItems) {
-            $var = array_diff_key($var, $removeItems);
-        }
 
         return $var;
     }
@@ -225,7 +221,7 @@ class PicoTwigExtension extends AbstractTwigExtension
      */
     public static function getKeyOfVar($var, $keyPath)
     {
-        if (!$keyPath) {
+        if (($keyPath === null) || ($keyPath === '') || ($keyPath === false) || ($keyPath === [])) {
             return null;
         } elseif (!is_array($keyPath)) {
             $keyPath = [ $keyPath ];
