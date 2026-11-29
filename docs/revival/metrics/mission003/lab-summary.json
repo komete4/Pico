@@ -1,0 +1,40 @@
+{
+  "source_commit": "039363477f0f322c70991bccd3dc0c5b5b1928b8",
+  "ci": "https://github.com/komete4/Pico/actions/runs/46322393478",
+  "status": "passed",
+  "content_profile": "lab",
+  "tool_versions": {
+    "node": "v22.23.5",
+    "playwright": "1.65.1",
+    "axe": "4.14.1",
+    "chromium": "159.0.8154.6"
+  },
+  "cases": 50,
+  "passed": 50,
+  "axe_violations": 0,
+  "axe_incomplete": 0,
+  "external_resource_requests": 0,
+  "min_sampled_text_contrast": 5.865054684826504,
+  "keyboard_and_no_product_javascript": {
+    "status": "passed",
+    "viewportWidth": 320,
+    "externalRequests": [],
+    "checks": [
+      "home",
+      "keyboard skip",
+      "navigation"
+    ]
+  },
+  "reflow_method": "Reduced CSS viewport at deviceScaleFactor 1; not a browser zoom or text-only resize claim",
+  "actual_browser_zoom": "unobserved; Windows control stopped before input because current Chrome URL could not be confidently identified",
+  "human_usability_session": "not performed",
+  "cross_platform": {
+    "native_zip_tar_identical": true,
+    "deployment_context_tar_identical": true,
+    "compared_source_commit": "039363477f0f322c70991bccd3dc0c5b5b1928b8",
+    "hosts": [
+      "WIN11-WORK",
+      "Ubuntu 24.04 GitHub Actions"
+    ]
+  }
+}

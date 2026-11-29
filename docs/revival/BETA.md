@@ -120,8 +120,8 @@ request authorization for this exact repository-only settings change set:
    `actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803`,
    `actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02`, and
    `shivammathur/setup-php@d52fc211a0436f8839a587b3b5b8efddab4744ea`.
-   Enable the repository's full-SHA requirement where available. Confirm both
-   recovery workflows still run successfully; any newly needed action gets a
+   Enable the repository's full-SHA requirement where available. Confirm all
+   three recovery workflows still run successfully; any newly needed action gets a
    separate reviewed addition. Retain these three recovery-only workflows:
    **Revival functional checks**, **Revival deployment checks**, and **Beta
    preparation checks**. If the historical stale workflow becomes registered,

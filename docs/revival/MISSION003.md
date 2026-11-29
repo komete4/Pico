@@ -63,10 +63,34 @@ all original branch refs and makes no unsupported response-time promise.
 
 ## Evidence and remaining gates
 
-Final source/artifact hashes, package comparison and CI results are recorded
-with the candidate after its checks finish. Seven runtime libraries and their
-lock remain unchanged. Docker image size includes PHP/Apache/OS and must be
-reported separately from Pico package bytes.
+The complete checks passed on clean `0393634`:
+[PHP/native theme](https://github.com/komete4/Pico/actions/runs/46322393301),
+[Apache/Nginx](https://github.com/komete4/Pico/actions/runs/46322393381), and
+[beta preparation](https://github.com/komete4/Pico/actions/runs/46322393478).
+The PR runs also passed. Later documentation-only/merge commits get their own
+CI artifacts; select the matching source/hash, not an archive from another run.
+
+The [package comparison](metrics/mission003/distribution-comparison.json) records
+379 files / 1,640,706 extracted bytes / 520,237 ZIP bytes at `0393634`, versus
+379 / 1,640,551 / 520,185 at accepted M002. The increase is 155 extracted bytes
+for the date correction and explicit recovery-branch footer link. Seven runtime
+libraries, their lock and nine license/notice hashes are unchanged. No M003
+performance optimization or speed claim is made.
+
+The [lab summary](metrics/mission003/lab-summary.json) records 50/50 passed,
+zero axe violations/incomplete checks, no external resources, keyboard/no-product-JS
+navigation and minimum sampled text contrast 5.865:1. Windows/Linux native ZIP,
+tar.gz and the entire deployment context tar.gz are byte-identical for `0393634`.
+The [kit rehearsal](metrics/mission003/user-test-rehearsal.json) passes six HTTP
+checks while preserving the blank human result.
+
+The [local Docker evidence](metrics/mission003/k4-container.json) passes 29 HTTP
+checks, denied private paths and forged-host protection, health and read-only
+UID 33 with all seven libraries on linux/amd64. The image is **514,543,307 bytes**,
+including PHP, Apache and Debian, distinct from the 1.64 MB Pico package. One
+post-smoke memory snapshot is 23.39 MiB of the 256 MiB container limit; this is
+not a load benchmark or a maximum. The native package stays independent of
+Docker. An image built for another architecture requires its own runtime check.
 
 Before an external beta invitation: finish one observed beginner session,
 complete the missing zoom/editor observations, activate and verify fork-owned

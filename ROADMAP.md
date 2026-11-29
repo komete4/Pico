@@ -97,7 +97,13 @@ Accepted starting point: `b920cec`. See the bounded
   under proposed `pico.gks.es`, with a pinned official PHP/Apache base, UID 33,
   read-only code/content, no host ports/persistence and the existing TLS proxy.
   Git-bound clean inputs and ignored-file regressions protect the context.
-  Docker runtime acceptance is run on a disposable CI host, never K4 LAB.
+  [Docker runtime acceptance](https://github.com/komete4/Pico/actions/runs/46322393478)
+  passed 29 HTTP checks on a disposable linux/amd64 CI host, never K4 LAB.
+  The 514,543,307-byte image includes PHP/Apache/Debian; one post-smoke memory
+  snapshot is 23.39 MiB, not a peak/load measurement. Native M003 has 379 files /
+  1,640,706 extracted bytes (+155 versus M002); seven libraries and all nine
+  license/notice hashes remain unchanged. Windows/Linux native archives and
+  the deployment context tar.gz match byte-for-byte at `0393634`.
   Deployment still requires explicit authorization after the artifact is frozen.
 - Fork-owned contribution/PR/issue guidance and [minimum beta gates](docs/revival/BETA.md)
   are prepared. Read-only inspection found historical `master` still default,

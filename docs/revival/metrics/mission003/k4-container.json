@@ -1,0 +1,170 @@
+{
+  "status": "passed on isolated local Docker; no K4 connection/deployment",
+  "candidate_source_commit": "039363477f0f322c70991bccd3dc0c5b5b1928b8",
+  "candidate_source_dirty": false,
+  "demo_source_commit": "039363477f0f322c70991bccd3dc0c5b5b1928b8",
+  "demo_source_dirty": false,
+  "candidate_archive_sha256": "59a4225902d26be75707201e335ce82ac6bb42d4179360c2d48683fb9cbd6c02",
+  "demo_tree_sha256": "a8b6cfc38b43bcd919df81d147f84911b31297b88203e13a92e81751bc31b13d",
+  "base_image": "php:8.4.28-apache-bookworm@sha256:4920870fe522bc33b79781364545992d5a2c7f2a80ae06ff3ac657c486f2b8fb",
+  "image_id": "sha256:46f685b905d89a98219d789fe9be892b195ea5a26d90e1d71652478e4ae1831b",
+  "image_bytes": 514543307,
+  "image_platform": "linux/amd64",
+  "runtime": {
+    "php": "8.4.28",
+    "dom": true,
+    "mbstring": true,
+    "packages": 7
+  },
+  "requests": [
+    {
+      "path": "/",
+      "status": 200,
+      "forged_headers": false
+    },
+    {
+      "path": "/404",
+      "status": 404,
+      "forged_headers": false
+    },
+    {
+      "path": "/cuaderno",
+      "status": 200,
+      "forged_headers": false
+    },
+    {
+      "path": "/?cuaderno",
+      "status": 200,
+      "forged_headers": false
+    },
+    {
+      "path": "/index",
+      "status": 200,
+      "forged_headers": false
+    },
+    {
+      "path": "/?index",
+      "status": 200,
+      "forged_headers": false
+    },
+    {
+      "path": "/proyecto",
+      "status": 200,
+      "forged_headers": false
+    },
+    {
+      "path": "/?proyecto",
+      "status": 200,
+      "forged_headers": false
+    },
+    {
+      "path": "/publicar",
+      "status": 200,
+      "forged_headers": false
+    },
+    {
+      "path": "/?publicar",
+      "status": 200,
+      "forged_headers": false
+    },
+    {
+      "path": "/not-a-real-page-k4-smoke",
+      "status": 404,
+      "forged_headers": false
+    },
+    {
+      "path": "/themes/default/style.css",
+      "status": 200,
+      "forged_headers": false
+    },
+    {
+      "path": "/content/index.md",
+      "status": 403,
+      "forged_headers": false
+    },
+    {
+      "path": "/config/config.yml",
+      "status": 403,
+      "forged_headers": false
+    },
+    {
+      "path": "/vendor/autoload.php",
+      "status": 403,
+      "forged_headers": false
+    },
+    {
+      "path": "/lib/Pico.php",
+      "status": 403,
+      "forged_headers": false
+    },
+    {
+      "path": "/composer.json",
+      "status": 403,
+      "forged_headers": false
+    },
+    {
+      "path": "/composer.lock",
+      "status": 403,
+      "forged_headers": false
+    },
+    {
+      "path": "/.env",
+      "status": 403,
+      "forged_headers": false
+    },
+    {
+      "path": "/.git/config",
+      "status": 403,
+      "forged_headers": false
+    },
+    {
+      "path": "/.htaccess",
+      "status": 403,
+      "forged_headers": false
+    },
+    {
+      "path": "/themes/lab/index.twig",
+      "status": 403,
+      "forged_headers": false
+    },
+    {
+      "path": "/themes/lab/pico-theme.yml",
+      "status": 403,
+      "forged_headers": false
+    },
+    {
+      "path": "/plugins/probe.php",
+      "status": 403,
+      "forged_headers": false
+    },
+    {
+      "path": "/assets/probe.php",
+      "status": 403,
+      "forged_headers": false
+    },
+    {
+      "path": "/index.php/dist",
+      "status": 403,
+      "forged_headers": false
+    },
+    {
+      "path": "/content%2findex.md",
+      "status": 404,
+      "forged_headers": false
+    },
+    {
+      "path": "/provenance.json",
+      "status": 404,
+      "forged_headers": false
+    },
+    {
+      "path": "/",
+      "status": 200,
+      "forged_headers": true
+    }
+  ],
+  "read_only": true,
+  "user": "33:33",
+  "healthy": true,
+  "docker_stats": "{\"BlockIO\":\"0B / 0B\",\"CPUPerc\":\"0.00%\",\"Container\":\"a9367289a020d7b7e7974658b9d8d1382f9b8bf4e8ff040dc54b3964eb4135c9\",\"ID\":\"a9367289a020\",\"MemPerc\":\"9.14%\",\"MemUsage\":\"23.39MiB / 256MiB\",\"Name\":\"pico-k4-smoke-efc0f657f7-pico-1\",\"NetIO\":\"15.2kB / 58.8kB\",\"PIDs\":\"3\"}"
+}

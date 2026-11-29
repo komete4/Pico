@@ -1,0 +1,48 @@
+{
+  "comparison": "Accepted clean M002 b920cec native package vs clean M003 0393634, same Windows toolchain",
+  "before_source": "b920cece01459c446daf36ff6ff97dd7d41d903d",
+  "after_source": "039363477f0f322c70991bccd3dc0c5b5b1928b8",
+  "before": {
+    "files": 379,
+    "extracted_bytes": 1640551,
+    "zip_bytes": 520185,
+    "tar_gz_bytes": 325080,
+    "dependencies": 7,
+    "archives_sha256": {
+      "pico-revival-candidate.zip": "52388e8ec48a7302a61b291000e219e0e0f1a2e3893b23bcf67384637c281d6c",
+      "pico-revival-candidate.tar.gz": "afa45b8eca22568b98934493e8ae36900fa93ccfce4090c14db4dd4c5177681e"
+    }
+  },
+  "after": {
+    "files": 379,
+    "extracted_bytes": 1640706,
+    "zip_bytes": 520237,
+    "tar_gz_bytes": 325140,
+    "dependencies": 7,
+    "archives_sha256": {
+      "pico-revival-candidate.zip": "59a4225902d26be75707201e335ce82ac6bb42d4179360c2d48683fb9cbd6c02",
+      "pico-revival-candidate.tar.gz": "9865c2b992633030a112cd4e03a0435d5195342dc0ff7771ce397aab5bc5ae9a"
+    }
+  },
+  "delta": {
+    "files": 0,
+    "extracted_bytes": 155,
+    "zip_bytes": 52,
+    "tar_gz_bytes": 60,
+    "dependencies": 0
+  },
+  "changed_runtime_files": [
+    "lib/Pico.php",
+    "themes/default/index.twig",
+    "build-manifest.json"
+  ],
+  "same_dependency_lock": true,
+  "preserved_license_notice_files": 9,
+  "license_hashes_unchanged": true,
+  "lab_site": {
+    "files": 382,
+    "extracted_bytes": 1597023,
+    "demo_tree_sha256": "a8b6cfc38b43bcd919df81d147f84911b31297b88203e13a92e81751bc31b13d"
+  },
+  "performance": "No optimization or speed claim in M003; previous measured sort profile retained."
+}
