@@ -40,6 +40,7 @@ jobs:
           php tests/page-discovery.php
           php tests/theme-api.php
           php tests/date-compat.php
+          php tests/m003-metadata.php
           php tests/path-config.php
           php tests/sort-stability.php
           php tests/markdown-compat.php
@@ -50,6 +51,9 @@ jobs:
         run: bash tests/baseline-red.sh
       - name: Historical theme, adapter and real Composer installer
         run: bash tests/legacy-profile.sh
+      - name: Reproduce and close M002 formatted-date regression
+        if: ${{ matrix.php == '8.4' }}
+        run: python3 tests/m003-baseline.py
       - name: Build, install and verify actual archives
         run: |
           python3 scripts/build-dist.py

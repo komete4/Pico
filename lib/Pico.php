@@ -1586,7 +1586,8 @@ class Pico
             $meta['date'] = $date;
             $meta['time'] = $time;
 
-            if (($meta['date_formatted'] ?? '') === '') {
+            // Preserve historical empty-value fallback while accepting the explicit display string '0'.
+            if (empty($meta['date_formatted']) && (($meta['date_formatted'] ?? '') !== '0')) {
                 if ($time !== '') {
                     $format = $this->getConfig('date_format', 'php:m/d/y H:i:s');
                     if (!is_string($format) || !str_starts_with($format, 'php:')) {
