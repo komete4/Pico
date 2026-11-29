@@ -45,11 +45,26 @@ The ordered backlog below continues; Mission 001's initial audit was not repeate
   match at 10/100/1000/5000 pages; largest complete-render peak stays 22 MiB.
   Plain rendering remains dominated by discovery and timing noise, so no
   further unproven cache/parser rewrite was added.
-- Native welcome/theme, optional loopback preview, human/agent examples and
-  launcher-only package trimming are being accepted separately. Manual Chrome
-  checks passed at 360/320 CSS px, with keyboard skip navigation and local CSS
-  only. Light/dark/reflow/axe acceptance and final size comparison remain to be
-  recorded before those gates are checked.
+- [PR #4](https://github.com/komete4/Pico/pull/4) adds native welcome/theme,
+  optional loopback preview, human/agent examples and launcher-only trimming.
+  [CI at `7a0620e`](https://github.com/komete4/Pico/actions/runs/46318200940)
+  passed all 40 light/dark/viewport scenarios, no-JavaScript navigation and the
+  PHP matrix. Axe has zero violations and incomplete checks on the starter
+  pages; computed text samples have minimum contrast 5.865:1. Manual Chrome
+  checks passed at 360/320 CSS px with keyboard skip navigation. Reflow profiles
+  model 200%/400% CSS space; actual browser zoom and assistive-technology user
+  testing are not claimed. [Compact evidence](docs/revival/metrics/mission002/theme-summary.json).
+- Two independent local builds match, and the Windows/Linux ZIP and tar.gz are
+  byte-identical for that code commit. [Size comparison](docs/revival/metrics/mission002/distribution-comparison.json):
+  379 files / 1,640,551 bytes extracted / 520,186-byte ZIP, versus 380 /
+  1,632,792 / 517,342 at `e21d750`. The net increase is 7,759 bytes (+0.475%)
+  for stabilization, welcome copy and native CSS. Removing only two generated
+  CLI launchers saves 3,506 bytes in isolation; all seven dependencies and nine
+  license/notice hashes are unchanged. No claim that the whole package shrank.
+- Clean native archives pass publication of the actual hello and nested dated
+  examples, restoration and private-path checks. The preview also passes seven
+  real alias/junction HTTP checks, denying private/outside targets while
+  preserving public aliases. Human first-publication time remains unmeasured.
 - No upstream write, public release/tag or K4 LAB deployment. A genuine beginner
   trial and production-site adoption remain separate human acceptance gates.
 
@@ -81,10 +96,10 @@ Do not chase Grav feature parity. Compare against Grav Core and simple static pu
 
 - [x] R12 — remove quadratic membership lookup in readPages; benchmark and compare output on nested/conflicting/hidden pages.
 - [x] R13 — profile file enumeration, metadata parsing, sorting, and Twig cache; optimize the highest-cost operation without changing visible behavior. Avoid extra infrastructure by default. Initial profile and measured tied-sort optimization complete; ordinary discovery remains the largest cost and requires new evidence before further changes.
-- [ ] R14 — reduce release bytes, dependencies and files based on measured data. Preserve security and compatibility; optionalize legacy adapter and dev artifacts where valid. Evaluate alternative Markdown/Twig/YAML choices only with compatibility, size and maintenance evidence.
-- [ ] R15 — improve default theme: accessibility, mobile, zoom, semantic navigation, automatic metadata. Start with one theme; up to two more later if justified. No theme platform or JS framework.
+- [x] R14 — reduce release bytes, dependencies and files based on measured data. Preserve security and compatibility; optionalize legacy adapter and dev artifacts where valid. Evaluate alternative Markdown/Twig/YAML choices only with compatibility, size and maintenance evidence. Generated CLI launchers removed; seven maintained libraries, their metadata/docs/licenses retained. Net package growth for measured UX/stabilization is recorded above.
+- [x] R15 — improve default theme: accessibility, mobile, zoom, semantic navigation, automatic metadata. Start with one theme; up to two more later if justified. No theme platform or JS framework. Complete for the documented starter-page manual/axe/reflow profile; no general accessibility certification or actual browser-zoom/user study is inferred.
 - [ ] R16 — beginner test: fresh prepared install, edit or copy one Markdown file, open page, back up and restore site. Target under five minutes on a preconfigured supported host; record steps, time, failed attempts and required expertise. Not a marketing claim until demonstrated.
-- [ ] R17 — human/agent publishing contract: short Markdown/YAML examples, documented path conventions, content validation, preview and rollback via optional external CLI/Git workflow; no writable HTTP API or MCP needed in core. Separate private drafts and public content.
+- [x] R17 — human/agent publishing contract: short Markdown/YAML examples, documented path conventions, content validation, preview and rollback via optional external CLI/Git workflow; no writable HTTP API or MCP needed in core. Separate private drafts and public content. Actual example files are rendered by archive acceptance; publishing/preview/restore are documented without an AI runtime or write endpoint.
 
 ## M3 — public continuation and sustainable maintenance (decision gate)
 
@@ -96,8 +111,8 @@ Do not chase Grav feature parity. Compare against Grav Core and simple static pu
 
 - R07: runtime policy, DOM declaration, paired parser update and explicit date-format migration are implemented and matrix-tested. Old custom date formats must be converted before site migration; automatic locale translation is not promised.
 - R10: local archive and representative historical upgrade/rollback acceptance is complete. Broader existing-site adoption, zero-downtime operations and third-party ecosystem coverage are not inferred; no tag/release is authorized.
-- R11/R15/R16: installation/upgrade/security guidance and a semantic native theme exist. Complete the real beginner/pilot exercise and accessibility/mobile/zoom review before stable/public positioning. K4 LAB deployment is a later phase.
-- R14: measured native packaging already omits the optional historical theme, adapter and install-time plugin. Keep parser/Twig/YAML libraries; further byte reduction needs measured benefit. Do not claim arbitrary plugin/theme compatibility or general security certification.
+- R11/R16: the prepared welcome, install/upgrade/security guidance and tested native theme are ready for personal evaluation at the local demo. A genuine beginner/pilot trial, actual assistive-technology/text-zoom review and real-site adoption are still open. K4 LAB deployment is a later phase.
+- R14: retain the maintained parser/Twig/YAML libraries. Further pruning or performance work needs new evidence. Do not infer arbitrary third-party compatibility or general security/accessibility certification from the tested profiles.
 
 ## Operating rules
 

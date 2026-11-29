@@ -108,3 +108,11 @@ The first automated pass caught a redundant brand label that did not match its
 visible name and nonfocusable horizontal code scroll regions. The label was
 removed and code now wraps without changing its copyable text. Those fixes
 retain the same acceptance rules; no accessibility rule was disabled.
+
+The corrected [CI run](https://github.com/komete4/Pico/actions/runs/46318196056)
+passed all 40 scenarios plus JavaScript-disabled navigation. No axe violation
+or incomplete check remains in these starter-page cases; text contrast samples
+have a minimum 5.865:1 ratio. The [compact JSON](metrics/mission002/theme-summary.json)
+retains tool versions and scenario results; full screenshots/axe output are in
+the workflow's `native-theme-evidence` artifact. Production dependencies remain
+unchanged; Playwright and axe are confined to test tooling.

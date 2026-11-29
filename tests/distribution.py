@@ -77,6 +77,11 @@ def check_archive(archive, php, router=None):
                 page.write_bytes((Path(__file__).resolve().parents[1] / 'examples/publishing/hello.md').read_bytes())
                 body = request("?hello", 200, "<strong>Works.</strong>")
                 assert "Hello &amp; Café" in body and 'href="' + url + '?hello"' in body
+                nested = site / 'content/notes/a-small-day.md'
+                nested.parent.mkdir()
+                nested.write_bytes((Path(__file__).resolve().parents[1] / 'examples/publishing/notes/a-small-day.md').read_bytes())
+                nested_body = request('?notes/a-small-day', 200, '<h1>A small day</h1>')
+                assert 'href="' + url + '?hello"' in nested_body
                 (site / "content/0.md").write_text('---\nTitle: Zero\n---\n\n# Zero page\n')
                 request("?0", 200, "<h1>Zero page</h1>")
                 home = site / "content/index.md"
@@ -94,7 +99,7 @@ def check_archive(archive, php, router=None):
                 server.wait(timeout=10)
         log_text = log_path.read_text()
         assert not any(term in log_text for term in ("Fatal error:", "Warning:", "Deprecated:")), log_text
-        print(f"PASS {Path(archive).name}: complete hashes/SBOM, clean install, {16 if router else 10} HTTP assertions, publish example, rollback")
+        print(f"PASS {Path(archive).name}: complete hashes/SBOM, clean install, {17 if router else 11} HTTP assertions, publish both examples, rollback")
 
 
 if __name__ == "__main__":

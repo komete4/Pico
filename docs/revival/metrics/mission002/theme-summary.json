@@ -1,0 +1,673 @@
+{
+  "source_commit": "7a0620eb918ce3aff41f6d271786e12c6823a89b",
+  "ci": "https://github.com/komete4/Pico/actions/runs/46318196056",
+  "status": "passed",
+  "tool_versions": {
+    "node": "v22.23.5",
+    "playwright": "1.65.1",
+    "axe": "4.14.1",
+    "chromium": "159.0.8154.6"
+  },
+  "reflow_method": "Reduced CSS viewport at deviceScaleFactor 1; not a browser zoom or text-only resize claim",
+  "axe_tags": [
+    "wcag2a",
+    "wcag2aa",
+    "wcag21a",
+    "wcag21aa",
+    "wcag22aa",
+    "best-practice"
+  ],
+  "javascript_disabled": {
+    "status": "passed",
+    "viewportWidth": 320,
+    "externalRequests": [],
+    "checks": [
+      "home",
+      "keyboard skip",
+      "navigation"
+    ]
+  },
+  "cases": [
+    {
+      "id": "light-desktop-home",
+      "status": "passed",
+      "viewport": {
+        "name": "desktop",
+        "width": 1280,
+        "height": 900,
+        "equivalentZoom": "100%"
+      },
+      "violations": 0,
+      "incomplete": 0,
+      "external_requests": 0,
+      "script_elements": 0,
+      "minimum_sample_contrast": 5.8651,
+      "keyboard_main_focus": true
+    },
+    {
+      "id": "light-desktop-publish",
+      "status": "passed",
+      "viewport": {
+        "name": "desktop",
+        "width": 1280,
+        "height": 900,
+        "equivalentZoom": "100%"
+      },
+      "violations": 0,
+      "incomplete": 0,
+      "external_requests": 0,
+      "script_elements": 0,
+      "minimum_sample_contrast": 5.8651,
+      "keyboard_main_focus": true
+    },
+    {
+      "id": "light-desktop-markdown",
+      "status": "passed",
+      "viewport": {
+        "name": "desktop",
+        "width": 1280,
+        "height": 900,
+        "equivalentZoom": "100%"
+      },
+      "violations": 0,
+      "incomplete": 0,
+      "external_requests": 0,
+      "script_elements": 0,
+      "minimum_sample_contrast": 5.8651,
+      "keyboard_main_focus": true
+    },
+    {
+      "id": "light-desktop-missing",
+      "status": "passed",
+      "viewport": {
+        "name": "desktop",
+        "width": 1280,
+        "height": 900,
+        "equivalentZoom": "100%"
+      },
+      "violations": 0,
+      "incomplete": 0,
+      "external_requests": 0,
+      "script_elements": 0,
+      "minimum_sample_contrast": 5.8651,
+      "keyboard_main_focus": true
+    },
+    {
+      "id": "light-mobile-home",
+      "status": "passed",
+      "viewport": {
+        "name": "mobile",
+        "width": 360,
+        "height": 800,
+        "equivalentZoom": "100%"
+      },
+      "violations": 0,
+      "incomplete": 0,
+      "external_requests": 0,
+      "script_elements": 0,
+      "minimum_sample_contrast": 5.8651,
+      "keyboard_main_focus": true
+    },
+    {
+      "id": "light-mobile-publish",
+      "status": "passed",
+      "viewport": {
+        "name": "mobile",
+        "width": 360,
+        "height": 800,
+        "equivalentZoom": "100%"
+      },
+      "violations": 0,
+      "incomplete": 0,
+      "external_requests": 0,
+      "script_elements": 0,
+      "minimum_sample_contrast": 5.8651,
+      "keyboard_main_focus": true
+    },
+    {
+      "id": "light-mobile-markdown",
+      "status": "passed",
+      "viewport": {
+        "name": "mobile",
+        "width": 360,
+        "height": 800,
+        "equivalentZoom": "100%"
+      },
+      "violations": 0,
+      "incomplete": 0,
+      "external_requests": 0,
+      "script_elements": 0,
+      "minimum_sample_contrast": 5.8651,
+      "keyboard_main_focus": true
+    },
+    {
+      "id": "light-mobile-missing",
+      "status": "passed",
+      "viewport": {
+        "name": "mobile",
+        "width": 360,
+        "height": 800,
+        "equivalentZoom": "100%"
+      },
+      "violations": 0,
+      "incomplete": 0,
+      "external_requests": 0,
+      "script_elements": 0,
+      "minimum_sample_contrast": 5.8651,
+      "keyboard_main_focus": true
+    },
+    {
+      "id": "light-compact-home",
+      "status": "passed",
+      "viewport": {
+        "name": "compact",
+        "width": 320,
+        "height": 800,
+        "equivalentZoom": "100%"
+      },
+      "violations": 0,
+      "incomplete": 0,
+      "external_requests": 0,
+      "script_elements": 0,
+      "minimum_sample_contrast": 5.8651,
+      "keyboard_main_focus": true
+    },
+    {
+      "id": "light-compact-publish",
+      "status": "passed",
+      "viewport": {
+        "name": "compact",
+        "width": 320,
+        "height": 800,
+        "equivalentZoom": "100%"
+      },
+      "violations": 0,
+      "incomplete": 0,
+      "external_requests": 0,
+      "script_elements": 0,
+      "minimum_sample_contrast": 5.8651,
+      "keyboard_main_focus": true
+    },
+    {
+      "id": "light-compact-markdown",
+      "status": "passed",
+      "viewport": {
+        "name": "compact",
+        "width": 320,
+        "height": 800,
+        "equivalentZoom": "100%"
+      },
+      "violations": 0,
+      "incomplete": 0,
+      "external_requests": 0,
+      "script_elements": 0,
+      "minimum_sample_contrast": 5.8651,
+      "keyboard_main_focus": true
+    },
+    {
+      "id": "light-compact-missing",
+      "status": "passed",
+      "viewport": {
+        "name": "compact",
+        "width": 320,
+        "height": 800,
+        "equivalentZoom": "100%"
+      },
+      "violations": 0,
+      "incomplete": 0,
+      "external_requests": 0,
+      "script_elements": 0,
+      "minimum_sample_contrast": 5.8651,
+      "keyboard_main_focus": true
+    },
+    {
+      "id": "light-reflow-200-home",
+      "status": "passed",
+      "viewport": {
+        "name": "reflow-200",
+        "width": 640,
+        "height": 450,
+        "equivalentZoom": "1280x900 at 200%"
+      },
+      "violations": 0,
+      "incomplete": 0,
+      "external_requests": 0,
+      "script_elements": 0,
+      "minimum_sample_contrast": 5.8651,
+      "keyboard_main_focus": true
+    },
+    {
+      "id": "light-reflow-200-publish",
+      "status": "passed",
+      "viewport": {
+        "name": "reflow-200",
+        "width": 640,
+        "height": 450,
+        "equivalentZoom": "1280x900 at 200%"
+      },
+      "violations": 0,
+      "incomplete": 0,
+      "external_requests": 0,
+      "script_elements": 0,
+      "minimum_sample_contrast": 5.8651,
+      "keyboard_main_focus": true
+    },
+    {
+      "id": "light-reflow-200-markdown",
+      "status": "passed",
+      "viewport": {
+        "name": "reflow-200",
+        "width": 640,
+        "height": 450,
+        "equivalentZoom": "1280x900 at 200%"
+      },
+      "violations": 0,
+      "incomplete": 0,
+      "external_requests": 0,
+      "script_elements": 0,
+      "minimum_sample_contrast": 5.8651,
+      "keyboard_main_focus": true
+    },
+    {
+      "id": "light-reflow-200-missing",
+      "status": "passed",
+      "viewport": {
+        "name": "reflow-200",
+        "width": 640,
+        "height": 450,
+        "equivalentZoom": "1280x900 at 200%"
+      },
+      "violations": 0,
+      "incomplete": 0,
+      "external_requests": 0,
+      "script_elements": 0,
+      "minimum_sample_contrast": 5.8651,
+      "keyboard_main_focus": true
+    },
+    {
+      "id": "light-reflow-400-home",
+      "status": "passed",
+      "viewport": {
+        "name": "reflow-400",
+        "width": 320,
+        "height": 225,
+        "equivalentZoom": "1280x900 at 400%"
+      },
+      "violations": 0,
+      "incomplete": 0,
+      "external_requests": 0,
+      "script_elements": 0,
+      "minimum_sample_contrast": 5.8651,
+      "keyboard_main_focus": true
+    },
+    {
+      "id": "light-reflow-400-publish",
+      "status": "passed",
+      "viewport": {
+        "name": "reflow-400",
+        "width": 320,
+        "height": 225,
+        "equivalentZoom": "1280x900 at 400%"
+      },
+      "violations": 0,
+      "incomplete": 0,
+      "external_requests": 0,
+      "script_elements": 0,
+      "minimum_sample_contrast": 5.8651,
+      "keyboard_main_focus": true
+    },
+    {
+      "id": "light-reflow-400-markdown",
+      "status": "passed",
+      "viewport": {
+        "name": "reflow-400",
+        "width": 320,
+        "height": 225,
+        "equivalentZoom": "1280x900 at 400%"
+      },
+      "violations": 0,
+      "incomplete": 0,
+      "external_requests": 0,
+      "script_elements": 0,
+      "minimum_sample_contrast": 5.8651,
+      "keyboard_main_focus": true
+    },
+    {
+      "id": "light-reflow-400-missing",
+      "status": "passed",
+      "viewport": {
+        "name": "reflow-400",
+        "width": 320,
+        "height": 225,
+        "equivalentZoom": "1280x900 at 400%"
+      },
+      "violations": 0,
+      "incomplete": 0,
+      "external_requests": 0,
+      "script_elements": 0,
+      "minimum_sample_contrast": 5.8651,
+      "keyboard_main_focus": true
+    },
+    {
+      "id": "dark-desktop-home",
+      "status": "passed",
+      "viewport": {
+        "name": "desktop",
+        "width": 1280,
+        "height": 900,
+        "equivalentZoom": "100%"
+      },
+      "violations": 0,
+      "incomplete": 0,
+      "external_requests": 0,
+      "script_elements": 0,
+      "minimum_sample_contrast": 8.4079,
+      "keyboard_main_focus": true
+    },
+    {
+      "id": "dark-desktop-publish",
+      "status": "passed",
+      "viewport": {
+        "name": "desktop",
+        "width": 1280,
+        "height": 900,
+        "equivalentZoom": "100%"
+      },
+      "violations": 0,
+      "incomplete": 0,
+      "external_requests": 0,
+      "script_elements": 0,
+      "minimum_sample_contrast": 8.4079,
+      "keyboard_main_focus": true
+    },
+    {
+      "id": "dark-desktop-markdown",
+      "status": "passed",
+      "viewport": {
+        "name": "desktop",
+        "width": 1280,
+        "height": 900,
+        "equivalentZoom": "100%"
+      },
+      "violations": 0,
+      "incomplete": 0,
+      "external_requests": 0,
+      "script_elements": 0,
+      "minimum_sample_contrast": 8.4079,
+      "keyboard_main_focus": true
+    },
+    {
+      "id": "dark-desktop-missing",
+      "status": "passed",
+      "viewport": {
+        "name": "desktop",
+        "width": 1280,
+        "height": 900,
+        "equivalentZoom": "100%"
+      },
+      "violations": 0,
+      "incomplete": 0,
+      "external_requests": 0,
+      "script_elements": 0,
+      "minimum_sample_contrast": 8.4079,
+      "keyboard_main_focus": true
+    },
+    {
+      "id": "dark-mobile-home",
+      "status": "passed",
+      "viewport": {
+        "name": "mobile",
+        "width": 360,
+        "height": 800,
+        "equivalentZoom": "100%"
+      },
+      "violations": 0,
+      "incomplete": 0,
+      "external_requests": 0,
+      "script_elements": 0,
+      "minimum_sample_contrast": 8.4079,
+      "keyboard_main_focus": true
+    },
+    {
+      "id": "dark-mobile-publish",
+      "status": "passed",
+      "viewport": {
+        "name": "mobile",
+        "width": 360,
+        "height": 800,
+        "equivalentZoom": "100%"
+      },
+      "violations": 0,
+      "incomplete": 0,
+      "external_requests": 0,
+      "script_elements": 0,
+      "minimum_sample_contrast": 8.4079,
+      "keyboard_main_focus": true
+    },
+    {
+      "id": "dark-mobile-markdown",
+      "status": "passed",
+      "viewport": {
+        "name": "mobile",
+        "width": 360,
+        "height": 800,
+        "equivalentZoom": "100%"
+      },
+      "violations": 0,
+      "incomplete": 0,
+      "external_requests": 0,
+      "script_elements": 0,
+      "minimum_sample_contrast": 8.4079,
+      "keyboard_main_focus": true
+    },
+    {
+      "id": "dark-mobile-missing",
+      "status": "passed",
+      "viewport": {
+        "name": "mobile",
+        "width": 360,
+        "height": 800,
+        "equivalentZoom": "100%"
+      },
+      "violations": 0,
+      "incomplete": 0,
+      "external_requests": 0,
+      "script_elements": 0,
+      "minimum_sample_contrast": 8.4079,
+      "keyboard_main_focus": true
+    },
+    {
+      "id": "dark-compact-home",
+      "status": "passed",
+      "viewport": {
+        "name": "compact",
+        "width": 320,
+        "height": 800,
+        "equivalentZoom": "100%"
+      },
+      "violations": 0,
+      "incomplete": 0,
+      "external_requests": 0,
+      "script_elements": 0,
+      "minimum_sample_contrast": 8.4079,
+      "keyboard_main_focus": true
+    },
+    {
+      "id": "dark-compact-publish",
+      "status": "passed",
+      "viewport": {
+        "name": "compact",
+        "width": 320,
+        "height": 800,
+        "equivalentZoom": "100%"
+      },
+      "violations": 0,
+      "incomplete": 0,
+      "external_requests": 0,
+      "script_elements": 0,
+      "minimum_sample_contrast": 8.4079,
+      "keyboard_main_focus": true
+    },
+    {
+      "id": "dark-compact-markdown",
+      "status": "passed",
+      "viewport": {
+        "name": "compact",
+        "width": 320,
+        "height": 800,
+        "equivalentZoom": "100%"
+      },
+      "violations": 0,
+      "incomplete": 0,
+      "external_requests": 0,
+      "script_elements": 0,
+      "minimum_sample_contrast": 8.4079,
+      "keyboard_main_focus": true
+    },
+    {
+      "id": "dark-compact-missing",
+      "status": "passed",
+      "viewport": {
+        "name": "compact",
+        "width": 320,
+        "height": 800,
+        "equivalentZoom": "100%"
+      },
+      "violations": 0,
+      "incomplete": 0,
+      "external_requests": 0,
+      "script_elements": 0,
+      "minimum_sample_contrast": 8.4079,
+      "keyboard_main_focus": true
+    },
+    {
+      "id": "dark-reflow-200-home",
+      "status": "passed",
+      "viewport": {
+        "name": "reflow-200",
+        "width": 640,
+        "height": 450,
+        "equivalentZoom": "1280x900 at 200%"
+      },
+      "violations": 0,
+      "incomplete": 0,
+      "external_requests": 0,
+      "script_elements": 0,
+      "minimum_sample_contrast": 8.4079,
+      "keyboard_main_focus": true
+    },
+    {
+      "id": "dark-reflow-200-publish",
+      "status": "passed",
+      "viewport": {
+        "name": "reflow-200",
+        "width": 640,
+        "height": 450,
+        "equivalentZoom": "1280x900 at 200%"
+      },
+      "violations": 0,
+      "incomplete": 0,
+      "external_requests": 0,
+      "script_elements": 0,
+      "minimum_sample_contrast": 8.4079,
+      "keyboard_main_focus": true
+    },
+    {
+      "id": "dark-reflow-200-markdown",
+      "status": "passed",
+      "viewport": {
+        "name": "reflow-200",
+        "width": 640,
+        "height": 450,
+        "equivalentZoom": "1280x900 at 200%"
+      },
+      "violations": 0,
+      "incomplete": 0,
+      "external_requests": 0,
+      "script_elements": 0,
+      "minimum_sample_contrast": 8.4079,
+      "keyboard_main_focus": true
+    },
+    {
+      "id": "dark-reflow-200-missing",
+      "status": "passed",
+      "viewport": {
+        "name": "reflow-200",
+        "width": 640,
+        "height": 450,
+        "equivalentZoom": "1280x900 at 200%"
+      },
+      "violations": 0,
+      "incomplete": 0,
+      "external_requests": 0,
+      "script_elements": 0,
+      "minimum_sample_contrast": 8.4079,
+      "keyboard_main_focus": true
+    },
+    {
+      "id": "dark-reflow-400-home",
+      "status": "passed",
+      "viewport": {
+        "name": "reflow-400",
+        "width": 320,
+        "height": 225,
+        "equivalentZoom": "1280x900 at 400%"
+      },
+      "violations": 0,
+      "incomplete": 0,
+      "external_requests": 0,
+      "script_elements": 0,
+      "minimum_sample_contrast": 8.4079,
+      "keyboard_main_focus": true
+    },
+    {
+      "id": "dark-reflow-400-publish",
+      "status": "passed",
+      "viewport": {
+        "name": "reflow-400",
+        "width": 320,
+        "height": 225,
+        "equivalentZoom": "1280x900 at 400%"
+      },
+      "violations": 0,
+      "incomplete": 0,
+      "external_requests": 0,
+      "script_elements": 0,
+      "minimum_sample_contrast": 8.4079,
+      "keyboard_main_focus": true
+    },
+    {
+      "id": "dark-reflow-400-markdown",
+      "status": "passed",
+      "viewport": {
+        "name": "reflow-400",
+        "width": 320,
+        "height": 225,
+        "equivalentZoom": "1280x900 at 400%"
+      },
+      "violations": 0,
+      "incomplete": 0,
+      "external_requests": 0,
+      "script_elements": 0,
+      "minimum_sample_contrast": 8.4079,
+      "keyboard_main_focus": true
+    },
+    {
+      "id": "dark-reflow-400-missing",
+      "status": "passed",
+      "viewport": {
+        "name": "reflow-400",
+        "width": 320,
+        "height": 225,
+        "equivalentZoom": "1280x900 at 400%"
+      },
+      "violations": 0,
+      "incomplete": 0,
+      "external_requests": 0,
+      "script_elements": 0,
+      "minimum_sample_contrast": 8.4079,
+      "keyboard_main_focus": true
+    }
+  ],
+  "limits": "Native starter pages only. Automated checks and agent visual review do not replace real beginner/assistive-technology testing."
+}
