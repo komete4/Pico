@@ -1,7 +1,8 @@
 name: Test Pico CMS pull request
 
 on:
-    pull_request: {}
+    pull_request:
+        branches: [ 'master', 'pico-3.0' ]
 
 jobs:
     test:

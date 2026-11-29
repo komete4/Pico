@@ -11,6 +11,7 @@ env:
 
 jobs:
     website:
+        if: github.repository == 'picocms/Pico'
         name: Update website for new releases
 
         runs-on: ubuntu-latest

@@ -1,3 +1,13 @@
+# Pico revival — working branch, not an official release
+
+This is an independent, experimental continuation in the `komete4/Pico` fork. Upstream history, MIT licensing and attribution are preserved. We have offered to coordinate with the existing maintainers; no transfer of ownership, official status or support commitment has been agreed. The upstream end-of-life notice below remains relevant.
+
+**Goal:** keep Pico small enough to understand, install and publish with almost no ceremony. The working plan and acceptance criteria are in [ROADMAP.md](ROADMAP.md); evidence and the initial technical assessment are in [docs/revival/AUDIT.md](docs/revival/AUDIT.md).
+
+Do not use this working branch in production yet. No public release has been made.
+
+---
+
 > :exclamation: :exclamation: **END OF LIFE NOTICE** :exclamation: :exclamation:
 >
 > Development of Pico has stopped a very long time ago. **We strongly advise against using Pico for new websites.** You can keep using Pico for existing websites though, it has **no known security issues**. However, please note that you will ultimately run into issues, because Pico wasn't designed for modern PHP versions. You can try the last [`v3.0.0-alpha.2` release](https://github.com/picocms/Pico/releases/tag/v3.0.0-alpha.2), or use the [`pico-3.0` branch](https://github.com/picocms/Pico/tree/pico-3.0). They are as stable as the last "stable" releases, but just didn't make it through the release process before development was abandoned.
