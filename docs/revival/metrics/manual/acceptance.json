@@ -1,0 +1,296 @@
+{
+  "status": "pass",
+  "source_commit": "f6c261f81c043f51706998b670560583816e6372",
+  "environment": {
+    "os": "Windows",
+    "php": "8.4.28",
+    "browser_tools": {
+      "node": "v24.19.0",
+      "playwright": "1.65.1",
+      "axe": "4.14.1",
+      "chromium": "159.0.8154.6"
+    }
+  },
+  "manual": {
+    "archive": "pico-lab-manual.zip",
+    "archive_sha256": "1c5df8c96a6f7e64d1feb0993b405c7070be59b316d3673d4de68054aeed977b",
+    "zip_bytes": 599178,
+    "files": 410,
+    "extracted_bytes": 1807650,
+    "markdown_pages": 29,
+    "runtime_dependencies": 7,
+    "candidate_source_commit": "f6c261f81c043f51706998b670560583816e6372",
+    "builder_source_commit": "f6c261f81c043f51706998b670560583816e6372",
+    "builder_source_dirty": false,
+    "demo_source_commit": "f6c261f81c043f51706998b670560583816e6372",
+    "candidate_source_dirty": false,
+    "demo_source_dirty": false
+  },
+  "native": {
+    "files": 379,
+    "extracted_bytes": 1642299,
+    "zip_bytes": 520910,
+    "tar_gz_bytes": 325943,
+    "dependencies": 7,
+    "archives_sha256": {
+      "pico-revival-candidate.zip": "21816bd1695d7a89816ac78bdb72cd08dcd6fae5b0f87e49d01550d6dafe59c8",
+      "pico-revival-candidate.tar.gz": "b4de9dbcc29a93cdc43bcbc5a5942f4b24c327bb24e8fd642e1bad4235ed6325"
+    }
+  },
+  "manual_repeated_byte_identical": true,
+  "manual_acceptance": {
+    "status": "pass",
+    "lab_archive_sha256": "1c5df8c96a6f7e64d1feb0993b405c7070be59b316d3673d4de68054aeed977b",
+    "candidate_source_commit": "f6c261f81c043f51706998b670560583816e6372",
+    "demo_source_commit": "f6c261f81c043f51706998b670560583816e6372",
+    "candidate_source_dirty": false,
+    "demo_source_dirty": false,
+    "builder_source_commit": "f6c261f81c043f51706998b670560583816e6372",
+    "builder_source_dirty": false,
+    "yaml_pages": 29,
+    "valid_yaml_examples": 12,
+    "valid_frontmatter_examples": 4,
+    "native_engine_hashes_preserved": true,
+    "rollback_restores_site_hashes": true,
+    "modes": [
+      {
+        "mode": "query",
+        "pages": 28,
+        "http_requests": 66,
+        "internal_link_occurrences": 979,
+        "external_link_occurrences": 67,
+        "resource_occurrences": 63,
+        "fragment_occurrences": 31,
+        "private_path_denials": 7,
+        "publishing_edit_withdrawal": true,
+        "hidden_vs_underscored": true,
+        "date_zero_and_formatted_only": true
+      },
+      {
+        "mode": "rewrite",
+        "pages": 28,
+        "http_requests": 49,
+        "internal_link_occurrences": 979,
+        "external_link_occurrences": 67,
+        "resource_occurrences": 63,
+        "fragment_occurrences": 31,
+        "private_path_denials": 7,
+        "publishing_edit_withdrawal": true,
+        "hidden_vs_underscored": true,
+        "date_zero_and_formatted_only": true
+      }
+    ],
+    "limits": [
+      "Loopback development router only; not a hosting/server protection acceptance",
+      "Root-domain query/rewrite routes only; no subdirectory hosting claim",
+      "External links checked for public addresses, not fetched",
+      "No human usability, actual browser zoom or GKS installation result"
+    ]
+  },
+  "browser": {
+    "source_commit": "ae0eda2e4abca91029dabbd5ff7e1fecfd58060b",
+    "render_inputs_binding": {
+      "render_input_files_byte_identical": true,
+      "only_installed_file_difference": [
+        "INSTALL.md"
+      ],
+      "visual_source_commit": "ae0eda2e4abca91029dabbd5ff7e1fecfd58060b",
+      "delivery_source_commit": "f6c261f81c043f51706998b670560583816e6372",
+      "reason": "PR8 changes native installation instructions; runtime, content, theme, CSS and assets remain identical"
+    },
+    "cases": 100,
+    "passed": 100,
+    "axe_violations": 0,
+    "axe_incomplete": 0,
+    "minimum_sampled_contrast": 5.865054684826504,
+    "reflow_method": "Reduced CSS viewport at deviceScaleFactor 1; not a browser zoom or text-only resize claim",
+    "javascript_disabled": {
+      "status": "passed",
+      "viewportWidth": 320,
+      "externalRequests": [],
+      "checks": [
+        "home",
+        "keyboard skip",
+        "navigation",
+        "keyboard section menu",
+        "nested chapter"
+      ]
+    },
+    "visually_reviewed": [
+      "desktop light home",
+      "desktop light installation tables",
+      "compact dark YAML and Twig code/tables"
+    ]
+  },
+  "input_rejections": {
+    "status": "pass",
+    "source_commit": "ae0eda2e4abca91029dabbd5ff7e1fecfd58060b",
+    "repeated_manual_archives_byte_identical": true,
+    "manual_sha256": "cfac12a71d19e593c34a6b97ac120ce69bcc254c5b231a2a68e5cfd69229d5ff",
+    "wrong_native_hash_rejected_before_output": true,
+    "untracked_file_outside_demo_rejected_before_output": true,
+    "fixture": "disposable separate local clone; original tracked files untouched"
+  },
+  "native_archives_acceptance": {
+    "zip_http_assertions": 17,
+    "tar_gz_http_assertions": 17,
+    "scope": "actual archive hashes/SBOM, clean install, two publishing examples, rollback and optional loopback-router denial"
+  },
+  "ci_prior_content_head": {
+    "source_commit": "ae0eda2e4abca91029dabbd5ff7e1fecfd58060b",
+    "functional": "https://github.com/komete4/Pico/actions/runs/46326221882",
+    "deployment": "https://github.com/komete4/Pico/actions/runs/46326221877",
+    "beta_preparation": "https://github.com/komete4/Pico/actions/runs/46326221962",
+    "six_jobs": "success; current final PR head must be checked separately"
+  },
+  "pending": [
+    "R11 real-site pilot",
+    "R16 observed non-technical beginner session",
+    "actual browser zoom and assistive technology",
+    "public error intake/default branch decisions",
+    "R18/R19/R20 owner and maintenance decisions",
+    "GKS hosting acceptance; user will install manually"
+  ],
+  "cross_platform_prior_candidate": {
+    "status": "pass",
+    "workflows": [
+      {
+        "id": 46326221882,
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "ae0eda2e4abca91029dabbd5ff7e1fecfd58060b",
+        "url": "https://github.com/komete4/Pico/actions/runs/46326221882",
+        "jobs": [
+          {
+            "name": "functional (8.3)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "functional (8.4)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "functional (8.5)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "theme",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "id": 46326221877,
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "ae0eda2e4abca91029dabbd5ff7e1fecfd58060b",
+        "url": "https://github.com/komete4/Pico/actions/runs/46326221877",
+        "jobs": [
+          {
+            "name": "apache-nginx",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "id": 46326221962,
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "ae0eda2e4abca91029dabbd5ff7e1fecfd58060b",
+        "url": "https://github.com/komete4/Pico/actions/runs/46326221962",
+        "jobs": [
+          {
+            "name": "beta-local",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      }
+    ],
+    "workflow_jobs": 6,
+    "ci_pr_head": "ae0eda2e4abca91029dabbd5ff7e1fecfd58060b",
+    "ci_actual_checkout_source": "d1b162dd4b885ee5d108ccd8db986c4f53472986",
+    "windows_checkout_source": "ae0eda2e4abca91029dabbd5ff7e1fecfd58060b",
+    "same_source_commit": false,
+    "cross_os_whole_archive_equality_not_claimed": "CI used a synthetic PR merge commit; provenance and epoch differ",
+    "manual_archive_sha256": {
+      "ci_linux": "3fc274b5b50378f16808113cbfcd01671593ca6341e92ed9feef473b37f3cd10",
+      "windows_head": "cfac12a71d19e593c34a6b97ac120ce69bcc254c5b231a2a68e5cfd69229d5ff"
+    },
+    "manual_zip_different_files": [
+      "candidate-build-manifest.json",
+      "lab-manifest.json"
+    ],
+    "identical_non_manifest_files": 408,
+    "native_non_manifest_hash_maps_equal": true,
+    "ci_native_metrics": {
+      "files": 379,
+      "extracted_bytes": 1642017,
+      "zip_bytes": 520796,
+      "tar_gz_bytes": 325808,
+      "dependencies": 7,
+      "archives_sha256": {
+        "pico-revival-candidate.zip": "f9cd17d4ac878067b2bdda8754d12008ba944f1a111534f2ce6cecc6ba3997cf",
+        "pico-revival-candidate.tar.gz": "5a2f001cd479ee24d1affddd4c82cf79375479dc9cea445d56db863fac14dc16"
+      }
+    },
+    "windows_native_metrics": {
+      "files": 379,
+      "extracted_bytes": 1642017,
+      "zip_bytes": 520797,
+      "tar_gz_bytes": 325796,
+      "dependencies": 7,
+      "archives_sha256": {
+        "pico-revival-candidate.zip": "84fbdba7dacedd75645430874bcfdc13b4866ac86c805cdc7c364e1592f63327",
+        "pico-revival-candidate.tar.gz": "f33cc80bf7099bd4289b85fb23dcf97dd77bcd2c0745f91ead07b50f0edd0cb4"
+      }
+    },
+    "ci_manual_metrics": {
+      "archive": "pico-lab-manual.zip",
+      "archive_sha256": "3fc274b5b50378f16808113cbfcd01671593ca6341e92ed9feef473b37f3cd10",
+      "zip_bytes": 599069,
+      "files": 410,
+      "extracted_bytes": 1807368,
+      "markdown_pages": 29,
+      "runtime_dependencies": 7,
+      "candidate_source_commit": "d1b162dd4b885ee5d108ccd8db986c4f53472986",
+      "builder_source_commit": "d1b162dd4b885ee5d108ccd8db986c4f53472986",
+      "builder_source_dirty": false,
+      "demo_source_commit": "d1b162dd4b885ee5d108ccd8db986c4f53472986",
+      "candidate_source_dirty": false,
+      "demo_source_dirty": false
+    },
+    "windows_manual_metrics": {
+      "archive": "pico-lab-manual.zip",
+      "archive_sha256": "cfac12a71d19e593c34a6b97ac120ce69bcc254c5b231a2a68e5cfd69229d5ff",
+      "zip_bytes": 599071,
+      "files": 410,
+      "extracted_bytes": 1807368,
+      "markdown_pages": 29,
+      "runtime_dependencies": 7,
+      "candidate_source_commit": "ae0eda2e4abca91029dabbd5ff7e1fecfd58060b",
+      "builder_source_commit": "ae0eda2e4abca91029dabbd5ff7e1fecfd58060b",
+      "builder_source_dirty": false,
+      "demo_source_commit": "ae0eda2e4abca91029dabbd5ff7e1fecfd58060b",
+      "candidate_source_dirty": false,
+      "demo_source_dirty": false
+    },
+    "ci_browser_cases": 100,
+    "ci_browser_status": "passed",
+    "delivery_source_commit": "f6c261f81c043f51706998b670560583816e6372",
+    "delivery_manual_sha256": "1c5df8c96a6f7e64d1feb0993b405c7070be59b316d3673d4de68054aeed977b",
+    "delivery_repeat_byte_identical": true,
+    "delivery_vs_ae0eda2_native_file_changes": [
+      "INSTALL.md"
+    ],
+    "delivery_vs_ae0eda2_installed_site_file_changes": [
+      "pico/INSTALL.md"
+    ],
+    "delivery_acceptance": "pass"
+  }
+}

@@ -113,6 +113,52 @@ The JSON records the input archive hash and source commits, the real page/YAML
 counts, HTTP requests and link/resource/fragment occurrences for both modes.
 Any PHP warning, deprecation or fatal error in responses or server logs fails.
 
+## Frozen local candidate and measured acceptance
+
+Delivery source: `f6c261f81c043f51706998b670560583816e6372`, including the
+independently merged maintainer PR #7 (`3f64044`) and editorial PR #8 (`9c68be0`).
+This later evidence-only commit does not replace that frozen package's identity.
+The [machine-readable record](metrics/manual/acceptance.json) binds source,
+archive hashes, counts, HTTP acceptance, browser coverage and limits.
+
+| Artifact | Files | Extracted bytes | ZIP bytes | Libraries |
+| --- | ---: | ---: | ---: | ---: |
+| Native candidate | 379 | 1,642,299 | 520,910 | 7 |
+| Full manual package, including outside-webroot manifests/guide | 410 | 1,807,650 | 599,178 | 7 |
+
+The manual contains 29 Markdown pages: 28 normal pages plus the 404. Its ZIP
+SHA-256 is `1c5df8c96a6f7e64d1feb0993b405c7070be59b316d3673d4de68054aeed977b`.
+Two clean manual builds are byte-identical. Native size changes since the M003
+record come from the already merged installation/security prose; the manual
+does not modify the native starter, runtime lock, engine or default theme.
+
+On Windows/PHP 8.4.28, both native archives pass 17 actual HTTP assertions each,
+including publication of the two example files and restore. The manual archive
+passes 115 HTTP requests across query/rewrite modes, all 28 normal pages and
+the 404 paths, 12 YAML plus four front-matter examples, 979 internal-link
+occurrences, 31 fragments and 63 resource occurrences per mode. Public external
+references were reviewed as sources/screened for private URLs, not all fetched.
+
+The real Chromium lab profile passes 100/100 light/dark/viewport cases, keyboard
+skip/menu navigation with JavaScript disabled, zero axe violations/incomplete
+checks and sampled minimum contrast 5.865:1. Desktop installation/home and
+compact dark code/table layouts were visually inspected. The visual artifact
+was built from `ae0eda2`; a full file-hash comparison proves every rendering
+input is identical in the delivery package, with only the native `INSTALL.md`
+changed by PR #8. This is reflow coverage, not actual browser zoom or a user trial.
+
+The earlier content head `ae0eda2` also passed all six CI jobs:
+[PHP/native theme](https://github.com/komete4/Pico/actions/runs/46326221882),
+[real servers](https://github.com/komete4/Pico/actions/runs/46326221877), and
+[manual/beta preparation](https://github.com/komete4/Pico/actions/runs/46326221962).
+The PR checks separately identify the final documentation head; do not attribute
+the frozen local ZIP's hash to a different commit or PR merge ref.
+That Linux PR run checked the synthetic merge `d1b162dd`, while Windows used
+`ae0eda2`. All 408 package files outside the two source-bound manifests match
+byte-for-byte, including the native file-hash map. Whole-ZIP equality across
+those different commits is deliberately not claimed. The delivery changes only
+the native installation guide compared with that verified content set.
+
 ## Limits and human evidence
 
 - The test uses the repository's optional loopback preview router. Its private
