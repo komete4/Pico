@@ -1,5 +1,32 @@
 # CabrOS theme validation
 
+## M005 independent review and reconciliation
+
+The PR was reconciled with `revival` at `29818df`, including the current README,
+native screenshots and verified intake documentation. The README now presents
+authentic CabrOS captures as an **optional theme preview awaiting owner acceptance**;
+it retains the native comparison. The engine, native distribution/default and
+seven-library lock have no diff against that base.
+
+The bounded independent review reproduced and corrected four theme cases:
+
+- `0.md` was a real HTTP 200 page but lost its canonical link, received `noindex`
+  and displayed a 404 label. Page identity now uses an explicit empty-string check.
+- The valid `Formatted Date: '0'` display disappeared through Twig truthiness.
+- `Author: '0'` displayed in the body but disappeared from the head metadata.
+- Single-word editorial titles such as “Documentación” overflowed a 320px
+  viewport (427px measured). The hero now permits word wrapping; six real
+  Chromium checks across three titles and both modes fit the 320px viewport.
+
+Focused changes are in `1f74be0` and `e45b891`. The PHP theme suite now passes
+**628 checks including all 29 original manual pages**. Optional ZIP installation
+into new/existing sites preserves their files. The reconciled head receives its
+own CI and fresh artifact manifests; M004 archives and captures below retain
+their original source identity. Human visual acceptance, actual browser zoom
+and assistive-technology observations remain separate and unperformed.
+
+## Frozen M004 evidence
+
 Local acceptance on WIN11-WORK, 2026-11-30. These results describe the optional
 API 4 theme and its isolated demonstration, not a new engine release or a hosted
 deployment. No core code, native default theme, other project or existing preview

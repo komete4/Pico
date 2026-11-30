@@ -1,5 +1,13 @@
 # M004 — optional CabrOS native theme
 
+**M005 review:** PR [#12](https://github.com/komete4/Pico/pull/12) has been
+reconciled with `revival` at `29818df`. The [independent review](CABROS-VALIDATION.md#m005-independent-review-and-reconciliation)
+closes four reproduced metadata/reflow cases without changing the engine,
+native default or dependencies. The README now includes authentic optional-theme
+captures and retains the native comparison. Integration awaits the owner's
+visual acceptance. The M004 measurements and frozen paths below are historical
+delivery records; new M005 artifacts carry their own source/hash manifests.
+
 Implemented on WIN11-WORK, 2026-11-30, from `revival` base
 `91f7b30e8a895fd3457710d3e52ad12a6444f91a`. PRs #9 (manual), #10 (manual evidence)
 and #11 (README direction) were verified merged before implementation. The clean
@@ -135,16 +143,14 @@ PHP matrix, `tests/cabros-package.py`, `tests/browser/cabros.mjs` and
 `tests/cabros-links.py` as documented in their guides. CI repeats the optional
 ZIP build, installation, browser and link checks against the PR's own commit.
 
-## README image proposal, awaiting owner review
+## README presentation, awaiting owner review
 
-Recommend [home-light.png](images/cabros/home-light.png), an unaltered 1440×850
-first-screen capture of the real optional theme (49,762 bytes). Its contrast,
-wordmark, headline, real content counts and three working links explain Pico at
-a glance. The current historical README image has not been replaced.
-
-Suggested future caption: “Pico with the optional CabrOS theme, running on the
-Spanish handbook demonstration. Independent experimental revival.” This avoids
-implying the optional theme is already the default.
+PR #13 has already replaced the historical README image with authentic native
+captures. The reconciled PR #12 presents the CabrOS contact sheet above those
+retained native captures, clearly labelled as an optional theme preview awaiting
+owner acceptance. Its source [home-light.png](images/cabros/home-light.png) is an
+unaltered 1440×850 real browser capture (49,762 bytes); the contact sheet also
+shows the dark home, real handbook, code/table and mobile views.
 
 Other real captures:
 [dark home](images/cabros/home-dark.png),
