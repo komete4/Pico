@@ -13,7 +13,7 @@
     <meta name="color-scheme" content="light dark">
     <title>{{ meta.title }}{% if meta.title %} · {% endif %}{{ site_title }}</title>
     {% if meta.description %}<meta name="description" content="{{ meta.description }}">{% endif %}
-    {% if meta.author %}<meta name="author" content="{{ meta.author }}">{% endif %}
+    {% if has_author %}<meta name="author" content="{{ meta.author }}">{% endif %}
     {% if not real_page %}<meta name="robots" content="noindex, nofollow">{% elseif meta.robots %}<meta name="robots" content="{{ meta.robots }}">{% endif %}
     {% if real_page %}<link rel="canonical" href="{{ current_page.url }}">{% endif %}
     <link rel="stylesheet" href="{{ theme_url }}/style.css">

@@ -135,6 +135,7 @@ try {
             . "# An article\n\n<strong>Trusted author HTML.</strong>\n\n"
             . "| Column | Value |\n| --- | --- |\n| Example | 42 |\n\n```php\necho '<x>';\n```\n",
         'author-only' => "---\nTitle: Author only\nAuthor: Example writer\n---\n# Author without date\n",
+        'author-zero' => "---\nTitle: Zero author\nAuthor: '0'\n---\n# Explicit author zero\n",
         'display-zero' => "---\nTitle: Zero display\nFormatted Date: '0'\n---\n# Explicit display zero\n",
         'minimal' => "# No optional metadata\n\nA single Markdown file.\n",
         'translated' => "---\nTitle: Translated\nLanguage: fr\nRobots: noindex, follow\n---\n# Bonjour\n",
@@ -195,6 +196,16 @@ try {
         cabrosCheck($xpath->query('//meta[@name="robots"]')->length === 0, 'The zero page is not marked noindex');
         cabrosCheck($xpath->query('//main/div[contains(@class,"page-heading")]/p[contains(@class,"eyebrow")]')
             ->item(0)->textContent === '0', 'The zero page is not labelled 404');
+    });
+
+    cabrosCase('explicit author zero', static function () use ($fixture): void {
+        [$pico, , $xpath] = cabrosRender($fixture . '/content', 'author-zero');
+        cabrosCheck($pico->getFileMeta()['author'] === '0', 'Core preserves the explicit author string zero');
+        cabrosCheck($xpath->query('//main//p[contains(@class,"page-meta")]/span[text()="0"]')->length === 1,
+            'The explicit author zero is visible');
+        $author = $xpath->query('//meta[@name="author"]/@content');
+        cabrosCheck($author->length === 1 && $author->item(0)->nodeValue === '0',
+            'The explicit author zero survives in head metadata');
     });
 
     cabrosCase('explicit formatted zero', static function () use ($fixture): void {
