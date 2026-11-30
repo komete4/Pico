@@ -80,6 +80,11 @@ contrast evidence, and full axe results. `summary.json` retains versions, browse
 version, profile metadata, every case and failures. Failure screenshots are
 additional evidence rather than pixel snapshots with blessed output.
 
+The lab profile now covers ten pages (100 light/dark/viewport cases), including
+installation tables, the YAML/Markdown tutorials, Twig examples and local media.
+It also checks keyboard activation of the native details/summary section menu;
+the HTTP manual suite separately renders every actual page in both URL modes.
+
 ## Validation status
 
 Authoring validation on WIN11-WORK: `node --check theme.mjs` succeeds and

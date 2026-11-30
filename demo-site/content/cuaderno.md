@@ -54,4 +54,16 @@ La fecha que aparece sobre este artículo procede de sus metadatos Markdown.
 El formato del sitio es `php:d/m/Y`; no depende de `strftime()` ni de una traducción
 automática de la configuración antigua.
 
-[Estado y cifras exactas](https://github.com/komete4/Pico/blob/revival/docs/revival/STATUS.md) · [Hoja de ruta única](https://github.com/komete4/Pico/blob/revival/ROADMAP.md) · [Leer sobre el proyecto](%base_url%?proyecto)
+## El manual como contenido de prueba
+
+La demo se amplía con explicaciones, ejemplos editables y un paquete separado
+del instalable nativo. La navegación, los metadatos y las imágenes de esta web
+usan las mismas interfaces públicas que explicamos. No se añade una función al
+motor para poder escribir el manual.
+
+El [registro del manual](https://github.com/komete4/Pico/blob/codex/pico-demo-manual/docs/revival/MANUAL.md)
+describe construcción y validación de este trabajo. Las cifras de M003
+permanecen vinculadas a su propio commit; no son medidas del ZIP ampliado.
+Tu instalación manual y tus observaciones se registrarán cuando ocurran.
+
+[Estado y cifras exactas](https://github.com/komete4/Pico/blob/revival/docs/revival/STATUS.md) · [Evidencias M003](https://github.com/komete4/Pico/blob/revival/docs/revival/MISSION003.md) · [Hoja de ruta única](https://github.com/komete4/Pico/blob/revival/ROADMAP.md) · [Leer sobre el proyecto](%base_url%?proyecto)

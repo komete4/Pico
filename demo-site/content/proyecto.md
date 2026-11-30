@@ -32,8 +32,9 @@ Esta demostración tampoco añade un generador de sitios ni una aplicación clie
 
 El [repositorio de recuperación](https://github.com/komete4/Pico/tree/revival)
 contiene el roadmap, los cambios y las instrucciones para colaboradores.
-La documentación pública principal está en inglés; este sitio es una
-demostración en español para la evaluación local.
+La documentación pública principal está en inglés; este manual en español
+sirve para aprender y evaluar una instalación real. Su
+[historia](%base_url%?historia) separa las versiones originales del trabajo del fork.
 
 Consulta [cómo contribuir](https://github.com/komete4/Pico/blob/revival/CONTRIBUTING.md)
 antes de preparar un cambio. Las incidencias públicas del fork siguen
@@ -47,6 +48,20 @@ y su [canal privado del fork](https://github.com/komete4/Pico/security/advisorie
 No publiques claves, datos personales ni información de un sitio real en una
 reproducción. No prometemos un plazo de respuesta.
 
+## Un informe que permita reproducir el fallo
+
+Guarda el nombre del ZIP, su hash y el commit de su manifiesto. Anota PHP,
+servidor, tema y plugins, la ruta solicitada, lo que esperabas y lo que viste.
+Reduce el ejemplo a una página y una configuración sin datos privados. Incluye
+el mensaje del registro privado si aporta información y lo has revisado.
+El [diagnóstico](%base_url%?cuidar/diagnostico) ayuda a aislar configuración,
+contenido y servidor antes de atribuir el problema al núcleo.
+
+Para mejorar el manual, indica la página y la frase concreta. Si propones código,
+prepara una rama desde `revival`, un cambio acotado y su comprobación. No asumas
+que la rama predeterminada histórica contiene las correcciones del fork.
+Contribuir no requiere adoptar un calendario de soporte ni autoriza despliegues.
+
 ## Antes de hablar de beta
 
 Necesitamos pruebas verdes, un paquete reproducible, instrucciones claras,
@@ -56,5 +71,11 @@ desplegar en K4 LAB serán decisiones explícitas; esta web no las da por hechas
 La [hoja de ruta única](https://github.com/komete4/Pico/blob/revival/ROADMAP.md)
 ordena el trabajo. El [estado actual](https://github.com/komete4/Pico/blob/revival/docs/revival/STATUS.md)
 separa los resultados medidos de la prueba humana y los canales todavía pendientes.
+
+R11 conserva el piloto real; R16, la prueba de principiante observada. R18 trata
+los compromisos de compatibilidad y continuidad; R19, la decisión de publicación;
+R20, una cadencia sostenible. Este resumen explica los temas, pero sus estados
+se mantienen únicamente en el roadmap. Tu sesión técnica inicial se registrará
+con su experiencia previa y no cerrará automáticamente esos requisitos.
 
 [Prueba la publicación](%base_url%?publicar) · [Consulta el cuaderno](%base_url%?cuaderno)

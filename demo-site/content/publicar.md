@@ -31,9 +31,11 @@ Guárdalo como UTF-8. Comprueba que no se haya llamado `hola.md.txt`.
 
 ## 3. Abre tu página
 
-Refresca la web. **Mi primera página** aparecerá en la navegación.
-En un sitio con direcciones sencillas como este, también puedes abrir `/hola`.
-Sin reescritura de direcciones, abre `?hola`.
+Refresca la web. **Mi primera página** aparecerá en la navegación de este tema.
+Desde la raíz de tu instalación abre `?hola` si `rewrite_url` es `false`.
+Con reescritura configurada y comprobada, abre `hola` respecto de esa raíz:
+en una copia bajo `/pico/` sería `/pico/hola`. La opción de configuración
+no instala por sí sola las reglas del servidor.
 
 Cambia una frase, guarda y vuelve a cargar la página. Para deshacer el cambio,
 restaura tu copia. Para retirar una página, mueve su archivo fuera de `content`.
@@ -47,8 +49,13 @@ deben permanecer fuera de la carpeta pública.
 Pico no recibe claves ni llama a un modelo. El agente escribe Markdown;
 Pico se ocupa de mostrarlo.
 
-La [guía completa de publicación](https://github.com/komete4/Pico/blob/revival/docs/revival/PUBLISHING.md)
-explica rutas, metadatos, vista previa y restauración. La prueba de esta guía
+El ejercicio completo de [tu primera página](%base_url%?aprender/primera-pagina)
+añade publicación, retirada, restauración y una nota de lo que has observado.
+Puedes continuar con [Markdown](%base_url%?aprender/markdown),
+[YAML](%base_url%?aprender/yaml) o los [ejemplos editables](%base_url%?ejemplos).
+
+La [guía técnica de publicación](https://github.com/komete4/Pico/blob/revival/docs/revival/PUBLISHING.md)
+conserva el contrato de rutas, metadatos, vista previa y restauración. Su prueba
 con una persona sin experiencia sigue pendiente; no hay un tiempo de primera
 publicación medido.
 

@@ -93,6 +93,11 @@ language; Spanish working discussion is welcome.
 
 ## Evidence records
 
+- Spanish manual: [scope, separate ZIP and validation](docs/revival/MANUAL.md).
+  The expanded demo preserves the minimal native package and seven-library
+  engine. Instructions and scripted checks do not close R11/R16; the user's
+  future manual session records their technical experience honestly. Other
+  acceptance, reporting and owner-decision gates remain as ordered above.
 - [Current evidence and its limits](docs/revival/STATUS.md).
 - M001: [audit](docs/revival/AUDIT.md), [core review](docs/revival/CORE-REVIEW.md)
   and [dependencies](docs/revival/DEPENDENCIES.md).

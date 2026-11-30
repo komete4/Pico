@@ -33,6 +33,11 @@ const pages = values.profile === 'lab' ? [
   {name:'publish',route:'publicar',status:200,current:true},
   {name:'journal',route:'cuaderno',status:200,current:true},
   {name:'project',route:'proyecto',status:200,current:true},
+  {name:'install',route:'instalar',status:200,current:true},
+  {name:'yaml',route:'aprender/yaml',status:200,current:true},
+  {name:'markdown',route:'aprender/markdown',status:200,current:true},
+  {name:'twig',route:'referencia/temas-twig',status:200,current:true},
+  {name:'resources',route:'ejemplos/recursos',status:200,current:true},
   {name:'missing',route:'not-a-real-page',status:404,current:false},
 ] : [
   {name: 'home', route: '', status: 200, current: true},
@@ -234,13 +239,23 @@ try {
     assert(await page.locator('.skip-link').evaluate(el => el === document.activeElement));
     await page.keyboard.press('Enter');
     assert(await page.locator('#content').evaluate(el => el === document.activeElement));
-    await page.locator('nav a').filter({hasText: values.profile === 'lab' ? 'Publicar' : 'Publish'}).click();
+    await page.locator('nav').getByRole('link', {name: values.profile === 'lab' ? 'Publicar' : 'Publish', exact: true}).click();
     if (values.profile === 'lab') assert.equal(new URL(page.url()).pathname, '/publicar');
     else assert.equal(new URL(page.url()).search, '?about');
     assert(await page.locator('h1').isVisible());
+    if (values.profile === 'lab') {
+      const section = page.locator('details').filter({has: page.locator('a[href$="aprender/yaml"]')});
+      const summary = section.locator('summary');
+      await summary.focus();
+      await page.keyboard.press('Enter');
+      assert(await section.getAttribute('open') !== null, 'Keyboard opens the documentation section');
+      await section.getByRole('link', {name: 'Entender YAML', exact: true}).click();
+      assert.equal(new URL(page.url()).pathname, '/aprender/yaml');
+      assert(await page.locator('nav [aria-current="page"]').isVisible());
+    }
     assert.deepEqual(externalRequests, [], 'No external resources with JavaScript disabled');
     report.javascriptDisabled = {status: 'passed', viewportWidth: 320, externalRequests,
-      checks: ['home', 'keyboard skip', 'navigation']};
+      checks: ['home', 'keyboard skip', 'navigation', ...(values.profile === 'lab' ? ['keyboard section menu', 'nested chapter'] : [])]};
   } finally {
     await context.close();
   }
