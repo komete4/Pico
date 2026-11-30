@@ -82,7 +82,8 @@ security-policy wording is updated; its final clarification makes both native
 and manual installations four bytes smaller than the first frozen `b5c3757`
 candidates. Earlier candidate files and source-bound records remain preserved.
 These are prepared local artifacts, not a release or a completed GKS installation.
-The optional CabrOS package remains in PR #12 and carries separate provenance.
+Those historical optional CabrOS artifacts carry separate provenance; PR #12
+has since been integrated in `bad311bc`.
 
 These are recorded builds, **not sizes or hashes asserted for `29818df` or a
 later documentation commit**. The M003 comparison uses the same Windows toolchain

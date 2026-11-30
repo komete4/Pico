@@ -81,6 +81,11 @@ def same_url(left, right):
 
 
 def switch_check(document, language, counterpart, fallback=False):
+    for item in document.switch:
+        visible = " ".join(item["text"].split())
+        accessible = " ".join(item["attrs"].get("aria-label", "").split())
+        assert visible and re.search(r"(?<!\w)" + re.escape(visible.casefold()) + r"(?!\w)", accessible.casefold()), (
+            "Accessible language name must contain its complete visible label", visible, accessible)
     current = [item for item in document.switch if item["attrs"].get("aria-current") == "true"]
     assert len(current) == 1 and current[0]["tag"] == "span", ("One current-language span", current)
     assert current[0]["attrs"].get("lang") == language and current[0]["text"].strip(), current
@@ -205,6 +210,33 @@ def check_mode(site, php, yaml, contract, rewrite, temporary, theme, browser=Fal
                     switch_check(parsed, language, page_url(base, "index" if language == "es" else "es", rewrite), True)
                 navigation_check(parsed, url, language)
 
+            # An incomplete declaration must not advertise even a self alternate.
+            # Mutate only this synthetic temporary owner fixture, then restore its
+            # exact bytes and evict cached responses before the browser checks.
+            owner_url = page_url(base, "hola", rewrite)
+            owner_translation_cases = {
+                "self_only": "Language: es\r\nTranslations:\r\n    es: hola\r\n",
+                "dangling_peer": "Language: es\r\nTranslations:\r\n    es: hola\r\n    en: en/missing-owner-translation\r\n",
+                "nonreciprocal_peer": "Language: es\r\nTranslations:\r\n    es: hola\r\n    en: en/install\r\n",
+            }
+            try:
+                for case, metadata in owner_translation_cases.items():
+                    variant = owner_bytes.replace(b"---\r\n\r\n", metadata.encode("utf-8") + b"---\r\n\r\n", 1)
+                    assert variant != owner_bytes
+                    owner.write_bytes(variant)
+                    cache.pop(owner_url, None)
+                    parsed = document(owner_url)
+                    assert parsed.language == "es", (case, "Owner language changed")
+                    assert len(parsed.canonical) == 1 and same_url(parsed.canonical[0], owner_url), (case, parsed.canonical)
+                    assert not parsed.alternates, (case, "Incomplete owner pair invents hreflang", parsed.alternates)
+                    switch_check(parsed, "es", page_url(base, "index", rewrite), True)
+                    assert owner.read_bytes() == variant, (case, "Rendering changed the owner fixture")
+            finally:
+                owner.write_bytes(owner_bytes)
+                cache.pop(owner_url, None)
+                documents.pop(owner_url, None)
+            document(owner_url)
+
             # Every previous Spanish chapter ID works through query, directory-index
             # aliases and percent-encoded nested routing; root/404 changes are explicit.
             preserved = 0
@@ -290,6 +322,7 @@ def check_mode(site, php, yaml, contract, rewrite, temporary, theme, browser=Fal
                     "http_requests": calls, "preserved_spanish_route_checks": preserved,
                     "internal_link_occurrences": links, "fragment_occurrences": fragments,
                     "asset_occurrences": resources, "localized_error_checks": len(error_routes),
+                    "incomplete_owner_translation_checks": list(owner_translation_cases),
                     "original_spanish_fragments_preserved": original_fragments,
                     "owner_fixture_exact_bytes_preserved": True}
         finally:

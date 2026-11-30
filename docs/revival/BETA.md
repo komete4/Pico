@@ -45,7 +45,8 @@ profile, not a promise that arbitrary old plugins/themes work unchanged.
 The current server acceptance profiles are documented in [DEPLOYMENT.md](DEPLOYMENT.md).
 Unsupported/unobserved hosting combinations remain explicit limits, not implied
 compatibility. The real project demo is `demo-site`; it is not another CMS layer.
-K4 LAB uses Coolify, but its deployment is a later separately authorized action.
+K4 LAB uses Coolify. Any implementation-led server change needs separate
+authorization; the observed public site's exact deployed identity is unknown.
 Production deployment is not an automatic prerequisite for a limited experimental
 beta, and beta approval does not authorize deployment.
 

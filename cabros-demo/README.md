@@ -4,24 +4,52 @@ These are optional, public demonstration profiles. They do not change the
 native distribution, the existing `demo-site/`, a running preview, or another
 project. They contain no real personal or operational data.
 
-- `manual/` overlays the complete Spanish `demo-site/` in a fresh local copy.
-  All 29 original Markdown pages are retained; the original home becomes
-  `manual.md`, while the new home exercises the optional editorial template.
-  Its original title and body are retained; only `Nav: Manual completo` is
-  added in the copy to distinguish the handbook link from the new home.
-  The copied 404 adds a directory cue; the original `demo-site/` stays unchanged.
-  `specimen` adds an image, code and a wide table. `specimens/notes/nested`
-  exercises navigation at three levels.
+- `manual/` overlays the bilingual `demo-site/` in a fresh local copy. Its
+  English root home and Spanish `es` home use the optional editorial template;
+  `manual` and `manual-es` are separate handbook hubs with their own metadata.
+  Original Spanish chapter IDs remain available. `specimen` adds an image,
+  code and a wide table; `specimens/notes/nested` exercises three navigation
+  levels. Each specimen also has a complete English counterpart.
 - `personal/` is a fictional small notebook with ordinary pages and articles,
   with and without author/date metadata.
 - `minimal/` has no front matter on its pages and no optional theme settings.
 - The `native` preparation profile uses the same manual plus specimen pages
-  with the unchanged current native theme. Its welcome is the original manual
-  home because that theme has no `home.twig` editorial template.
+  with the unchanged current native theme. Its welcome is the handbook's
+  original home because that theme has no `home.twig` editorial template. The
+  native theme does not implement CabrOS's language switch or pairing metadata.
 
 The theme itself lives in `themes/cabros/`. The default theme remains in
 `distribution/site/themes/default/`, without modifications. This demonstration
 is not included in either the optional theme ZIP or the minimum engine ZIP.
+
+## Bilingual manual overlay
+
+The manual overlay contains **14 Markdown files in seven reciprocal pairs**;
+this counts only the overlay, not the assembled handbook:
+
+| English ID | Spanish ID | Purpose |
+| --- | --- | --- |
+| `index` | `es` | Editorial homes |
+| `404` | `es/404` | Localized error content |
+| `manual` | `manual-es` | Independent handbook hubs |
+| `en/specimen` | `specimen` | Image, code and table |
+| `en/specimens/index` | `specimens/index` | Specimen directory |
+| `en/specimens/notes/index` | `specimens/notes/index` | Nested directory |
+| `en/specimens/notes/nested` | `specimens/notes/nested` | Deep page |
+
+Every pair declares `Language` and the same `Translations` IDs. The theme uses
+those declarations and the existing Pico page tree; this is authored bilingual
+content, not a core translation engine. The config retains Spanish as the
+fallback for unmarked owner content, configures English/Spanish homes, and
+localizes labels and top links. English links to `manual` and `en/project`;
+Spanish links to `manual-es` and `proyecto`. The home stats show 02 languages,
+07 runtime libraries and 00 databases, with labels in the page language.
+
+Only real reciprocal, visible translations are linked as alternates. An unpaired
+owner page is not given an invented translation: the other-language switch is
+explicitly a home fallback. See the [theme contract](../themes/cabros/README.md#optional-englishspanish-pairing).
+The personal and minimal profiles remain monolingual fixtures. These files and
+automated checks do not claim a completed human usability or zoom observation.
 
 ## Prepare an isolated local copy
 
@@ -63,11 +91,14 @@ declared live, and no server is contacted.
 
 ## Evaluate
 
-- Home: `/`; complete original handbook hub: `/manual`.
-- Manual navigation: `/instalar`, `/aprender/markdown`, `/referencia/temas-twig`.
-- Image/code/wide table: `/specimen`.
-- Deep navigation: `/specimens/notes/nested`.
-- Missing page: `/not-a-real-page` (HTTP 404).
+- Homes: `/` in English and `/es` in Spanish.
+- Handbook hubs: `/manual` and `/manual-es`.
+- English chapters: `/en/install`, `/en/learn/markdown`, `/en/reference/themes-twig`.
+- Spanish chapters: `/instalar`, `/aprender/markdown`, `/referencia/temas-twig`.
+- Image/code/wide table: `/en/specimen` and `/specimen`.
+- Deep navigation: `/en/specimens/notes/nested` and `/specimens/notes/nested`.
+- Missing pages: `/not-a-real-page` in English and `/es/not-a-real-page` in
+  Spanish (HTTP 404, no canonical or language alternates).
 - Personal article: `/journal/notebook` on the personal profile.
 - Minimal Markdown: `/` and `/note` on the minimal profile.
 

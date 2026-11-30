@@ -98,6 +98,60 @@ These labels default to English; translate them for your site. Metadata and
 settings are escaped as HTML. Markdown remains trusted author content under
 Pico's existing contract; this theme is not a sanitizer for untrusted writers.
 
+## Optional English/Spanish pairing
+
+The bilingual handbook opts into this theme contract. Pico still reads ordinary
+files and metadata; the theme does not translate content or add a runtime service.
+Keep `language: es` as the fallback for existing unmarked Spanish owner content.
+Declare the language and actual page IDs on each translated page:
+
+```yaml
+Language: en
+Translations:
+  en: en/learn/yaml
+  es: aprender/yaml
+```
+
+The Spanish counterpart declares `Language: es` and the same `Translations` map.
+IDs are existing Pico IDs without `.md`, not URLs. Both pages must name each
+other; hidden, missing or wrongly labelled destinations are not translations.
+Configure the two home IDs and the labels separately:
+
+```yaml
+cabros:
+  languages:
+    en: {name: English, home: index}
+    es: {name: Español, home: es}
+  locales:
+    en:
+      skip_label: Skip to content
+      language_label: Language
+      top_links:
+        - {page: manual, label: Handbook}
+        - {page: en/project, label: Project}
+    es:
+      skip_label: Saltar al contenido
+      language_label: Idioma
+      top_links:
+        - {page: manual-es, label: Manual}
+        - {page: proyecto, label: Proyecto}
+```
+
+The complete localized labels, including the missing-translation/home wording,
+are in [the manual profile config](../../cabros-demo/manual/config/config.yml).
+When `locales` is used, place each language's labels there. The handbook root is
+English; its Spanish home is `es`. Existing Spanish chapter IDs stay unchanged.
+Navigation uses the current page language. Valid reciprocal targets receive
+`hreflang` links; English supplies `x-default`. Each real page keeps its own
+canonical URL. Error responses receive neither canonical nor language alternates.
+
+An unpaired owner page keeps its language and canonical URL. Its other-language
+switch explicitly leads to that language's home, with a visible `(home)` or
+`(inicio)` suffix, rather than inventing a translation or `hreflang` target.
+Accessible switch names include the complete visible `EN`/`ES` label and suffix.
+Leave `languages` out for an ordinary monolingual site; the personal and minimal
+demonstration profiles exercise that mode.
+
 ## Customize a few CSS tokens
 
 Edit the opening `:root` block in `style.css`:
