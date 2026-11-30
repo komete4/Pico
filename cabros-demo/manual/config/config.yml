@@ -1,0 +1,24 @@
+site_title: Pico
+base_url: https://example.com/
+rewrite_url: true
+debug: false
+timezone: Europe/Madrid
+language: es
+date_format: 'php:d/m/Y'
+theme: cabros
+twig_config:
+    autoescape: html
+    debug: false
+    cache: false
+cabros:
+    brand: Pico
+    tagline: The little CMS for the AI era.
+    footer: PICO / OPEN SOURCE / MIT
+    home_label: Inicio
+    contents_label: Contenidos
+    skip_label: Saltar al contenido
+    overview_label: Vista general
+    back_label: Volver arriba
+    top_links:
+        - {page: manual, label: Docs}
+        - {page: proyecto, label: Project}

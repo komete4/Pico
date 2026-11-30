@@ -18,6 +18,7 @@ want to build, test or maintain Pico itself.
 | Update or restore an existing site | [Migration and rollback](MIGRATION.md) |
 | Convert old date formats | [Date policy](DATES.md) · [Practice](DATE-MIGRATION-EXERCISE.md) |
 | Explore a site made with Pico | [Pico Lab — Spanish demo sources](../../demo-site/README.md) |
+| Try the optional CabrOS theme | [Install and customize](../../themes/cabros/README.md) · [Demo profiles](../../cabros-demo/README.md) |
 
 The prepared native package uses PHP 8.3–8.5 with native DOM/mbstring.
 It needs no Composer, database or administration panel to publish. This is
@@ -51,6 +52,8 @@ not public releases.
   [metrics](metrics/mission002).
 - M003: [validation and beta preparation](MISSION003.md),
   [regression review](M003-REVIEW.md), [metrics](metrics/mission003).
+- M004: [optional CabrOS theme delivery](CABROS.md),
+  [design system](CABROS-DESIGN.md), [real references](cabros-references.md).
 - [All committed metrics](metrics), [historical changelog](../../CHANGELOG.md),
   [archived upstream README and end-of-life notice](history/UPSTREAM-README.md).
 

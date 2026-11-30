@@ -1,0 +1,66 @@
+{# CabrOS for Pico. MIT. Markdown is trusted by Pico; metadata stays escaped. #}
+{% set labels = config.cabros|default({}) %}
+{% set current_id = current_page.content is defined ? current_page.id : '' %}
+{% set home = meta.template|default('') == 'home' %}
+<!doctype html>
+<html lang="{{ meta.Language|default(config.language)|default('en') }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>{{ meta.title }}{% if meta.title %} · {% endif %}{{ site_title }}</title>
+    {% if meta.description %}<meta name="description" content="{{ meta.description }}">{% endif %}
+    {% if meta.author %}<meta name="author" content="{{ meta.author }}">{% endif %}
+    {% if not current_id %}<meta name="robots" content="noindex, nofollow">{% elseif meta.robots %}<meta name="robots" content="{{ meta.robots }}">{% endif %}
+    {% if current_id %}<link rel="canonical" href="{{ current_page.url }}">{% endif %}
+    <link rel="stylesheet" href="{{ theme_url }}/style.css">
+</head>
+<body{% if home %} class="home"{% endif %}>
+    <a class="skip-link" href="#content">{{ labels.skip_label|default('Skip to content') }}</a>
+    <div class="site">
+        <header class="site-header">
+            <a class="brand" href="{{ base_url }}/"{% if current_id == 'index' %} aria-current="page"{% endif %}>{{ labels.brand|default(site_title) }}<span aria-hidden="true">.</span></a>
+            <nav class="top-nav" aria-label="{{ labels.primary_label|default('Primary') }}">
+                <a href="#site-navigation">{{ labels.contents_label|default('Contents') }}</a>
+                {% for link in labels.top_links|default([]) %}{% set target = pages[link.page]|default(null) %}{% if target and not target.hidden %}
+                <a href="{{ target.url }}"{% if current_id == target.id %} aria-current="page"{% endif %}>{{ link.label|default(target.title) }}</a>
+                {% endif %}{% endfor %}
+            </nav>
+        </header>
+        <div class="page-grid">
+            <aside class="directory" id="site-navigation" tabindex="-1">
+                <nav aria-label="{{ labels.contents_label|default('Contents') }}">
+                    <p class="eyebrow directory-label">{{ labels.contents_label|default('Contents') }}</p>
+                    <ul class="tree">
+                        {% if pages.index is defined and not pages.index.hidden %}<li><a href="{{ pages.index.url }}"{% if current_id == 'index' %} aria-current="page"{% endif %}>{{ labels.home_label|default('Home') }}</a></li>{% endif %}
+                        {% if pages.index.tree_node.children is defined %}
+                            {# Tree comes from the engine, never reconstructed by path sorting. #}
+                            {% import 'navigation.twig' as navigation %}
+                            {{ navigation.branch(pages.index.tree_node.children, current_id, labels) }}
+                        {% else %}
+                            {% for page in pages %}{% if not page.hidden and page.id != 'index' %}<li><a href="{{ page.url }}"{% if current_id == page.id %} aria-current="page"{% endif %}>{{ page.meta.Nav|default(page.title)|default(page.id) }}</a></li>{% endif %}{% endfor %}
+                        {% endif %}
+                    </ul>
+                </nav>
+            </aside>
+            <main id="content" tabindex="-1">
+                {% block page %}
+                <div class="page-heading">
+                    <p class="eyebrow">{{ current_id ? current_id|replace({'/index': ''}) : '404' }}</p>
+                    {% if meta.author or meta.date_formatted %}<p class="page-meta">
+                        {% if meta.author %}<span>{{ meta.author }}</span>{% endif %}
+                        {% if meta.date_formatted %}{% if meta.time is not same as('') %}<time datetime="{{ meta.time|date('c') }}">{{ meta.date_formatted }}</time>{% else %}<span>{{ meta.date_formatted }}</span>{% endif %}{% endif %}
+                    </p>{% endif %}
+                </div>
+                <article class="prose">{% include 'content.twig' %}</article>
+                {% endblock %}
+                <div class="endnote"><a href="#content">{{ labels.back_label|default('Back to top') }} <span aria-hidden="true">↑</span></a></div>
+            </main>
+        </div>
+        <footer class="site-footer">
+            <span>{{ labels.footer|default(site_title) }}</span>
+            <span>{{ labels.tagline|default('Powered by Pico') }}</span>
+        </footer>
+    </div>
+</body>
+</html>

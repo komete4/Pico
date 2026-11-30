@@ -1,0 +1,11 @@
+site_title: A page
+base_url: https://example.com/
+rewrite_url: true
+debug: false
+timezone: UTC
+language: en
+theme: cabros
+twig_config:
+    autoescape: html
+    debug: false
+    cache: false

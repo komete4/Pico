@@ -1,5 +1,39 @@
 # Native theme browser acceptance
 
+## Optional CabrOS theme
+
+`cabros.mjs` uses the same pinned development tools against the isolated
+`scripts/prepare-cabros-demo.py` manual profile. Start the prepared loopback server
+and run:
+
+```sh
+node tests/browser/cabros.mjs --url http://127.0.0.1:8086/ \
+  --output artifacts/cabros-browser
+```
+
+Optional `--personal` and `--minimal` URLs add mobile, JavaScript-disabled smoke
+checks for those preparation profiles. The main suite exercises six routes
+(editorial home, full manual hub, Markdown chapter, complex technical specimen,
+three-level navigation and a real 404) at four viewports in light and dark mode:
+1440×1000, 390×844, 320×800 and 320×225. The last is the CSS reflow equivalent of
+1280px at 400%; it is not a claim of actual browser zoom.
+
+The 48 cases check real HTTP, current navigation, canonical/indexation, image
+loading, absence of external resources and product JavaScript, width/reflow,
+computed contrast and axe WCAG A/AA plus best-practice rules. Keyboard checks
+cover the skip link, focus indication and horizontal arrow scrolling of a wide
+table. A separate context disables JavaScript, opens a native section with the
+keyboard and checks every same-origin navigation target over HTTP. Screenshots
+are captured from the real rendered pages before test-only axe injection. The
+script writes machine-readable evidence and fails on assertion errors.
+
+Automated accessibility checks do not establish full assistive-technology or
+human usability conformance. Axe may mark partly clipped table text as requiring
+manual contrast inspection; computed table foreground/background samples are
+also recorded. Evidence belongs in `artifacts/`, outside both installation ZIPs.
+
+## Existing native-theme profile
+
 Development-only tooling. It is excluded from the Pico distribution and adds no
 production dependency or JavaScript. The default run tests the prepared native
 package's home, Publish, Markdown and missing-page routes. It does not control or

@@ -1,7 +1,7 @@
 # Pico revival roadmap
 
 Experimental independent continuation in `komete4/Pico`. Reviewed 2026-11-30
-against accepted `revival` head `b506788cc6d7e8e7bf55c2b93829b0ba00b623eb`.
+against `revival` base `91f7b30e8a895fd3457710d3e52ad12a6444f91a` for M004.
 This is the **single ordered backlog**; mission records retain completed evidence,
 not parallel plans. No official succession or stable release is implied.
 
@@ -70,6 +70,7 @@ They do not establish universal compatibility, security or accessibility.
 | R18 | Open | Decide independent compatibility/governance commitments with community evidence. No official handover is agreed. |
 | R19 | Open | Owner-approved independent prerelease only after artifact, migration, licenses, reporting, maintenance scope and beta evidence are reviewed. Stable needs a separate decision and broader evidence. |
 | R20 | Open | Sustainable report/security/dependency/runtime review and contributor participation; no SLA without capacity. |
+| R21 | Implemented; owner review pending | Optional CabrOS API 4 theme, separate installable ZIP, real manual/personal/minimal previews, CSS design system and browser/PHP evidence. Review the identity and README screenshot proposal before selecting a default. See [M004](docs/revival/CABROS.md). |
 
 ## Product and operating rules
 
@@ -91,18 +92,22 @@ settings change is authorized by a checked roadmap item. Security-sensitive
 findings use the [private policy](SECURITY.md). English is the public documentation
 language; Spanish working discussion is welcome.
 
-## Visual direction — after the current acceptance work
+## Visual direction — optional M004 candidate
 
-Prepare an optional FOCO/FOCUS/CabrOS-inspired API 4 theme: monochrome editorial
-typography, a restrained grid, clear navigation, strong contrast, system fonts,
-light/dark preference and minimal CSS. No added runtime library, remote font or
-product JavaScript. Keep the tested native starter unchanged until the owner
-reviews the design and the accessibility, keyboard, mobile, actual zoom,
-rendering and package-size evidence. The theme may remain a personal optional
-choice; replacing the native default is a separate decision. This is a
-presentation follow-up, not a new beta gate or a reason to delay acceptance.
-Replace the provisional historical README screenshot with a real screenshot of
-the reviewed theme, clearly identifying the source and version.
+M004 implements an optional FOCO/FOCUS/CabrOS-inspired API 4 theme: monochrome
+editorial typography, a restrained grid, hierarchical navigation, system fonts
+and automatic light/dark appearance. Its separate ZIP adds no runtime library,
+remote font or product JavaScript. The existing native starter remains unchanged.
+[Delivery and evidence](docs/revival/CABROS.md), the
+[design rationale](docs/revival/CABROS-DESIGN.md) and
+[installation guide](themes/cabros/README.md) support owner evaluation.
+
+The identity, a future default change and replacing the historical README image
+remain separate owner decisions. A real screenshot and labelled composition are
+prepared as a proposal. Browser reflow is tested; actual browser zoom and
+assistive-technology observation remain distinct manual acceptance work. A
+persistent appearance selector is documented as a separate possible enhancement.
+This presentation work does not replace or postpone the existing beta gates.
 
 ## Evidence records
 

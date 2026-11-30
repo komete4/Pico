@@ -84,6 +84,7 @@ template. You write the content; the engine takes care of displaying it.
 | **[Build a candidate](docs/revival/BUILD.md)** | Prepare a verified local archive from source. Git, Python and Composer are build tools, not installed-site requirements. |
 | **[Read the handbook](docs/revival/README.md#handbook--use-pico)** | Learn publishing, routes, metadata, configuration, migration and deployment. |
 | **[Explore Pico Lab](demo-site/README.md)** | A real Spanish reference site built with Pico, with [editable pages](demo-site/content) and a [separate manual package](demo-site/INSTALAR.md). |
+| **[Try CabrOS](themes/cabros/README.md)** | An optional monochrome API 4 theme with a [working manual demo](cabros-demo/README.md). The native default remains unchanged. |
 
 The tested PHP range is **8.3–8.5** with native DOM and mbstring.
 There is no public recovery beta or release download yet. Use the candidate
