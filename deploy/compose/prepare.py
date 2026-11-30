@@ -156,10 +156,16 @@ def prepare(args):
                 target.mkdir(parents=True)
             (runtime / name).mkdir()
         config = prepared / "data/config/config.yml"
-        text = config.read_text(encoding="utf-8")
+        original_config = config.read_bytes()
+        text = original_config.decode("utf-8")
         text, count = re.subn(r"(?m)^base_url:.*$", "base_url: '" + url + "'", text)
         if count != 1:
             fail("Config must contain exactly one top-level base_url setting")
+        # Apache always enables mod_rewrite. Query-only mode would otherwise
+        # ignore unknown pretty paths and incorrectly serve the home page (200).
+        text, count = re.subn(r"(?m)^rewrite_url:.*$", "rewrite_url: true", text)
+        if count != 1:
+            fail("Config must contain exactly one top-level rewrite_url setting")
         config.write_text(text, encoding="utf-8", newline="\n")
         initial_data = archive_tools.tree(prepared / "data")
         site_sha = archive_tools.digest(json.dumps(initial_data, sort_keys=True, separators=(",", ":")).encode())
@@ -177,6 +183,9 @@ def prepare(args):
             "profile": profile, "candidate_source_commit": source_commit,
             "candidate_archive": archive.name, "candidate_archive_sha256": artifact_sha,
             "base_image": archive_tools.BASE_IMAGE, "base_url": url,
+            "config_override": {"base_url": url, "rewrite_url": True,
+                                "source_sha256": archive_tools.digest(original_config),
+                                "installed_sha256": archive_tools.digest(config.read_bytes())},
             "initial_data_sha256": site_sha, "initial_data_files_sha256": initial_data,
             "engine_files_sha256": archive_tools.tree(runtime),
             "shared_runtime_templates_sha256": shared_files,

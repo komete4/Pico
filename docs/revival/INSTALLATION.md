@@ -77,8 +77,11 @@ on startup and no container operation regenerates the owner's data.
 ## Publish by editing files you own
 
 Edit `data/content/index.md` in your editor and refresh the browser. Create a
-page as `data/content/example.md`; its query route is `/?example` when
-`rewrite_url: false`. A supplied manual ZIP preserves its own routing setting.
+page as `data/content/example.md`; its route is `/example`, and the older
+`/?example` query URL still works. Preparation sets `rewrite_url: true` because
+this Apache profile enables rewriting: unknown paths must produce a 404 rather
+than accidentally return the home page. It records both this override and the
+explicit `base_url` in `installation.json`, with original/installed config hashes.
 Configuration and theme changes are also ordinary host file edits. Keep the
 explicit `base_url` equal to the full final public URL, with its trailing slash.
 Avoid secrets in public assets. Themes/plugins are executable trusted code;

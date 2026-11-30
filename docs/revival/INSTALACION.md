@@ -77,8 +77,12 @@ preparar ni regenerar los archivos del propietario.
 ## Publicar editando tus archivos
 
 Edita `data/content/index.md` y recarga el navegador. Crea una página como
-`data/content/ejemplo.md`; si `rewrite_url: false`, su ruta es `/?ejemplo`.
-El ZIP manual conserva su configuración de rutas. Configuración y temas también
+`data/content/ejemplo.md`; su ruta es `/ejemplo` y la URL anterior `/?ejemplo`
+también funciona. La preparación fija `rewrite_url: true` porque este Apache
+habilita reescritura: las rutas desconocidas deben responder 404, sin devolver
+la portada por error. Registra ese cambio y la `base_url` explícita en
+`installation.json`, con hashes de la configuración original e instalada.
+Configuración y temas también
 son archivos del equipo. Mantén `base_url` igual a la URL pública final completa,
 con barra final. No guardes secretos en assets públicos. Temas y plugins son
 código de confianza: revísalos antes de instalarlos. Los plugins permanecen en

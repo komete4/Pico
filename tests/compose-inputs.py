@@ -55,6 +55,9 @@ def regression(args):
             assert coolify.count("${PICO_INSTALLATION_DIR:?required}") == 5
             assert info["initial_data_files_sha256"] == prepare.archive_tools.tree(output / "data")
             assert "base_url: 'http://127.0.0.1:8080/'" in (output / "data/config/config.yml").read_text(encoding="utf-8")
+            assert "rewrite_url: true" in (output / "data/config/config.yml").read_text(encoding="utf-8")
+            assert info["config_override"]["rewrite_url"] is True
+            assert info["config_override"]["installed_sha256"] == info["initial_data_files_sha256"]["config/config.yml"]
             assert not (output / "context/pico/build-manifest.json").exists()
             for name in prepare.DATA_DIRS:
                 assert (output / "data" / name).is_dir()

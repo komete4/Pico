@@ -171,9 +171,11 @@ echo json_encode(['php' => PHP_VERSION, 'uid' => posix_geteuid(), 'dom' => exten
             def pages(phase):
                 body = request("/", 200, "Owner edit before artifact upgrade", phase=phase)
                 assert f"http://127.0.0.1:{port}/" in body
-                assert "?upgrade-note" in body and "Owner upgrade note" in body
-                body = request("/?upgrade-note", 200, "Retained across artifact switch", phase=phase)
+                assert f"http://127.0.0.1:{port}/upgrade-note" in body and "Owner upgrade note" in body
+                body = request("/upgrade-note", 200, "Retained across artifact switch", phase=phase)
                 assert f"http://127.0.0.1:{port}/" in body
+                body = request("/?upgrade-note", 200, "Retained across artifact switch", phase=phase)
+                assert f"http://127.0.0.1:{port}/upgrade-note" in body
                 request("/assets/upgrade-note.txt", 200, "Owner asset retained", phase=phase)
                 request("/config/config.yml", 403, phase=phase)
                 request("/content/upgrade-note.md", 403, phase=phase)
@@ -228,7 +230,7 @@ echo json_encode(['php' => PHP_VERSION, 'uid' => posix_geteuid(), 'dom' => exten
                         "scope": "same-family compatibility fixture, not a production upgrade",
                         "artifacts": identities, "image_changed": True, "rollback_used_exact_previous_image": True,
                         "four_owner_data_directories_hashes_preserved": True,
-                        "backup_data_files_sha256": expected_data, "canonical_base_url": f"http://127.0.0.1:{port}/",
+                        "backup_data_files_sha256": expected_data, "configured_base_url": f"http://127.0.0.1:{port}/",
                         "http_content_assets_private_and_missing_checked_each_phase": True}
             finally:
                 for item in installations.values():
