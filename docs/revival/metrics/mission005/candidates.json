@@ -1,0 +1,47 @@
+{
+  "status": "reviewed frozen candidates; no beta or deployment",
+  "source_commit": "b5c37578b44776f9aabcecefca63a3f03da178f9",
+  "source_dirty": false,
+  "native": {
+    "files": 379,
+    "extracted_bytes": 1642473,
+    "zip_bytes": 520955,
+    "tar_gz_bytes": 326003,
+    "dependencies": 7,
+    "archives_sha256": {
+      "pico-revival-candidate.zip": "b2ab6c248efc3a78e7c4683dbb6589783063e624f26290395f8ae9331d6b22eb",
+      "pico-revival-candidate.tar.gz": "8b4cd8c174bc2f44b6d7d8e25d0d4952b2eaba6339f1a5996f0b571dc15188f8"
+    }
+  },
+  "manual": {
+    "archive": "pico-lab-manual.zip",
+    "archive_sha256": "7544be0862abcac7b844111435ef4d255868e0503f1a467dae17f227e2381764",
+    "zip_bytes": 599320,
+    "files": 410,
+    "extracted_bytes": 1808037,
+    "markdown_pages": 29,
+    "runtime_dependencies": 7,
+    "candidate_source_commit": "b5c37578b44776f9aabcecefca63a3f03da178f9",
+    "builder_source_commit": "b5c37578b44776f9aabcecefca63a3f03da178f9",
+    "builder_source_dirty": false,
+    "demo_source_commit": "b5c37578b44776f9aabcecefca63a3f03da178f9",
+    "candidate_source_dirty": false,
+    "demo_source_dirty": false
+  },
+  "manual_real_http_requests": 115,
+  "windows_linux_native_zip_tar_identical": true,
+  "windows_linux_manual_zip_identical": true,
+  "ci": {
+    "functional": "https://github.com/komete4/Pico/actions/runs/46383102476",
+    "servers": "https://github.com/komete4/Pico/actions/runs/46383102442",
+    "beta_preparation": "https://github.com/komete4/Pico/actions/runs/46383102434"
+  },
+  "bounds": {
+    "native_runtime_and_distribution_inputs_unchanged_from": "29818dfccac3a87573af56da62b1af3340bba1e8",
+    "runtime_libraries": 7,
+    "cabros_integrated": false,
+    "human_usability_completed": false,
+    "gks_installation_completed": false,
+    "releases_tags_deployments": "none"
+  }
+}
