@@ -1,7 +1,7 @@
 name: Revival deployment checks
 on:
   push:
-    branches: [revival, 'revival-*']
+    branches: [revival, 'revival-*', 'codex/pico-m006-*']
   pull_request:
     branches: [revival]
 permissions:

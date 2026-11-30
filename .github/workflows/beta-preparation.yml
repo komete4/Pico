@@ -2,7 +2,7 @@ name: Beta preparation checks
 
 on:
   push:
-    branches: [revival, 'revival-*']
+    branches: [revival, 'revival-*', 'codex/pico-m006-*']
   pull_request:
     branches: [revival]
 
@@ -39,6 +39,19 @@ jobs:
           python3 scripts/build-lab.py --archive dist/pico-revival-candidate.zip \
             --artifact-sha256 "$native_sha" --output artifacts/manual-lab-repeat
           cmp artifacts/manual-lab/pico-lab-manual.zip artifacts/manual-lab-repeat/pico-lab-manual.zip
+
+      - name: Verify the complete bilingual manual and optional CabrOS selection
+        shell: bash
+        run: |
+          python3 scripts/build-cabros.py --output artifacts/bilingual-theme
+          python3 tests/bilingual-site.py --archive artifacts/manual-lab/pico-lab-manual.zip \
+            --theme-archive artifacts/bilingual-theme/pico-theme-cabros.zip \
+            --output artifacts/bilingual-http.json
+          native_sha=$(sha256sum dist/pico-revival-candidate.zip | cut -d' ' -f1)
+          python3 scripts/build-lab.py --archive dist/pico-revival-candidate.zip \
+            --artifact-sha256 "$native_sha" --theme cabros --output artifacts/bilingual-cabros
+          python3 tests/bilingual-site.py --archive artifacts/bilingual-cabros/pico-lab-manual.zip \
+            --output artifacts/bilingual-cabros-http.json
 
       - name: Prepare a reviewable context from the clean archive and demo commit
         shell: bash
@@ -82,6 +95,12 @@ jobs:
           npm ci --ignore-scripts
           npm audit --audit-level=high
           npx playwright install --with-deps chromium
+
+      - name: Test every bilingual page with no product JavaScript, query and rewrite routing
+        run: |
+          python3 tests/bilingual-site.py --archive artifacts/manual-lab/pico-lab-manual.zip \
+            --theme-archive artifacts/bilingual-theme/pico-theme-cabros.zip --browser \
+            --output artifacts/bilingual-browser.json
 
       - name: Copy the lab site and change only the preview copy's base URL
         run: |
@@ -161,4 +180,10 @@ jobs:
             artifacts/manual-lab/metrics.json
             artifacts/manual-lab/unpacked/lab-manifest.json
             artifacts/manual-site.json
+            artifacts/bilingual-*.json
+            artifacts/bilingual-theme/*.zip
+            artifacts/bilingual-theme/metrics.json
+            artifacts/bilingual-cabros/*.zip
+            artifacts/bilingual-cabros/metrics.json
+            artifacts/bilingual-browser-*
           if-no-files-found: warn

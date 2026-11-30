@@ -13,7 +13,7 @@ const root = fileURLToPath(new URL('../../', import.meta.url));
 const {values} = parseArgs({options: {
   url: {type: 'string'}, routes: {type: 'string'}, output: {type: 'string'},
   executable: {type: 'string'}, mode: {type: 'string', default: 'query'},
-  owner: {type: 'string'}, color: {type: 'string', default: 'both'},
+  owner: {type: 'string'}, color: {type: 'string', default: 'both'}, inventory: {type: 'string'},
 }});
 assert(values.url, 'Pass --url for the isolated bilingual site');
 const base = new URL(values.url);
@@ -49,6 +49,19 @@ for (const [id, language] of [['missing-bilingual-page', 'en'], ['en/missing-bil
   entries.push({id, language, status: 404});
 }
 if (values.owner) entries.push({id: values.owner, language: 'es', status: 200, other: 'index', fallback: true});
+if (values.inventory) {
+  const inventory = JSON.parse(await readFile(values.inventory, 'utf8'));
+  for (const [id, meta] of Object.entries(inventory.pages)) {
+    const language = meta.Language ?? contract.unmarked_owner_content_language;
+    assert(contract.languages.includes(language), `Inventory language for ${id}`);
+    if (!locales.has(routeId(id))) locales.set(routeId(id), language);
+    if (entries.some(entry => entry.id === id)) continue;
+    const otherLanguage = language === 'en' ? 'es' : 'en';
+    const translated = meta.Translations?.[otherLanguage];
+    entries.push({id, language, status: id.split('/').at(-1) === '404' ? 404 : 200,
+      other: translated ?? (language === 'es' ? 'index' : 'es'), fallback: !translated});
+  }
+}
 const profiles = [
   {name: 'desktop', width: 1440, height: 1000},
   {name: 'mobile', width: 390, height: 844},
@@ -120,6 +133,7 @@ try {
               assert(sameUrl(await switchLink.getAttribute('href'), pageUrl(entry.other)), 'Switch retains the translated unit');
               if (entry.fallback) {
                 assert(/\b(home|inicio)\b/i.test(await switchLink.textContent()), 'Unpaired switch visibly names home');
+                assert(/\b(home|inicio)\b/i.test(await switchLink.getAttribute('aria-label')), 'Unpaired accessible label names home');
                 assert.equal(await page.locator('link[rel="alternate"][hreflang]').count(), 0, 'Unpaired owner content invents no hreflang');
               }
             }
@@ -142,6 +156,13 @@ try {
             }
             await page.keyboard.press('Tab');
             assert(await page.locator('.skip-link').evaluate(element => element === document.activeElement), 'First Tab reaches skip');
+            const skipBox = await page.locator('.skip-link').boundingBox();
+            assert(skipBox && skipBox.x >= 0 && skipBox.y >= 0
+              && skipBox.x + skipBox.width <= profile.width + 1 && skipBox.y + skipBox.height <= profile.height + 1,
+            'Focused skip link is within the viewport');
+            const outline = await page.locator('.skip-link').evaluate(element => ({
+              style: getComputedStyle(element).outlineStyle, width: getComputedStyle(element).outlineWidth}));
+            assert(outline.style !== 'none' && parseFloat(outline.width) >= 2, 'Focused skip link has a visible outline');
             await page.keyboard.press('Enter');
             assert(await page.locator('#content').evaluate(element => element === document.activeElement), 'Skip focuses main without JavaScript');
             const menu = page.locator('a[href="#site-navigation"]');

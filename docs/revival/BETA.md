@@ -3,8 +3,8 @@
 This is a preparation and decision record for **komete4/Pico**, not a beta
 announcement, public tag, stable release or claim of official Pico succession.
 The current consolidation baseline is accepted `revival`
-`29818dfccac3a87573af56da62b1af3340bba1e8`, including the documentation/manual
-integrations through [PR #14](https://github.com/komete4/Pico/pull/14).
+`bad311bcf73d342f2733b90733d90fd2253c3e85`, including the optional CabrOS
+[PR #12](https://github.com/komete4/Pico/pull/12) and the M005 documentation.
 [STATUS.md](STATUS.md) owns exact-head CI and artifact evidence;
 [CHANGES.md](CHANGES.md) distinguishes integrated work from prepared PRs.
 
@@ -19,9 +19,19 @@ a real-site pilot or owner approval of an artifact/communication.
 Default `revival`, Issues, the live chooser and fork-owned private reporting are
 now verified. They are completed intake work, not remaining requests to enable
 those settings. Governance/enforcement proposals below are still unexecuted.
-The optional CabrOS [PR #12](https://github.com/komete4/Pico/pull/12) is prepared
-but not integrated, pending visual acceptance; it is separate from the accepted
-native starter and does not create another beta requirement.
+The optional CabrOS theme is integrated; the native starter remains the default.
+M006 [#17](https://github.com/komete4/Pico/issues/17) prepares the complete EN/ES
+site while [#18](https://github.com/komete4/Pico/issues/18) reuses the established
+artifact/build path for simpler installation. These candidates require review;
+this work does not authorize merging, publishing or changing the live server.
+
+The owner reports a manual installation and publication of `?hola`. A public
+read-only crawl observes the working Spanish site and that extra page. Its
+deployed commit, archive hash and PHP version are **not independently verified**.
+This is real use evidence, not the R16 observation record: technical experience,
+elapsed time, errors, assistance and backup/restoration have not been recorded.
+Actual zoom, GUI/assistive-technology observation and a real-site upgrade/rollback
+remain separate from synthetic fixtures.
 
 ## Intended experimental beta scope
 

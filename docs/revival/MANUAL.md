@@ -6,7 +6,7 @@ and [PR #10](https://github.com/komete4/Pico/pull/10). It changes content and th
 the native starter distribution or its seven locked runtime libraries.
 The [roadmap](../../ROADMAP.md) remains the ordered backlog and source of truth
 for acceptance gates. Technical checks below do not close the human/pilot gates.
-The current consolidation baseline is `29818df`; [STATUS.md](STATUS.md) records
+The integrated source baseline is `bad311bc`; [STATUS.md](STATUS.md) records
 its successful checks. Frozen artifact measurements below retain their own source.
 
 ## Source and review boundaries
@@ -20,8 +20,10 @@ its successful checks. Frozen artifact measurements below retain their own sourc
   directory-level rollback. No GKS or other server is contacted by this work.
 - The integrated maintainer/product documentation is summarized in
   [CHANGES.md](CHANGES.md). It is separate from the frozen manual package and
-  the unmerged optional CabrOS theme in [PR #12](https://github.com/komete4/Pico/pull/12),
-  whose visual acceptance remains pending.
+  the integrated optional CabrOS theme in [PR #12](https://github.com/komete4/Pico/pull/12),
+  which remains separate from the native default. M006 bilingual sources and new
+  candidates retain their own identities; the historical 29-page measurements
+  below still describe only their frozen original artifact.
 
 ## Reproducible lab package
 

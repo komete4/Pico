@@ -1,7 +1,7 @@
 # Pico revival roadmap
 
 Experimental independent continuation in `komete4/Pico`. Reviewed 2026-11-30
-against integrated `revival` baseline `62a465bede17a04943fb3b8ab12549bd441043f4`.
+against integrated `revival` baseline `bad311bcf73d342f2733b90733d90fd2253c3e85`.
 This is the **single ordered backlog**; mission records retain completed evidence,
 not parallel plans. No official succession or stable release is implied.
 
@@ -12,14 +12,16 @@ paths, sorting and the native theme. M003 fixed the reproduced date-metadata
 regression and prepared a real demo, human observation kit and isolated container
 context. Later PRs #7–#11 and #13–#14 integrated the product README, complete
 Spanish manual, maintainer guidance and verified community-settings changes.
-All three recovery workflows pass on M005 merge `62a465b`; their exact-source links are in
+All three recovery workflows pass on integrated `bad311bc`; their exact-source links are in
 [STATUS.md](docs/revival/STATUS.md).
 [Current status and exact metrics](docs/revival/STATUS.md) separate source
 acceptance from older measured artifacts; [changes](docs/revival/CHANGES.md)
 link the merged PRs.
 
 Technical archive installation and synthetic migration/rollback are verified.
-Human usability and real-site adoption are still unobserved. On 2026-11-30 the
+The owner reports a manual installation and a published page; the public Spanish
+site and `?hola` are observed. Deployed commit/hash/PHP identity is unknown. A
+recorded beginner session and real-site upgrade/rollback are still unobserved. On 2026-11-30 the
 owner changed the default branch to `revival` and enabled Issues; both settings
 were read back, with historical refs preserved. The two issue forms and PR/security
 policy are present on the default branch. M005 verified the live issue chooser,
@@ -49,6 +51,25 @@ authorized settings changes; see [beta gates](docs/revival/BETA.md).
 5. **R20 — maintain within capacity.** Review dependency/security reports and
    supported runtimes through small tested PRs. Establish commitments only when
    people and capacity exist; no response or release schedule is promised.
+
+## M006 — bilingual publication and simpler installation
+
+- **[#17](https://github.com/komete4/Pico/issues/17), R11/R17:** complete EN/ES
+  presentation and handbook. English root, Spanish home `?es`, preserved Spanish
+  chapter URLs, explicit same-unit pairs, language-filtered menus and real 404s.
+  The [route table](docs/revival/BILINGUAL.md) precedes implementation. Preserve
+  owner-authored files such as `?hola`; their source is not in this repository.
+- **[#18](https://github.com/komete4/Pico/issues/18), R10/R11:** reuse existing ZIP,
+  manual and protected container builders for clear ZIP vs source instructions
+  and a local Compose/Coolify build-and-run contract with persistent host data.
+  Check edit/recreate/backup/restore without giving the web worker write access.
+- **R16:** owner-reported installation and the visible page are genuine use
+  evidence, not the unrecorded beginner protocol. Experience, elapsed time,
+  failures, assistance and restoration remain missing. Actual zoom, GUI/assistive
+  technology and a real site's upgrade/rollback are separate observations.
+- Stop at reviewable PRs and new source-bound artifacts. No M006 merge, server
+  access, release/tag, registry publication, upstream post or sensitive settings
+  change is authorized. The community-presentation draft requires owner review.
 
 ## Ordered backlog
 
@@ -101,7 +122,7 @@ language; Spanish working discussion is welcome.
 
 ## M005 — consolidation and optional CabrOS acceptance
 
-PR [#12](https://github.com/komete4/Pico/pull/12) implements CabrOS as an optional
+PR [#12](https://github.com/komete4/Pico/pull/12), merged in `bad311bc`, implements CabrOS as an optional
 API 4 theme selected with `theme: cabros`. M005 reconciles it with the current
 README/intake documentation and reviews actual theme behavior, packaging and
 accessibility. The native distribution/default, engine and seven-library lock
@@ -123,9 +144,8 @@ acceptance or permission to change the default.
   the 29-page manual is 410 files / 1,808,033 bytes and passes 115 HTTP requests.
   Their [source-bound manifests](docs/revival/metrics/mission005/candidates.json)
   are separate from the still-unmerged optional theme and older frozen artifacts.
-- **Owner decision pending:** accept the optional CabrOS visual proposal and its
-  README presentation before merging PR #12. Selecting CabrOS as the default,
-  choosing an identity/release and publishing remain separate decisions.
+- The optional CabrOS proposal is integrated. Selecting it as the native default,
+  choosing a release identity and publishing remain separate owner decisions.
 
 ## Evidence records
 

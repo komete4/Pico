@@ -1,7 +1,7 @@
 # Current status and evidence
 
 Reviewed **2026-11-30**. Source baseline: accepted `revival` merge
-[`62a465bede17a04943fb3b8ab12549bd441043f4`](https://github.com/komete4/Pico/commit/62a465bede17a04943fb3b8ab12549bd441043f4).
+[`bad311bcf73d342f2733b90733d90fd2253c3e85`](https://github.com/komete4/Pico/commit/bad311bcf73d342f2733b90733d90fd2253c3e85).
 This page reports observed state and evidence. The [roadmap](../../ROADMAP.md)
 owns future work; [CHANGES.md](CHANGES.md) owns the concise change history.
 
@@ -11,25 +11,44 @@ GitHub confirms `komete4/Pico` is a **public fork of `picocms/Pico`**.
 The owner selected `revival` as default and enabled Issues on 2026-11-30;
 GitHub read-back confirms both. Historical `master` remains at
 `5e8e0a03f4a14d4f70a109e8f5d905fbbad897f6`. Original branches/history are preserved.
-PRs #7–#11, #13 and #14 are integrated after the M003 source; their purposes
-and merge commits are recorded in [CHANGES.md](CHANGES.md). PR
-[#12](https://github.com/komete4/Pico/pull/12) remains prepared and open for
-visual acceptance; its optional CabrOS theme is not integrated into this baseline.
+PRs #7–#16, including optional CabrOS [#12](https://github.com/komete4/Pico/pull/12),
+are integrated after M003; [CHANGES.md](CHANGES.md) records the history. CabrOS
+remains selectable, with the native starter unchanged as the default.
 No official succession, recovery beta, tag, release or production deployment is
 established by these missions.
 
-GitHub reports these three runs **completed successfully on `62a465b`**:
+GitHub reports these three runs **completed successfully on `bad311bc`**:
 
 | Workflow | Exact-head evidence | Scope |
 | --- | --- | --- |
-| Revival functional checks | [46384095041](https://github.com/komete4/Pico/actions/runs/46384095041) | PHP 8.3/8.4/8.5, core/dates/paths/parsers, real archives, synthetic migration/rollback, reproducibility and 40 native theme scenarios. |
-| Revival deployment checks | [46384094920](https://github.com/komete4/Pico/actions/runs/46384094920) | Real HTTP requests in the defined Apache/Nginx/proxy profiles. This job checks local servers; its name does not mean deployment. |
-| Beta preparation checks | [46384094849](https://github.com/komete4/Pico/actions/runs/46384094849) | Separate manual ZIP/HTTP/repeatability, 100 lab theme scenarios, automated beginner-kit rehearsal, clean/ignored-input protections and local Docker. No remote deployment or human session. |
+| Revival functional checks | [46389412030](https://github.com/komete4/Pico/actions/runs/46389412030) | PHP 8.3/8.4/8.5, core/dates/paths/parsers, real archives, synthetic migration/rollback, reproducibility, 40 native and 48 optional CabrOS theme scenarios. |
+| Revival deployment checks | [46389412169](https://github.com/komete4/Pico/actions/runs/46389412169) | Real HTTP requests in the defined Apache/Nginx/proxy profiles. This job checks local servers; its name does not mean deployment. |
+| Beta preparation checks | [46389411964](https://github.com/komete4/Pico/actions/runs/46389411964) | Separate manual ZIP/HTTP/repeatability, 100 lab theme scenarios, automated beginner-kit rehearsal, clean/ignored-input protections and local Docker. No remote deployment or human session. |
 
 The tested runtime is **PHP 8.3–8.5 with DOM and native mbstring**, using the
 seven-package [distribution lock](../../distribution/composer.lock).
 Composer advisory/platform checks belong to each run, not a permanent security
 warranty. New commits need their own checks and matching archive manifests.
+
+## Public observation and M006 candidate
+
+The owner reports installing the Spanish manual and publishing a page. A
+read-only public crawl observes 29 navigable pages: the 28 base manual routes
+plus `?hola`, which has no Markdown source in this repository. Root and `?hola`
+return HTTP 200 with Spanish language metadata. No SSH/private content was read.
+The deployed commit, archive hash and PHP version remain **not verified**.
+The site was not deployed by these implementation checks.
+
+This does not close R16: experience, timing, mistakes, assistance and backup/
+restore observations are absent. Actual browser zoom, GUI/assistive technology
+and real-site upgrade/rollback remain distinct from automated fixtures.
+
+Issues [#17](https://github.com/komete4/Pico/issues/17) and
+[#18](https://github.com/komete4/Pico/issues/18) prepare bilingual publication and
+simpler artifact/container installation. The [route contract](BILINGUAL.md)
+preserves Spanish chapters while giving the root an English counterpart. New
+candidate hashes belong to their own commits; earlier measured artifacts below
+remain unchanged. No M006 merge, release, registry push or deployment is implied.
 
 ## Integrated documentation and manual
 

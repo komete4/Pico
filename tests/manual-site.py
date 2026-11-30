@@ -234,7 +234,7 @@ def check_mode(site, php, yaml, rewrite, temporary):
                 assert missing_document.h1 == 1
                 assert missing_document.title == yaml["pages"]["404.md"]["Title"] + " · " + yaml["config"]["site_title"]
                 assert missing_document.meta.get("description") == yaml["pages"]["404.md"]["Description"]
-                assert missing_document.meta.get("robots") == "noindex", "404 must declare noindex"
+                assert "noindex" in {value.strip().lower() for value in missing_document.meta.get("robots", "").split(",")}, "404 must declare noindex"
                 assert not missing_document.canonical, "404 must not advertise a valid canonical"
                 assert not missing_document.current, "404 must not mark a current page"
                 assert not missing_document.scripts and not missing_document.unsafe
@@ -295,7 +295,7 @@ def check_mode(site, php, yaml, rewrite, temporary):
                 underscored.write_text('---\nTitle: Reservada\nDescription: Prueba de archivo reservado\n---\n\n# Reservada\n', encoding="utf-8", newline="\n")
                 body, _ = request(base + ("" if rewrite else "?") + "_manual-no-publica", 404, cached=False)
                 hidden404 = Document(body.decode("utf-8"))
-                assert not hidden404.canonical and hidden404.meta.get("robots") == "noindex"
+                assert not hidden404.canonical and "noindex" in hidden404.meta.get("robots", "").split(", ")
                 dated_url = base + ("" if rewrite else "?") + "manual-fecha"
                 dated.write_text("---\nTitle: Fecha didáctica\nDescription: Caso de metadatos\nFormatted Date: '0'\n---\n\n# Fecha didáctica\n", encoding="utf-8", newline="\n")
                 body, _ = request(dated_url, cached=False)

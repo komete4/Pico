@@ -36,8 +36,8 @@
 An editorial theme for articles, personal sites and the complete Pico handbook.
 Black and white, system fonts, hierarchical navigation and automatic light/dark
 appearance. Select it with `theme: cabros`; the native package keeps its current
-default theme. CabrOS is awaiting the owner's visual acceptance in
-[PR #12](https://github.com/komete4/Pico/pull/12).
+default theme. CabrOS was integrated through
+[PR #12](https://github.com/komete4/Pico/pull/12) and remains optional.
 
 <p align="center">
   <a href="docs/revival/CABROS.md"><img src="docs/revival/images/cabros/cabros-github.jpg" alt="Authentic CabrOS browser captures: light and dark home pages, the Spanish handbook, code and tables, and mobile navigation." width="1000"></a>

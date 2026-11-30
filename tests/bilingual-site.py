@@ -92,7 +92,7 @@ def switch_check(document, language, counterpart, fallback=False):
         assert re.search(r"\b(home|inicio)\b", links[0]["text"], re.I), ("Home fallback must be visible", links)
 
 
-def check_mode(site, php, yaml, contract, rewrite, temporary, theme, browser=False, executable=None, routes_path=None):
+def check_mode(site, php, yaml, contract, rewrite, temporary, theme, browser=False, executable=None, routes_path=None, browser_output=None):
     with socket.socket() as probe:
         probe.bind(("127.0.0.1", 0))
         port = probe.getsockname()[1]
@@ -117,6 +117,8 @@ def check_mode(site, php, yaml, contract, rewrite, temporary, theme, browser=Fal
     aliases = {route_id(identifier): identifier for identifier in ids}
     errors = {identifier for identifier in ids if identifier.rsplit("/", 1)[-1] == "404"}
     pairs = {entry[language]: entry for entry in contract["routes"] for language in contract["languages"]}
+    legacy_fragments = json.loads((ROOT / "tests/fixtures/bilingual-spanish-fragments.json").read_text(encoding="utf-8"))
+    assert legacy_fragments["source_commit"] == contract["base_source"], "Spanish fragment baseline belongs to another source"
 
     def identify(url):
         parsed = urlsplit(url)
@@ -229,6 +231,13 @@ def check_mode(site, php, yaml, contract, rewrite, temporary, theme, browser=Fal
                 assert not parsed.canonical and not parsed.alternates and not parsed.current, (route, "Error advertises real content")
                 navigation_check(parsed, page_url(base, route, rewrite), language)
 
+            original_fragments = 0
+            for entry in contract["routes"]:
+                expected = set(legacy_fragments["fragments"][entry["previous_es"]])
+                url = page_url(base, entry["es"], rewrite)
+                assert expected <= documents[url].ids, (url, "Original Spanish fragment removed", sorted(expected - documents[url].ids))
+                original_fragments += len(expected)
+
             links = fragments = resources = 0
             for url, parsed in list(documents.items()):
                 for href in parsed.links:
@@ -258,14 +267,20 @@ def check_mode(site, php, yaml, contract, rewrite, temporary, theme, browser=Fal
                             request(asset)
             assert owner.read_bytes() == owner_bytes, "Rendering changed the owner's exact Markdown bytes"
             browser_result = None
-            if browser and not rewrite:
+            if browser:
+                browser_path = (browser_output / (theme + "-" + mode)) if browser_output else temporary / (theme + "-" + mode + "-browser")
+                inventory_path = temporary / (theme + "-" + mode + "-inventory.json")
+                manual.builder.write_json(inventory_path, {"pages": {
+                    identifier: {key: meta[key] for key in ("Language", "Translations") if key in meta}
+                    for identifier, meta in ids.items()}})
                 command = ["node", str(ROOT / "tests/browser/bilingual.mjs"), "--url", base,
                            "--routes", str(routes_path or ROOT / "docs/revival/i18n-routes.json"), "--owner", "hola",
-                           "--output", str(temporary / (theme + "-browser"))]
+                           "--inventory", str(inventory_path),
+                           "--mode", mode, "--output", str(browser_path)]
                 if executable:
                     command += ["--executable", executable]
                 subprocess.run(command, cwd=ROOT, check=True)
-                summary = json.loads((temporary / (theme + "-browser/summary.json")).read_text(encoding="utf-8"))
+                summary = json.loads((browser_path / "summary.json").read_text(encoding="utf-8"))
                 browser_result = {"status": summary["status"], "cases": len(summary["cases"]),
                                   "failures": summary["failures"], "versions": summary["versions"],
                                   "javascriptEnabled": False}
@@ -275,6 +290,7 @@ def check_mode(site, php, yaml, contract, rewrite, temporary, theme, browser=Fal
                     "http_requests": calls, "preserved_spanish_route_checks": preserved,
                     "internal_link_occurrences": links, "fragment_occurrences": fragments,
                     "asset_occurrences": resources, "localized_error_checks": len(error_routes),
+                    "original_spanish_fragments_preserved": original_fragments,
                     "owner_fixture_exact_bytes_preserved": True}
         finally:
             server.terminate()
@@ -327,7 +343,8 @@ def check(args):
                 assert meta.get("Language") == language, (entry[language], "Shipped Language must be explicit")
         assert yaml["pages"]["en/404.md"].get("Language") == "en"
         assert all(meta.get("Language") in contract["languages"] for meta in yaml["pages"].values())
-        modes = [check_mode(site, php, yaml, contract, rewrite, stage, theme, args.browser, args.executable, Path(args.routes).resolve())
+        browser_output = Path(args.output).resolve().with_name(Path(args.output).stem + "-browser") if args.output else None
+        modes = [check_mode(site, php, yaml, contract, rewrite, stage, theme, args.browser, args.executable, Path(args.routes).resolve(), browser_output)
                  for theme in themes for rewrite in (False, True)]
         assert before == manual.builder.tree(site), "Tests changed site/owner bytes after rollback"
         assert all(manual.builder.tree(site).get(name) == digest for name, digest in original.items()), "Optional theme changed original bytes"
