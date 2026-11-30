@@ -48,6 +48,22 @@ source-bound manifests and checksums; do not reuse the frozen hash as its identi
 
 ## Measured artifacts
 
+The [frozen M005 candidates](metrics/mission005/candidates.json), source
+`b5c3757`, pass the three recovery workflows. Their native ZIP/tar and complete
+manual ZIP are byte-identical between WIN11-WORK and Linux CI:
+
+| M005 artifact | Files | Extracted bytes | ZIP bytes | Libraries |
+| --- | ---: | ---: | ---: | ---: |
+| Native minimum | 379 | 1,642,473 | 520,955 | 7 |
+| Complete Spanish manual | 410 | 1,808,037 | 599,320 | 7 |
+
+The manual retains 29 Markdown pages and passes 115 real HTTP requests including
+publishing/withdrawal, route modes and rollback. M005 does not change native
+runtime/distribution inputs versus `29818df`; differences from earlier recorded
+packages include the previously integrated installation guidance and manifests.
+These are prepared local artifacts, not a release or a completed GKS installation.
+The optional CabrOS package remains in PR #12 and carries separate provenance.
+
 These are recorded builds, **not sizes or hashes asserted for `29818df` or a
 later documentation commit**. The M003 comparison uses the same Windows toolchain
 and retains the actual archive hashes in its [JSON evidence](metrics/mission003/distribution-comparison.json).

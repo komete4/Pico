@@ -12,7 +12,7 @@ On 2026-11-30 the owner selected `revival` as the default branch and enabled
 Issues; both settings were read back. This is the fork's default-branch policy.
 The preserved historical `master` contact and response promise do not apply to
 this fork. See the [maintenance record](https://github.com/komete4/Pico/blob/revival/docs/revival/MAINTENANCE.md)
-for remaining repository protection and intake verification.
+for verified intake and remaining repository protection.
 
 ## Reporting a Vulnerability
 

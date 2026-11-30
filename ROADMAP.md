@@ -118,6 +118,11 @@ acceptance or permission to change the default.
 - Prepare new native/manual/optional-theme archives and isolated local previews
   in fresh paths. A manual GKS installation belongs to the owner; no server action
   is authorized.
+- Frozen native/manual candidates at `b5c3757` pass the recovery workflows and
+  match Windows/Linux byte-for-byte. Native remains 379 files / 1,642,473 bytes;
+  the 29-page manual is 410 files / 1,808,037 bytes and passes 115 HTTP requests.
+  Their [source-bound manifests](docs/revival/metrics/mission005/candidates.json)
+  are separate from the still-unmerged optional theme and older frozen artifacts.
 - **Owner decision pending:** accept the optional CabrOS visual proposal and its
   README presentation before merging PR #12. Selecting CabrOS as the default,
   choosing an identity/release and publishing remain separate decisions.
