@@ -1,0 +1,17 @@
+{% extends 'index.twig' %}
+{% block page %}
+<section class="hero" aria-labelledby="home-title">
+    {% if meta.Kicker %}<p class="eyebrow">{{ meta.Kicker }}</p>{% endif %}
+    <h1 id="home-title">{{ meta.title }}</h1>
+    {% if meta.Deck %}<p class="deck">{{ meta.Deck }}</p>{% endif %}
+</section>
+{% if meta.Stats %}<dl class="stats">
+    {% for stat in meta.Stats %}<div><dt>{{ stat.label }}</dt><dd>{{ stat.value }}</dd></div>{% endfor %}
+</dl>{% endif %}
+{% if meta.Links %}<nav class="features" aria-label="{{ labels.featured_label|default('Featured pages') }}">
+    {% for link in meta.Links %}{% set target = pages[link.page]|default(null) %}{% if target and not target.hidden %}
+    <a href="{{ target.url }}"><span class="feature-number" aria-hidden="true">{{ loop.index < 10 ? '0' : '' }}{{ loop.index }}</span><span><strong>{{ link.label|default(target.title) }}</strong>{% if link.description %}<small>{{ link.description }}</small>{% endif %}</span><span class="feature-arrow" aria-hidden="true">↗</span></a>
+    {% endif %}{% endfor %}
+</nav>{% endif %}
+<article class="prose home-prose">{% include 'content.twig' %}</article>
+{% endblock %}

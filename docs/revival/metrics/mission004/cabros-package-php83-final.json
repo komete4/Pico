@@ -1,0 +1,24 @@
+{
+  "status": "passed",
+  "theme_archive_sha256": "be774d034b43800559bb35be04310f93308f86788d06c0b9f7585c9c62b59858",
+  "native_archive_sha256": "c9e06d8dabc7d023936518e4bea1296c1ef5bb5a76d83dad2f9b104216838864",
+  "theme_source_commit": "78c0544755e295561f8b94c993c0b62dced9fa9a",
+  "theme_source_dirty": false,
+  "theme_files": 8,
+  "profiles": [
+    {
+      "profile": "fresh",
+      "installed": true,
+      "existing_files_preserved": true,
+      "rendered_from_archive": true,
+      "minimum_engine_excludes_theme": true
+    },
+    {
+      "profile": "existing",
+      "installed": true,
+      "existing_files_preserved": true,
+      "rendered_from_archive": true,
+      "minimum_engine_excludes_theme": true
+    }
+  ]
+}

@@ -1,2 +1,5 @@
-# This directory is meant to be empty
+# Installed third-party themes stay local; CabrOS is an optional source theme.
 *
+!.gitignore
+!cabros/
+!cabros/**

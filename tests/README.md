@@ -11,6 +11,7 @@ On PHP 8.3–8.5 with Composer, DOM, mbstring and curl:
     php tests/path-config.php
     php tests/sort-stability.php
     php tests/markdown-compat.php
+    php tests/cabros-theme.php
     bash tests/http-smoke.sh
     bash tests/legacy-profile.sh
 
@@ -20,6 +21,13 @@ Tests accompany fixes for absent/invalid theme API, zero keys, single-item remov
 
 Build/install/archive reproducibility checks: see [BUILD.md](../docs/revival/BUILD.md).
 Actual Apache/Nginx/proxy checks: see [DEPLOYMENT.md](../docs/revival/DEPLOYMENT.md).
+
+The optional CabrOS theme has a separate real-engine acceptance suite. It renders
+all 29 original handbook documents and synthetic metadata, escaping, author-only,
+no-frontmatter, 404, editorial-home, subdirectory, and recursive-navigation cases.
+It uses only temporary public fixtures and does not change the manual or native
+theme. Browser acceptance is documented in [browser/README.md](browser/README.md).
+
 `scripts/benchmark.php SOURCE_ROOT COUNT AUTOLOAD` renders 10/100/1000/5000 pages
 in a fresh PHP process followed by seven warm-process requests. Its JSON reports
 all samples, inclusive phase timings, peak memory and output hash; OS caches are

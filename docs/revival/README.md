@@ -52,6 +52,9 @@ not public releases.
   [metrics](metrics/mission002).
 - M003: [validation and beta preparation](MISSION003.md),
   [regression review](M003-REVIEW.md), [metrics](metrics/mission003).
+- M004/M005 optional theme: [CabrOS delivery](CABROS.md),
+  [independent corrections](CABROS-VALIDATION.md#m005-independent-review-and-reconciliation),
+  [design system](CABROS-DESIGN.md) and [reference provenance](cabros-references.md).
 - Later integrated documentation/manual work: [change record](CHANGES.md) and
   [frozen manual acceptance](MANUAL.md). The current baseline is `29818df`;
   [STATUS](STATUS.md) binds its checks. Optional CabrOS [PR #12](https://github.com/komete4/Pico/pull/12)

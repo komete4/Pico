@@ -1,0 +1,19 @@
+site_title: Field Notes
+base_url: https://example.com/
+rewrite_url: true
+debug: false
+timezone: UTC
+language: en
+date_format: 'php:F j, Y'
+theme: cabros
+twig_config:
+    autoescape: html
+    debug: false
+    cache: false
+cabros:
+    brand: Field Notes
+    tagline: A small public notebook.
+    footer: A fictional personal site / Powered by Pico
+    top_links:
+        - {page: about, label: About}
+        - {page: journal/index, label: Journal}

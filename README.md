@@ -31,6 +31,24 @@
 
 <p align="center"><sub>¹ Rounded from 1,642,469 installed bytes in the frozen M005 build, excluding the separate manual and optional themes. <a href="docs/revival/STATUS.md#measured-artifacts">Measurement & scope</a>.</sub></p>
 
+## CabrOS · optional theme preview
+
+An editorial theme for articles, personal sites and the complete Pico handbook.
+Black and white, system fonts, hierarchical navigation and automatic light/dark
+appearance. Select it with `theme: cabros`; the native package keeps its current
+default theme. CabrOS is awaiting the owner's visual acceptance in
+[PR #12](https://github.com/komete4/Pico/pull/12).
+
+<p align="center">
+  <a href="docs/revival/CABROS.md"><img src="docs/revival/images/cabros/cabros-github.jpg" alt="Authentic CabrOS browser captures: light and dark home pages, the Spanish handbook, code and tables, and mobile navigation." width="1000"></a>
+</p>
+
+[Preview and evidence](docs/revival/CABROS.md) ·
+[Install the optional theme](themes/cabros/README.md) ·
+[Capture provenance](docs/revival/images/cabros/captures.json)
+
+## The native starter
+
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/native-home-dark.webp">
@@ -39,7 +57,7 @@
   </picture>
 </p>
 
-<p align="center"><sub>The current native theme, captured in a real browser during CI. <a href="docs/assets/README.md">Image sources</a>. CabrOS is being reviewed separately.</sub></p>
+<p align="center"><sub>The default native theme, captured in a real browser during CI. <a href="docs/assets/README.md">Image sources</a>.</sub></p>
 
 ## Small by design
 

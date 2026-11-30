@@ -44,6 +44,7 @@ jobs:
           php tests/path-config.php
           php tests/sort-stability.php
           php tests/markdown-compat.php
+          php tests/cabros-theme.php
       - name: Real HTTP rendering
         run: bash tests/http-smoke.sh
       - name: Reproduce known bugs on pinned upstream baseline
@@ -61,6 +62,10 @@ jobs:
           python3 tests/distribution.py dist/pico-revival-candidate.zip --router scripts/preview.php
           python3 tests/preview-paths.py --site dist/pico
           python3 tests/reproducible.py
+          python3 scripts/build-cabros.py --output artifacts/cabros-theme
+          python3 scripts/build-cabros.py --output artifacts/cabros-theme-repeat
+          cmp artifacts/cabros-theme/pico-theme-cabros.zip artifacts/cabros-theme-repeat/pico-theme-cabros.zip
+          python3 tests/cabros-package.py --archive artifacts/cabros-theme/pico-theme-cabros.zip --native-archive dist/pico-revival-candidate.zip --output artifacts/cabros-package.json
       - name: Representative historical migration and directory rollback
         if: ${{ matrix.php == '8.4' }}
         run: |
@@ -97,6 +102,9 @@ jobs:
             dist/SHA256SUMS
             dist/metrics.json
             artifacts/*.json
+            artifacts/cabros-theme/*.zip
+            artifacts/cabros-theme/metrics.json
+            artifacts/cabros-theme/SHA256SUMS
           if-no-files-found: ignore
   theme:
     runs-on: ubuntu-24.04
@@ -131,8 +139,33 @@ jobs:
             sleep 0.1
           done
           node tests/browser/theme.mjs --url http://localhost:8080/ --output artifacts/theme
+      - name: Optional CabrOS theme against the complete handbook and small sites
+        shell: bash
+        run: |
+          native_sha=$(sha256sum dist/pico-revival-candidate.zip | cut -d' ' -f1)
+          python3 scripts/prepare-cabros-demo.py --archive dist/pico-revival-candidate.zip --artifact-sha256 "$native_sha" --profile manual --port 8096 --output artifacts/cabros-ci-manual
+          python3 scripts/prepare-cabros-demo.py --archive dist/pico-revival-candidate.zip --artifact-sha256 "$native_sha" --profile personal --port 8097 --output artifacts/cabros-ci-personal
+          python3 scripts/prepare-cabros-demo.py --archive dist/pico-revival-candidate.zip --artifact-sha256 "$native_sha" --profile minimal --port 8099 --output artifacts/cabros-ci-minimal
+          php -S 127.0.0.1:8096 -t artifacts/cabros-ci-manual/pico artifacts/cabros-ci-manual/preview.php > artifacts/cabros-ci-manual/server.log 2>&1 &
+          manual=$!
+          php -S 127.0.0.1:8097 -t artifacts/cabros-ci-personal/pico artifacts/cabros-ci-personal/preview.php > artifacts/cabros-ci-personal/server.log 2>&1 &
+          personal=$!
+          php -S 127.0.0.1:8099 -t artifacts/cabros-ci-minimal/pico artifacts/cabros-ci-minimal/preview.php > artifacts/cabros-ci-minimal/server.log 2>&1 &
+          minimal=$!
+          trap 'kill "$manual" "$personal" "$minimal" 2>/dev/null || true' EXIT
+          for port in 8096 8097 8099; do
+            for _ in {1..30}; do
+              if curl --silent --fail "http://127.0.0.1:$port/" >/dev/null; then break; fi
+              sleep 0.1
+            done
+          done
+          node tests/browser/cabros.mjs --url http://127.0.0.1:8096/ --personal http://127.0.0.1:8097/ --minimal http://127.0.0.1:8099/ --output artifacts/cabros-browser
+          python3 tests/cabros-links.py --url http://127.0.0.1:8096/ --url http://127.0.0.1:8097/ --url http://127.0.0.1:8099/ --output artifacts/cabros-browser/http-links.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
           name: native-theme-evidence
-          path: artifacts/theme
+          path: |
+            artifacts/theme
+            artifacts/cabros-browser
+            artifacts/cabros-ci-*/server.log

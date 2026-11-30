@@ -1,0 +1,3 @@
+{# Pico supplies content as trusted TwigMarkup. Only add keyboard focus to its
+   generated Markdown tables; metadata must never enter this raw output path. #}
+{{ content|replace({'<table>': '<table tabindex="0">'})|raw }}

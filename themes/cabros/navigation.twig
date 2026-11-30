@@ -1,0 +1,23 @@
+{# Walk Pico's actual tree once; hidden pages never become navigation links. #}
+{% macro branch(nodes, current_id, labels) %}
+    {% for node in nodes %}
+        {% set page = node.page|default(null) %}
+        {% set children = _self.branch(node.children|default([]), current_id, labels) %}
+        {% set visible = page and not page.hidden %}
+        {% if visible or children|trim %}
+        <li>
+            {% if children|trim %}
+            <details{% if current_id == page.id|default('') or current_id starts with node.id ~ '/' %} open{% endif %}>
+                <summary>{{ visible ? page.meta.Nav|default(page.title)|default(node.id|split('/')|last) : node.id|split('/')|last }}</summary>
+                <ul>
+                    {% if visible %}<li><a href="{{ page.url }}"{% if current_id == page.id %} aria-current="page"{% endif %}>{{ labels.overview_label|default('Overview') }}</a></li>{% endif %}
+                    {{ children }}
+                </ul>
+            </details>
+            {% else %}
+            <a href="{{ page.url }}"{% if current_id == page.id %} aria-current="page"{% endif %}>{{ page.meta.Nav|default(page.title)|default(page.id) }}</a>
+            {% endif %}
+        </li>
+        {% endif %}
+    {% endfor %}
+{% endmacro %}

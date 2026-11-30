@@ -1,0 +1,37 @@
+{
+  "theme_source_commit": "78c0544755e295561f8b94c993c0b62dced9fa9a",
+  "files": {
+    "cabros-github.jpg": {
+      "bytes": 169442,
+      "sha256": "c0eed674edd1a07f2030ded817f4d2eb4090edf9a815bd481f8cfb35360e0d88"
+    },
+    "captures.json": {
+      "bytes": 1746,
+      "sha256": "c00658e9bf20ebd50d5d58e490d333013f75cb8195d269537fbaf0ecceced8b3"
+    },
+    "home-dark.png": {
+      "bytes": 50723,
+      "sha256": "4ccfce90c4d0025291d90777bdd68ef83f37b75c4bc5d193460b4f62fff49390"
+    },
+    "home-light.png": {
+      "bytes": 49762,
+      "sha256": "2f94af5b52c8a439162f7c47a349b93830cda36d98b83e08c6cfffb377479f9d"
+    },
+    "manual.png": {
+      "bytes": 76673,
+      "sha256": "85bbbaebd24cada87c549f3e4fee5f66e6baf05194e92b9b8d143a198a825100"
+    },
+    "mobile.png": {
+      "bytes": 36030,
+      "sha256": "893d844607f749426dcb1c565cb3e236d68e1142a6e6817062353027bdfa06fd"
+    },
+    "native-comparison.png": {
+      "bytes": 95666,
+      "sha256": "c2c6dbddb02c50aede5b21f9fb6dd78dd5754b0c5bc2c64b08f0b1a8b19f3ad0"
+    },
+    "technical.png": {
+      "bytes": 56703,
+      "sha256": "d874f1e7a98beb997cf846226d83b10aad93f7adf7fa4bb323f2d858fa58cc30"
+    }
+  }
+}
