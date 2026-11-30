@@ -93,6 +93,7 @@ directory/web root. Keep the archive and SHA256SUMS with your backup.
 For [documentation](https://github.com/komete4/Pico/blob/revival/docs/revival/README.md),
 [contribution/reporting guidance](https://github.com/komete4/Pico/blob/revival/CONTRIBUTING.md)
 and [private security reporting](https://github.com/komete4/Pico/blob/revival/SECURITY.md),
-use the independent fork's `revival` branch. Historical `master` is still the
-default and Issues were disabled at the 2026-11-30 inspection; operational
-contributor intake remains pending. No response time is promised.
+use the independent fork's `revival` branch. It is now the default, and
+[Issues](https://github.com/komete4/Pico/issues) are enabled (read back 2026-11-30).
+Use the private security route for suspected vulnerabilities. No response time
+is promised.
