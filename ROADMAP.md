@@ -91,6 +91,19 @@ settings change is authorized by a checked roadmap item. Security-sensitive
 findings use the [private policy](SECURITY.md). English is the public documentation
 language; Spanish working discussion is welcome.
 
+## Visual direction — after the current acceptance work
+
+Prepare an optional FOCO/FOCUS/CabrOS-inspired API 4 theme: monochrome editorial
+typography, a restrained grid, clear navigation, strong contrast, system fonts,
+light/dark preference and minimal CSS. No added runtime library, remote font or
+product JavaScript. Keep the tested native starter unchanged until the owner
+reviews the design and the accessibility, keyboard, mobile, actual zoom,
+rendering and package-size evidence. The theme may remain a personal optional
+choice; replacing the native default is a separate decision. This is a
+presentation follow-up, not a new beta gate or a reason to delay acceptance.
+Replace the provisional historical README screenshot with a real screenshot of
+the reviewed theme, clearly identifying the source and version.
+
 ## Evidence records
 
 - Spanish manual: [scope, separate ZIP and validation](docs/revival/MANUAL.md).
