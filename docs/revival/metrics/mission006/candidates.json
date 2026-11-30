@@ -67,9 +67,9 @@
     "markdown_pages": 30
   },
   "ci": {
-    "functional": "https://github.com/komete4/Pico/actions/runs/46530734566",
-    "servers": "https://github.com/komete4/Pico/actions/runs/46530734506",
-    "beta_preparation": "https://github.com/komete4/Pico/actions/runs/46530734668"
+    "functional": "https://github.com/komete4/Pico/actions/runs/46532322945",
+    "servers": "https://github.com/komete4/Pico/actions/runs/46532322876",
+    "beta_preparation": "https://github.com/komete4/Pico/actions/runs/46532322889"
   },
   "bilingual_contract": {
     "real_pages_per_language": 28,
@@ -149,5 +149,51 @@
   "assistive_technology_observed": false,
   "real_site_upgrade_performed": false,
   "deployed_identity_verified": false,
-  "publications_or_server_mutations": "none"
+  "publications_or_server_mutations": "none",
+  "validation_source_commit": "18351b21c9d528fba21e353cc229bb06495988b2",
+  "validation_delta_from_frozen": "Documentation/evidence plus legacy no-JavaScript test selector; no packaged runtime/theme/content changes",
+  "frozen_source_ci": {
+    "functional": "https://github.com/komete4/Pico/actions/runs/46530734566",
+    "servers": "https://github.com/komete4/Pico/actions/runs/46530734506",
+    "beta_preparation": "https://github.com/komete4/Pico/actions/runs/46530734668",
+    "beta_result": "1512 bilingual cases and 100 Axe/theme cases pass; legacy no-JS smoke failed on stale Spanish selector after English navigation; test-only correction is 18351b2"
+  },
+  "complete_bilingual_acceptance": {
+    "status": "pass",
+    "http_requests": 512,
+    "browser_cases": 1512,
+    "browser_failures": 0,
+    "report": "artifacts/mission006/frozen-bilingual.json",
+    "report_sha256": "8949449425deafd5f5bf42debc81ed970c9495581ed89c6c5d39d848a07e9f5c",
+    "scope": "Loopback root query/rewrite, light/dark, 1440/390/320 CSS px, no product JavaScript; not human/real zoom/AT/remote deployment"
+  },
+  "editorial_overlay_acceptance": {
+    "status": "pass",
+    "http_requests": 281,
+    "browser_cases": 876,
+    "browser_failures": 0,
+    "report": "artifacts/mission006/frozen-editorial-bilingual.json",
+    "report_sha256": "d7857d92ffd678cc2cad904408112c256ef0056dcff52fe657687f3be3961085",
+    "scope": "Loopback root query/rewrite, light/dark, 1440/390/320 CSS px, no product JavaScript; not human/real zoom/AT/remote deployment"
+  },
+  "cross_pr_container_acceptance": {
+    "status": "passed; exact frozen Windows ZIP hashes rebuilt on Ubuntu and exercised on disposable local Docker",
+    "workflow": "https://github.com/komete4/Pico/actions/runs/46532242868",
+    "test_branch": "codex/pico-m006-cross-check",
+    "test_branch_commit": "fb140b922d3484bb96a4bb056d4b246cc0344229",
+    "frozen_artifact_source_commit": "f54234a6e758a517c91e3d349369ee2ee30f73c5",
+    "preparer_files_identical_to_commit": "1fab3d806311fb8017660d1926adbe9f091175ab",
+    "native_zip_sha256": "5ba5a8aa7d00c051df2a16ca4bd31c677fc01e38416838d3311c37f2e10d6c2f",
+    "manual_cabros_zip_sha256": "cc307aae68ac86b7d233a0d5494ed2c00a749a9e27168dca814f21c25d9b62a7",
+    "all_59_markdown_and_9_cabros_files_readable_and_read_only": true,
+    "encoded_nested_query_and_normal_rewrite_routes": "200; language and canonical checked",
+    "encoded_slash_in_rewritten_path": "404 by default Apache policy; no AllowEncodedSlashes relaxation",
+    "no_pr_merged": true,
+    "coolify_panel_or_server_accessed": false
+  },
+  "windows_linux_exact_zip_identity": {
+    "native": true,
+    "manual_lab": true,
+    "manual_cabros": true
+  }
 }
