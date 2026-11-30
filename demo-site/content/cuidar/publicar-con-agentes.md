@@ -1,6 +1,10 @@
 ---
 Title: Publicar con humanos y agentes
 Description: Un flujo de revisión de Markdown para personas y agentes externos, con Git opcional y sin servicios de IA dentro de Pico.
+Language: es
+Translations:
+  en: "en/maintain/publish-with-agents"
+  es: "cuidar/publicar-con-agentes"
 ---
 
 # El archivo es la entrega.

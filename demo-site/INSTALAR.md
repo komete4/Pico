@@ -106,6 +106,9 @@ Lab utiliza su CSS. Usa `demo-site/config/config.yml` como referencia para edita
 tu configuración; fija tu URL y no sobrescribas configuraciones de una web real.
 La fuente conserva el destino propuesto pico.gks.es/rewrite:true para el contexto
 M003; el ZIP manual cambia sólo su copia a example.com/rewrite:false y lo registra.
+Se ha observado una web pública en pico.gks.es, pero no se conocen su commit,
+hash del artefacto ni versión PHP. Esa observación no identifica un candidato
+local concreto ni demuestra que este trabajo lo haya desplegado.
 No reemplaces `index.php`, `lib/`, `vendor/`, `.htaccess` ni licencias al añadir
 contenido; nunca copies secretos o borradores al árbol público.
 

@@ -1,6 +1,10 @@
 ---
 Title: Temas Twig
 Description: Crea una plantilla API 4, conoce las variables y filtros de Pico y conserva el escape HTML.
+Language: es
+Translations:
+  en: "en/reference/themes-twig"
+  es: "referencia/temas-twig"
 ---
 
 # El tema pone el marco.
@@ -33,7 +37,7 @@ Después crea `themes/mi-tema/index.twig`:
 </head>
 <body>
   <a href="#contenido">Saltar al contenido</a>
-  <header><a href="{{ base_url }}/">{{ site_title }}</a></header>
+  <header><a href="{{ 'es'|link }}">{{ site_title }}</a></header>
   <main id="contenido" tabindex="-1">{{ content }}</main>
 </body>
 </html>

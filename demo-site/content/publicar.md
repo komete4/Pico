@@ -1,6 +1,10 @@
 ---
 Title: Publicar
 Description: Crea una página Markdown, guárdala y comprueba el resultado en Pico.
+Language: es
+Translations:
+    en: en/publish
+    es: publicar
 ---
 
 # Una página que puedes tocar.
@@ -59,4 +63,4 @@ conserva el contrato de rutas, metadatos, vista previa y restauración. Su prueb
 con una persona sin experiencia sigue pendiente; no hay un tiempo de primera
 publicación medido.
 
-[Volver al inicio](%base_url%) · [Cómo cuidamos esta recuperación](%base_url%?proyecto)
+[Volver al inicio](%base_url%?es) · [Cómo cuidamos esta recuperación](%base_url%?proyecto)

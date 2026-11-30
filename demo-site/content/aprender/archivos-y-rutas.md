@@ -1,6 +1,10 @@
 ---
 Title: Archivos y rutas
 Description: Relaciona carpetas con URLs, organiza index.md, enlaces y recursos, y distingue navegación oculta de privacidad.
+Language: es
+Translations:
+    en: en/learn/files-and-routes
+    es: aprender/archivos-y-rutas
 ---
 
 # Una carpeta también es una estructura web.

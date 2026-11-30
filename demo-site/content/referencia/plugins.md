@@ -1,6 +1,10 @@
 ---
 Title: Plugins y compatibilidad
 Description: Cuándo necesita Pico un plugin, cómo funciona su API 4 y qué límites tienen los complementos históricos.
+Language: es
+Translations:
+  en: "en/reference/plugins"
+  es: "referencia/plugins"
 ---
 
 # Ampliar con una razón.

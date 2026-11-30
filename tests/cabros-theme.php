@@ -101,14 +101,17 @@ try {
         }
     }
     sort($manual);
-    cabrosCase('complete real manual', static function () use ($manual): void {
-        cabrosCheck(count($manual) === 29, 'The acceptance corpus contains all 29 original Markdown pages');
+    $routeContract = json_decode(file_get_contents($repository . '/docs/revival/i18n-routes.json'), true, 512, JSON_THROW_ON_ERROR);
+    $mappedPages = array_unique(array_merge(array_column($routeContract['routes'], 'en'),
+        array_column($routeContract['routes'], 'es'), ['en/404']));
+    cabrosCase('complete real manual', static function () use ($manual, $mappedPages): void {
+        cabrosCheck(count($manual) === count($mappedPages), 'The acceptance corpus contains every mapped EN/ES page and localized error');
     });
     foreach ($manual as $id) {
         cabrosCase('manual ' . $id, static function () use ($repository, $id): void {
             [$pico, $html, $xpath] = cabrosRender($repository . '/demo-site/content', $id === 'index' ? '' : $id);
             cabrosCommon($pico, $html, $xpath);
-            $is404 = $id === '404';
+            $is404 = basename($id) === '404';
             cabrosCheck($pico->is404Content() === $is404, 'Only the error document is a 404');
             cabrosCheck(http_response_code() === ($is404 ? 404 : 200), 'Expected HTTP status');
             if (!$is404) {

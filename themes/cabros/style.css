@@ -137,3 +137,9 @@ dd { margin-inline-start: 1.5rem; }
     .prose { max-width: none; font-size: 11pt; }
     pre, blockquote, img { break-inside: avoid; }
 }
+
+/* Optional language controls keep the menu jump and skip target independent. */
+.header-links { display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:.75rem 1.5rem; }
+.language-switch { display:flex; flex-wrap:wrap; gap:.75rem; align-items:center; font: .75rem/1.4 var(--mono); }
+.language-switch a,.language-switch span { display:inline-flex; align-items:center; min-height:44px; }
+.language-switch [aria-current] { font-weight:700; border-bottom:2px solid currentColor; }

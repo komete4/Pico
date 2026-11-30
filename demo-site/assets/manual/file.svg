@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="220" viewBox="0 0 720 220" role="img" aria-labelledby="title desc">
+<title id="title">From file to page</title><desc id="desc">A Markdown file with YAML metadata passes through Pico and its Twig theme to become an HTML page.</desc>
+<rect width="720" height="220" rx="12" fill="#faf9f5"/>
+<g fill="#262e29" font-family="system-ui,sans-serif" text-anchor="middle">
+<rect x="20" y="48" width="190" height="120" rx="6" fill="#eedfd4"/>
+<rect x="265" y="48" width="190" height="120" rx="6" fill="#f0f1eb" stroke="#59645b"/>
+<rect x="510" y="48" width="190" height="120" rx="6" fill="#eedfd4"/>
+<text x="115" y="93" font-size="22">hello.md</text><text x="115" y="129" font-size="16">YAML + Markdown</text>
+<text x="360" y="93" font-size="22">Pico + Twig</text><text x="360" y="129" font-size="16">PHP on the server</text>
+<text x="605" y="93" font-size="22">HTML page</text><text x="605" y="129" font-size="16">In your browser</text>
+</g><g fill="none" stroke="#a3371c" stroke-width="3"><path d="M220 108h32m-9-8 9 8-9 8M465 108h32m-9-8 9 8-9 8"/></g>
+</svg>

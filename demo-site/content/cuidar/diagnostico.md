@@ -1,6 +1,10 @@
 ---
 Title: Diagnóstico
 Description: Revisa rutas, extensiones, YAML, fechas, CSS y protección del servidor sin adivinar ni exponer errores internos.
+Language: es
+Translations:
+  en: "en/maintain/troubleshooting"
+  es: "cuidar/diagnostico"
 ---
 
 # Empezar por lo observable.
@@ -55,7 +59,7 @@ puede registrarse como `YAML_ParseError`; revisa todos los artículos.
 ## CSS, imágenes y enlaces rotos
 
 Comprueba `base_url` completa, con protocolo y cualquier subcarpeta, y que no
-apunte todavía a localhost o al dominio propuesto de una demo. Las URLs de
+apunte todavía a localhost o a una dirección distinta de la publicada. Las URLs de
 recursos en Twig no llevan barra final. El `lab` necesita su propio CSS y
 `themes/default/style.css`. Las imágenes van en `assets/`; revisa nombres y
 mayúsculas, especialmente al pasar de Windows a Linux.
@@ -72,6 +76,7 @@ HTTP y un fragmento sin datos privados. Reproduce en una copia con contenido
 inventado si el sitio contiene información sensible.
 
 Consulta [el estado y las vías del proyecto](%base_url%?proyecto) antes de enviar
-el informe: el canal público del fork tiene un bloqueo pendiente. Un archivo
-de plantilla de Issues en Git no prueba que el formulario esté activo.
+el informe. Los formularios de errores y pruebas del fork y su canal privado de
+seguridad se verificaron en M005; el registro de mantenimiento distingue esa
+comprobación de las protecciones de rama todavía pendientes.
 No envíes los fallos de revival a los autores originales.

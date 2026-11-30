@@ -1,6 +1,10 @@
 ---
 Title: Entender YAML
 Description: Aprende la sintaxis YAML usada por Pico, sus tipos de datos y los errores más frecuentes del front matter.
+Language: es
+Translations:
+    en: en/learn/yaml
+    es: aprender/yaml
 ---
 
 # Se llama YAML.

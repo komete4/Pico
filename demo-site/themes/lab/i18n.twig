@@ -1,0 +1,31 @@
+{# Optional declarative EN/ES pairing. No guessed translations or runtime service. #}
+{% macro alternates(pages, meta, current_id, locale, languages, fallback) %}
+    {% for code, entry in languages %}
+        {% set id = meta.Translations[code]|default(null) %}
+        {% set target = id is not null ? pages[id]|default(null) : null %}
+        {% if target and not target.hidden and target.meta.Language|default(fallback) == code and target.meta.Translations[locale]|default(null) is same as(current_id) %}
+    <link rel="alternate" hreflang="{{ code }}" href="{{ target.url }}">
+            {% if code == 'en' %}<link rel="alternate" hreflang="x-default" href="{{ target.url }}">{% endif %}
+        {% endif %}
+    {% endfor %}
+{% endmacro %}
+
+{% macro switch(pages, meta, current_id, locale, languages, labels, fallback) %}
+{% if languages|length > 1 %}
+<nav class="language-switch" aria-label="{{ labels.language_label|default('Language') }}">
+    {% for code, entry in languages %}
+        {% if code == locale %}
+    <span lang="{{ code }}" aria-current="true" aria-label="{{ entry.name }} — {{ labels.current_language_label|default('current language') }}">{{ code|upper }}</span>
+        {% else %}
+            {% set id = meta.Translations[code]|default(null) %}
+            {% set pair = id is not null ? pages[id]|default(null) : null %}
+            {% set paired = pair and not pair.hidden and pair.meta.Language|default(fallback) == code and pair.meta.Translations[locale]|default(null) is same as(current_id) %}
+            {% set target = paired ? pair : pages[entry.home]|default(null) %}
+            {% if target and not target.hidden %}
+    <a lang="{{ code }}" hreflang="{{ code }}" href="{{ target.url }}"{% if not paired %} aria-label="{{ entry.name }} — {{ labels.missing_translation_label|default('translation unavailable; go to home') }}"{% else %} aria-label="{{ entry.name }}"{% endif %}>{{ code|upper }}{% if not paired %} ({{ labels.home_fallback_label|default('home') }}){% endif %}</a>
+            {% endif %}
+        {% endif %}
+    {% endfor %}
+</nav>
+{% endif %}
+{% endmacro %}

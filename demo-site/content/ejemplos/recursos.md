@@ -1,6 +1,10 @@
 ---
 Title: Página de recursos
 Description: Un ejemplo de imagen local, enlace a su archivo y lista reutilizable para revisar una publicación con Pico.
+Language: es
+Translations:
+  en: "en/examples/resources"
+  es: "ejemplos/recursos"
 ---
 
 # Lo necesario, dentro de tu copia.

@@ -3,6 +3,10 @@ Title: Una página para leer y probar
 Description: Tipografía, imagen, citas, código y tablas reales para evaluar el tema CabrOS.
 Author: Pico demo
 Date: 2026-11-30
+Language: es
+Translations:
+    en: en/specimen
+    es: specimen
 ---
 
 # Una página para leer y probar.

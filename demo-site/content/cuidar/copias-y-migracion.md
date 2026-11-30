@@ -1,6 +1,10 @@
 ---
 Title: Copias, migración y rollback
 Description: Guarda el sitio completo, prueba las actualizaciones en otra carpeta y conserva un regreso real a la versión anterior.
+Language: es
+Translations:
+  en: "en/maintain/backups-and-migration"
+  es: "cuidar/copias-y-migracion"
 ---
 
 # Una copia que puedas restaurar.

@@ -2,6 +2,10 @@
 Title: Ficha de proyecto
 Description: Una ficha editable para documentar el objetivo y los siguientes pasos de un pequeño sitio de referencia.
 Estado: Ejemplo editable
+Language: es
+Translations:
+  en: "en/examples/project"
+  es: "ejemplos/proyecto"
 ---
 
 # Un sitio de referencia en archivos.

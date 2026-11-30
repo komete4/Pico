@@ -1,6 +1,10 @@
 ---
 Title: Historia
 Description: Origen de Pico, sus ramas históricas, el aviso de fin de desarrollo y la recuperación independiente de komete4/Pico.
+Language: es
+Translations:
+  en: "en/history"
+  es: "historia"
 ---
 
 # Conservar el trabajo anterior.

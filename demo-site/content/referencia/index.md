@@ -1,6 +1,10 @@
 ---
 Title: Referencia
 Description: Configuración, temas Twig, plugins, SEO y rendimiento del Pico que ejecuta este manual.
+Language: es
+Translations:
+  en: "en/reference/index"
+  es: "referencia/index"
 ---
 
 # Entender las piezas.
