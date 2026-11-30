@@ -1,30 +1,30 @@
 {
   "status": "reviewed frozen candidates; no beta or deployment",
-  "source_commit": "b5c37578b44776f9aabcecefca63a3f03da178f9",
+  "source_commit": "62a465bede17a04943fb3b8ab12549bd441043f4",
   "source_dirty": false,
   "native": {
     "files": 379,
-    "extracted_bytes": 1642473,
-    "zip_bytes": 520955,
-    "tar_gz_bytes": 326003,
+    "extracted_bytes": 1642469,
+    "zip_bytes": 520958,
+    "tar_gz_bytes": 326015,
     "dependencies": 7,
     "archives_sha256": {
-      "pico-revival-candidate.zip": "b2ab6c248efc3a78e7c4683dbb6589783063e624f26290395f8ae9331d6b22eb",
-      "pico-revival-candidate.tar.gz": "8b4cd8c174bc2f44b6d7d8e25d0d4952b2eaba6339f1a5996f0b571dc15188f8"
+      "pico-revival-candidate.zip": "d3f23216493135676203ff8194357701dda0d35de45e2b2c5cc6841d57f1aea5",
+      "pico-revival-candidate.tar.gz": "f7bb810e030fbec0e7402ce8668dc83e0caef5c65e4cc7fd11770c17f0063324"
     }
   },
   "manual": {
     "archive": "pico-lab-manual.zip",
-    "archive_sha256": "7544be0862abcac7b844111435ef4d255868e0503f1a467dae17f227e2381764",
-    "zip_bytes": 599320,
+    "archive_sha256": "e25041fd79273b41a86c03d7c041eaeb81fb4d960ecf523733f5951e6f3fd263",
+    "zip_bytes": 599322,
     "files": 410,
-    "extracted_bytes": 1808037,
+    "extracted_bytes": 1808033,
     "markdown_pages": 29,
     "runtime_dependencies": 7,
-    "candidate_source_commit": "b5c37578b44776f9aabcecefca63a3f03da178f9",
-    "builder_source_commit": "b5c37578b44776f9aabcecefca63a3f03da178f9",
+    "candidate_source_commit": "62a465bede17a04943fb3b8ab12549bd441043f4",
+    "builder_source_commit": "62a465bede17a04943fb3b8ab12549bd441043f4",
     "builder_source_dirty": false,
-    "demo_source_commit": "b5c37578b44776f9aabcecefca63a3f03da178f9",
+    "demo_source_commit": "62a465bede17a04943fb3b8ab12549bd441043f4",
     "candidate_source_dirty": false,
     "demo_source_dirty": false
   },
@@ -32,16 +32,76 @@
   "windows_linux_native_zip_tar_identical": true,
   "windows_linux_manual_zip_identical": true,
   "ci": {
-    "functional": "https://github.com/komete4/Pico/actions/runs/46383102476",
-    "servers": "https://github.com/komete4/Pico/actions/runs/46383102442",
-    "beta_preparation": "https://github.com/komete4/Pico/actions/runs/46383102434"
+    "functional": "https://github.com/komete4/Pico/actions/runs/46384095041",
+    "servers": "https://github.com/komete4/Pico/actions/runs/46384094920",
+    "beta_preparation": "https://github.com/komete4/Pico/actions/runs/46384094849"
   },
   "bounds": {
-    "native_runtime_and_distribution_inputs_unchanged_from": "29818dfccac3a87573af56da62b1af3340bba1e8",
     "runtime_libraries": 7,
     "cabros_integrated": false,
     "human_usability_completed": false,
     "gks_installation_completed": false,
-    "releases_tags_deployments": "none"
-  }
+    "releases_tags_deployments": "none",
+    "runtime_and_native_theme_unchanged_from": "29818dfccac3a87573af56da62b1af3340bba1e8",
+    "packaged_security_policy_updated": true
+  },
+  "package_delta_from_prior": {
+    "changed_files": [
+      "SECURITY.md",
+      "build-manifest.json"
+    ],
+    "native_extracted_bytes": -4,
+    "manual_extracted_bytes": -4,
+    "reason": "Clarify verified intake in packaged security-policy cross-reference; engine/default theme/seven-library lock unchanged"
+  },
+  "prior_frozen_candidates": [
+    {
+      "status": "reviewed frozen candidates; no beta or deployment",
+      "source_commit": "b5c37578b44776f9aabcecefca63a3f03da178f9",
+      "source_dirty": false,
+      "native": {
+        "files": 379,
+        "extracted_bytes": 1642473,
+        "zip_bytes": 520955,
+        "tar_gz_bytes": 326003,
+        "dependencies": 7,
+        "archives_sha256": {
+          "pico-revival-candidate.zip": "b2ab6c248efc3a78e7c4683dbb6589783063e624f26290395f8ae9331d6b22eb",
+          "pico-revival-candidate.tar.gz": "8b4cd8c174bc2f44b6d7d8e25d0d4952b2eaba6339f1a5996f0b571dc15188f8"
+        }
+      },
+      "manual": {
+        "archive": "pico-lab-manual.zip",
+        "archive_sha256": "7544be0862abcac7b844111435ef4d255868e0503f1a467dae17f227e2381764",
+        "zip_bytes": 599320,
+        "files": 410,
+        "extracted_bytes": 1808037,
+        "markdown_pages": 29,
+        "runtime_dependencies": 7,
+        "candidate_source_commit": "b5c37578b44776f9aabcecefca63a3f03da178f9",
+        "builder_source_commit": "b5c37578b44776f9aabcecefca63a3f03da178f9",
+        "builder_source_dirty": false,
+        "demo_source_commit": "b5c37578b44776f9aabcecefca63a3f03da178f9",
+        "candidate_source_dirty": false,
+        "demo_source_dirty": false
+      },
+      "manual_real_http_requests": 115,
+      "windows_linux_native_zip_tar_identical": true,
+      "windows_linux_manual_zip_identical": true,
+      "ci": {
+        "functional": "https://github.com/komete4/Pico/actions/runs/46383102476",
+        "servers": "https://github.com/komete4/Pico/actions/runs/46383102442",
+        "beta_preparation": "https://github.com/komete4/Pico/actions/runs/46383102434"
+      },
+      "bounds": {
+        "runtime_libraries": 7,
+        "cabros_integrated": false,
+        "human_usability_completed": false,
+        "gks_installation_completed": false,
+        "releases_tags_deployments": "none",
+        "runtime_and_native_theme_unchanged_from": "29818dfccac3a87573af56da62b1af3340bba1e8",
+        "packaged_security_policy_updated": true
+      }
+    }
+  ]
 }

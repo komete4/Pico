@@ -1,7 +1,7 @@
 # Pico revival roadmap
 
 Experimental independent continuation in `komete4/Pico`. Reviewed 2026-11-30
-against integrated `revival` head `29818dfccac3a87573af56da62b1af3340bba1e8`.
+against integrated `revival` baseline `62a465bede17a04943fb3b8ab12549bd441043f4`.
 This is the **single ordered backlog**; mission records retain completed evidence,
 not parallel plans. No official succession or stable release is implied.
 
@@ -12,7 +12,7 @@ paths, sorting and the native theme. M003 fixed the reproduced date-metadata
 regression and prepared a real demo, human observation kit and isolated container
 context. Later PRs #7–#11 and #13–#14 integrated the product README, complete
 Spanish manual, maintainer guidance and verified community-settings changes.
-All three recovery workflows pass on `29818df`; their exact-source links are in
+All three recovery workflows pass on M005 merge `62a465b`; their exact-source links are in
 [STATUS.md](docs/revival/STATUS.md).
 [Current status and exact metrics](docs/revival/STATUS.md) separate source
 acceptance from older measured artifacts; [changes](docs/revival/CHANGES.md)
@@ -118,9 +118,9 @@ acceptance or permission to change the default.
 - Prepare new native/manual/optional-theme archives and isolated local previews
   in fresh paths. A manual GKS installation belongs to the owner; no server action
   is authorized.
-- Frozen native/manual candidates at `b5c3757` pass the recovery workflows and
-  match Windows/Linux byte-for-byte. Native remains 379 files / 1,642,473 bytes;
-  the 29-page manual is 410 files / 1,808,037 bytes and passes 115 HTTP requests.
+- Frozen native/manual candidates at `62a465b` pass the recovery workflows and
+  match Windows/Linux byte-for-byte. Native remains 379 files / 1,642,469 bytes;
+  the 29-page manual is 410 files / 1,808,033 bytes and passes 115 HTTP requests.
   Their [source-bound manifests](docs/revival/metrics/mission005/candidates.json)
   are separate from the still-unmerged optional theme and older frozen artifacts.
 - **Owner decision pending:** accept the optional CabrOS visual proposal and its

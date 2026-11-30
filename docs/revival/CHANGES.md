@@ -5,6 +5,16 @@ entries remain unchanged in [CHANGELOG.md](../../CHANGELOG.md). No recovery
 version/tag or stable support promise is assigned here. The [current evidence](STATUS.md)
 and [single roadmap](../../ROADMAP.md) own status and remaining work.
 
+## M005 consolidation · integrated `62a465b` · 2026-11-30
+
+[PR #15](https://github.com/komete4/Pico/pull/15) reconciles integrated work,
+current documentation, verified live intake and remaining governance proposals.
+All three recovery workflows pass on the merge. Source-bound native/manual
+candidates and [their earlier frozen versions](metrics/mission005/candidates.json)
+are preserved. Packaged security-policy wording was corrected; engine, native
+theme and seven-library lock remain unchanged. The optional CabrOS PR #12 is
+reconciled and technically checked, with visual acceptance still pending.
+
 ## Documentation and manual · accepted `29818df` · 2026-11-30
 
 | PR | Integrated change | Merge |

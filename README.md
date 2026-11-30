@@ -29,7 +29,7 @@
   </table>
 </div>
 
-<p align="center"><sub>¹ Rounded from 1,642,473 installed bytes in the frozen M005 build, excluding the separate manual and optional themes. <a href="docs/revival/STATUS.md#measured-artifacts">Measurement & scope</a>.</sub></p>
+<p align="center"><sub>¹ Rounded from 1,642,469 installed bytes in the frozen M005 build, excluding the separate manual and optional themes. <a href="docs/revival/STATUS.md#measured-artifacts">Measurement & scope</a>.</sub></p>
 
 ## CabrOS · optional theme preview
 

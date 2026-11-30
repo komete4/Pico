@@ -1,7 +1,7 @@
 # M004 — optional CabrOS native theme
 
 **M005 review:** PR [#12](https://github.com/komete4/Pico/pull/12) has been
-reconciled with `revival` through the M005 documentation merge `62a465b`. The [independent review](CABROS-VALIDATION.md#m005-independent-review-and-reconciliation)
+reconciled with `revival` through M005 consolidation and evidence merge `731bf65`. The [independent review](CABROS-VALIDATION.md#m005-independent-review-and-reconciliation)
 closes four reproduced metadata/reflow cases without changing the engine,
 native default or dependencies. The README now includes authentic optional-theme
 captures and retains the native comparison. Integration awaits the owner's
