@@ -50,6 +50,32 @@ preserves Spanish chapters while giving the root an English counterpart. New
 candidate hashes belong to their own commits; earlier measured artifacts below
 remain unchanged. No M006 merge, release, registry push or deployment is implied.
 
+Review candidates are [PR #19](https://github.com/komete4/Pico/pull/19) (EN/ES)
+and [PR #20](https://github.com/komete4/Pico/pull/20) (installation). The
+[frozen metrics](metrics/mission006/candidates.json) identify clean `f54234a`
+archives; later evidence/documentation commits do not rename those archives.
+The native ZIP changes only `build-manifest.json` from the exact `bad311bc` CI
+ZIP. Its runtime, default theme, seven libraries, 379 files and 1,642,469 extracted
+bytes are unchanged. The separate lab manual grows from 29 to 59 Markdown files:
+28 real pages per language plus three error files. Its 662,926-byte ZIP adds
+63,599 bytes; selecting optional CabrOS produces a 675,535-byte/452-file ZIP.
+
+Two real-archive offline upgrade fixtures pass 92 HTTP checks and eight safe-stop
+cases, preserving owner UTF-8/CRLF files, configuration values and old HTML/files
+after rollback. The fixture's `hola.md` is synthetic, never the owner's source.
+The [copy/rollback proposal](BILINGUAL-ROLLOUT.md) requires an actual owner backup,
+file classification and explicit resolution of changes/collisions before a host
+switch. Both complete page-language/browser coverage and its limits are in the
+candidate CI linked by the metrics; 320/390 px viewports are not actual zoom.
+
+Installation preparer `1fab3d8` passes [exact-push Compose CI](https://github.com/komete4/Pico/actions/runs/46530112047):
+13 input checks, 45 native/24 manual HTTP requests, read-only UID 33, persistent
+owner edits, recreation, all-data restoration and old/current/old image recovery.
+The Coolify variant passes locally on Docker, not in a Coolify panel. Images are
+about 515 MB uncompressed on the tested `linux/amd64` platform; that is the PHP/
+Apache container footprint, separate from the small Pico ZIP. No OCI bit-for-bit
+reproducibility, arm64 acceptance or registry publication is claimed.
+
 ## Integrated documentation and manual
 
 PRs [#7](https://github.com/komete4/Pico/pull/7), [#8](https://github.com/komete4/Pico/pull/8),

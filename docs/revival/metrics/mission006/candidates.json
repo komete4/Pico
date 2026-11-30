@@ -1,0 +1,153 @@
+{
+  "status": "frozen review candidates; PRs not merged; no release or deployment",
+  "source_commit": "f54234a6e758a517c91e3d349369ee2ee30f73c5",
+  "source_dirty": false,
+  "baseline_commit": "bad311bcf73d342f2733b90733d90fd2253c3e85",
+  "native": {
+    "files": 379,
+    "extracted_bytes": 1642469,
+    "zip_bytes": 520956,
+    "tar_gz_bytes": 326034,
+    "dependencies": 7,
+    "archives_sha256": {
+      "pico-revival-candidate.zip": "5ba5a8aa7d00c051df2a16ca4bd31c677fc01e38416838d3311c37f2e10d6c2f",
+      "pico-revival-candidate.tar.gz": "5cfae321b3ed44311d4d299ecdd8553d21173707a0116d8662d9bf6bc6dbd1c7"
+    }
+  },
+  "manual_lab": {
+    "archive": "pico-lab-manual.zip",
+    "archive_sha256": "f3592cc75d26e84c76c118ec6f46b905be6600be4561486874a896b339519c53",
+    "zip_bytes": 662926,
+    "files": 443,
+    "extracted_bytes": 1932343,
+    "markdown_pages": 59,
+    "runtime_dependencies": 7,
+    "candidate_source_commit": "f54234a6e758a517c91e3d349369ee2ee30f73c5",
+    "builder_source_commit": "f54234a6e758a517c91e3d349369ee2ee30f73c5",
+    "builder_source_dirty": false,
+    "demo_source_commit": "f54234a6e758a517c91e3d349369ee2ee30f73c5",
+    "candidate_source_dirty": false,
+    "demo_source_dirty": false
+  },
+  "manual_cabros": {
+    "archive": "pico-lab-manual.zip",
+    "archive_sha256": "cc307aae68ac86b7d233a0d5494ed2c00a749a9e27168dca814f21c25d9b62a7",
+    "zip_bytes": 675535,
+    "files": 452,
+    "extracted_bytes": 1964762,
+    "markdown_pages": 59,
+    "runtime_dependencies": 7,
+    "candidate_source_commit": "f54234a6e758a517c91e3d349369ee2ee30f73c5",
+    "builder_source_commit": "f54234a6e758a517c91e3d349369ee2ee30f73c5",
+    "builder_source_dirty": false,
+    "demo_source_commit": "f54234a6e758a517c91e3d349369ee2ee30f73c5",
+    "candidate_source_dirty": false,
+    "demo_source_dirty": false
+  },
+  "optional_theme": {
+    "archive": "pico-theme-cabros.zip",
+    "archive_sha256": "4d45bd0fab7097266583d8732e540d68acde30b191c1331e274b886321eaecc0",
+    "zip_bytes": 12797,
+    "theme_files": 9,
+    "theme_bytes": 30427,
+    "css_bytes": 10347,
+    "twig_bytes": 10884,
+    "new_runtime_dependencies": 0,
+    "source_commit": "f54234a6e758a517c91e3d349369ee2ee30f73c5",
+    "source_dirty": false
+  },
+  "native_changed_files_from_baseline": [
+    "pico/build-manifest.json"
+  ],
+  "native_engine_theme_and_libraries_identical_to_baseline": true,
+  "manual_lab_delta_from_baseline": {
+    "zip_bytes": 63599,
+    "files": 33,
+    "extracted_bytes": 124310,
+    "markdown_pages": 30
+  },
+  "ci": {
+    "functional": "https://github.com/komete4/Pico/actions/runs/46530734566",
+    "servers": "https://github.com/komete4/Pico/actions/runs/46530734506",
+    "beta_preparation": "https://github.com/komete4/Pico/actions/runs/46530734668"
+  },
+  "bilingual_contract": {
+    "real_pages_per_language": 28,
+    "markdown_pages": 59,
+    "original_spanish_chapters_preserved": 27,
+    "spanish_home": "es",
+    "english_home": "index",
+    "languages": [
+      "en",
+      "es"
+    ],
+    "error_documents": 3,
+    "incomplete_translation_metadata_regressions": [
+      "self-only",
+      "dangling-peer",
+      "nonreciprocal-peer"
+    ]
+  },
+  "offline_upgrade": {
+    "lab": {
+      "status": "pass",
+      "previous_archive_sha256": "d570dfc5a43bdfb1ad885d606dc6b42a21737391c4e7c3d2ff67c94de88600e4",
+      "archive_sha256": "f3592cc75d26e84c76c118ec6f46b905be6600be4561486874a896b339519c53",
+      "http_checks": 46,
+      "negative_cases": 4,
+      "old_html_and_bytes_identical_after_rollback": true,
+      "owner_extra_bytes_preserved": true,
+      "scope": "offline synthetic owner fixture; no live-site equivalence or deployment"
+    },
+    "cabros": {
+      "status": "pass",
+      "previous_archive_sha256": "d570dfc5a43bdfb1ad885d606dc6b42a21737391c4e7c3d2ff67c94de88600e4",
+      "archive_sha256": "cc307aae68ac86b7d233a0d5494ed2c00a749a9e27168dca814f21c25d9b62a7",
+      "http_checks": 46,
+      "negative_cases": 4,
+      "old_html_and_bytes_identical_after_rollback": true,
+      "owner_extra_bytes_preserved": true,
+      "scope": "offline synthetic owner fixture; no live-site equivalence or deployment"
+    }
+  },
+  "compose_proposal": {
+    "source_commit": "1fab3d806311fb8017660d1926adbe9f091175ab",
+    "exact_push_ci": "https://github.com/komete4/Pico/actions/runs/46530112047",
+    "native_http_requests": 45,
+    "manual_http_requests": 24,
+    "input_checks": 13,
+    "platform": "linux/amd64",
+    "runtime": "PHP 8.4.28; UID33; seven libraries",
+    "coolify_scope": "Local Compose variant only; no panel or server",
+    "native_image_uncompressed_bytes": 514516075,
+    "manual_image_uncompressed_bytes": 514519071,
+    "image_reproducibility": "Not established; exact previous image retained and reused for rollback",
+    "cross_pr_preparation": "artifacts/mission006/compose-cross-pr-preparation.json"
+  },
+  "local_previews": [
+    {
+      "profile": "complete handbook; optional CabrOS",
+      "url": "http://127.0.0.1:8110/",
+      "es": "http://127.0.0.1:8110/es",
+      "archive_sha256": "cc307aae68ac86b7d233a0d5494ed2c00a749a9e27168dca814f21c25d9b62a7"
+    },
+    {
+      "profile": "optional editorial overlay",
+      "url": "http://127.0.0.1:8111/",
+      "es": "http://127.0.0.1:8111/es",
+      "source_commit": "f54234a6e758a517c91e3d349369ee2ee30f73c5"
+    },
+    {
+      "profile": "complete handbook; lab theme",
+      "url": "http://127.0.0.1:8112/",
+      "es": "http://127.0.0.1:8112/?es",
+      "archive_sha256": "f3592cc75d26e84c76c118ec6f46b905be6600be4561486874a896b339519c53"
+    }
+  ],
+  "human_usability_completed": false,
+  "real_browser_zoom_observed": false,
+  "assistive_technology_observed": false,
+  "real_site_upgrade_performed": false,
+  "deployed_identity_verified": false,
+  "publications_or_server_mutations": "none"
+}

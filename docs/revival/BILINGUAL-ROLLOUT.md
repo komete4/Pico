@@ -141,12 +141,15 @@ its observed version from the actual run.
 
 ## Evidence and operator decision
 
-No upgrade result or artifact hash is asserted here. When a run is available,
-link its reviewed report or CI evidence and record both input archive hashes,
-their source identities/dirty flags, optional theme identities, the actual PHP
-runtime, collision decisions, preserved-owner inventory and old/new/old results.
-Keep technical rehearsal evidence separate from the still-required human
-usability observation.
+The [frozen candidate evidence](metrics/mission006/candidates.json) records the
+actual `bad311bc` CI manual and clean `f54234a` lab/CabrOS ZIP identities. Both
+offline profiles pass on PHP 8.4.28: 46 HTTP checks and four safe-stop cases each,
+with owner-file bytes, preserved configuration/branding and exact old HTML/files
+after rollback. Source/archive inputs remain unchanged. The detailed local
+reports are `artifacts/mission006/frozen-upgrade-lab.json` and
+`artifacts/mission006/frozen-upgrade-cabros.json`; candidate CI reruns the same
+test. This is technical rehearsal evidence, separate from the still-required
+human observation and the unknown live-site inventory.
 
 The operator retains the complete backup and unchanged old directory throughout.
 Any unresolved collision, changed owner hash, missing route/fragment, failed

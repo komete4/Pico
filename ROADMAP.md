@@ -59,10 +59,29 @@ authorized settings changes; see [beta gates](docs/revival/BETA.md).
   chapter URLs, explicit same-unit pairs, language-filtered menus and real 404s.
   The [route table](docs/revival/BILINGUAL.md) precedes implementation. Preserve
   owner-authored files such as `?hola`; their source is not in this repository.
+  Implemented for review in [PR #19](https://github.com/komete4/Pico/pull/19):
+  59 Markdown files, 28 real pages per language, three localized error documents,
+  complete examples/assets/package instructions and a paired editorial overlay.
+  The native runtime is byte-identical to `bad311bc` except its build manifest.
+  Both offline upgrade profiles pass old/new/old checks and four collision stops;
+  [the rollout proposal](docs/revival/BILINGUAL-ROLLOUT.md) preserves owner files
+  instead of overlaying a ZIP. Full no-JavaScript page/route/browser checks belong
+  to the linked candidate CI and reports, not a human-accessibility certification.
 - **[#18](https://github.com/komete4/Pico/issues/18), R10/R11:** reuse existing ZIP,
   manual and protected container builders for clear ZIP vs source instructions
   and a local Compose/Coolify build-and-run contract with persistent host data.
   Check edit/recreate/backup/restore without giving the web worker write access.
+  Implemented for review in [PR #20](https://github.com/komete4/Pico/pull/20),
+  `1fab3d8`: 13 input/rejection checks and real disposable Docker CI pass for
+  native/manual startup, 45/24 HTTP requests, host edits, recreation, all-data
+  restore, the Coolify Compose variant and rollback to the exact previous image.
+  Docker is absent on WIN11-WORK; the actual Coolify panel remains unobserved.
+  Registry/architecture/maintenance choices remain a proposal, with no image push.
+- [Frozen candidate metrics](docs/revival/metrics/mission006/candidates.json)
+  bind the new archives to clean `f54234a`, separately from the installation
+  preparer's commit. The native ZIP stays 379 files/520,956 bytes; the lab manual
+  is 443 files/662,926 bytes (+33 files/+63,599 ZIP bytes over `bad311bc`).
+  CabrOS remains optional, with no new runtime library or product JavaScript.
 - **R16:** owner-reported installation and the visible page are genuine use
   evidence, not the unrecorded beginner protocol. Experience, elapsed time,
   failures, assistance and restoration remain missing. Actual zoom, GUI/assistive
