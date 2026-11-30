@@ -1,0 +1,815 @@
+{
+  "observed_at_utc": "2026-11-30T08:34:22.449642+00:00",
+  "client_date": "2026-11-30",
+  "scope": "Read-only local refs/worktree status, ls-remote fork/upstream and GitHub GET PR/check metadata; no fetch, branch/index change, deletion, merge, review, message, upstream/server write",
+  "local_head": "29818dfccac3a87573af56da62b1af3340bba1e8",
+  "origin_revival_snapshot": "29818dfccac3a87573af56da62b1af3340bba1e8",
+  "remote_revival": "29818dfccac3a87573af56da62b1af3340bba1e8",
+  "local_tracking_matches_remote_revival": true,
+  "remote_symbolic_head": [
+    "ref: refs/heads/revival\tHEAD",
+    "29818dfccac3a87573af56da62b1af3340bba1e8\tHEAD"
+  ],
+  "local_origin_HEAD": "refs/remotes/origin/master",
+  "pull_requests_1_to_14": [
+    {
+      "number": 1,
+      "title": "Bootstrap revival: PHP 8 functional CI and core regression fixes",
+      "url": "https://github.com/komete4/Pico/pull/1",
+      "state": "merged",
+      "draft": false,
+      "base": "revival",
+      "head_ref": "revival-bootstrap",
+      "head_sha": "8f9bcd3523cad63e67b6d0556bead3f4623a27e4",
+      "merge_commit_sha": "6f7f1dd0cf9ba4992b382f30f3d4933f38325da3",
+      "merged_at": "2026-11-29T21:16:09Z",
+      "head_is_ancestor_of_origin_revival": true,
+      "merge_is_ancestor_of_origin_revival": true
+    },
+    {
+      "number": 2,
+      "title": "Recover an installable Pico candidate: core fixes, current parsers and reproducible minimal package",
+      "url": "https://github.com/komete4/Pico/pull/2",
+      "state": "merged",
+      "draft": false,
+      "base": "revival",
+      "head_ref": "revival-mission-001",
+      "head_sha": "caaa2adecd38eb95917869cfa116a74342c7b51e",
+      "merge_commit_sha": "e21d750e858aa005acfcf89ab14427bf45ada4b7",
+      "merged_at": "2026-11-29T21:32:24Z",
+      "head_is_ancestor_of_origin_revival": true,
+      "merge_is_ancestor_of_origin_revival": true
+    },
+    {
+      "number": 3,
+      "title": "Stabilize dates, symlink traversal and theme sorting from the accepted candidate",
+      "url": "https://github.com/komete4/Pico/pull/3",
+      "state": "merged",
+      "draft": false,
+      "base": "revival",
+      "head_ref": "revival-mission-002",
+      "head_sha": "7f84157552b3778514487264c23888bf82068359",
+      "merge_commit_sha": "9adba742a4dbe7add6adf92606465688ead0b4d4",
+      "merged_at": "2026-11-29T22:25:06Z",
+      "head_is_ancestor_of_origin_revival": true,
+      "merge_is_ancestor_of_origin_revival": true
+    },
+    {
+      "number": 4,
+      "title": "Make the native candidate easy to publish with and verify its responsive theme",
+      "url": "https://github.com/komete4/Pico/pull/4",
+      "state": "merged",
+      "draft": false,
+      "base": "revival",
+      "head_ref": "revival-mission-002-publishing",
+      "head_sha": "dde8c628bef1db00b5642905c29108c9818cf7ee",
+      "merge_commit_sha": "b920cece01459c446daf36ff6ff97dd7d41d903d",
+      "merged_at": "2026-11-29T22:40:31Z",
+      "head_is_ancestor_of_origin_revival": true,
+      "merge_is_ancestor_of_origin_revival": true
+    },
+    {
+      "number": 5,
+      "title": "Close the independently reproduced M002 formatted-date regression",
+      "url": "https://github.com/komete4/Pico/pull/5",
+      "state": "merged",
+      "draft": false,
+      "base": "revival",
+      "head_ref": "revival-mission-003",
+      "head_sha": "a2d1e3cd2670b76f9d0c992e704fffc8575da845",
+      "merge_commit_sha": "32f1c241ece160a396a1aa9f4b814f8b55c33ab1",
+      "merged_at": "2026-11-29T23:12:49Z",
+      "head_is_ancestor_of_origin_revival": true,
+      "merge_is_ancestor_of_origin_revival": true
+    },
+    {
+      "number": 6,
+      "title": "Prepare an evaluable Markdown demo, beginner trial and isolated Coolify candidate",
+      "url": "https://github.com/komete4/Pico/pull/6",
+      "state": "merged",
+      "draft": false,
+      "base": "revival",
+      "head_ref": "revival-mission-003-beta",
+      "head_sha": "f3c8c38006ddd5aed2142b02898fbd48825c54e0",
+      "merge_commit_sha": "b506788cc6d7e8e7bf55c2b93829b0ba00b623eb",
+      "merged_at": "2026-11-29T23:23:16Z",
+      "head_is_ancestor_of_origin_revival": true,
+      "merge_is_ancestor_of_origin_revival": true
+    },
+    {
+      "number": 7,
+      "title": "Unify revival documentation, current evidence and maintainer guidance",
+      "url": "https://github.com/komete4/Pico/pull/7",
+      "state": "merged",
+      "draft": false,
+      "base": "revival",
+      "head_ref": "codex/pico-maintainer-docs-20261130",
+      "head_sha": "afcabdbe73efdf31b445cba89fe5b412d54b13ad",
+      "merge_commit_sha": "3f64044414998ce14a0c9ea78629e5056011a293",
+      "merged_at": "2026-11-29T23:52:32Z",
+      "head_is_ancestor_of_origin_revival": true,
+      "merge_is_ancestor_of_origin_revival": true
+    },
+    {
+      "number": 8,
+      "title": "Make Pico's README product-first and clarify the user handbook",
+      "url": "https://github.com/komete4/Pico/pull/8",
+      "state": "merged",
+      "draft": false,
+      "base": "revival",
+      "head_ref": "revival-product-docs",
+      "head_sha": "03bde52dde328062de162af682da050c5d4ae424",
+      "merge_commit_sha": "9c68be0554902749569aa3f82557532faf212452",
+      "merged_at": "2026-11-30T00:01:51Z",
+      "head_is_ancestor_of_origin_revival": true,
+      "merge_is_ancestor_of_origin_revival": true
+    },
+    {
+      "number": 9,
+      "title": "Build a complete Spanish Pico manual inside the existing demo",
+      "url": "https://github.com/komete4/Pico/pull/9",
+      "state": "merged",
+      "draft": false,
+      "base": "revival",
+      "head_ref": "codex/pico-demo-manual",
+      "head_sha": "ae0eda2e4abca91029dabbd5ff7e1fecfd58060b",
+      "merge_commit_sha": "ffe90486424d64ed55b5b701669731c17a77ec00",
+      "merged_at": "2026-11-30T00:02:48Z",
+      "head_is_ancestor_of_origin_revival": true,
+      "merge_is_ancestor_of_origin_revival": true
+    },
+    {
+      "number": 10,
+      "title": "Record frozen Pico manual artifacts and validation evidence",
+      "url": "https://github.com/komete4/Pico/pull/10",
+      "state": "merged",
+      "draft": false,
+      "base": "revival",
+      "head_ref": "codex/pico-demo-manual",
+      "head_sha": "245c0d8d2f0f3f75eaaeb4660b45f7f4500a31ac",
+      "merge_commit_sha": "91f7b30e8a895fd3457710d3e52ad12a6444f91a",
+      "merged_at": "2026-11-30T00:18:13Z",
+      "head_is_ancestor_of_origin_revival": true,
+      "merge_is_ancestor_of_origin_revival": true
+    },
+    {
+      "number": 11,
+      "title": "Present Pico as a product: visual README and future theme direction",
+      "url": "https://github.com/komete4/Pico/pull/11",
+      "state": "merged",
+      "draft": false,
+      "base": "revival",
+      "head_ref": "revival-readme-visual",
+      "head_sha": "56df7428f85b0ddeeac93bba49c6ac826c2f1907",
+      "merge_commit_sha": "3f8fc3114182707652caa0a193beb946c6dc53a7",
+      "merged_at": "2026-11-30T00:17:42Z",
+      "head_is_ancestor_of_origin_revival": true,
+      "merge_is_ancestor_of_origin_revival": true
+    },
+    {
+      "number": 12,
+      "title": "Add optional CabrOS theme: editorial identity, real handbook and zero-script navigation",
+      "url": "https://github.com/komete4/Pico/pull/12",
+      "state": "open",
+      "draft": true,
+      "base": "revival",
+      "head_ref": "codex/pico-cabros-theme",
+      "head_sha": "e45b8913868070315ffc9d3ff8bf9d7857d56dff",
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "head_is_ancestor_of_origin_revival": false,
+      "merge_is_ancestor_of_origin_revival": null
+    },
+    {
+      "number": 13,
+      "title": "Polish the README with real native screenshots and clear metrics",
+      "url": "https://github.com/komete4/Pico/pull/13",
+      "state": "merged",
+      "draft": false,
+      "base": "revival",
+      "head_ref": "codex/pico-readme-polish-20261130",
+      "head_sha": "4421a487999e531e41e0a38f0ae03ee71e9c35af",
+      "merge_commit_sha": "f4918f580d7d98f347e6a8442c6360cef0252813",
+      "merged_at": "2026-11-30T00:55:21Z",
+      "head_is_ancestor_of_origin_revival": true,
+      "merge_is_ancestor_of_origin_revival": true
+    },
+    {
+      "number": 14,
+      "title": "Record verified default branch and enabled issue intake",
+      "url": "https://github.com/komete4/Pico/pull/14",
+      "state": "merged",
+      "draft": false,
+      "base": "revival",
+      "head_ref": "revival-intake-docs",
+      "head_sha": "4398accb37c13f4b6344d86ece98f4018a9311af",
+      "merge_commit_sha": "29818dfccac3a87573af56da62b1af3340bba1e8",
+      "merged_at": "2026-11-30T08:23:24Z",
+      "head_is_ancestor_of_origin_revival": true,
+      "merge_is_ancestor_of_origin_revival": true
+    }
+  ],
+  "all_merged_pr_heads_and_merge_commits_ancestors": true,
+  "pr12_gate": {
+    "head_sha_at_snapshot": "e45b8913868070315ffc9d3ff8bf9d7857d56dff",
+    "state": "open",
+    "draft": true,
+    "reviews": [],
+    "latest_head_check_runs": [
+      {
+        "name": "beta-local",
+        "status": "in_progress",
+        "conclusion": null,
+        "head_sha": "e45b8913868070315ffc9d3ff8bf9d7857d56dff",
+        "details_url": "https://github.com/komete4/Pico/actions/runs/46382684639/job/141725307061",
+        "completed_at": null
+      },
+      {
+        "name": "theme",
+        "status": "in_progress",
+        "conclusion": null,
+        "head_sha": "e45b8913868070315ffc9d3ff8bf9d7857d56dff",
+        "details_url": "https://github.com/komete4/Pico/actions/runs/46382684721/job/141725307389",
+        "completed_at": null
+      },
+      {
+        "name": "functional (8.3)",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "e45b8913868070315ffc9d3ff8bf9d7857d56dff",
+        "details_url": "https://github.com/komete4/Pico/actions/runs/46382684101/job/141725305370",
+        "completed_at": "2026-11-30T08:33:42Z"
+      },
+      {
+        "name": "functional (8.5)",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "e45b8913868070315ffc9d3ff8bf9d7857d56dff",
+        "details_url": "https://github.com/komete4/Pico/actions/runs/46382684721/job/141725307688",
+        "completed_at": "2026-11-30T08:33:43Z"
+      },
+      {
+        "name": "apache-nginx",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "e45b8913868070315ffc9d3ff8bf9d7857d56dff",
+        "details_url": "https://github.com/komete4/Pico/actions/runs/46382684446/job/141725306515",
+        "completed_at": "2026-11-30T08:33:55Z"
+      },
+      {
+        "name": "functional (8.4)",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "e45b8913868070315ffc9d3ff8bf9d7857d56dff",
+        "details_url": "https://github.com/komete4/Pico/actions/runs/46382684721/job/141725307613",
+        "completed_at": "2026-11-30T08:34:07Z"
+      }
+    ],
+    "manual_visual_acceptance": "pending; explicitly required by owner, never inferred from green CI",
+    "merge_authorized_by_this_audit": false
+  },
+  "latest_runs_on_accepted_head": [
+    {
+      "id": 46381276842,
+      "name": "Beta preparation checks",
+      "event": "push",
+      "head_sha": "29818dfccac3a87573af56da62b1af3340bba1e8",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/komete4/Pico/actions/runs/46381276842",
+      "run_attempt": 1
+    },
+    {
+      "id": 46381276844,
+      "name": "Revival deployment checks",
+      "event": "push",
+      "head_sha": "29818dfccac3a87573af56da62b1af3340bba1e8",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/komete4/Pico/actions/runs/46381276844",
+      "run_attempt": 1
+    },
+    {
+      "id": 46381276944,
+      "name": "Revival functional checks",
+      "event": "push",
+      "head_sha": "29818dfccac3a87573af56da62b1af3340bba1e8",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/komete4/Pico/actions/runs/46381276944",
+      "run_attempt": 1
+    }
+  ],
+  "historical_refs": [
+    {
+      "branch": "master",
+      "baseline_pin": "5e8e0a03f4a14d4f70a109e8f5d905fbbad897f6",
+      "fork_current": "5e8e0a03f4a14d4f70a109e8f5d905fbbad897f6",
+      "upstream_current": "5e8e0a03f4a14d4f70a109e8f5d905fbbad897f6",
+      "fork_preserves_pin": true,
+      "fork_matches_current_upstream": true
+    },
+    {
+      "branch": "pico-3.0",
+      "baseline_pin": "da78ecc3177e9435191ff100a63aa298ad27c22d",
+      "fork_current": "da78ecc3177e9435191ff100a63aa298ad27c22d",
+      "upstream_current": "da78ecc3177e9435191ff100a63aa298ad27c22d",
+      "fork_preserves_pin": true,
+      "fork_matches_current_upstream": true
+    },
+    {
+      "branch": "pico-3.0-alpha",
+      "baseline_pin": "f7637ad335a97a639d69f9e7a1ef500762bad6f7",
+      "fork_current": "f7637ad335a97a639d69f9e7a1ef500762bad6f7",
+      "upstream_current": "f7637ad335a97a639d69f9e7a1ef500762bad6f7",
+      "fork_preserves_pin": true,
+      "fork_matches_current_upstream": true
+    },
+    {
+      "branch": "feature/bootstrap-theme",
+      "baseline_pin": "cdf54b5a42f5d80c3b497200df00c9edd8c2038d",
+      "fork_current": "cdf54b5a42f5d80c3b497200df00c9edd8c2038d",
+      "upstream_current": "cdf54b5a42f5d80c3b497200df00c9edd8c2038d",
+      "fork_preserves_pin": true,
+      "fork_matches_current_upstream": true
+    }
+  ],
+  "historical_tags": {
+    "fork_ref_count_including_peeled": 44,
+    "upstream_ref_count_including_peeled": 44,
+    "all_fork_tags_match_current_upstream": true,
+    "fork_only_or_different_refs": {}
+  },
+  "local_and_tracking_refs": [
+    {
+      "ref": "refs/heads/codex/pico-cabros-theme",
+      "sha": "d6df27be08004d98a5bc619ecd3b3dc002809a5a",
+      "upstream": "origin/codex/pico-cabros-theme",
+      "historical": false,
+      "is_ancestor_of_origin_revival": false,
+      "ahead_of_revival": 2,
+      "behind_revival": 6,
+      "patch_equivalent_commits": [],
+      "patches_not_equivalent_to_revival": [
+        "78c0544755e295561f8b94c993c0b62dced9fa9a",
+        "d6df27be08004d98a5bc619ecd3b3dc002809a5a"
+      ]
+    },
+    {
+      "ref": "refs/heads/codex/pico-demo-manual",
+      "sha": "245c0d8d2f0f3f75eaaeb4660b45f7f4500a31ac",
+      "upstream": "origin/codex/pico-demo-manual",
+      "historical": false,
+      "is_ancestor_of_origin_revival": true,
+      "ahead_of_revival": 0,
+      "behind_revival": 9
+    },
+    {
+      "ref": "refs/heads/codex/pico-maintainer-docs-20261130",
+      "sha": "afcabdbe73efdf31b445cba89fe5b412d54b13ad",
+      "upstream": "origin/codex/pico-maintainer-docs-20261130",
+      "historical": false,
+      "is_ancestor_of_origin_revival": true,
+      "ahead_of_revival": 0,
+      "behind_revival": 18
+    },
+    {
+      "ref": "refs/heads/codex/pico-readme-polish-20261130",
+      "sha": "4421a487999e531e41e0a38f0ae03ee71e9c35af",
+      "upstream": "origin/codex/pico-readme-polish-20261130",
+      "historical": false,
+      "is_ancestor_of_origin_revival": true,
+      "ahead_of_revival": 0,
+      "behind_revival": 4
+    },
+    {
+      "ref": "refs/heads/revival",
+      "sha": "29818dfccac3a87573af56da62b1af3340bba1e8",
+      "upstream": "origin/revival",
+      "historical": false,
+      "is_ancestor_of_origin_revival": true,
+      "ahead_of_revival": 0,
+      "behind_revival": 0
+    },
+    {
+      "ref": "refs/heads/revival-m005-cabros",
+      "sha": "e45b8913868070315ffc9d3ff8bf9d7857d56dff",
+      "upstream": "origin/revival-m005-cabros",
+      "historical": false,
+      "is_ancestor_of_origin_revival": false,
+      "ahead_of_revival": 5,
+      "behind_revival": 0,
+      "patch_equivalent_commits": [],
+      "patches_not_equivalent_to_revival": [
+        "78c0544755e295561f8b94c993c0b62dced9fa9a",
+        "d6df27be08004d98a5bc619ecd3b3dc002809a5a",
+        "1f74be0f6283261d6d15906e5f0ef51288bbe6d5",
+        "e45b8913868070315ffc9d3ff8bf9d7857d56dff"
+      ]
+    },
+    {
+      "ref": "refs/heads/revival-mission-001",
+      "sha": "caaa2adecd38eb95917869cfa116a74342c7b51e",
+      "upstream": "origin/revival-mission-001",
+      "historical": false,
+      "is_ancestor_of_origin_revival": true,
+      "ahead_of_revival": 0,
+      "behind_revival": 34
+    },
+    {
+      "ref": "refs/heads/revival-mission-002",
+      "sha": "7f84157552b3778514487264c23888bf82068359",
+      "upstream": "origin/revival-mission-002",
+      "historical": false,
+      "is_ancestor_of_origin_revival": true,
+      "ahead_of_revival": 0,
+      "behind_revival": 31
+    },
+    {
+      "ref": "refs/heads/revival-mission-002-publishing",
+      "sha": "dde8c628bef1db00b5642905c29108c9818cf7ee",
+      "upstream": "origin/revival-mission-002-publishing",
+      "historical": false,
+      "is_ancestor_of_origin_revival": true,
+      "ahead_of_revival": 0,
+      "behind_revival": 27
+    },
+    {
+      "ref": "refs/heads/revival-mission-003",
+      "sha": "a2d1e3cd2670b76f9d0c992e704fffc8575da845",
+      "upstream": "origin/revival-mission-003",
+      "historical": false,
+      "is_ancestor_of_origin_revival": true,
+      "ahead_of_revival": 0,
+      "behind_revival": 25
+    },
+    {
+      "ref": "refs/heads/revival-mission-003-beta",
+      "sha": "f3c8c38006ddd5aed2142b02898fbd48825c54e0",
+      "upstream": "origin/revival-mission-003-beta",
+      "historical": false,
+      "is_ancestor_of_origin_revival": true,
+      "ahead_of_revival": 0,
+      "behind_revival": 20
+    },
+    {
+      "ref": "refs/heads/revival-mission-005",
+      "sha": "29818dfccac3a87573af56da62b1af3340bba1e8",
+      "upstream": null,
+      "historical": false,
+      "is_ancestor_of_origin_revival": true,
+      "ahead_of_revival": 0,
+      "behind_revival": 0
+    },
+    {
+      "ref": "refs/remotes/origin/codex/pico-cabros-theme",
+      "sha": "e45b8913868070315ffc9d3ff8bf9d7857d56dff",
+      "upstream": null,
+      "historical": false,
+      "is_ancestor_of_origin_revival": false,
+      "ahead_of_revival": 5,
+      "behind_revival": 0,
+      "patch_equivalent_commits": [],
+      "patches_not_equivalent_to_revival": [
+        "78c0544755e295561f8b94c993c0b62dced9fa9a",
+        "d6df27be08004d98a5bc619ecd3b3dc002809a5a",
+        "1f74be0f6283261d6d15906e5f0ef51288bbe6d5",
+        "e45b8913868070315ffc9d3ff8bf9d7857d56dff"
+      ]
+    },
+    {
+      "ref": "refs/remotes/origin/codex/pico-demo-manual",
+      "sha": "245c0d8d2f0f3f75eaaeb4660b45f7f4500a31ac",
+      "upstream": null,
+      "historical": false,
+      "is_ancestor_of_origin_revival": true,
+      "ahead_of_revival": 0,
+      "behind_revival": 9
+    },
+    {
+      "ref": "refs/remotes/origin/codex/pico-maintainer-docs-20261130",
+      "sha": "afcabdbe73efdf31b445cba89fe5b412d54b13ad",
+      "upstream": null,
+      "historical": false,
+      "is_ancestor_of_origin_revival": true,
+      "ahead_of_revival": 0,
+      "behind_revival": 18
+    },
+    {
+      "ref": "refs/remotes/origin/codex/pico-readme-polish-20261130",
+      "sha": "4421a487999e531e41e0a38f0ae03ee71e9c35af",
+      "upstream": null,
+      "historical": false,
+      "is_ancestor_of_origin_revival": true,
+      "ahead_of_revival": 0,
+      "behind_revival": 4
+    },
+    {
+      "ref": "refs/remotes/origin/feature/bootstrap-theme",
+      "sha": "cdf54b5a42f5d80c3b497200df00c9edd8c2038d",
+      "upstream": null,
+      "historical": true,
+      "is_ancestor_of_origin_revival": false
+    },
+    {
+      "ref": "refs/remotes/origin/master",
+      "sha": "5e8e0a03f4a14d4f70a109e8f5d905fbbad897f6",
+      "upstream": null,
+      "historical": true,
+      "is_ancestor_of_origin_revival": false
+    },
+    {
+      "ref": "refs/remotes/origin/pico-3.0",
+      "sha": "da78ecc3177e9435191ff100a63aa298ad27c22d",
+      "upstream": null,
+      "historical": true,
+      "is_ancestor_of_origin_revival": true
+    },
+    {
+      "ref": "refs/remotes/origin/pico-3.0-alpha",
+      "sha": "f7637ad335a97a639d69f9e7a1ef500762bad6f7",
+      "upstream": null,
+      "historical": true,
+      "is_ancestor_of_origin_revival": true
+    },
+    {
+      "ref": "refs/remotes/origin/revival",
+      "sha": "29818dfccac3a87573af56da62b1af3340bba1e8",
+      "upstream": null,
+      "historical": false,
+      "is_ancestor_of_origin_revival": true,
+      "ahead_of_revival": 0,
+      "behind_revival": 0
+    },
+    {
+      "ref": "refs/remotes/origin/revival-bootstrap",
+      "sha": "8f9bcd3523cad63e67b6d0556bead3f4623a27e4",
+      "upstream": null,
+      "historical": false,
+      "is_ancestor_of_origin_revival": true,
+      "ahead_of_revival": 0,
+      "behind_revival": 43
+    },
+    {
+      "ref": "refs/remotes/origin/revival-intake-docs",
+      "sha": "4398accb37c13f4b6344d86ece98f4018a9311af",
+      "upstream": null,
+      "historical": false,
+      "is_ancestor_of_origin_revival": true,
+      "ahead_of_revival": 0,
+      "behind_revival": 1
+    },
+    {
+      "ref": "refs/remotes/origin/revival-m005-cabros",
+      "sha": "e45b8913868070315ffc9d3ff8bf9d7857d56dff",
+      "upstream": null,
+      "historical": false,
+      "is_ancestor_of_origin_revival": false,
+      "ahead_of_revival": 5,
+      "behind_revival": 0,
+      "patch_equivalent_commits": [],
+      "patches_not_equivalent_to_revival": [
+        "78c0544755e295561f8b94c993c0b62dced9fa9a",
+        "d6df27be08004d98a5bc619ecd3b3dc002809a5a",
+        "1f74be0f6283261d6d15906e5f0ef51288bbe6d5",
+        "e45b8913868070315ffc9d3ff8bf9d7857d56dff"
+      ]
+    },
+    {
+      "ref": "refs/remotes/origin/revival-mission-001",
+      "sha": "caaa2adecd38eb95917869cfa116a74342c7b51e",
+      "upstream": null,
+      "historical": false,
+      "is_ancestor_of_origin_revival": true,
+      "ahead_of_revival": 0,
+      "behind_revival": 34
+    },
+    {
+      "ref": "refs/remotes/origin/revival-mission-002",
+      "sha": "7f84157552b3778514487264c23888bf82068359",
+      "upstream": null,
+      "historical": false,
+      "is_ancestor_of_origin_revival": true,
+      "ahead_of_revival": 0,
+      "behind_revival": 31
+    },
+    {
+      "ref": "refs/remotes/origin/revival-mission-002-publishing",
+      "sha": "dde8c628bef1db00b5642905c29108c9818cf7ee",
+      "upstream": null,
+      "historical": false,
+      "is_ancestor_of_origin_revival": true,
+      "ahead_of_revival": 0,
+      "behind_revival": 27
+    },
+    {
+      "ref": "refs/remotes/origin/revival-mission-003",
+      "sha": "a2d1e3cd2670b76f9d0c992e704fffc8575da845",
+      "upstream": null,
+      "historical": false,
+      "is_ancestor_of_origin_revival": true,
+      "ahead_of_revival": 0,
+      "behind_revival": 25
+    },
+    {
+      "ref": "refs/remotes/origin/revival-mission-003-beta",
+      "sha": "f3c8c38006ddd5aed2142b02898fbd48825c54e0",
+      "upstream": null,
+      "historical": false,
+      "is_ancestor_of_origin_revival": true,
+      "ahead_of_revival": 0,
+      "behind_revival": 20
+    },
+    {
+      "ref": "refs/remotes/origin/revival-product-docs",
+      "sha": "03bde52dde328062de162af682da050c5d4ae424",
+      "upstream": null,
+      "historical": false,
+      "is_ancestor_of_origin_revival": true,
+      "ahead_of_revival": 0,
+      "behind_revival": 16
+    },
+    {
+      "ref": "refs/remotes/origin/revival-readme-visual",
+      "sha": "56df7428f85b0ddeeac93bba49c6ac826c2f1907",
+      "upstream": null,
+      "historical": false,
+      "is_ancestor_of_origin_revival": true,
+      "ahead_of_revival": 0,
+      "behind_revival": 11
+    }
+  ],
+  "remote_heads": {
+    "refs/heads/codex/pico-cabros-theme": "e45b8913868070315ffc9d3ff8bf9d7857d56dff",
+    "refs/heads/codex/pico-demo-manual": "245c0d8d2f0f3f75eaaeb4660b45f7f4500a31ac",
+    "refs/heads/codex/pico-maintainer-docs-20261130": "afcabdbe73efdf31b445cba89fe5b412d54b13ad",
+    "refs/heads/codex/pico-readme-polish-20261130": "4421a487999e531e41e0a38f0ae03ee71e9c35af",
+    "refs/heads/feature/bootstrap-theme": "cdf54b5a42f5d80c3b497200df00c9edd8c2038d",
+    "refs/heads/master": "5e8e0a03f4a14d4f70a109e8f5d905fbbad897f6",
+    "refs/heads/pico-3.0": "da78ecc3177e9435191ff100a63aa298ad27c22d",
+    "refs/heads/pico-3.0-alpha": "f7637ad335a97a639d69f9e7a1ef500762bad6f7",
+    "refs/heads/revival": "29818dfccac3a87573af56da62b1af3340bba1e8",
+    "refs/heads/revival-bootstrap": "8f9bcd3523cad63e67b6d0556bead3f4623a27e4",
+    "refs/heads/revival-intake-docs": "4398accb37c13f4b6344d86ece98f4018a9311af",
+    "refs/heads/revival-m005-cabros": "e45b8913868070315ffc9d3ff8bf9d7857d56dff",
+    "refs/heads/revival-mission-001": "caaa2adecd38eb95917869cfa116a74342c7b51e",
+    "refs/heads/revival-mission-002": "7f84157552b3778514487264c23888bf82068359",
+    "refs/heads/revival-mission-002-publishing": "dde8c628bef1db00b5642905c29108c9818cf7ee",
+    "refs/heads/revival-mission-003": "a2d1e3cd2670b76f9d0c992e704fffc8575da845",
+    "refs/heads/revival-mission-003-beta": "f3c8c38006ddd5aed2142b02898fbd48825c54e0",
+    "refs/heads/revival-product-docs": "03bde52dde328062de162af682da050c5d4ae424",
+    "refs/heads/revival-readme-visual": "56df7428f85b0ddeeac93bba49c6ac826c2f1907"
+  },
+  "worktrees": [
+    {
+      "path": "C:/Users/komet/Documents/ChatGPT/PIco",
+      "head": "29818dfccac3a87573af56da62b1af3340bba1e8",
+      "branch": "refs/heads/revival-mission-005",
+      "detached": false,
+      "head_is_ancestor_of_origin_revival": true,
+      "status_lines": [
+        "M CONTRIBUTING.md",
+        " M ROADMAP.md",
+        " M SECURITY.md",
+        " M docs/revival/BETA.md",
+        " M docs/revival/CHANGES.md",
+        " M docs/revival/MAINTENANCE.md",
+        " M docs/revival/MANUAL.md",
+        " M docs/revival/README.md",
+        " M docs/revival/STATUS.md",
+        "?? docs/revival/metrics/mission005/"
+      ],
+      "touched_by_this_audit": true,
+      "changes_by_this_audit": [
+        "docs/revival/metrics/mission005/community.json",
+        "docs/revival/metrics/mission005/reconciliation.json"
+      ]
+    },
+    {
+      "path": "C:/Users/komet/Documents/ChatGPT/PIco/.tools/m003-core-package",
+      "head": "a2d1e3cd2670b76f9d0c992e704fffc8575da845",
+      "branch": null,
+      "detached": true,
+      "head_is_ancestor_of_origin_revival": true,
+      "status_lines": [],
+      "touched_by_this_audit": false
+    },
+    {
+      "path": "C:/Users/komet/Documents/ChatGPT/Pico-cabros",
+      "head": "d6df27be08004d98a5bc619ecd3b3dc002809a5a",
+      "branch": "refs/heads/codex/pico-cabros-theme",
+      "detached": false,
+      "head_is_ancestor_of_origin_revival": false,
+      "status_lines": [],
+      "touched_by_this_audit": false
+    },
+    {
+      "path": "C:/Users/komet/Documents/ChatGPT/Pico-m005-cabros",
+      "head": "e45b8913868070315ffc9d3ff8bf9d7857d56dff",
+      "branch": "refs/heads/revival-m005-cabros",
+      "detached": false,
+      "head_is_ancestor_of_origin_revival": false,
+      "status_lines": [],
+      "touched_by_this_audit": false
+    },
+    {
+      "path": "C:/Users/komet/Documents/ChatGPT/Pico-maintainer-docs",
+      "head": "afcabdbe73efdf31b445cba89fe5b412d54b13ad",
+      "branch": "refs/heads/codex/pico-maintainer-docs-20261130",
+      "detached": false,
+      "head_is_ancestor_of_origin_revival": true,
+      "status_lines": [],
+      "touched_by_this_audit": false
+    },
+    {
+      "path": "C:/Users/komet/Documents/ChatGPT/Pico-manual",
+      "head": "245c0d8d2f0f3f75eaaeb4660b45f7f4500a31ac",
+      "branch": "refs/heads/codex/pico-demo-manual",
+      "detached": false,
+      "head_is_ancestor_of_origin_revival": true,
+      "status_lines": [],
+      "touched_by_this_audit": false
+    },
+    {
+      "path": "C:/Users/komet/Documents/ChatGPT/Pico-readme-polish",
+      "head": "4421a487999e531e41e0a38f0ae03ee71e9c35af",
+      "branch": "refs/heads/codex/pico-readme-polish-20261130",
+      "detached": false,
+      "head_is_ancestor_of_origin_revival": true,
+      "status_lines": [],
+      "touched_by_this_audit": false
+    }
+  ],
+  "duplicate_local_branch_tips": [
+    {
+      "sha": "29818dfccac3a87573af56da62b1af3340bba1e8",
+      "branches": [
+        "refs/heads/revival",
+        "refs/heads/revival-mission-005"
+      ]
+    }
+  ],
+  "interpretation": [
+    "Only PR12 is open among PR1-14; accepted PR heads and merge commits are checked individually",
+    "Historical refs are excluded from pending-recovery commit classification",
+    "Old accepted branch tips/worktrees are retained references, not unfinished merges",
+    "Patch-equivalent minus markers are distinguished from truly unintegrated plus markers; no automatic cleanup performed",
+    "Local origin/HEAD still naming master is stale convenience metadata; live GitHub/remote HEAD is revival",
+    "Working-tree edits from concurrent M005 agents are observations only and were not changed or committed by this audit"
+  ],
+  "pending_recovery_commits": [
+    {
+      "sha": "d6df27be08004d98a5bc619ecd3b3dc002809a5a",
+      "parents": "78c0544755e295561f8b94c993c0b62dced9fa9a",
+      "subject": "Record frozen CabrOS packages, authentic captures and review handoff"
+    },
+    {
+      "sha": "78c0544755e295561f8b94c993c0b62dced9fa9a",
+      "parents": "91f7b30e8a895fd3457710d3e52ad12a6444f91a",
+      "subject": "Build optional CabrOS API 4 theme with real handbook and accessibility acceptance"
+    },
+    {
+      "sha": "e45b8913868070315ffc9d3ff8bf9d7857d56dff",
+      "parents": "1f74be0f6283261d6d15906e5f0ef51288bbe6d5",
+      "subject": "Keep a zero-valued CabrOS author in document metadata"
+    },
+    {
+      "sha": "1f74be0f6283261d6d15906e5f0ef51288bbe6d5",
+      "parents": "70cb6a03331fc11fa325786bc360a318fcc96856",
+      "subject": "Preserve zero-valued CabrOS metadata and wrap long editorial titles"
+    },
+    {
+      "sha": "70cb6a03331fc11fa325786bc360a318fcc96856",
+      "parents": "d6df27be08004d98a5bc619ecd3b3dc002809a5a 29818dfccac3a87573af56da62b1af3340bba1e8",
+      "subject": "Reconcile optional CabrOS preview with current revival README and intake docs"
+    }
+  ],
+  "pr12_validation_branch": {
+    "name": "revival-m005-cabros",
+    "head_sha_at_snapshot": "e45b8913868070315ffc9d3ff8bf9d7857d56dff",
+    "purpose": "Exact-source push CI and isolated validation of the same PR12; not a separate product or PR",
+    "source_pr_branch": "codex/pico-cabros-theme",
+    "original_worktree_tip_preserved": "d6df27be08004d98a5bc619ecd3b3dc002809a5a",
+    "original_tip_is_ancestor_of_current_pr_head": true,
+    "original_worktree_not_reset_or_modified_by_audit": true
+  },
+  "residue_assessment": {
+    "accepted_pr_count": 13,
+    "open_prs_in_range": [
+      12
+    ],
+    "unintegrated_unique_commit_count": 5,
+    "independent_unintegrated_lines": [
+      "PR12 optional CabrOS theme and its validation fixes"
+    ],
+    "patch_equivalent_unmerged_commits": [],
+    "cleanup_executed": false,
+    "older_accepted_branch_tips": "Preserved references; no unfinished merge found outside the PR12 line"
+  },
+  "snapshot_note": "Concurrent M005 work is recorded at e45b891 for PR12; this is a time-bounded observation, not an assertion about later commits. CI success does not replace pending owner visual acceptance.",
+  "local_tracking_head_repair": {
+    "action": "git remote set-head origin -a",
+    "result": "origin/HEAD -> origin/revival",
+    "scope": "local symbolic tracking ref only; no remote setting, historical branch, tag or upstream mutation"
+  }
+}

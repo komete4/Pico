@@ -17,7 +17,7 @@ evaluation records are welcome. Start from the [documentation index](docs/reviva
 and [current evidence](docs/revival/STATUS.md). Keep future work in the single
 roadmap and dated results in their mission records. See
 [maintenance and governance](docs/revival/MAINTENANCE.md) for ownership and
-inherited workflow/default-branch limits.
+inherited workflow/enforcement boundaries.
 
 ## A small contribution is enough
 
@@ -39,7 +39,8 @@ Try a clean native package when separating a core problem from a third-party one
 Suspected vulnerabilities go through the fork's [private reporting route](https://github.com/komete4/Pico/security/advisories/new),
 not a public issue or PR. Read [SECURITY.md](SECURITY.md). Do not send fork-specific
 support or security reports to the original authors. No response SLA is promised.
-The two forms are present on the default branch. If the chooser is unavailable,
+The two forms and security/scope links were verified in the live chooser on
+2026-11-30. If it is unavailable,
 report that to the fork owner; do not open a workaround issue upstream.
 
 ## Start a small branch

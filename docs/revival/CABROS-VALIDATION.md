@@ -2,8 +2,9 @@
 
 ## M005 independent review and reconciliation
 
-The PR was reconciled with `revival` at `29818df`, including the current README,
-native screenshots and verified intake documentation. The README now presents
+The PR was reconciled with `revival` at `29818df` and then the M005 documentation
+merge `62a465b`, including the current README, native screenshots and verified
+intake documentation. The README now presents
 authentic CabrOS captures as an **optional theme preview awaiting owner acceptance**;
 it retains the native comparison. The engine, native distribution/default and
 seven-library lock have no diff against that base.

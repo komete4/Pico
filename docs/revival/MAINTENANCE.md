@@ -40,40 +40,51 @@ until then, keep the independent identity visible.
 
 ## Repository and inherited automation
 
-Read-only GitHub inspection on **2026-11-30**, at recovery head
-[`b506788cc6d7e8e7bf55c2b93829b0ba00b623eb`](https://github.com/komete4/Pico/commit/b506788cc6d7e8e7bf55c2b93829b0ba00b623eb),
-confirmed a public fork with historical `master` as the default branch, Issues
-disabled, no GitHub Pages site reported and `revival` unprotected. These are
-dated observations from before the owner's changes. Later on 2026-11-30 the
-owner selected `revival` as default and enabled Issues. GitHub read-back confirms
-both settings and that `revival` remains unprotected. Historical `master` remains
-at its original commit. The new default contains the fork's policy and two issue
-forms; the live chooser and private reporting route still need verification.
+The Mission 005 read-only snapshot on **2026-11-30**, against accepted
+`revival` head `29818dfccac3a87573af56da62b1af3340bba1e8`, is recorded in
+[community.json](metrics/mission005/community.json). The owner's earlier default
+branch/Issues changes are complete; no settings were changed by this review.
+
+| Current control | Verified state |
+| --- | --- |
+| Public project and intake | Public fork; default `revival`; Issues enabled. The actual chooser displays the two recovery forms and private-security/scope links. No issue was submitted. |
+| Private vulnerability reporting | API `enabled: true`; public Security page shows the fork policy and report button. No vulnerability report was submitted. |
+| Branch enforcement | `revival` is unprotected; no repository rulesets. Required checks/review are not enforced server-side. |
+| Actions and token | All actions allowed; repository SHA requirement off. Default token permissions are read; Actions cannot approve PR reviews. |
+| Registered workflows | Nine active registrations: three recovery workflows and six inherited workflows. Active registration is distinct from a runnable publisher job. |
+| Alerts and scanning | Dependency alerts disabled; automated security fixes disabled. Secret scanning and push protection enabled. |
+
+The owner can see a **Blank issue (Maintainers only)** choice while
+`blank_issues_enabled: false` remains the versioned source policy; this does not
+establish that public blank issues are enabled. Historical `master` stays at
+`5e8e0a03f4a14d4f70a109e8f5d905fbbad897f6`. Its old contact/response promise is
+historical material, not the default fork policy.
 
 | Source and scope | Risk or protection |
 | --- | --- |
 | Historical default [`master` stale workflow](https://github.com/komete4/Pico/blob/5e8e0a03f4a14d4f70a109e8f5d905fbbad897f6/.github/workflows/stale.yml#L3-L14) | Contains a daily schedule, unpinned `actions/stale@v3`, no repository guard and no explicit permission block. If active and sufficiently privileged, it can label and close this fork's issues. Source presence alone does not establish that it currently runs. |
 | Historical default [security policy](https://github.com/komete4/Pico/blob/5e8e0a03f4a14d4f70a109e8f5d905fbbad897f6/SECURITY.md#L9-L15) | Still names the upstream maintainer and an old response promise. It is not this fork's current policy. With `revival` now default, its fork-owned policy is the relevant source; preserve the historical file unchanged. |
-| Recovery [branch publisher](https://github.com/komete4/Pico/blob/b506788cc6d7e8e7bf55c2b93829b0ba00b623eb/.github/workflows/deploy-branch.yml#L9-L31), [release publisher](https://github.com/komete4/Pico/blob/b506788cc6d7e8e7bf55c2b93829b0ba00b623eb/.github/workflows/deploy-release.yml#L7-L30) and [stale workflow](https://github.com/komete4/Pico/blob/b506788cc6d7e8e7bf55c2b93829b0ba00b623eb/.github/workflows/stale.yml#L6-L11) | Guarded to `picocms/Pico`, so their jobs skip in this fork. Publisher source retains upstream destinations, mutable remote setup scripts, write permissions and unpinned actions. It is inherited tooling, outside the recovery procedure. The recovery guard does not alter the historical default-branch copy. |
-| Inherited [release build](https://github.com/komete4/Pico/blob/b506788cc6d7e8e7bf55c2b93829b0ba00b623eb/.github/workflows/build.yml#L31-L42) | PAT/publication preparation is guarded to upstream tag events. The old builder still contains a publication option; use the [native build procedure](BUILD.md) for recovery work. |
+| Recovery [branch publisher](https://github.com/komete4/Pico/blob/29818dfccac3a87573af56da62b1af3340bba1e8/.github/workflows/deploy-branch.yml#L9-L31), [release publisher](https://github.com/komete4/Pico/blob/29818dfccac3a87573af56da62b1af3340bba1e8/.github/workflows/deploy-release.yml#L7-L30) and [stale workflow](https://github.com/komete4/Pico/blob/29818dfccac3a87573af56da62b1af3340bba1e8/.github/workflows/stale.yml#L6-L11) | Guarded to `picocms/Pico`, so their jobs skip in this fork. Publisher source retains upstream destinations, mutable remote setup scripts, write permissions and unpinned actions. It is inherited tooling, outside the recovery procedure. The recovery guard does not alter the historical default-branch copy. |
+| Inherited [release build](https://github.com/komete4/Pico/blob/29818dfccac3a87573af56da62b1af3340bba1e8/.github/workflows/build.yml#L31-L42) | PAT/publication preparation is guarded to upstream tag events. The old builder still contains a publication option; use the [native build procedure](BUILD.md) for recovery work. |
 | Historical [build initializer](https://github.com/komete4/Pico/blob/5e8e0a03f4a14d4f70a109e8f5d905fbbad897f6/.build/init.sh.inc#L9-L18) | Defaults the release source to `picocms/pico-composer`, but chooses the fork's own `gh-pages` deployment destination when its slug differs from upstream. Do not describe this as an observed live upstream publisher. |
 
 The three recovery workflows use explicit `contents: read`, actions pinned by
 full commit SHA and checkout credentials that are not persisted:
-[functional/theme](https://github.com/komete4/Pico/blob/b506788cc6d7e8e7bf55c2b93829b0ba00b623eb/.github/workflows/revival-ci.yml),
-[deployment checks](https://github.com/komete4/Pico/blob/b506788cc6d7e8e7bf55c2b93829b0ba00b623eb/.github/workflows/deployment.yml)
-and [beta preparation](https://github.com/komete4/Pico/blob/b506788cc6d7e8e7bf55c2b93829b0ba00b623eb/.github/workflows/beta-preparation.yml).
+[functional/theme](https://github.com/komete4/Pico/blob/29818dfccac3a87573af56da62b1af3340bba1e8/.github/workflows/revival-ci.yml),
+[deployment checks](https://github.com/komete4/Pico/blob/29818dfccac3a87573af56da62b1af3340bba1e8/.github/workflows/deployment.yml)
+and [beta preparation](https://github.com/komete4/Pico/blob/29818dfccac3a87573af56da62b1af3340bba1e8/.github/workflows/beta-preparation.yml).
 Their checks exercise disposable test environments; they do not deploy a site.
-Successful runs for that head are
-[functional/theme](https://github.com/komete4/Pico/actions/runs/46323049106),
-[Apache/Nginx/proxy](https://github.com/komete4/Pico/actions/runs/46323049123)
-and [beta preparation](https://github.com/komete4/Pico/actions/runs/46323049117).
-Those source protections do not establish repository-wide action restrictions,
-secret settings or enforced review rules.
+The [current status](STATUS.md#accepted-source) binds successful runs to that
+head. Those source protections do not establish repository-wide restrictions or
+enforced review. The inherited registrations have not been disabled: their
+upstream-only publisher/stale guards prevent those jobs from running here, while
+legacy test/build triggers still exist. Do not call them disabled or infer an
+upstream deployment from their registration.
 
-Issues and the recovery default branch are now enabled. Complete the live chooser,
-private route and enforcement verification in [BETA.md](BETA.md). No workflow,
-permission, visibility or production setting is changed by this page.
+Default branch, Issues, the live chooser and fork-owned private reporting are
+verified. Branch enforcement, action restrictions, legacy-workflow disabling and
+alert settings remain proposals in [BETA.md](BETA.md#remaining-repository-proposal).
+No permission, visibility or production setting is changed by this page.
 
 ## Support, security and attribution
 

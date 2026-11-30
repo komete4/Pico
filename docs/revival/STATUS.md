@@ -1,7 +1,7 @@
 # Current status and evidence
 
 Reviewed **2026-11-30**. Source baseline: accepted `revival` merge
-[`b506788cc6d7e8e7bf55c2b93829b0ba00b623eb`](https://github.com/komete4/Pico/commit/b506788cc6d7e8e7bf55c2b93829b0ba00b623eb).
+[`29818dfccac3a87573af56da62b1af3340bba1e8`](https://github.com/komete4/Pico/commit/29818dfccac3a87573af56da62b1af3340bba1e8).
 This page reports observed state and evidence. The [roadmap](../../ROADMAP.md)
 owns future work; [CHANGES.md](CHANGES.md) owns the concise change history.
 
@@ -11,43 +11,60 @@ GitHub confirms `komete4/Pico` is a **public fork of `picocms/Pico`**.
 The owner selected `revival` as default and enabled Issues on 2026-11-30;
 GitHub read-back confirms both. Historical `master` remains at
 `5e8e0a03f4a14d4f70a109e8f5d905fbbad897f6`. Original branches/history are preserved.
-PR [#5](https://github.com/komete4/Pico/pull/5) merged as `32f1c24`;
-PR [#6](https://github.com/komete4/Pico/pull/6) merged as `b506788`.
+PRs #7–#11, #13 and #14 are integrated after the M003 source; their purposes
+and merge commits are recorded in [CHANGES.md](CHANGES.md). PR
+[#12](https://github.com/komete4/Pico/pull/12) remains prepared and open for
+visual acceptance; its optional CabrOS theme is not integrated into this baseline.
 No official succession, recovery beta, tag, release or production deployment is
 established by these missions.
 
-GitHub reports these three runs **completed successfully on `b506788`**:
+GitHub reports these three runs **completed successfully on `29818df`**:
 
 | Workflow | Exact-head evidence | Scope |
 | --- | --- | --- |
-| Revival functional checks | [46323049106](https://github.com/komete4/Pico/actions/runs/46323049106) | PHP 8.3/8.4/8.5, core/dates/paths/parsers, real archives, synthetic migration/rollback, reproducibility and 40 native theme scenarios. |
-| Revival deployment checks | [46323049123](https://github.com/komete4/Pico/actions/runs/46323049123) | 109 real HTTP requests in the defined Apache/Nginx/proxy profiles. This job checks local servers; its name does not mean deployment. |
-| Beta preparation checks | [46323049117](https://github.com/komete4/Pico/actions/runs/46323049117) | 50 lab theme scenarios, six beginner-kit rehearsal HTTP checks, clean/ignored-input protections and 29 local Docker HTTP checks. No remote deployment. |
+| Revival functional checks | [46381276944](https://github.com/komete4/Pico/actions/runs/46381276944) | PHP 8.3/8.4/8.5, core/dates/paths/parsers, real archives, synthetic migration/rollback, reproducibility and 40 native theme scenarios. |
+| Revival deployment checks | [46381276844](https://github.com/komete4/Pico/actions/runs/46381276844) | Real HTTP requests in the defined Apache/Nginx/proxy profiles. This job checks local servers; its name does not mean deployment. |
+| Beta preparation checks | [46381276842](https://github.com/komete4/Pico/actions/runs/46381276842) | Separate manual ZIP/HTTP/repeatability, 100 lab theme scenarios, automated beginner-kit rehearsal, clean/ignored-input protections and local Docker. No remote deployment or human session. |
 
 The tested runtime is **PHP 8.3–8.5 with DOM and native mbstring**, using the
 seven-package [distribution lock](../../distribution/composer.lock).
 Composer advisory/platform checks belong to each run, not a permanent security
 warranty. New commits need their own checks and matching archive manifests.
 
-## Subsequent documentation and manual
+## Integrated documentation and manual
 
 PRs [#7](https://github.com/komete4/Pico/pull/7), [#8](https://github.com/komete4/Pico/pull/8),
 [#9](https://github.com/komete4/Pico/pull/9), [#10](https://github.com/komete4/Pico/pull/10)
 and [#11](https://github.com/komete4/Pico/pull/11) integrated maintainer guidance,
-product-first presentation and the separate Spanish manual. The integrated
-`91f7b30` passed [functional](https://github.com/komete4/Pico/actions/runs/46328079506),
-[deployment](https://github.com/komete4/Pico/actions/runs/46328079547) and
-[beta preparation](https://github.com/komete4/Pico/actions/runs/46328079494) checks.
+product-first presentation and the separate Spanish manual.
 The frozen manual has 29 Markdown pages, 410 package files, 1,807,650 extracted
 bytes and a 599,178-byte ZIP, including the same seven runtime libraries.
 [Manual evidence](MANUAL.md) records the exact source/hash, 115 HTTP requests
 and 100 browser cases; these are not human usability results. Later README
-polish in [PR #13](https://github.com/komete4/Pico/pull/13) does not change the
-frozen manual's identity.
+polish in [PR #13](https://github.com/komete4/Pico/pull/13) and the repository
+settings record in [PR #14](https://github.com/komete4/Pico/pull/14) do not change
+that frozen manual's identity. Building from a later commit produces its own
+source-bound manifests and checksums; do not reuse the frozen hash as its identity.
 
 ## Measured artifacts
 
-These are recorded builds, **not sizes or hashes asserted for `b506788` or a
+The [frozen M005 candidates](metrics/mission005/candidates.json), source
+`b5c3757`, pass the three recovery workflows. Their native ZIP/tar and complete
+manual ZIP are byte-identical between WIN11-WORK and Linux CI:
+
+| M005 artifact | Files | Extracted bytes | ZIP bytes | Libraries |
+| --- | ---: | ---: | ---: | ---: |
+| Native minimum | 379 | 1,642,473 | 520,955 | 7 |
+| Complete Spanish manual | 410 | 1,808,037 | 599,320 | 7 |
+
+The manual retains 29 Markdown pages and passes 115 real HTTP requests including
+publishing/withdrawal, route modes and rollback. M005 does not change native
+runtime/distribution inputs versus `29818df`; differences from earlier recorded
+packages include the previously integrated installation guidance and manifests.
+These are prepared local artifacts, not a release or a completed GKS installation.
+The optional CabrOS package remains in PR #12 and carries separate provenance.
+
+These are recorded builds, **not sizes or hashes asserted for `29818df` or a
 later documentation commit**. The M003 comparison uses the same Windows toolchain
 and retains the actual archive hashes in its [JSON evidence](metrics/mission003/distribution-comparison.json).
 
@@ -82,7 +99,7 @@ this is a footprint comparison, not proof of equivalent third-party support.
   representative historical site and old/new/old directory switches; original
   files and HTML survive rollback. No real-user adoption or concurrent editing
   result is inferred.
-- **Native and demo themes:** 40 native plus 50 lab page/color/viewport cases.
+- **Recorded M003 native/demo themes:** 40 native plus 50 lab page/color/viewport cases.
   The committed lab summary records zero axe violations/incomplete checks and
   minimum sampled text contrast 5.865:1. Keyboard and no-product-JavaScript
   navigation pass. These fixtures do not certify all authored pages or replace
@@ -102,19 +119,20 @@ this is a footprint comparison, not proof of equivalent third-party support.
 ## Open acceptance and repository limits
 
 The [beta gates](BETA.md) remain open: a real beginner observation (the result
-record is blank), actual browser zoom/GUI editing, operational contributor
-intake and approval of a concrete artifact/communication. Real-site adoption and
+record is blank), actual browser zoom/GUI editing, remaining repository
+enforcement/alert proposals and approval of a concrete artifact/communication. Real-site adoption and
 assistive-technology observation also remain open; stable needs broader evidence.
 Supported server acceptance is limited to the documented root-domain profiles;
 TLS termination, IIS, panels, subdirectories and arbitrary plugins need their own
 review. Custom date/locale formats and ambiguous Markdown need migration review.
 
-The original M003 settings inspection preceded the owner's changes. The later
-2026-11-30 read-back confirms `default_branch: revival`, `has_issues: true` and
-`revival` still unprotected. The default source contains the two issue forms,
-PR template and fork security policy. The live chooser/private reporting route
-and branch rules have not yet been independently verified. Earlier inspection
-confirmed private vulnerability reporting enabled; retain and recheck it.
-The historical publisher/stale sources remain documented in [maintenance](MAINTENANCE.md).
-The remaining [settings checks](BETA.md) are not complete. No issue was submitted,
-no release published, and no server was touched.
+The current [maintenance snapshot](MAINTENANCE.md#repository-and-inherited-automation)
+and [community evidence](metrics/mission005/community.json) confirm default
+`revival`, enabled Issues, both forms in the actual chooser, and enabled private
+reporting with the fork policy/report button. No issue or vulnerability report
+was submitted. Intake verification is complete for that observed profile.
+`revival` is still unprotected; action restrictions, registered legacy-workflow
+disabling and dependency alerts remain [proposals](BETA.md#remaining-repository-proposal).
+Nine workflows are registered active, including six inherited sources; guarded
+publisher/stale jobs are not disabled registrations. No release was published
+and no production server was touched by this review.

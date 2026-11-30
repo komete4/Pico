@@ -1,0 +1,615 @@
+{
+  "observed_at_utc": "2026-11-30T08:32:07.331574+00:00",
+  "client_date": "2026-11-30",
+  "scope": "Read-only GitHub API, public source/security page, rendered issue chooser; no settings, issues, messages, releases, upstream or server changes",
+  "local_head": "29818dfccac3a87573af56da62b1af3340bba1e8",
+  "origin_revival_snapshot": "29818dfccac3a87573af56da62b1af3340bba1e8",
+  "api": {
+    "repository": {
+      "endpoint": "https://api.github.com/repos/komete4/Pico",
+      "http_status": 200,
+      "value": {
+        "full_name": "komete4/Pico",
+        "visibility": "public",
+        "default_branch": "revival",
+        "has_issues": true,
+        "archived": false,
+        "fork": true,
+        "security_and_analysis": {
+          "secret_scanning": {
+            "status": "enabled"
+          },
+          "secret_scanning_push_protection": {
+            "status": "enabled"
+          },
+          "dependabot_security_updates": {
+            "status": "disabled"
+          },
+          "secret_scanning_non_provider_patterns": {
+            "status": "disabled"
+          },
+          "secret_scanning_validity_checks": {
+            "status": "disabled"
+          }
+        },
+        "parent": "picocms/Pico"
+      }
+    },
+    "revival_branch": {
+      "endpoint": "https://api.github.com/repos/komete4/Pico/branches/revival",
+      "http_status": 200,
+      "value": {
+        "name": "revival",
+        "sha": "29818dfccac3a87573af56da62b1af3340bba1e8",
+        "protected": false
+      }
+    },
+    "private_vulnerability_reporting": {
+      "endpoint": "https://api.github.com/repos/komete4/Pico/private-vulnerability-reporting",
+      "http_status": 200,
+      "value": {
+        "enabled": true
+      }
+    },
+    "branch_protection": {
+      "endpoint": "https://api.github.com/repos/komete4/Pico/branches/revival/protection",
+      "http_status": 404,
+      "value": {
+        "message": "Branch not protected",
+        "documentation_url": "https://docs.github.com/rest/branches/branch-protection#get-branch-protection",
+        "status": "404"
+      }
+    },
+    "rulesets": {
+      "endpoint": "https://api.github.com/repos/komete4/Pico/rulesets?includes_parents=true",
+      "http_status": 200,
+      "value": []
+    },
+    "actions_policy": {
+      "endpoint": "https://api.github.com/repos/komete4/Pico/actions/permissions",
+      "http_status": 200,
+      "value": {
+        "enabled": true,
+        "allowed_actions": "all",
+        "sha_pinning_required": false
+      }
+    },
+    "workflow_token_policy": {
+      "endpoint": "https://api.github.com/repos/komete4/Pico/actions/permissions/workflow",
+      "http_status": 200,
+      "value": {
+        "default_workflow_permissions": "read",
+        "can_approve_pull_request_reviews": false
+      }
+    },
+    "fork_contributor_approval": {
+      "endpoint": "https://api.github.com/repos/komete4/Pico/actions/permissions/fork-pr-contributor-approval",
+      "http_status": 200,
+      "value": {
+        "approval_policy": "first_time_contributors"
+      }
+    },
+    "dependabot_alerts": {
+      "endpoint": "https://api.github.com/repos/komete4/Pico/vulnerability-alerts",
+      "http_status": 404,
+      "value": {
+        "message": "Vulnerability alerts are disabled.",
+        "documentation_url": "https://docs.github.com/rest/repos/repos#check-if-vulnerability-alerts-are-enabled-for-a-repository",
+        "status": "404"
+      }
+    },
+    "automated_security_fixes": {
+      "endpoint": "https://api.github.com/repos/komete4/Pico/automated-security-fixes",
+      "http_status": 200,
+      "value": {
+        "enabled": false,
+        "paused": false
+      }
+    },
+    "registered_workflows": {
+      "endpoint": "https://api.github.com/repos/komete4/Pico/actions/workflows?per_page=100",
+      "http_status": 200,
+      "value": [
+        {
+          "id": 435051231,
+          "name": "Beta preparation checks",
+          "path": ".github/workflows/beta-preparation.yml",
+          "state": "active"
+        },
+        {
+          "id": 435094453,
+          "name": "Build Pico CMS",
+          "path": ".github/workflows/build.yml",
+          "state": "active"
+        },
+        {
+          "id": 435094457,
+          "name": "Git branch deployment",
+          "path": ".github/workflows/deploy-branch.yml",
+          "state": "active"
+        },
+        {
+          "id": 435094459,
+          "name": "Git release deployment",
+          "path": ".github/workflows/deploy-release.yml",
+          "state": "active"
+        },
+        {
+          "id": 434986522,
+          "name": "Revival deployment checks",
+          "path": ".github/workflows/deployment.yml",
+          "state": "active"
+        },
+        {
+          "id": 434952310,
+          "name": "Revival functional checks",
+          "path": ".github/workflows/revival-ci.yml",
+          "state": "active"
+        },
+        {
+          "id": 435094460,
+          "name": "Mark or close stale issues and PRs",
+          "path": ".github/workflows/stale.yml",
+          "state": "active"
+        },
+        {
+          "id": 435094464,
+          "name": "Test Pico CMS pull request",
+          "path": ".github/workflows/test-pr.yml",
+          "state": "active"
+        },
+        {
+          "id": 435094468,
+          "name": "Test Pico CMS",
+          "path": ".github/workflows/test.yml",
+          "state": "active"
+        }
+      ]
+    }
+  },
+  "issue_forms_default_branch_source": [
+    {
+      "path": ".github/ISSUE_TEMPLATE/config.yml",
+      "git_blob_sha": "bdaf208c6d7a8060a34f297a864aea5854c5af6b",
+      "sha256": "dc420cc4795f82989a002d52832ef7c86634ecc39b6fc5cec29e8cd27c433897",
+      "source_url": "https://github.com/komete4/Pico/blob/revival/.github/ISSUE_TEMPLATE/config.yml",
+      "name": null,
+      "blank_issues_enabled": false,
+      "security_route_present": true,
+      "field_ids": []
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/bug.yml",
+      "git_blob_sha": "48ae56c43e8d1bd9152336615a0f69b2a25b9a86",
+      "sha256": "cf865509546ed0ed48a2ae93cda42d88875e6965eb26f779eeaf70721dd7759c",
+      "source_url": "https://github.com/komete4/Pico/blob/revival/.github/ISSUE_TEMPLATE/bug.yml",
+      "name": "Recovery-line bug",
+      "blank_issues_enabled": null,
+      "security_route_present": true,
+      "field_ids": [
+        "source",
+        "environment",
+        "reproduction",
+        "result",
+        "evidence",
+        "privacy"
+      ]
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/migration.yml",
+      "git_blob_sha": "8f838fca61591002a12e4f5704e99ba2dac4847d",
+      "sha256": "3e90d6e048a7fc82fd88017772ae8182662d13c0d37c6e40b9095d9470d45924",
+      "source_url": "https://github.com/komete4/Pico/blob/revival/.github/ISSUE_TEMPLATE/migration.yml",
+      "name": "Candidate testing or migration",
+      "blank_issues_enabled": null,
+      "security_route_present": true,
+      "field_ids": [
+        "source",
+        "activity",
+        "environment",
+        "outcome",
+        "friction",
+        "restore"
+      ]
+    }
+  ],
+  "issue_chooser": {
+    "url": "https://github.com/komete4/Pico/issues/new/choose",
+    "rendered_verified": true,
+    "method": "Chrome CUA accessibility read, temporary research tab closed, no form submitted",
+    "visible_entries": [
+      "Recovery-line bug",
+      "Candidate testing or migration",
+      "Blank issue (Maintainers only)",
+      "Report a security vulnerability",
+      "Report a suspected vulnerability privately",
+      "Candidate scope and beta gates"
+    ],
+    "note": "Logged-in maintainer chooser includes a maintainers-only blank entry; source blank_issues_enabled remains false"
+  },
+  "private_reporting_ui": {
+    "url": "https://github.com/komete4/Pico/security",
+    "report_button_observed": true,
+    "policy_is_revival": true,
+    "private_report_submission_tested": false
+  },
+  "graphql_issueTemplates": {
+    "value": [],
+    "interpretation": "Not used as evidence that YAML issue forms are absent; rendered chooser verifies both forms"
+  },
+  "workflow_source_inventory": [
+    {
+      "path": ".github/workflows/beta-preparation.yml",
+      "git_blob_sha": "d15e8521368c8ad0ebb16d74fdfd037be7d1a791",
+      "sha256": "db019c3cbd3fbf0340075f214a91537b11e7a7f5cc9ce3342c89178de828d8d2",
+      "source_url": "https://github.com/komete4/Pico/blob/revival/.github/workflows/beta-preparation.yml",
+      "recovery_workflow": true,
+      "external_actions": [
+        {
+          "reference": "actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "full_sha_pin": true
+        },
+        {
+          "reference": "shivammathur/setup-php@d52fc211a0436f8839a587b3b5b8efddab4744ea",
+          "full_sha_pin": true
+        },
+        {
+          "reference": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "full_sha_pin": true
+        }
+      ],
+      "condition_lines": [
+        "if: always()"
+      ],
+      "permission_lines": [
+        "permissions:",
+        "contents: read"
+      ],
+      "branch_or_tag_lines": [
+        "branches: [revival, 'revival-*']",
+        "branches: [revival]"
+      ]
+    },
+    {
+      "path": ".github/workflows/build.yml",
+      "git_blob_sha": "c8b19ddf16f92637a45dcf97195e2b8f92915d3a",
+      "sha256": "4c9e4174adb63dce14da511ffc14a16b618bae8773b72a3ed2017c8fb707b66a",
+      "source_url": "https://github.com/komete4/Pico/blob/revival/.github/workflows/build.yml",
+      "recovery_workflow": false,
+      "external_actions": [
+        {
+          "reference": "actions/checkout@v6",
+          "full_sha_pin": false
+        },
+        {
+          "reference": "actions/upload-artifact@v4",
+          "full_sha_pin": false
+        }
+      ],
+      "condition_lines": [
+        "if: ${{ github.ref_type == 'tag' && github.repository == 'picocms/Pico' }}"
+      ],
+      "permission_lines": [
+        "permissions:",
+        "contents: read"
+      ],
+      "branch_or_tag_lines": [
+        "branches:",
+        "- 'master'",
+        "- 'pico-3.0'",
+        "tags: [ 'v*.*.*' ]"
+      ]
+    },
+    {
+      "path": ".github/workflows/deploy-branch.yml",
+      "git_blob_sha": "8b4cebfb16a03d327a462d803d0459a85aa67710",
+      "sha256": "58d54b5f61ff67149d112e02a6c380dc676f70e8b45b8410f5675edcbc340933",
+      "source_url": "https://github.com/komete4/Pico/blob/revival/.github/workflows/deploy-branch.yml",
+      "recovery_workflow": false,
+      "external_actions": [
+        {
+          "reference": "actions/checkout@v6",
+          "full_sha_pin": false
+        },
+        {
+          "reference": "actions/checkout@v6",
+          "full_sha_pin": false
+        },
+        {
+          "reference": "stefanzweifel/git-auto-commit-action@v7",
+          "full_sha_pin": false
+        }
+      ],
+      "condition_lines": [
+        "if: github.repository == 'picocms/Pico'",
+        "if: ${{ env.PHPDOC_UPDATED == 'yes' }}",
+        "if: ${{ env.PHPDOC_UPDATED == 'yes' }}"
+      ],
+      "permission_lines": [
+        "permissions:",
+        "contents: write"
+      ],
+      "branch_or_tag_lines": [
+        "branches:",
+        "- 'master'",
+        "- 'pico-3.0'"
+      ]
+    },
+    {
+      "path": ".github/workflows/deploy-release.yml",
+      "git_blob_sha": "de4cf706fb763ce8348ce433ce381dada0f5c132",
+      "sha256": "9fbddb633df5961852e7ed8d7d79413b35ef45e92119931bd56d810e4625f2ef",
+      "source_url": "https://github.com/komete4/Pico/blob/revival/.github/workflows/deploy-release.yml",
+      "recovery_workflow": false,
+      "external_actions": [
+        {
+          "reference": "actions/checkout@v6",
+          "full_sha_pin": false
+        },
+        {
+          "reference": "actions/checkout@v6",
+          "full_sha_pin": false
+        },
+        {
+          "reference": "stefanzweifel/git-auto-commit-action@v7",
+          "full_sha_pin": false
+        },
+        {
+          "reference": "stefanzweifel/git-auto-commit-action@v7",
+          "full_sha_pin": false
+        },
+        {
+          "reference": "stefanzweifel/git-auto-commit-action@v7",
+          "full_sha_pin": false
+        },
+        {
+          "reference": "stefanzweifel/git-auto-commit-action@v7",
+          "full_sha_pin": false
+        }
+      ],
+      "condition_lines": [
+        "if: github.repository == 'picocms/Pico'",
+        "if: ${{ env.PICO_VERSION_STABILITY == 'stable' }}",
+        "if: ${{ env.PICO_VERSION_STABILITY == 'stable' }}",
+        "if: ${{ env.PICO_VERSION_STABILITY == 'stable' }}",
+        "if: ${{ env.PICO_VERSION_STABILITY == 'stable' }}",
+        "if: ${{ env.PICO_VERSION_STABILITY == 'stable' }}",
+        "if: ${{ env.PICO_VERSION_STABILITY == 'stable' }}",
+        "if: ${{ env.PICO_VERSION_STABILITY == 'stable' }}"
+      ],
+      "permission_lines": [
+        "permissions:",
+        "contents: write"
+      ],
+      "branch_or_tag_lines": []
+    },
+    {
+      "path": ".github/workflows/deployment.yml",
+      "git_blob_sha": "2503cbf49a99d2be3e0ac6ca4716188cd8b71ef1",
+      "sha256": "b609b83b0be32cc14204a6a86198c5b7fb8e559d2c2477e612243d76d5cd0730",
+      "source_url": "https://github.com/komete4/Pico/blob/revival/.github/workflows/deployment.yml",
+      "recovery_workflow": true,
+      "external_actions": [
+        {
+          "reference": "actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "full_sha_pin": true
+        },
+        {
+          "reference": "shivammathur/setup-php@d52fc211a0436f8839a587b3b5b8efddab4744ea",
+          "full_sha_pin": true
+        },
+        {
+          "reference": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "full_sha_pin": true
+        }
+      ],
+      "condition_lines": [
+        "if: always()",
+        "if: always()"
+      ],
+      "permission_lines": [
+        "permissions:",
+        "contents: read"
+      ],
+      "branch_or_tag_lines": [
+        "branches: [revival, 'revival-*']",
+        "branches: [revival]"
+      ]
+    },
+    {
+      "path": ".github/workflows/revival-ci.yml",
+      "git_blob_sha": "6a6b6b454a2ebc2ce3be98e094f5c1f8a73d530a",
+      "sha256": "69a750fe9cea212982c9fcafd76e70b0ab7d0def035d6ae73139335b7ea04d60",
+      "source_url": "https://github.com/komete4/Pico/blob/revival/.github/workflows/revival-ci.yml",
+      "recovery_workflow": true,
+      "external_actions": [
+        {
+          "reference": "actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "full_sha_pin": true
+        },
+        {
+          "reference": "shivammathur/setup-php@d52fc211a0436f8839a587b3b5b8efddab4744ea",
+          "full_sha_pin": true
+        },
+        {
+          "reference": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "full_sha_pin": true
+        },
+        {
+          "reference": "actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "full_sha_pin": true
+        },
+        {
+          "reference": "shivammathur/setup-php@d52fc211a0436f8839a587b3b5b8efddab4744ea",
+          "full_sha_pin": true
+        },
+        {
+          "reference": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "full_sha_pin": true
+        }
+      ],
+      "condition_lines": [
+        "if: ${{ matrix.php == '8.4' }}",
+        "if: ${{ matrix.php == '8.4' }}",
+        "if: ${{ matrix.php == '8.4' }}",
+        "if: ${{ matrix.php == '8.4' }}",
+        "if: ${{ always() && hashFiles('composer.lock') != '' }}",
+        "if: always()",
+        "if: always()"
+      ],
+      "permission_lines": [
+        "permissions:",
+        "contents: read"
+      ],
+      "branch_or_tag_lines": [
+        "branches: [revival, 'revival-*']",
+        "branches: [revival]"
+      ]
+    },
+    {
+      "path": ".github/workflows/stale.yml",
+      "git_blob_sha": "1f83723e4327ab147e95520082ce463c14aa0e07",
+      "sha256": "dd81180ad2fceedef281d09f2fa6b2f851c7fd6510650c717cdfc79605d7c5a6",
+      "source_url": "https://github.com/komete4/Pico/blob/revival/.github/workflows/stale.yml",
+      "recovery_workflow": false,
+      "external_actions": [
+        {
+          "reference": "actions/stale@v3",
+          "full_sha_pin": false
+        }
+      ],
+      "condition_lines": [
+        "if: github.repository == 'picocms/Pico'"
+      ],
+      "permission_lines": [],
+      "branch_or_tag_lines": [
+        "schedule:"
+      ]
+    },
+    {
+      "path": ".github/workflows/test-pr.yml",
+      "git_blob_sha": "f915ac5c01f93b2f655d4b71a5359d297c7cf789",
+      "sha256": "e60ff19e43daf75f9de6d74e2958c43a8df2f285728947b8dfd4505eb0a1a90b",
+      "source_url": "https://github.com/komete4/Pico/blob/revival/.github/workflows/test-pr.yml",
+      "recovery_workflow": false,
+      "external_actions": [],
+      "condition_lines": [
+        "if: ${{ always() }}",
+        "if: ${{ needs.test.result != 'success' }}"
+      ],
+      "permission_lines": [
+        "permissions: {}"
+      ],
+      "branch_or_tag_lines": [
+        "branches: [ 'master', 'pico-3.0' ]"
+      ]
+    },
+    {
+      "path": ".github/workflows/test.yml",
+      "git_blob_sha": "ed795e7736839f9d2e41c0eac1ee997bc03333d0",
+      "sha256": "f4cd75966693468c4127f4d23cb228ba006fcf05cdb9c95f612b29e05f064d2e",
+      "source_url": "https://github.com/komete4/Pico/blob/revival/.github/workflows/test.yml",
+      "recovery_workflow": false,
+      "external_actions": [
+        {
+          "reference": "actions/checkout@v6",
+          "full_sha_pin": false
+        }
+      ],
+      "condition_lines": [
+        "if: ${{ github.ref_type == 'tag' }}"
+      ],
+      "permission_lines": [
+        "permissions:",
+        "contents: read"
+      ],
+      "branch_or_tag_lines": [
+        "branches:",
+        "- 'master'",
+        "- 'pico-3.0'",
+        "tags: [ 'v*.*.*' ]"
+      ]
+    },
+    {
+      "path": ".github/actions/setup/action.yml",
+      "git_blob_sha": "956b60d55ad8b4187b30529ce9cbd9da16df32a1",
+      "sha256": "1bf0d0372dfc7982cbca126e9e19885ce4102cd32469928d1d265336e54af807",
+      "source_url": "https://github.com/komete4/Pico/blob/revival/.github/actions/setup/action.yml",
+      "recovery_workflow": false,
+      "external_actions": [
+        {
+          "reference": "shivammathur/setup-php@v2",
+          "full_sha_pin": false
+        },
+        {
+          "reference": "actions/cache@v5",
+          "full_sha_pin": false
+        }
+      ],
+      "condition_lines": [],
+      "permission_lines": [],
+      "branch_or_tag_lines": []
+    },
+    {
+      "path": ".github/actions/install/action.yml",
+      "git_blob_sha": "e0955d19d874c99f3d31c8059173b90e3ee2f314",
+      "sha256": "10ed8a1748bcccf4a24096d00c818251a9b9448956db26a4c3586ffcc61aed4c",
+      "source_url": "https://github.com/komete4/Pico/blob/revival/.github/actions/install/action.yml",
+      "recovery_workflow": false,
+      "external_actions": [],
+      "condition_lines": [
+        "if: ${{ github.ref_type == 'branch' }}"
+      ],
+      "permission_lines": [],
+      "branch_or_tag_lines": []
+    },
+    {
+      "path": "SECURITY.md",
+      "git_blob_sha": "f9b07c6fa1b2acfa1d19030cd4b9c34580595e1f",
+      "sha256": "68788d31086b44d44208053aa5bd89d5152b07e1113e7e1546b276438f3cf606",
+      "source_url": "https://github.com/komete4/Pico/blob/revival/SECURITY.md",
+      "recovery_workflow": false,
+      "external_actions": [],
+      "condition_lines": [],
+      "permission_lines": [],
+      "branch_or_tag_lines": []
+    }
+  ],
+  "findings": [
+    "Public recovery default branch and Issues enabled",
+    "Private vulnerability reporting API enabled and public report button present",
+    "Both recovery issue forms and contact links visibly present in actual chooser",
+    "No protection on revival and no repository/parent rulesets returned; no required checks configured",
+    "Actions enabled for all actions; full-SHA policy not required; default token read and PR approvals disallowed",
+    "Dependabot alerts disabled; automated security fixes disabled",
+    "Nine workflows registered active: three recovery workflows with SHA-pinned actions and six inherited workflows; source guards do not mean registry-disabled"
+  ],
+  "minimal_proposals_not_executed": [
+    {
+      "action": "Owner review of a revival-only protection/ruleset requiring PRs and the six current recovery check names; retain a separate manual visual acceptance gate",
+      "checks": [
+        "functional (8.3)",
+        "functional (8.4)",
+        "functional (8.5)",
+        "theme",
+        "apache-nginx",
+        "beta-local"
+      ],
+      "requires_owner_approval": true
+    },
+    {
+      "action": "Owner may disable six inherited registered workflows on this fork and then enforce full SHA action pins; do not modify preserved historical branch sources",
+      "requires_owner_approval": true
+    },
+    {
+      "action": "Owner may enable Dependabot alerts; choose automated fixes separately and review lock changes with actual distribution tests",
+      "requires_owner_approval": true
+    }
+  ],
+  "primary_documentation": [
+    "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches",
+    "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository",
+    "https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/configure-vulnerability-reporting/configure-for-a-repository",
+    "https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/secure-your-dependencies/configure-security-updates"
+  ]
+}

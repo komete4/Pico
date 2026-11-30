@@ -5,6 +5,26 @@ entries remain unchanged in [CHANGELOG.md](../../CHANGELOG.md). No recovery
 version/tag or stable support promise is assigned here. The [current evidence](STATUS.md)
 and [single roadmap](../../ROADMAP.md) own status and remaining work.
 
+## Documentation and manual · accepted `29818df` · 2026-11-30
+
+| PR | Integrated change | Merge |
+| --- | --- | --- |
+| [#7](https://github.com/komete4/Pico/pull/7) | Consolidate current evidence, maintenance boundaries and documentation navigation. | `3f64044` |
+| [#8](https://github.com/komete4/Pico/pull/8) | Product-oriented README and clearer handbook/install entry points. | `9c68be0` |
+| [#9](https://github.com/komete4/Pico/pull/9) | Expand the existing Spanish demo into a 29-page manual with a separate reproducible package. | `ffe9048` |
+| [#10](https://github.com/komete4/Pico/pull/10) | Record the frozen manual artifact, hashes, archive/HTTP and browser acceptance. | `91f7b30` |
+| [#11](https://github.com/komete4/Pico/pull/11) | Visual product README and the proposed optional theme direction. | `3f8fc31` |
+| [#13](https://github.com/komete4/Pico/pull/13) | Authentic native-theme screenshots and clearer README metrics/layout. | `f4918f5` |
+| [#14](https://github.com/komete4/Pico/pull/14) | Align intake guidance with verified `revival` default branch and enabled Issues. | `29818df` |
+
+The manual's [recorded artifact](MANUAL.md#frozen-local-candidate-and-measured-acceptance)
+remains bound to `f6c261f`, not the later merge commits. The engine, seven-package
+runtime lock and native starter remain separate from that manual overlay.
+
+[PR #12](https://github.com/komete4/Pico/pull/12) is prepared but **not integrated**:
+the optional CabrOS theme awaits visual acceptance. It does not replace the
+accepted native default or establish a release.
+
 ## M003 · accepted `b506788` · 2026-11-30
 
 - [PR #5](https://github.com/komete4/Pico/pull/5), merge `32f1c24`: restore
