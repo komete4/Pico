@@ -19,16 +19,22 @@ account or build step is needed on your host.
 2. **Set the address.** In `config/config.yml`, replace `base_url` with the
    complete public address, ending in `/`, for example `https://example.com/`.
    You can also change `site_title` from `Pico` to your site's name.
-3. **Open your site.** The welcome page explains how to edit a page and publish
-   a new one. Start by changing a sentence in `content/index.md`, save, refresh.
+3. **Protect and open.** Keep the new site restricted while configuring and
+   testing the webserver. Confirm the checks below before allowing public
+   access. Then open the welcome page, edit `content/index.md`, save and refresh.
 
-The host must protect private files before the site goes online. For Apache,
-keep `.htaccess` and enable AllowOverride All, mod_authz_core and mod_rewrite.
-For Nginx, use the fork's [tested deployment configuration](https://github.com/komete4/Pico/blob/revival/docs/revival/DEPLOYMENT.md).
-Ask your hosting provider if these are not already configured. Check that
-`/config/config.yml`, `/content/index.md` and `/vendor/autoload.php` return
-403/404 without their contents. Keep PHP display_errors off and the code
-read-only for the webserver. No folder needs HTTP write access.
+### Before making the site public
+
+For Apache, retain `.htaccess` and enable AllowOverride All, mod_authz_core
+and mod_rewrite. For Nginx, use the fork's
+[tested deployment configuration](https://github.com/komete4/Pico/blob/revival/docs/revival/DEPLOYMENT.md).
+Ask your hosting provider if these are not already configured. From an allowed
+test client, verify that the home page renders but `/config/config.yml`,
+`/content/index.md` and `/vendor/autoload.php` return 403/404 without their
+contents. Also check the rest of the tested private-path protection profile;
+these three requests alone do not validate a deployment. Keep PHP display_errors
+off and the code read-only for the webserver. No folder needs HTTP write access.
+Do not make the site public until protection is confirmed.
 
 For a loopback-only preview from the source repository, run
 `php -S 127.0.0.1:8080 -t dist/pico scripts/preview.php` and open
