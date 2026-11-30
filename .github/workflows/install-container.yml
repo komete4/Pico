@@ -1,10 +1,8 @@
-name: Container installation checks
+name: Frozen cross-PR container checks
 
 on:
   push:
-    branches: [revival, 'revival-*', 'codex/pico-m006-*']
-  pull_request:
-    branches: [revival]
+    branches: ['codex/pico-m006-cross-check']
   workflow_dispatch:
 
 permissions:
@@ -27,13 +25,38 @@ jobs:
           tools: composer:v2
           coverage: none
 
-      - name: Build exact clean native and manual ZIP inputs
+      - name: Reproduce the exact frozen ZIPs from their clean source worktree
         shell: bash
         run: |
-          python3 scripts/build-dist.py
+          frozen_dir="$RUNNER_TEMP/pico-frozen-cross-input"
+          git worktree add --detach "$frozen_dir" f54234a6e758a517c91e3d349369ee2ee30f73c5
+          git diff --exit-code 1fab3d806311fb8017660d1926adbe9f091175ab HEAD -- \
+            deploy/compose/prepare.py deploy/compose/compose.yaml tests/compose.py tests/compose-inputs.py
+          python3 "$frozen_dir/scripts/build-dist.py" --output "$GITHUB_WORKSPACE/dist"
           native_sha=$(sha256sum dist/pico-revival-candidate.zip | cut -d' ' -f1)
-          python3 scripts/build-lab.py --archive dist/pico-revival-candidate.zip \
-            --artifact-sha256 "$native_sha" --output artifacts/compose-manual
+          test "$native_sha" = 5ba5a8aa7d00c051df2a16ca4bd31c677fc01e38416838d3311c37f2e10d6c2f
+          python3 "$frozen_dir/scripts/build-lab.py" --archive "$GITHUB_WORKSPACE/dist/pico-revival-candidate.zip" \
+            --artifact-sha256 "$native_sha" --theme cabros --output "$GITHUB_WORKSPACE/artifacts/compose-manual"
+          manual_sha=$(sha256sum artifacts/compose-manual/pico-lab-manual.zip | cut -d' ' -f1)
+          test "$manual_sha" = cc307aae68ac86b7d233a0d5494ed2c00a749a9e27168dca814f21c25d9b62a7
+          python3 - <<'PY'
+          import json, zipfile
+          from pathlib import Path
+          with zipfile.ZipFile('artifacts/compose-manual/pico-lab-manual.zip') as archive:
+              manifest = json.loads(archive.read('lab-manifest.json'))
+              pages = [name for name in archive.namelist() if name.startswith('pico/content/') and name.endswith('.md')]
+              assert len(pages) == 59 and manifest['selected_theme'] == 'cabros'
+              assert all(manifest[key] == 'f54234a6e758a517c91e3d349369ee2ee30f73c5'
+                         for key in ('candidate_source_commit', 'builder_source_commit', 'demo_source_commit'))
+          evidence = {'status': 'exact frozen input identities verified before runtime',
+                      'artifact_source_commit': 'f54234a6e758a517c91e3d349369ee2ee30f73c5',
+                      'preparer_source_commit': '1fab3d806311fb8017660d1926adbe9f091175ab',
+                      'preparer_and_smoke_source_bytes_unchanged': True,
+                      'native_sha256': '5ba5a8aa7d00c051df2a16ca4bd31c677fc01e38416838d3311c37f2e10d6c2f',
+                      'manual_sha256': 'cc307aae68ac86b7d233a0d5494ed2c00a749a9e27168dca814f21c25d9b62a7',
+                      'manual_markdown_files': len(pages), 'manual_theme': 'cabros'}
+          Path('artifacts/compose-frozen-inputs.json').write_text(json.dumps(evidence, indent=2) + '\n')
+          PY
 
       - name: Verify preparation, repeatability and rejected inputs
         run: |
@@ -62,6 +85,43 @@ jobs:
           python3 tests/compose.py --archive artifacts/compose-manual/pico-lab-manual.zip \
             --output artifacts/compose-manual-smoke.json
 
+      - name: Verify all 59 manual Markdown files through their actual read-only binds
+        shell: bash
+        run: |
+          test -z "${DOCKER_HOST:-}"
+          python3 deploy/compose/prepare.py --archive artifacts/compose-manual/pico-lab-manual.zip \
+            --artifact-sha256 cc307aae68ac86b7d233a0d5494ed2c00a749a9e27168dca814f21c25d9b62a7 \
+            --base-url http://127.0.0.1:8121/ --port 8121 --output artifacts/frozen-readable
+          compose=(docker compose --project-directory "$GITHUB_WORKSPACE/artifacts/frozen-readable" \
+            -p pico-frozen-cross -f "$GITHUB_WORKSPACE/artifacts/frozen-readable/compose.yaml")
+          trap '"${compose[@]}" down --remove-orphans' EXIT
+          "${compose[@]}" up --build --detach --wait --wait-timeout 90
+          "${compose[@]}" exec -T pico php <<'PHP' > artifacts/compose-frozen-runtime.json
+          <?php
+          require 'vendor/autoload.php';
+          $manifest = json_decode(file_get_contents('/usr/local/share/pico/provenance.json'), true);
+          $markdown = $cabros = 0;
+          foreach ($manifest['initial_data_files_sha256'] as $name => $sha) {
+              if (!is_readable($name) || is_writable($name) || hash_file('sha256', $name) !== $sha) {
+                  throw new RuntimeException('Runtime data mismatch: ' . $name);
+              }
+              if (str_starts_with($name, 'content/') && str_ends_with($name, '.md')) { ++$markdown; }
+              if (str_starts_with($name, 'themes/cabros/')) { ++$cabros; }
+          }
+          $config = Symfony\Component\Yaml\Yaml::parseFile('config/config.yml');
+          if ($markdown !== 59 || $cabros !== 9 || $config['theme'] !== 'cabros' || posix_geteuid() !== 33
+              || $manifest['candidate_source_commit'] !== 'f54234a6e758a517c91e3d349369ee2ee30f73c5'
+              || $manifest['candidate_archive_sha256'] !== 'cc307aae68ac86b7d233a0d5494ed2c00a749a9e27168dca814f21c25d9b62a7') {
+              throw new RuntimeException('Wrong frozen manual runtime');
+          }
+          echo json_encode(['status' => 'passed on disposable local Docker', 'uid' => posix_geteuid(),
+              'runtime_readable_read_only_markdown_files' => $markdown, 'cabros_theme_files' => $cabros,
+              'all_data_hashes_match_prepared_manifest' => true, 'theme' => $config['theme'],
+              'artifact_source_commit' => $manifest['candidate_source_commit'],
+              'preparer_source_commit' => '1fab3d806311fb8017660d1926adbe9f091175ab',
+              'archive_sha256' => $manifest['candidate_archive_sha256']], JSON_PRETTY_PRINT) . "\n";
+          PHP
+
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
@@ -69,6 +129,7 @@ jobs:
           path: |
             artifacts/compose-inputs.json
             artifacts/compose-*-smoke.json
+            artifacts/compose-frozen-*.json
             artifacts/compose-manual/metrics.json
             artifacts/compose-previous/metrics.json
             dist/metrics.json
