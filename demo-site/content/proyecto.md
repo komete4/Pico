@@ -37,10 +37,11 @@ sirve para aprender y evaluar una instalación real. Su
 [historia](%base_url%?historia) separa las versiones originales del trabajo del fork.
 
 Consulta [cómo contribuir](https://github.com/komete4/Pico/blob/revival/CONTRIBUTING.md)
-antes de preparar un cambio. Las incidencias públicas del fork siguen
-desactivadas y `master` sigue siendo la rama predeterminada histórica; el canal
-de entrada de colaboradores está pendiente. Las PR de recuperación se dirigen
-a `revival`. No envíes los problemas del fork a los autores originales.
+antes de preparar un cambio. Las [incidencias públicas del fork](https://github.com/komete4/Pico/issues)
+están activadas y `revival` es la rama predeterminada, según la comprobación del
+30 de noviembre de 2026. Las PR de recuperación se dirigen a `revival`. No envíes
+los problemas del fork a los autores originales. Queda verificar el formulario
+en GitHub y la protección de la rama.
 
 Para posibles vulnerabilidades, sigue la
 [política de seguridad de esta rama](https://github.com/komete4/Pico/blob/revival/SECURITY.md)
@@ -58,8 +59,8 @@ El [diagnóstico](%base_url%?cuidar/diagnostico) ayuda a aislar configuración,
 contenido y servidor antes de atribuir el problema al núcleo.
 
 Para mejorar el manual, indica la página y la frase concreta. Si propones código,
-prepara una rama desde `revival`, un cambio acotado y su comprobación. No asumas
-que la rama predeterminada histórica contiene las correcciones del fork.
+prepara una rama desde `revival`, un cambio acotado y su comprobación. La rama
+histórica `master` se conserva sin las correcciones de esta recuperación.
 Contribuir no requiere adoptar un calendario de soporte ni autoriza despliegues.
 
 ## Antes de hablar de beta

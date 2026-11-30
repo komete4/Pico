@@ -7,8 +7,8 @@ release has been agreed. The original maintainers have no obligation to support
 this fork. Historical branches and notices remain part of the project record.
 
 The [roadmap](../../ROADMAP.md) is the single ordered backlog. The
-[beta record](BETA.md) defines acceptance gates and the separate, unexecuted
-repository-settings proposal. This page explains maintenance boundaries; it
+[beta record](BETA.md) defines acceptance gates and the partially completed
+repository-settings checklist. This page explains maintenance boundaries; it
 does not create another release plan.
 
 ## Decisions and review
@@ -44,12 +44,16 @@ Read-only GitHub inspection on **2026-11-30**, at recovery head
 [`b506788cc6d7e8e7bf55c2b93829b0ba00b623eb`](https://github.com/komete4/Pico/commit/b506788cc6d7e8e7bf55c2b93829b0ba00b623eb),
 confirmed a public fork with historical `master` as the default branch, Issues
 disabled, no GitHub Pages site reported and `revival` unprotected. These are
-dated observations, not settings changed by this documentation work.
+dated observations from before the owner's changes. Later on 2026-11-30 the
+owner selected `revival` as default and enabled Issues. GitHub read-back confirms
+both settings and that `revival` remains unprotected. Historical `master` remains
+at its original commit. The new default contains the fork's policy and two issue
+forms; the live chooser and private reporting route still need verification.
 
 | Source and scope | Risk or protection |
 | --- | --- |
 | Historical default [`master` stale workflow](https://github.com/komete4/Pico/blob/5e8e0a03f4a14d4f70a109e8f5d905fbbad897f6/.github/workflows/stale.yml#L3-L14) | Contains a daily schedule, unpinned `actions/stale@v3`, no repository guard and no explicit permission block. If active and sufficiently privileged, it can label and close this fork's issues. Source presence alone does not establish that it currently runs. |
-| Historical default [security policy](https://github.com/komete4/Pico/blob/5e8e0a03f4a14d4f70a109e8f5d905fbbad897f6/SECURITY.md#L9-L15) | Still names the upstream maintainer and an old response promise. It is not this fork's current policy. A PR merged only into `revival` does not replace default-branch community files. |
+| Historical default [security policy](https://github.com/komete4/Pico/blob/5e8e0a03f4a14d4f70a109e8f5d905fbbad897f6/SECURITY.md#L9-L15) | Still names the upstream maintainer and an old response promise. It is not this fork's current policy. With `revival` now default, its fork-owned policy is the relevant source; preserve the historical file unchanged. |
 | Recovery [branch publisher](https://github.com/komete4/Pico/blob/b506788cc6d7e8e7bf55c2b93829b0ba00b623eb/.github/workflows/deploy-branch.yml#L9-L31), [release publisher](https://github.com/komete4/Pico/blob/b506788cc6d7e8e7bf55c2b93829b0ba00b623eb/.github/workflows/deploy-release.yml#L7-L30) and [stale workflow](https://github.com/komete4/Pico/blob/b506788cc6d7e8e7bf55c2b93829b0ba00b623eb/.github/workflows/stale.yml#L6-L11) | Guarded to `picocms/Pico`, so their jobs skip in this fork. Publisher source retains upstream destinations, mutable remote setup scripts, write permissions and unpinned actions. It is inherited tooling, outside the recovery procedure. The recovery guard does not alter the historical default-branch copy. |
 | Inherited [release build](https://github.com/komete4/Pico/blob/b506788cc6d7e8e7bf55c2b93829b0ba00b623eb/.github/workflows/build.yml#L31-L42) | PAT/publication preparation is guarded to upstream tag events. The old builder still contains a publication option; use the [native build procedure](BUILD.md) for recovery work. |
 | Historical [build initializer](https://github.com/komete4/Pico/blob/5e8e0a03f4a14d4f70a109e8f5d905fbbad897f6/.build/init.sh.inc#L9-L18) | Defaults the release source to `picocms/pico-composer`, but chooses the fork's own `gh-pages` deployment destination when its slug differs from upstream. Do not describe this as an observed live upstream publisher. |
@@ -67,10 +71,9 @@ and [beta preparation](https://github.com/komete4/Pico/actions/runs/46323049117)
 Those source protections do not establish repository-wide action restrictions,
 secret settings or enforced review rules.
 
-Contributor intake remains blocked while Issues are disabled and the default
-branch exposes historical guidance. Follow the decision and read-back process
-in [BETA.md](BETA.md); no workflow, default branch, permission, visibility or
-production setting is changed by this page.
+Issues and the recovery default branch are now enabled. Complete the live chooser,
+private route and enforcement verification in [BETA.md](BETA.md). No workflow,
+permission, visibility or production setting is changed by this page.
 
 ## Support, security and attribution
 

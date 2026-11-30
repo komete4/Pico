@@ -47,8 +47,10 @@ sin desplegar en K4 LAB.
 La prueba de instalación y publicación con una persona sigue pendiente, igual
 que las observaciones reales de ampliación del navegador, edición gráfica y
 tecnologías de apoyo. Las pruebas automáticas de reflujo no sustituyen esas
-observaciones. También falta activar y verificar el canal público de errores
-del fork. No se ha publicado una beta, una release ni una etiqueta.
+observaciones. El 30 de noviembre se activaron las incidencias del fork y se
+seleccionó `revival` como rama predeterminada. Falta verificar el formulario,
+el canal privado de seguridad y la protección de la rama. No se ha publicado
+una beta, una release ni una etiqueta.
 
 La fecha que aparece sobre este artículo procede de sus metadatos Markdown.
 El formato del sitio es `php:d/m/Y`; no depende de `strftime()` ni de una traducción

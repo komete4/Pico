@@ -8,18 +8,19 @@ Historical branches are preserved for reference and have not been modernized.
 This policy applies to this independent fork only; it makes no upstream support
 or official succession claim.
 
-The repository's default branch is still historical `master` at the 2026-11-30
-inspection. Its inherited contact and response promise are not this fork's
-policy. Use this explicit `revival` policy; the
-[maintenance record](https://github.com/komete4/Pico/blob/revival/docs/revival/MAINTENANCE.md) explains the outstanding
-default-branch/intake decision. No repository setting was changed by these docs.
+On 2026-11-30 the owner selected `revival` as the default branch and enabled
+Issues; both settings were read back. This is the fork's default-branch policy.
+The preserved historical `master` contact and response promise do not apply to
+this fork. See the [maintenance record](https://github.com/komete4/Pico/blob/revival/docs/revival/MAINTENANCE.md)
+for remaining repository protection and intake verification.
 
 ## Reporting a Vulnerability
 
 Report suspected vulnerabilities privately to this fork's maintainer using
 [GitHub private vulnerability reporting](https://github.com/komete4/Pico/security/advisories/new).
 This fork-owned route was confirmed enabled by read-only inspection on
-2026-11-30; public Issues being disabled does not provide an alternative channel.
+2026-11-30, before the settings change; re-verification remains pending. Public
+Issues are for ordinary bugs and testing feedback, never vulnerability reports.
 Include the affected commit/package, PHP and server versions, configuration,
 reproduction steps and impact. Do not include live credentials or publish an
 unresolved exploit in a public issue. Do not direct fork-specific reports to
