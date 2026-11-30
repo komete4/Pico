@@ -1,10 +1,13 @@
 # Pico Lab manual: scope and separate installation artifact
 
 This change expands the existing Spanish Markdown demonstration into a working
-reference site. It changes content and the lab presentation, not the engine,
+reference site, integrated through [PR #9](https://github.com/komete4/Pico/pull/9)
+and [PR #10](https://github.com/komete4/Pico/pull/10). It changes content and the lab presentation, not the engine,
 the native starter distribution or its seven locked runtime libraries.
 The [roadmap](../../ROADMAP.md) remains the ordered backlog and source of truth
 for acceptance gates. Technical checks below do not close the human/pilot gates.
+The current consolidation baseline is `29818df`; [STATUS.md](STATUS.md) records
+its successful checks. Frozen artifact measurements below retain their own source.
 
 ## Source and review boundaries
 
@@ -15,13 +18,10 @@ for acceptance gates. Technical checks below do not close the human/pilot gates.
 - [Installation instructions](../../demo-site/INSTALAR.md): manual installation
   into a fresh hosting directory, URL configuration, hash verification and
   directory-level rollback. No GKS or other server is contacted by this work.
-- [PR #7](https://github.com/komete4/Pico/pull/7) was inspected before writing,
-  then merged independently into `revival` as `3f64044` while this manual was
-  being prepared. That base is integrated here; its maintainer/security/status
-  corrections and single roadmap are preserved in the expanded demo.
-  [PR #8](https://github.com/komete4/Pico/pull/8) changes four other Markdown
-  files and explicitly leaves the parallel handbook alone. No maintainer-docs
-  worktree, runtime, native theme, settings, release or server was modified.
+- The integrated maintainer/product documentation is summarized in
+  [CHANGES.md](CHANGES.md). It is separate from the frozen manual package and
+  the unmerged optional CabrOS theme in [PR #12](https://github.com/komete4/Pico/pull/12),
+  whose visual acceptance remains pending.
 
 ## Reproducible lab package
 

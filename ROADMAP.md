@@ -1,7 +1,7 @@
 # Pico revival roadmap
 
 Experimental independent continuation in `komete4/Pico`. Reviewed 2026-11-30
-against accepted `revival` head `b506788cc6d7e8e7bf55c2b93829b0ba00b623eb`.
+against integrated `revival` head `29818dfccac3a87573af56da62b1af3340bba1e8`.
 This is the **single ordered backlog**; mission records retain completed evidence,
 not parallel plans. No official succession or stable release is implied.
 
@@ -10,7 +10,10 @@ not parallel plans. No official succession or stable release is implied.
 M001 established the tested core and installable package. M002 stabilized dates,
 paths, sorting and the native theme. M003 fixed the reproduced date-metadata
 regression and prepared a real demo, human observation kit and isolated container
-context. All three recovery workflows pass on the accepted merge head.
+context. Later PRs #7–#11 and #13–#14 integrated the product README, complete
+Spanish manual, maintainer guidance and verified community-settings changes.
+All three recovery workflows pass on `29818df`; their exact-source links are in
+[STATUS.md](docs/revival/STATUS.md).
 [Current status and exact metrics](docs/revival/STATUS.md) separate source
 acceptance from older measured artifacts; [changes](docs/revival/CHANGES.md)
 link the merged PRs.
@@ -19,8 +22,10 @@ Technical archive installation and synthetic migration/rollback are verified.
 Human usability and real-site adoption are still unobserved. On 2026-11-30 the
 owner changed the default branch to `revival` and enabled Issues; both settings
 were read back, with historical refs preserved. The two issue forms and PR/security
-policy are present on the default branch. Actual chooser/private-route verification
-and enforced branch checks remain open; see [beta gates](docs/revival/BETA.md).
+policy are present on the default branch. M005 verified the live issue chooser,
+both forms and the enabled private-reporting route without submitting a report.
+Enforced branch checks and dependency alerts still require specifically
+authorized settings changes; see [beta gates](docs/revival/BETA.md).
 
 ## Next decisions, in order
 
@@ -29,10 +34,11 @@ and enforced branch checks remain open; see [beta gates](docs/revival/BETA.md).
    experience, language, host setup, time, failures, help and restore result.
    Complete actual browser zoom/GUI editing and assistive-technology observations.
    Do not replace these with scripted HTTP or reduced-viewport results.
-2. **R11 / R18 / R20 — finish intake verification.** The owner has enabled Issues
-   and selected `revival` as default. Verify the actual issue chooser and private
-   reporting route, then enforce the reviewed branch checks and read back the
-   remaining settings in [BETA.md](docs/revival/BETA.md).
+2. **R11 / R18 / R20 — finish repository enforcement.** Default branch, Issues,
+   the live chooser/forms and private reporting are verified. Review the remaining
+   branch/check, Actions and dependency-alert proposals in
+   [MAINTENANCE.md](docs/revival/MAINTENANCE.md), authorize the concrete settings
+   separately, then read them back. M005 changes none of those settings.
 3. **R11 — pilot an existing site.** Preview that site's Markdown, themes/plugins,
    dates and hosting, then record its own update/rollback. The synthetic fixture
    does not close this gate. Contact/invitations are a separate action.
@@ -62,7 +68,7 @@ They do not establish universal compatibility, security or accessibility.
 | R08 | Done for tested profiles | Native API 4 package; separate pinned API 3 theme/PicoDeprecated profile and synthetic migration. Other themes/plugins need their own preview. |
 | R09 | Done for tested profiles | Read-only Apache/Nginx/root-domain/proxy HTTP protection. TLS, IIS, panels and subdirectories remain outside acceptance. |
 | R10 | Done locally/CI | ZIP/tar manifests, SBOM, checksums, clean install, reproducibility and directory-switch rollback. Public release is R19. |
-| R11 | Open | User/support/install/migration guidance prepared; intake verification and one real-site pilot remain (Issues enabled and default branch corrected). |
+| R11 | Open | User/support/install/migration guidance and live intake verified; one real-site pilot and hosting acceptance remain. Repository enforcement proposals need specific authorization. |
 | R12 | Done | Remove quadratic membership lookup with nested/conflicting/hidden-page regression evidence. |
 | R13 | Done for measured hotspot | Profile discovery/metadata/sorting/Twig; tied-author position map improves measured fixture with identical HTML/order hashes. No new cache/parser rewrite without evidence. |
 | R14 | Done for measured scope | Minimal distribution and generated-launcher trimming; seven libraries and license notices retained. Record net package growth honestly. |
@@ -93,18 +99,28 @@ settings change is authorized by a checked roadmap item. Security-sensitive
 findings use the [private policy](SECURITY.md). English is the public documentation
 language; Spanish working discussion is welcome.
 
-## Visual direction — after the current acceptance work
+## M005 — consolidation and optional CabrOS acceptance
 
-Prepare an optional FOCO/FOCUS/CabrOS-inspired API 4 theme: monochrome editorial
-typography, a restrained grid, clear navigation, strong contrast, system fonts,
-light/dark preference and minimal CSS. No added runtime library, remote font or
-product JavaScript. Keep the tested native starter unchanged until the owner
-reviews the design and the accessibility, keyboard, mobile, actual zoom,
-rendering and package-size evidence. The theme may remain a personal optional
-choice; replacing the native default is a separate decision. This is a
-presentation follow-up, not a new beta gate or a reason to delay acceptance.
-Replace the provisional historical README screenshot with a real screenshot of
-the reviewed theme, clearly identifying the source and version.
+PR [#12](https://github.com/komete4/Pico/pull/12) implements CabrOS as an optional
+API 4 theme selected with `theme: cabros`. M005 reconciles it with the current
+README/intake documentation and reviews actual theme behavior, packaging and
+accessibility. The native distribution/default, engine and seven-library lock
+remain separate. Authentic captures show the optional theme; the native capture
+remains available for comparison. Green technical checks do not grant visual
+acceptance or permission to change the default.
+
+- Reconcile branches, merged PR ancestry, worktrees and dated settings evidence;
+  preserve historical refs, frozen candidates and existing local previews.
+- Close reproduced CabrOS regressions with focused tests, then rerun checks on
+  the reconciled candidate. Record the exact source and artifact hashes.
+- Keep README product-focused, the manual instructional and technical documents
+  responsible for evidence. Update this backlog instead of opening another.
+- Prepare new native/manual/optional-theme archives and isolated local previews
+  in fresh paths. A manual GKS installation belongs to the owner; no server action
+  is authorized.
+- **Owner decision pending:** accept the optional CabrOS visual proposal and its
+  README presentation before merging PR #12. Selecting CabrOS as the default,
+  choosing an identity/release and publishing remain separate decisions.
 
 ## Evidence records
 

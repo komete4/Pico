@@ -18,9 +18,10 @@ for remaining repository protection and intake verification.
 
 Report suspected vulnerabilities privately to this fork's maintainer using
 [GitHub private vulnerability reporting](https://github.com/komete4/Pico/security/advisories/new).
-This fork-owned route was confirmed enabled by read-only inspection on
-2026-11-30, before the settings change; re-verification remains pending. Public
-Issues are for ordinary bugs and testing feedback, never vulnerability reports.
+This fork-owned route was rechecked on 2026-11-30: private reporting is enabled
+and the public Security page shows this fork's policy and report button. No
+report was submitted as part of verification. Public Issues are for ordinary
+bugs and testing feedback, never vulnerability reports.
 Include the affected commit/package, PHP and server versions, configuration,
 reproduction steps and impact. Do not include live credentials or publish an
 unresolved exploit in a public issue. Do not direct fork-specific reports to

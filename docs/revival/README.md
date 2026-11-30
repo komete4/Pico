@@ -11,6 +11,7 @@ want to build, test or maintain Pico itself.
 | I want to… | Start here |
 | --- | --- |
 | Install Pico | [Quick installation](../../distribution/site/INSTALL.md) |
+| Install the separate Spanish manual | [Manual installation](../../demo-site/INSTALAR.md) · [Package scope and evidence](MANUAL.md) |
 | Create my first page | [Publishing with files](PUBLISHING.md) |
 | Organize pages, links and images | [Paths and metadata](PUBLISHING.md#paths-and-metadata) |
 | Publish with an external AI agent | [A bounded agent request](PUBLISHING.md#a-bounded-agent-request) |
@@ -51,6 +52,10 @@ not public releases.
   [metrics](metrics/mission002).
 - M003: [validation and beta preparation](MISSION003.md),
   [regression review](M003-REVIEW.md), [metrics](metrics/mission003).
+- Later integrated documentation/manual work: [change record](CHANGES.md) and
+  [frozen manual acceptance](MANUAL.md). The current baseline is `29818df`;
+  [STATUS](STATUS.md) binds its checks. Optional CabrOS [PR #12](https://github.com/komete4/Pico/pull/12)
+  is prepared but awaits visual acceptance and is not part of that baseline.
 - [All committed metrics](metrics), [historical changelog](../../CHANGELOG.md),
   [archived upstream README and end-of-life notice](history/UPSTREAM-README.md).
 

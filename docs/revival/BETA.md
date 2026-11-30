@@ -2,25 +2,26 @@
 
 This is a preparation and decision record for **komete4/Pico**, not a beta
 announcement, public tag, stable release or claim of official Pico succession.
-M002 `b920cece01459c446daf36ff6ff97dd7d41d903d` was the input to this work.
-The accepted M003 integration is now `b506788cc6d7e8e7bf55c2b93829b0ba00b623eb`
-via [PR #6](https://github.com/komete4/Pico/pull/6), including the
-[PR #5 correction](https://github.com/komete4/Pico/pull/5).
+The current consolidation baseline is accepted `revival`
+`29818dfccac3a87573af56da62b1af3340bba1e8`, including the documentation/manual
+integrations through [PR #14](https://github.com/komete4/Pico/pull/14).
+[STATUS.md](STATUS.md) owns exact-head CI and artifact evidence;
+[CHANGES.md](CHANGES.md) distinguishes integrated work from prepared PRs.
 
 ## Current acceptance
 
-GitHub verification on 2026-11-30 confirms all six jobs passed on `b506788`:
-[PHP 8.3/8.4/8.5 and native theme](https://github.com/komete4/Pico/actions/runs/46323049106),
-[Apache/Nginx/proxy](https://github.com/komete4/Pico/actions/runs/46323049123)
-and [beta preparation](https://github.com/komete4/Pico/actions/runs/46323049117).
-The measured package and cross-platform comparison remain tied to `0393634`;
-see the [M003 evidence record](MISSION003.md). A later candidate needs evidence
-for its own exact final commit and artifact.
+The three recovery workflows pass on that accepted baseline. Measured M003 and
+frozen manual artifacts retain their original commit/hash identities; a new
+candidate needs its own checksums and checks. Green automation does not replace
+a human beginner session, actual zoom/editor/assistive-technology observations,
+a real-site pilot or owner approval of an artifact/communication.
 
-The observed beginner session, actual zoom/editor observations, verified
-fork-owned reporting intake and owner selection of the concrete beta artifact
-and communication remain open. Green automation does not close these gates.
-See [current status](STATUS.md) and the single [roadmap](../../ROADMAP.md).
+Default `revival`, Issues, the live chooser and fork-owned private reporting are
+now verified. They are completed intake work, not remaining requests to enable
+those settings. Governance/enforcement proposals below are still unexecuted.
+The optional CabrOS [PR #12](https://github.com/komete4/Pico/pull/12) is prepared
+but not integrated, pending visual acceptance; it is separate from the accepted
+native starter and does not create another beta requirement.
 
 ## Intended experimental beta scope
 
@@ -78,90 +79,55 @@ Stable positioning needs a separate decision and broader adoption/hosting
 evidence. Meeting a limited beta gate does not establish universal security,
 plugin compatibility, accessibility certification or an upstream handover.
 
-## Repository settings observed, without changing them
+## Verified repository state
 
-Read-only `gh api` inspection for Mission 003 on **2026-11-30** returned the
-historical settings snapshot below, before M003 integration. Its branch head is
-the inspected M002 head, not the current accepted head recorded above. Settings
-must be read back before changing them or calling the reporting gate complete.
+The current [maintenance snapshot](MAINTENANCE.md#repository-and-inherited-automation)
+and [machine-readable record](metrics/mission005/community.json) centralize the
+2026-11-30 read-back. Default `revival` and Issues are enabled; the actual chooser
+shows both recovery forms and the private/security-scope links. Private reporting
+is API-enabled and the public Security page shows the fork policy/report button.
+No issue or vulnerability report was submitted during verification.
 
-| Area | Observed state | Consequence |
-| --- | --- | --- |
-| Repository | Public fork of `picocms/Pico`; default **master** at `5e8e0a03f4a14d4f70a109e8f5d905fbbad897f6` | New visitors/PR defaults still start on the historical line. |
-| Recovery branch | `revival` at inspected `b920cec`; unprotected | No server-enforced review/check gate was present at inspection. |
-| Issues | `has_issues: false`; Discussions also disabled | **External reporting/intake is blocked.** No public issue was created for this inspection. |
-| Community files on default | Historical contribution/PR/security guidance | The visible default security policy still directs reports to the original maintainer and contains an old response promise. It is not this fork's policy. |
-| Private vulnerability reporting | `enabled: true` | The fork's private route is enabled; retain it and surface the correct policy. |
-| Branch/rules controls | `master` and `revival` report `protected: false`; repository rulesets `[]` | Review discipline is procedural rather than enforced. |
-| Actions | Enabled; all actions allowed; `sha_pinning_required: false` | Current recovery workflows pin actions themselves; repository-wide restriction is absent. |
-| Token/reviews | Default workflow permissions **read**; Actions cannot approve PR reviews | Retain these restricted defaults. |
-| Registered workflows | Only **Revival functional checks** and **Revival deployment checks**, both active | No active GitHub release publisher was observed. |
-| Preserved default-branch automation | `master` contains unguarded historical `stale.yml` and old `.build` scripts | Source files remain; this is not evidence that a stale/publishing job is currently running. |
-| Dependency alerts/updates | Vulnerability alerts disabled (explicit API 404 message); automated security fixes `enabled: false`, `paused: false` | Composer audit is exercised, but repository alert intake is not enabled. |
-| Secret scanning | Enabled; push protection enabled | Retain these settings; no secret values were inspected. |
+`revival` remains unprotected with no rulesets. All actions are allowed without
+repository-wide SHA enforcement, although recovery sources themselves pin them.
+Nine workflows are registered active: three recovery and six inherited; guarded
+publisher/stale jobs are not the same thing as disabled registrations. Dependency
+alerts and automated security fixes remain off. Read-token/no-autoapproval and
+secret-scanning/push-protection settings are already correct and should remain.
 
-The historical master initializer chooses the fork's own `gh-pages` destination
-when its repository slug differs from `picocms/Pico`; do not describe it as an
-observed live upstream publisher. Recovery deploy/stale files on `revival` are
-guarded by the upstream repository identity. The native builder is the supported
-recovery path; inherited publishers remain outside beta operation.
+## Remaining repository proposal
 
-## Repository settings — partially executed
+These repository-only changes require a separate owner authorization. Do not
+repeat the completed default-branch or Issues actions:
 
-On 2026-11-30 the owner executed `gh repo edit komete4/Pico --default-branch revival`
-and `gh repo edit komete4/Pico --enable-issues`. GitHub read-back confirms
-`default_branch: revival`, `has_issues: true`, historical `master` unchanged and
-`revival` still unprotected. The two issue forms and their config, PR template
-and fork-owned policy were read directly on the new default branch. This is
-source/configuration evidence, not an authenticated rendering or a submitted
-issue. The following checklist separates verified changes from pending checks:
-
-1. **Done, verified:** default branch changed from `master` to `revival`. Do not
-   rename, delete, merge into or move any historical branch. Verify master still
-   points to `5e8e0a03f4a14d4f70a109e8f5d905fbbad897f6` afterward. GitHub uses the
-   default branch as the normal PR base; see its [default-branch guidance](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-branches-in-your-repository/changing-the-default-branch).
-2. **Done, verified:** Issues enabled; the two forms and their configuration
-   are present on the default branch. Keep Discussions unchanged. **Pending:** verify the new-issue
-   chooser offers **Recovery-line bug** and **Candidate testing or migration**
-   plus the private-security link. Do not create a test issue or send a public
-   announcement as part of this verification. GitHub's [template guidance](https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/configuring-issue-templates-for-your-repository)
-   explains default-branch availability.
-3. **Pending:** add a rule targeting **only `revival`**: require a PR and successful required
-   checks, require conversation resolution, block force pushes and deletion.
-   Require the five GitHub Actions checks observed on the accepted baseline:
-   `functional (8.3)`, `functional (8.4)`, `functional (8.5)`, `theme`,
-   `apache-nginx`, plus **`beta-local`** from the new **Beta preparation checks**
-   workflow. Recheck all six names and their successful runs on the final
-   candidate before applying; the new workflow is not part of the historical
-   settings observation above.
-   Initially set required approving reviews to **0**: a sole maintainer cannot
-   approve their own PR; a written review/owner decision remains required by the
-   project workflow. Add an independent approval requirement when a second
-   reviewer is available. No bypass actor is proposed for automation.
-4. **Pending read-back and restrictions:** keep token defaults **read** and **Actions may approve PRs = false**. Restrict
-   allowed actions to the current three actions at their full recorded SHAs:
+1. Add a rule targeting **only `revival`**: require a PR, successful checks and
+   resolved conversations; block force pushes/deletion. Verify the final check
+   names before enforcing `functional (8.3)`, `functional (8.4)`,
+   `functional (8.5)`, `theme`, `apache-nginx` and `beta-local`. Initially require
+   **0 approving reviews** because a sole maintainer cannot approve their own
+   PR; retain the project's written review/owner decision. Add independent
+   approval when another reviewer is available. No automation bypass is proposed.
+2. Retain read token defaults and **Actions may approve PRs = false**. Restrict
+   actions to the three currently pinned action references and require full
+   SHAs where available:
    `actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803`,
    `actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02`, and
    `shivammathur/setup-php@d52fc211a0436f8839a587b3b5b8efddab4744ea`.
-   Enable the repository's full-SHA requirement where available. Confirm all
-   three recovery workflows still run successfully; any newly needed action gets a
-   separate reviewed addition. Retain these three recovery-only workflows:
-   **Revival functional checks**, **Revival deployment checks**, and **Beta
-   preparation checks**. If the historical stale workflow becomes registered,
-   disable it rather than editing the preserved historical branch.
-5. **Pending read-back:** keep **private vulnerability reporting**, **secret scanning** and **push
-   protection enabled**. Enable **Dependabot vulnerability alerts**. Leave
-   **automated security-fix PRs disabled** initially: the prepared lock's seven
-   runtime packages are updated through a deliberate tested maintenance PR.
-   Verify the default-branch Security tab now shows the fork-owned policy with
-   no inherited upstream contact or promised response time.
+   Retain the **Revival functional checks**, **Revival deployment checks** and
+   **Beta preparation checks** workflows. Disable the six registered inherited
+   workflows (`build.yml`, `test.yml`, `test-pr.yml`, `deploy-branch.yml`,
+   `deploy-release.yml`, `stale.yml`) through repository workflow settings,
+   preserving their historical source refs. Confirm the recovery workflows still
+   pass after any authorized restriction.
+3. Enable **Dependabot vulnerability alerts**. Keep automatic security-fix PRs
+   disabled initially: the seven-package prepared lock is updated through focused
+   tested maintenance. Keep private vulnerability reporting, secret scanning and
+   push protection enabled. Read back each authorized change and its outcome.
 
-Read back each setting and record its result before calling the intake gate
-complete. These changes do not authorize public content, tags/releases,
-Packagist, upstream edits, additional secrets or any production deployment.
-The default-branch and Issues settings themselves are now complete. Live form
-and private reporting verification, branch enforcement and remaining settings
-read-back are still concrete beta gates. Do not repeat the completed changes.
+This proposal does not authorize tags/releases, public announcements, Packagist,
+upstream edits, extra secrets or production deployment. Intake is verified;
+enforcement/alert proposals and the human/pilot/artifact decision remain distinct
+work. The [roadmap](../../ROADMAP.md) is the single ordered backlog.
 
 ## Maintenance and version naming
 
