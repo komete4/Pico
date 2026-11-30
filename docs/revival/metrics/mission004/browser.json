@@ -1,0 +1,6270 @@
+{
+  "status": "passed",
+  "url": "http://127.0.0.1:8086/",
+  "cases": [
+    {
+      "id": "light-desktop-home",
+      "colorScheme": "light",
+      "profile": {
+        "name": "desktop",
+        "width": 1440,
+        "height": 1000
+      },
+      "page": {
+        "name": "home",
+        "route": "",
+        "status": 200
+      },
+      "requests": [
+        {
+          "url": "http://127.0.0.1:8086/",
+          "type": "document"
+        },
+        {
+          "url": "http://127.0.0.1:8086/themes/cabros/style.css",
+          "type": "stylesheet"
+        }
+      ],
+      "errors": [],
+      "external": [],
+      "layout": {
+        "width": 1440,
+        "scrollWidth": 1440,
+        "h1": 1,
+        "language": "es",
+        "bodyClass": "home",
+        "scripts": 0,
+        "inlineHandlers": [],
+        "brokenImages": [],
+        "current": [
+          {
+            "href": "http://127.0.0.1:8086/",
+            "visible": true
+          }
+        ],
+        "clipped": [],
+        "scrollRegions": [],
+        "contrast": [
+          {
+            "selector": ".brand",
+            "ratio": 18.096211979655724,
+            "minimum": 3
+          },
+          {
+            "selector": "main h1",
+            "ratio": 18.096211979655724,
+            "minimum": 3
+          },
+          {
+            "selector": "main p",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": "main p",
+            "ratio": 18.096211979655724,
+            "minimum": 3
+          },
+          {
+            "selector": "nav a",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": "nav a",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 7.004729208035935,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".site-footer",
+            "ratio": 7.004729208035935,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".features small",
+            "ratio": 7.004729208035935,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".features small",
+            "ratio": 7.004729208035935,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".stats dt",
+            "ratio": 7.004729208035935,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".stats dt",
+            "ratio": 7.004729208035935,
+            "minimum": 4.5
+          }
+        ]
+      },
+      "screenshot": "light-desktop-home.png",
+      "keyboard": {
+        "skipVisible": true,
+        "mainFocused": true,
+        "outline": {
+          "style": "solid",
+          "width": "3px"
+        }
+      },
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ]
+      },
+      "status": "passed"
+    },
+    {
+      "id": "light-desktop-manual",
+      "colorScheme": "light",
+      "profile": {
+        "name": "desktop",
+        "width": 1440,
+        "height": 1000
+      },
+      "page": {
+        "name": "manual",
+        "route": "manual",
+        "status": 200
+      },
+      "requests": [
+        {
+          "url": "http://127.0.0.1:8086/manual",
+          "type": "document"
+        },
+        {
+          "url": "http://127.0.0.1:8086/themes/cabros/style.css",
+          "type": "stylesheet"
+        },
+        {
+          "url": "http://127.0.0.1:8086/assets/manual/archivo.svg",
+          "type": "image"
+        }
+      ],
+      "errors": [],
+      "external": [],
+      "layout": {
+        "width": 1440,
+        "scrollWidth": 1440,
+        "h1": 1,
+        "language": "es",
+        "bodyClass": "",
+        "scripts": 0,
+        "inlineHandlers": [],
+        "brokenImages": [],
+        "current": [
+          {
+            "href": "http://127.0.0.1:8086/manual",
+            "visible": true
+          },
+          {
+            "href": "http://127.0.0.1:8086/manual",
+            "visible": true
+          }
+        ],
+        "clipped": [],
+        "scrollRegions": [],
+        "contrast": [
+          {
+            "selector": ".brand",
+            "ratio": 18.096211979655724,
+            "minimum": 3
+          },
+          {
+            "selector": "main h1",
+            "ratio": 18.096211979655724,
+            "minimum": 3
+          },
+          {
+            "selector": "main p",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": "main p",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": "nav a",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": "nav a",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 7.004729208035935,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".site-footer",
+            "ratio": 7.004729208035935,
+            "minimum": 4.5
+          }
+        ]
+      },
+      "screenshot": "light-desktop-manual.png",
+      "keyboard": {
+        "skipVisible": true,
+        "mainFocused": true,
+        "outline": {
+          "style": "solid",
+          "width": "3px"
+        }
+      },
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ]
+      },
+      "status": "passed"
+    },
+    {
+      "id": "light-desktop-markdown",
+      "colorScheme": "light",
+      "profile": {
+        "name": "desktop",
+        "width": 1440,
+        "height": 1000
+      },
+      "page": {
+        "name": "markdown",
+        "route": "aprender/markdown",
+        "status": 200
+      },
+      "requests": [
+        {
+          "url": "http://127.0.0.1:8086/aprender/markdown",
+          "type": "document"
+        },
+        {
+          "url": "http://127.0.0.1:8086/themes/cabros/style.css",
+          "type": "stylesheet"
+        },
+        {
+          "url": "http://127.0.0.1:8086/assets/manual/archivo.svg",
+          "type": "image"
+        }
+      ],
+      "errors": [],
+      "external": [],
+      "layout": {
+        "width": 1440,
+        "scrollWidth": 1440,
+        "h1": 1,
+        "language": "es",
+        "bodyClass": "",
+        "scripts": 0,
+        "inlineHandlers": [],
+        "brokenImages": [],
+        "current": [
+          {
+            "href": "http://127.0.0.1:8086/aprender/markdown",
+            "visible": true
+          }
+        ],
+        "clipped": [],
+        "scrollRegions": [],
+        "contrast": [
+          {
+            "selector": ".brand",
+            "ratio": 18.096211979655724,
+            "minimum": 3
+          },
+          {
+            "selector": "main h1",
+            "ratio": 18.096211979655724,
+            "minimum": 3
+          },
+          {
+            "selector": "main p",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": "main p",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": "nav a",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": "nav a",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 7.004729208035935,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".site-footer",
+            "ratio": 7.004729208035935,
+            "minimum": 4.5
+          },
+          {
+            "selector": "pre code",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "pre code",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "th",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "th",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "td",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": "td",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          }
+        ]
+      },
+      "screenshot": "light-desktop-markdown.png",
+      "keyboard": {
+        "skipVisible": true,
+        "mainFocused": true,
+        "outline": {
+          "style": "solid",
+          "width": "3px"
+        }
+      },
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ]
+      },
+      "status": "passed"
+    },
+    {
+      "id": "light-desktop-technical",
+      "colorScheme": "light",
+      "profile": {
+        "name": "desktop",
+        "width": 1440,
+        "height": 1000
+      },
+      "page": {
+        "name": "technical",
+        "route": "specimen",
+        "status": 200
+      },
+      "requests": [
+        {
+          "url": "http://127.0.0.1:8086/specimen",
+          "type": "document"
+        },
+        {
+          "url": "http://127.0.0.1:8086/themes/cabros/style.css",
+          "type": "stylesheet"
+        },
+        {
+          "url": "http://127.0.0.1:8086/assets/manual/archivo.svg",
+          "type": "image"
+        }
+      ],
+      "errors": [],
+      "external": [],
+      "layout": {
+        "width": 1440,
+        "scrollWidth": 1440,
+        "h1": 1,
+        "language": "es",
+        "bodyClass": "",
+        "scripts": 0,
+        "inlineHandlers": [],
+        "brokenImages": [],
+        "current": [
+          {
+            "href": "http://127.0.0.1:8086/specimen",
+            "visible": true
+          }
+        ],
+        "clipped": [],
+        "scrollRegions": [],
+        "contrast": [
+          {
+            "selector": ".brand",
+            "ratio": 18.096211979655724,
+            "minimum": 3
+          },
+          {
+            "selector": "main h1",
+            "ratio": 18.096211979655724,
+            "minimum": 3
+          },
+          {
+            "selector": "main p",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": "main p",
+            "ratio": 7.004729208035935,
+            "minimum": 4.5
+          },
+          {
+            "selector": "nav a",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": "nav a",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 7.004729208035935,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".page-meta",
+            "ratio": 7.004729208035935,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".site-footer",
+            "ratio": 7.004729208035935,
+            "minimum": 4.5
+          },
+          {
+            "selector": "pre code",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "pre code",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "th",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "th",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "td",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": "td",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          }
+        ]
+      },
+      "screenshot": "light-desktop-technical.png",
+      "keyboard": {
+        "skipVisible": true,
+        "mainFocused": true,
+        "outline": {
+          "style": "solid",
+          "width": "3px"
+        }
+      },
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ]
+      },
+      "status": "passed"
+    },
+    {
+      "id": "light-desktop-nested",
+      "colorScheme": "light",
+      "profile": {
+        "name": "desktop",
+        "width": 1440,
+        "height": 1000
+      },
+      "page": {
+        "name": "nested",
+        "route": "specimens/notes/nested",
+        "status": 200
+      },
+      "requests": [
+        {
+          "url": "http://127.0.0.1:8086/specimens/notes/nested",
+          "type": "document"
+        },
+        {
+          "url": "http://127.0.0.1:8086/themes/cabros/style.css",
+          "type": "stylesheet"
+        }
+      ],
+      "errors": [],
+      "external": [],
+      "layout": {
+        "width": 1440,
+        "scrollWidth": 1440,
+        "h1": 1,
+        "language": "es",
+        "bodyClass": "",
+        "scripts": 0,
+        "inlineHandlers": [],
+        "brokenImages": [],
+        "current": [
+          {
+            "href": "http://127.0.0.1:8086/specimens/notes/nested",
+            "visible": true
+          }
+        ],
+        "clipped": [],
+        "scrollRegions": [],
+        "contrast": [
+          {
+            "selector": ".brand",
+            "ratio": 18.096211979655724,
+            "minimum": 3
+          },
+          {
+            "selector": "main h1",
+            "ratio": 18.096211979655724,
+            "minimum": 3
+          },
+          {
+            "selector": "main p",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": "main p",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": "nav a",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": "nav a",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 7.004729208035935,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".site-footer",
+            "ratio": 7.004729208035935,
+            "minimum": 4.5
+          }
+        ]
+      },
+      "screenshot": "light-desktop-nested.png",
+      "keyboard": {
+        "skipVisible": true,
+        "mainFocused": true,
+        "outline": {
+          "style": "solid",
+          "width": "3px"
+        }
+      },
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ]
+      },
+      "status": "passed"
+    },
+    {
+      "id": "light-desktop-404",
+      "colorScheme": "light",
+      "profile": {
+        "name": "desktop",
+        "width": 1440,
+        "height": 1000
+      },
+      "page": {
+        "name": "404",
+        "route": "not-a-real-page",
+        "status": 404
+      },
+      "requests": [
+        {
+          "url": "http://127.0.0.1:8086/not-a-real-page",
+          "type": "document"
+        },
+        {
+          "url": "http://127.0.0.1:8086/themes/cabros/style.css",
+          "type": "stylesheet"
+        }
+      ],
+      "errors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "external": [],
+      "layout": {
+        "width": 1440,
+        "scrollWidth": 1440,
+        "h1": 1,
+        "language": "es",
+        "bodyClass": "",
+        "scripts": 0,
+        "inlineHandlers": [],
+        "brokenImages": [],
+        "current": [],
+        "clipped": [],
+        "scrollRegions": [],
+        "contrast": [
+          {
+            "selector": ".brand",
+            "ratio": 18.096211979655724,
+            "minimum": 3
+          },
+          {
+            "selector": "main h1",
+            "ratio": 18.096211979655724,
+            "minimum": 3
+          },
+          {
+            "selector": "main p",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": "main p",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": "nav a",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": "nav a",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 7.004729208035935,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".site-footer",
+            "ratio": 7.004729208035935,
+            "minimum": 4.5
+          }
+        ]
+      },
+      "screenshot": "light-desktop-404.png",
+      "keyboard": {
+        "skipVisible": true,
+        "mainFocused": true,
+        "outline": {
+          "style": "solid",
+          "width": "3px"
+        }
+      },
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ]
+      },
+      "status": "passed"
+    },
+    {
+      "id": "light-mobile-home",
+      "colorScheme": "light",
+      "profile": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "page": {
+        "name": "home",
+        "route": "",
+        "status": 200
+      },
+      "requests": [
+        {
+          "url": "http://127.0.0.1:8086/",
+          "type": "document"
+        },
+        {
+          "url": "http://127.0.0.1:8086/themes/cabros/style.css",
+          "type": "stylesheet"
+        }
+      ],
+      "errors": [],
+      "external": [],
+      "layout": {
+        "width": 390,
+        "scrollWidth": 390,
+        "h1": 1,
+        "language": "es",
+        "bodyClass": "home",
+        "scripts": 0,
+        "inlineHandlers": [],
+        "brokenImages": [],
+        "current": [
+          {
+            "href": "http://127.0.0.1:8086/",
+            "visible": true
+          }
+        ],
+        "clipped": [],
+        "scrollRegions": [],
+        "contrast": [
+          {
+            "selector": ".brand",
+            "ratio": 18.096211979655724,
+            "minimum": 3
+          },
+          {
+            "selector": "main h1",
+            "ratio": 18.096211979655724,
+            "minimum": 3
+          },
+          {
+            "selector": "main p",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": "main p",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": "nav a",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": "nav a",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 7.004729208035935,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".site-footer",
+            "ratio": 7.004729208035935,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".features small",
+            "ratio": 7.004729208035935,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".features small",
+            "ratio": 7.004729208035935,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".stats dt",
+            "ratio": 7.004729208035935,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".stats dt",
+            "ratio": 7.004729208035935,
+            "minimum": 4.5
+          }
+        ]
+      },
+      "screenshot": "light-mobile-home.png",
+      "keyboard": {
+        "skipVisible": true,
+        "mainFocused": true,
+        "outline": {
+          "style": "solid",
+          "width": "3px"
+        }
+      },
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ]
+      },
+      "status": "passed"
+    },
+    {
+      "id": "light-mobile-manual",
+      "colorScheme": "light",
+      "profile": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "page": {
+        "name": "manual",
+        "route": "manual",
+        "status": 200
+      },
+      "requests": [
+        {
+          "url": "http://127.0.0.1:8086/manual",
+          "type": "document"
+        },
+        {
+          "url": "http://127.0.0.1:8086/themes/cabros/style.css",
+          "type": "stylesheet"
+        },
+        {
+          "url": "http://127.0.0.1:8086/assets/manual/archivo.svg",
+          "type": "image"
+        }
+      ],
+      "errors": [],
+      "external": [],
+      "layout": {
+        "width": 390,
+        "scrollWidth": 390,
+        "h1": 1,
+        "language": "es",
+        "bodyClass": "",
+        "scripts": 0,
+        "inlineHandlers": [],
+        "brokenImages": [],
+        "current": [
+          {
+            "href": "http://127.0.0.1:8086/manual",
+            "visible": true
+          },
+          {
+            "href": "http://127.0.0.1:8086/manual",
+            "visible": true
+          }
+        ],
+        "clipped": [],
+        "scrollRegions": [],
+        "contrast": [
+          {
+            "selector": ".brand",
+            "ratio": 18.096211979655724,
+            "minimum": 3
+          },
+          {
+            "selector": "main h1",
+            "ratio": 18.096211979655724,
+            "minimum": 3
+          },
+          {
+            "selector": "main p",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": "main p",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": "nav a",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": "nav a",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 7.004729208035935,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".site-footer",
+            "ratio": 7.004729208035935,
+            "minimum": 4.5
+          }
+        ]
+      },
+      "screenshot": "light-mobile-manual.png",
+      "keyboard": {
+        "skipVisible": true,
+        "mainFocused": true,
+        "outline": {
+          "style": "solid",
+          "width": "3px"
+        }
+      },
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ]
+      },
+      "status": "passed"
+    },
+    {
+      "id": "light-mobile-markdown",
+      "colorScheme": "light",
+      "profile": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "page": {
+        "name": "markdown",
+        "route": "aprender/markdown",
+        "status": 200
+      },
+      "requests": [
+        {
+          "url": "http://127.0.0.1:8086/aprender/markdown",
+          "type": "document"
+        },
+        {
+          "url": "http://127.0.0.1:8086/themes/cabros/style.css",
+          "type": "stylesheet"
+        },
+        {
+          "url": "http://127.0.0.1:8086/assets/manual/archivo.svg",
+          "type": "image"
+        }
+      ],
+      "errors": [],
+      "external": [],
+      "layout": {
+        "width": 390,
+        "scrollWidth": 390,
+        "h1": 1,
+        "language": "es",
+        "bodyClass": "",
+        "scripts": 0,
+        "inlineHandlers": [],
+        "brokenImages": [],
+        "current": [
+          {
+            "href": "http://127.0.0.1:8086/aprender/markdown",
+            "visible": true
+          }
+        ],
+        "clipped": [],
+        "scrollRegions": [],
+        "contrast": [
+          {
+            "selector": ".brand",
+            "ratio": 18.096211979655724,
+            "minimum": 3
+          },
+          {
+            "selector": "main h1",
+            "ratio": 18.096211979655724,
+            "minimum": 3
+          },
+          {
+            "selector": "main p",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": "main p",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": "nav a",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": "nav a",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 7.004729208035935,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".site-footer",
+            "ratio": 7.004729208035935,
+            "minimum": 4.5
+          },
+          {
+            "selector": "pre code",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "pre code",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "th",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "th",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "td",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": "td",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          }
+        ]
+      },
+      "screenshot": "light-mobile-markdown.png",
+      "keyboard": {
+        "skipVisible": true,
+        "mainFocused": true,
+        "outline": {
+          "style": "solid",
+          "width": "3px"
+        }
+      },
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ]
+      },
+      "status": "passed"
+    },
+    {
+      "id": "light-mobile-technical",
+      "colorScheme": "light",
+      "profile": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "page": {
+        "name": "technical",
+        "route": "specimen",
+        "status": 200
+      },
+      "requests": [
+        {
+          "url": "http://127.0.0.1:8086/specimen",
+          "type": "document"
+        },
+        {
+          "url": "http://127.0.0.1:8086/themes/cabros/style.css",
+          "type": "stylesheet"
+        },
+        {
+          "url": "http://127.0.0.1:8086/assets/manual/archivo.svg",
+          "type": "image"
+        }
+      ],
+      "errors": [],
+      "external": [],
+      "layout": {
+        "width": 390,
+        "scrollWidth": 390,
+        "h1": 1,
+        "language": "es",
+        "bodyClass": "",
+        "scripts": 0,
+        "inlineHandlers": [],
+        "brokenImages": [],
+        "current": [
+          {
+            "href": "http://127.0.0.1:8086/specimen",
+            "visible": true
+          }
+        ],
+        "clipped": [],
+        "scrollRegions": [
+          {
+            "tag": "TABLE",
+            "overflow": "auto"
+          }
+        ],
+        "contrast": [
+          {
+            "selector": ".brand",
+            "ratio": 18.096211979655724,
+            "minimum": 3
+          },
+          {
+            "selector": "main h1",
+            "ratio": 18.096211979655724,
+            "minimum": 3
+          },
+          {
+            "selector": "main p",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": "main p",
+            "ratio": 7.004729208035935,
+            "minimum": 4.5
+          },
+          {
+            "selector": "nav a",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": "nav a",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 7.004729208035935,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".page-meta",
+            "ratio": 7.004729208035935,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".site-footer",
+            "ratio": 7.004729208035935,
+            "minimum": 4.5
+          },
+          {
+            "selector": "pre code",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "pre code",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "th",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "th",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "td",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": "td",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          }
+        ]
+      },
+      "screenshot": "light-mobile-technical.png",
+      "keyboard": {
+        "skipVisible": true,
+        "mainFocused": true,
+        "outline": {
+          "style": "solid",
+          "width": "3px"
+        },
+        "table": {
+          "focused": true,
+          "scrollBefore": 0,
+          "scrollAfter": 40
+        }
+      },
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ]
+      },
+      "status": "passed"
+    },
+    {
+      "id": "light-mobile-nested",
+      "colorScheme": "light",
+      "profile": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "page": {
+        "name": "nested",
+        "route": "specimens/notes/nested",
+        "status": 200
+      },
+      "requests": [
+        {
+          "url": "http://127.0.0.1:8086/specimens/notes/nested",
+          "type": "document"
+        },
+        {
+          "url": "http://127.0.0.1:8086/themes/cabros/style.css",
+          "type": "stylesheet"
+        }
+      ],
+      "errors": [],
+      "external": [],
+      "layout": {
+        "width": 390,
+        "scrollWidth": 390,
+        "h1": 1,
+        "language": "es",
+        "bodyClass": "",
+        "scripts": 0,
+        "inlineHandlers": [],
+        "brokenImages": [],
+        "current": [
+          {
+            "href": "http://127.0.0.1:8086/specimens/notes/nested",
+            "visible": true
+          }
+        ],
+        "clipped": [],
+        "scrollRegions": [],
+        "contrast": [
+          {
+            "selector": ".brand",
+            "ratio": 18.096211979655724,
+            "minimum": 3
+          },
+          {
+            "selector": "main h1",
+            "ratio": 18.096211979655724,
+            "minimum": 3
+          },
+          {
+            "selector": "main p",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": "main p",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": "nav a",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": "nav a",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 7.004729208035935,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".site-footer",
+            "ratio": 7.004729208035935,
+            "minimum": 4.5
+          }
+        ]
+      },
+      "screenshot": "light-mobile-nested.png",
+      "keyboard": {
+        "skipVisible": true,
+        "mainFocused": true,
+        "outline": {
+          "style": "solid",
+          "width": "3px"
+        }
+      },
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ]
+      },
+      "status": "passed"
+    },
+    {
+      "id": "light-mobile-404",
+      "colorScheme": "light",
+      "profile": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "page": {
+        "name": "404",
+        "route": "not-a-real-page",
+        "status": 404
+      },
+      "requests": [
+        {
+          "url": "http://127.0.0.1:8086/not-a-real-page",
+          "type": "document"
+        },
+        {
+          "url": "http://127.0.0.1:8086/themes/cabros/style.css",
+          "type": "stylesheet"
+        }
+      ],
+      "errors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "external": [],
+      "layout": {
+        "width": 390,
+        "scrollWidth": 390,
+        "h1": 1,
+        "language": "es",
+        "bodyClass": "",
+        "scripts": 0,
+        "inlineHandlers": [],
+        "brokenImages": [],
+        "current": [],
+        "clipped": [],
+        "scrollRegions": [],
+        "contrast": [
+          {
+            "selector": ".brand",
+            "ratio": 18.096211979655724,
+            "minimum": 3
+          },
+          {
+            "selector": "main h1",
+            "ratio": 18.096211979655724,
+            "minimum": 3
+          },
+          {
+            "selector": "main p",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": "main p",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": "nav a",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": "nav a",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 7.004729208035935,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".site-footer",
+            "ratio": 7.004729208035935,
+            "minimum": 4.5
+          }
+        ]
+      },
+      "screenshot": "light-mobile-404.png",
+      "keyboard": {
+        "skipVisible": true,
+        "mainFocused": true,
+        "outline": {
+          "style": "solid",
+          "width": "3px"
+        }
+      },
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ]
+      },
+      "status": "passed"
+    },
+    {
+      "id": "light-compact-home",
+      "colorScheme": "light",
+      "profile": {
+        "name": "compact",
+        "width": 320,
+        "height": 800
+      },
+      "page": {
+        "name": "home",
+        "route": "",
+        "status": 200
+      },
+      "requests": [
+        {
+          "url": "http://127.0.0.1:8086/",
+          "type": "document"
+        },
+        {
+          "url": "http://127.0.0.1:8086/themes/cabros/style.css",
+          "type": "stylesheet"
+        }
+      ],
+      "errors": [],
+      "external": [],
+      "layout": {
+        "width": 320,
+        "scrollWidth": 320,
+        "h1": 1,
+        "language": "es",
+        "bodyClass": "home",
+        "scripts": 0,
+        "inlineHandlers": [],
+        "brokenImages": [],
+        "current": [
+          {
+            "href": "http://127.0.0.1:8086/",
+            "visible": true
+          }
+        ],
+        "clipped": [],
+        "scrollRegions": [],
+        "contrast": [
+          {
+            "selector": ".brand",
+            "ratio": 18.096211979655724,
+            "minimum": 3
+          },
+          {
+            "selector": "main h1",
+            "ratio": 18.096211979655724,
+            "minimum": 3
+          },
+          {
+            "selector": "main p",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": "main p",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": "nav a",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": "nav a",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 7.004729208035935,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".site-footer",
+            "ratio": 7.004729208035935,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".features small",
+            "ratio": 7.004729208035935,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".features small",
+            "ratio": 7.004729208035935,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".stats dt",
+            "ratio": 7.004729208035935,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".stats dt",
+            "ratio": 7.004729208035935,
+            "minimum": 4.5
+          }
+        ]
+      },
+      "screenshot": "light-compact-home.png",
+      "keyboard": {
+        "skipVisible": true,
+        "mainFocused": true,
+        "outline": {
+          "style": "solid",
+          "width": "3px"
+        }
+      },
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ]
+      },
+      "status": "passed"
+    },
+    {
+      "id": "light-compact-manual",
+      "colorScheme": "light",
+      "profile": {
+        "name": "compact",
+        "width": 320,
+        "height": 800
+      },
+      "page": {
+        "name": "manual",
+        "route": "manual",
+        "status": 200
+      },
+      "requests": [
+        {
+          "url": "http://127.0.0.1:8086/manual",
+          "type": "document"
+        },
+        {
+          "url": "http://127.0.0.1:8086/themes/cabros/style.css",
+          "type": "stylesheet"
+        },
+        {
+          "url": "http://127.0.0.1:8086/assets/manual/archivo.svg",
+          "type": "image"
+        }
+      ],
+      "errors": [],
+      "external": [],
+      "layout": {
+        "width": 320,
+        "scrollWidth": 320,
+        "h1": 1,
+        "language": "es",
+        "bodyClass": "",
+        "scripts": 0,
+        "inlineHandlers": [],
+        "brokenImages": [],
+        "current": [
+          {
+            "href": "http://127.0.0.1:8086/manual",
+            "visible": true
+          },
+          {
+            "href": "http://127.0.0.1:8086/manual",
+            "visible": true
+          }
+        ],
+        "clipped": [],
+        "scrollRegions": [],
+        "contrast": [
+          {
+            "selector": ".brand",
+            "ratio": 18.096211979655724,
+            "minimum": 3
+          },
+          {
+            "selector": "main h1",
+            "ratio": 18.096211979655724,
+            "minimum": 3
+          },
+          {
+            "selector": "main p",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": "main p",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": "nav a",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": "nav a",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 7.004729208035935,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".site-footer",
+            "ratio": 7.004729208035935,
+            "minimum": 4.5
+          }
+        ]
+      },
+      "screenshot": "light-compact-manual.png",
+      "keyboard": {
+        "skipVisible": true,
+        "mainFocused": true,
+        "outline": {
+          "style": "solid",
+          "width": "3px"
+        }
+      },
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ]
+      },
+      "status": "passed"
+    },
+    {
+      "id": "light-compact-markdown",
+      "colorScheme": "light",
+      "profile": {
+        "name": "compact",
+        "width": 320,
+        "height": 800
+      },
+      "page": {
+        "name": "markdown",
+        "route": "aprender/markdown",
+        "status": 200
+      },
+      "requests": [
+        {
+          "url": "http://127.0.0.1:8086/aprender/markdown",
+          "type": "document"
+        },
+        {
+          "url": "http://127.0.0.1:8086/themes/cabros/style.css",
+          "type": "stylesheet"
+        },
+        {
+          "url": "http://127.0.0.1:8086/assets/manual/archivo.svg",
+          "type": "image"
+        }
+      ],
+      "errors": [],
+      "external": [],
+      "layout": {
+        "width": 320,
+        "scrollWidth": 320,
+        "h1": 1,
+        "language": "es",
+        "bodyClass": "",
+        "scripts": 0,
+        "inlineHandlers": [],
+        "brokenImages": [],
+        "current": [
+          {
+            "href": "http://127.0.0.1:8086/aprender/markdown",
+            "visible": true
+          }
+        ],
+        "clipped": [],
+        "scrollRegions": [],
+        "contrast": [
+          {
+            "selector": ".brand",
+            "ratio": 18.096211979655724,
+            "minimum": 3
+          },
+          {
+            "selector": "main h1",
+            "ratio": 18.096211979655724,
+            "minimum": 3
+          },
+          {
+            "selector": "main p",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": "main p",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": "nav a",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": "nav a",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 7.004729208035935,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".site-footer",
+            "ratio": 7.004729208035935,
+            "minimum": 4.5
+          },
+          {
+            "selector": "pre code",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "pre code",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "th",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "th",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "td",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": "td",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          }
+        ]
+      },
+      "screenshot": "light-compact-markdown.png",
+      "keyboard": {
+        "skipVisible": true,
+        "mainFocused": true,
+        "outline": {
+          "style": "solid",
+          "width": "3px"
+        }
+      },
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ]
+      },
+      "status": "passed"
+    },
+    {
+      "id": "light-compact-technical",
+      "colorScheme": "light",
+      "profile": {
+        "name": "compact",
+        "width": 320,
+        "height": 800
+      },
+      "page": {
+        "name": "technical",
+        "route": "specimen",
+        "status": 200
+      },
+      "requests": [
+        {
+          "url": "http://127.0.0.1:8086/specimen",
+          "type": "document"
+        },
+        {
+          "url": "http://127.0.0.1:8086/themes/cabros/style.css",
+          "type": "stylesheet"
+        },
+        {
+          "url": "http://127.0.0.1:8086/assets/manual/archivo.svg",
+          "type": "image"
+        }
+      ],
+      "errors": [],
+      "external": [],
+      "layout": {
+        "width": 320,
+        "scrollWidth": 320,
+        "h1": 1,
+        "language": "es",
+        "bodyClass": "",
+        "scripts": 0,
+        "inlineHandlers": [],
+        "brokenImages": [],
+        "current": [
+          {
+            "href": "http://127.0.0.1:8086/specimen",
+            "visible": true
+          }
+        ],
+        "clipped": [],
+        "scrollRegions": [
+          {
+            "tag": "TABLE",
+            "overflow": "auto"
+          }
+        ],
+        "contrast": [
+          {
+            "selector": ".brand",
+            "ratio": 18.096211979655724,
+            "minimum": 3
+          },
+          {
+            "selector": "main h1",
+            "ratio": 18.096211979655724,
+            "minimum": 3
+          },
+          {
+            "selector": "main p",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": "main p",
+            "ratio": 7.004729208035935,
+            "minimum": 4.5
+          },
+          {
+            "selector": "nav a",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": "nav a",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 7.004729208035935,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".page-meta",
+            "ratio": 7.004729208035935,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".site-footer",
+            "ratio": 7.004729208035935,
+            "minimum": 4.5
+          },
+          {
+            "selector": "pre code",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "pre code",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "th",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "th",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "td",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": "td",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          }
+        ]
+      },
+      "screenshot": "light-compact-technical.png",
+      "keyboard": {
+        "skipVisible": true,
+        "mainFocused": true,
+        "outline": {
+          "style": "solid",
+          "width": "3px"
+        },
+        "table": {
+          "focused": true,
+          "scrollBefore": 0,
+          "scrollAfter": 40
+        }
+      },
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ]
+      },
+      "status": "passed"
+    },
+    {
+      "id": "light-compact-nested",
+      "colorScheme": "light",
+      "profile": {
+        "name": "compact",
+        "width": 320,
+        "height": 800
+      },
+      "page": {
+        "name": "nested",
+        "route": "specimens/notes/nested",
+        "status": 200
+      },
+      "requests": [
+        {
+          "url": "http://127.0.0.1:8086/specimens/notes/nested",
+          "type": "document"
+        },
+        {
+          "url": "http://127.0.0.1:8086/themes/cabros/style.css",
+          "type": "stylesheet"
+        }
+      ],
+      "errors": [],
+      "external": [],
+      "layout": {
+        "width": 320,
+        "scrollWidth": 320,
+        "h1": 1,
+        "language": "es",
+        "bodyClass": "",
+        "scripts": 0,
+        "inlineHandlers": [],
+        "brokenImages": [],
+        "current": [
+          {
+            "href": "http://127.0.0.1:8086/specimens/notes/nested",
+            "visible": true
+          }
+        ],
+        "clipped": [],
+        "scrollRegions": [],
+        "contrast": [
+          {
+            "selector": ".brand",
+            "ratio": 18.096211979655724,
+            "minimum": 3
+          },
+          {
+            "selector": "main h1",
+            "ratio": 18.096211979655724,
+            "minimum": 3
+          },
+          {
+            "selector": "main p",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": "main p",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": "nav a",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": "nav a",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 7.004729208035935,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".site-footer",
+            "ratio": 7.004729208035935,
+            "minimum": 4.5
+          }
+        ]
+      },
+      "screenshot": "light-compact-nested.png",
+      "keyboard": {
+        "skipVisible": true,
+        "mainFocused": true,
+        "outline": {
+          "style": "solid",
+          "width": "3px"
+        }
+      },
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ]
+      },
+      "status": "passed"
+    },
+    {
+      "id": "light-compact-404",
+      "colorScheme": "light",
+      "profile": {
+        "name": "compact",
+        "width": 320,
+        "height": 800
+      },
+      "page": {
+        "name": "404",
+        "route": "not-a-real-page",
+        "status": 404
+      },
+      "requests": [
+        {
+          "url": "http://127.0.0.1:8086/not-a-real-page",
+          "type": "document"
+        },
+        {
+          "url": "http://127.0.0.1:8086/themes/cabros/style.css",
+          "type": "stylesheet"
+        }
+      ],
+      "errors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "external": [],
+      "layout": {
+        "width": 320,
+        "scrollWidth": 320,
+        "h1": 1,
+        "language": "es",
+        "bodyClass": "",
+        "scripts": 0,
+        "inlineHandlers": [],
+        "brokenImages": [],
+        "current": [],
+        "clipped": [],
+        "scrollRegions": [],
+        "contrast": [
+          {
+            "selector": ".brand",
+            "ratio": 18.096211979655724,
+            "minimum": 3
+          },
+          {
+            "selector": "main h1",
+            "ratio": 18.096211979655724,
+            "minimum": 3
+          },
+          {
+            "selector": "main p",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": "main p",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": "nav a",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": "nav a",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 7.004729208035935,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".site-footer",
+            "ratio": 7.004729208035935,
+            "minimum": 4.5
+          }
+        ]
+      },
+      "screenshot": "light-compact-404.png",
+      "keyboard": {
+        "skipVisible": true,
+        "mainFocused": true,
+        "outline": {
+          "style": "solid",
+          "width": "3px"
+        }
+      },
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ]
+      },
+      "status": "passed"
+    },
+    {
+      "id": "light-reflow-400-home",
+      "colorScheme": "light",
+      "profile": {
+        "name": "reflow-400",
+        "width": 320,
+        "height": 225
+      },
+      "page": {
+        "name": "home",
+        "route": "",
+        "status": 200
+      },
+      "requests": [
+        {
+          "url": "http://127.0.0.1:8086/",
+          "type": "document"
+        },
+        {
+          "url": "http://127.0.0.1:8086/themes/cabros/style.css",
+          "type": "stylesheet"
+        }
+      ],
+      "errors": [],
+      "external": [],
+      "layout": {
+        "width": 320,
+        "scrollWidth": 320,
+        "h1": 1,
+        "language": "es",
+        "bodyClass": "home",
+        "scripts": 0,
+        "inlineHandlers": [],
+        "brokenImages": [],
+        "current": [
+          {
+            "href": "http://127.0.0.1:8086/",
+            "visible": true
+          }
+        ],
+        "clipped": [],
+        "scrollRegions": [],
+        "contrast": [
+          {
+            "selector": ".brand",
+            "ratio": 18.096211979655724,
+            "minimum": 3
+          },
+          {
+            "selector": "main h1",
+            "ratio": 18.096211979655724,
+            "minimum": 3
+          },
+          {
+            "selector": "main p",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": "main p",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": "nav a",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": "nav a",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 7.004729208035935,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".site-footer",
+            "ratio": 7.004729208035935,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".features small",
+            "ratio": 7.004729208035935,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".features small",
+            "ratio": 7.004729208035935,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".stats dt",
+            "ratio": 7.004729208035935,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".stats dt",
+            "ratio": 7.004729208035935,
+            "minimum": 4.5
+          }
+        ]
+      },
+      "screenshot": "light-reflow-400-home.png",
+      "keyboard": {
+        "skipVisible": true,
+        "mainFocused": true,
+        "outline": {
+          "style": "solid",
+          "width": "3px"
+        }
+      },
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ]
+      },
+      "status": "passed"
+    },
+    {
+      "id": "light-reflow-400-manual",
+      "colorScheme": "light",
+      "profile": {
+        "name": "reflow-400",
+        "width": 320,
+        "height": 225
+      },
+      "page": {
+        "name": "manual",
+        "route": "manual",
+        "status": 200
+      },
+      "requests": [
+        {
+          "url": "http://127.0.0.1:8086/manual",
+          "type": "document"
+        },
+        {
+          "url": "http://127.0.0.1:8086/themes/cabros/style.css",
+          "type": "stylesheet"
+        },
+        {
+          "url": "http://127.0.0.1:8086/assets/manual/archivo.svg",
+          "type": "image"
+        }
+      ],
+      "errors": [],
+      "external": [],
+      "layout": {
+        "width": 320,
+        "scrollWidth": 320,
+        "h1": 1,
+        "language": "es",
+        "bodyClass": "",
+        "scripts": 0,
+        "inlineHandlers": [],
+        "brokenImages": [],
+        "current": [
+          {
+            "href": "http://127.0.0.1:8086/manual",
+            "visible": true
+          },
+          {
+            "href": "http://127.0.0.1:8086/manual",
+            "visible": true
+          }
+        ],
+        "clipped": [],
+        "scrollRegions": [],
+        "contrast": [
+          {
+            "selector": ".brand",
+            "ratio": 18.096211979655724,
+            "minimum": 3
+          },
+          {
+            "selector": "main h1",
+            "ratio": 18.096211979655724,
+            "minimum": 3
+          },
+          {
+            "selector": "main p",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": "main p",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": "nav a",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": "nav a",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 7.004729208035935,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".site-footer",
+            "ratio": 7.004729208035935,
+            "minimum": 4.5
+          }
+        ]
+      },
+      "screenshot": "light-reflow-400-manual.png",
+      "keyboard": {
+        "skipVisible": true,
+        "mainFocused": true,
+        "outline": {
+          "style": "solid",
+          "width": "3px"
+        }
+      },
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ]
+      },
+      "status": "passed"
+    },
+    {
+      "id": "light-reflow-400-markdown",
+      "colorScheme": "light",
+      "profile": {
+        "name": "reflow-400",
+        "width": 320,
+        "height": 225
+      },
+      "page": {
+        "name": "markdown",
+        "route": "aprender/markdown",
+        "status": 200
+      },
+      "requests": [
+        {
+          "url": "http://127.0.0.1:8086/aprender/markdown",
+          "type": "document"
+        },
+        {
+          "url": "http://127.0.0.1:8086/themes/cabros/style.css",
+          "type": "stylesheet"
+        },
+        {
+          "url": "http://127.0.0.1:8086/assets/manual/archivo.svg",
+          "type": "image"
+        }
+      ],
+      "errors": [],
+      "external": [],
+      "layout": {
+        "width": 320,
+        "scrollWidth": 320,
+        "h1": 1,
+        "language": "es",
+        "bodyClass": "",
+        "scripts": 0,
+        "inlineHandlers": [],
+        "brokenImages": [],
+        "current": [
+          {
+            "href": "http://127.0.0.1:8086/aprender/markdown",
+            "visible": true
+          }
+        ],
+        "clipped": [],
+        "scrollRegions": [],
+        "contrast": [
+          {
+            "selector": ".brand",
+            "ratio": 18.096211979655724,
+            "minimum": 3
+          },
+          {
+            "selector": "main h1",
+            "ratio": 18.096211979655724,
+            "minimum": 3
+          },
+          {
+            "selector": "main p",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": "main p",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": "nav a",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": "nav a",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 7.004729208035935,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".site-footer",
+            "ratio": 7.004729208035935,
+            "minimum": 4.5
+          },
+          {
+            "selector": "pre code",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "pre code",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "th",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "th",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "td",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": "td",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          }
+        ]
+      },
+      "screenshot": "light-reflow-400-markdown.png",
+      "keyboard": {
+        "skipVisible": true,
+        "mainFocused": true,
+        "outline": {
+          "style": "solid",
+          "width": "3px"
+        }
+      },
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ]
+      },
+      "status": "passed"
+    },
+    {
+      "id": "light-reflow-400-technical",
+      "colorScheme": "light",
+      "profile": {
+        "name": "reflow-400",
+        "width": 320,
+        "height": 225
+      },
+      "page": {
+        "name": "technical",
+        "route": "specimen",
+        "status": 200
+      },
+      "requests": [
+        {
+          "url": "http://127.0.0.1:8086/specimen",
+          "type": "document"
+        },
+        {
+          "url": "http://127.0.0.1:8086/themes/cabros/style.css",
+          "type": "stylesheet"
+        },
+        {
+          "url": "http://127.0.0.1:8086/assets/manual/archivo.svg",
+          "type": "image"
+        }
+      ],
+      "errors": [],
+      "external": [],
+      "layout": {
+        "width": 320,
+        "scrollWidth": 320,
+        "h1": 1,
+        "language": "es",
+        "bodyClass": "",
+        "scripts": 0,
+        "inlineHandlers": [],
+        "brokenImages": [],
+        "current": [
+          {
+            "href": "http://127.0.0.1:8086/specimen",
+            "visible": true
+          }
+        ],
+        "clipped": [],
+        "scrollRegions": [
+          {
+            "tag": "TABLE",
+            "overflow": "auto"
+          }
+        ],
+        "contrast": [
+          {
+            "selector": ".brand",
+            "ratio": 18.096211979655724,
+            "minimum": 3
+          },
+          {
+            "selector": "main h1",
+            "ratio": 18.096211979655724,
+            "minimum": 3
+          },
+          {
+            "selector": "main p",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": "main p",
+            "ratio": 7.004729208035935,
+            "minimum": 4.5
+          },
+          {
+            "selector": "nav a",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": "nav a",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 7.004729208035935,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".page-meta",
+            "ratio": 7.004729208035935,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".site-footer",
+            "ratio": 7.004729208035935,
+            "minimum": 4.5
+          },
+          {
+            "selector": "pre code",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "pre code",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "th",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "th",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "td",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": "td",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          }
+        ]
+      },
+      "screenshot": "light-reflow-400-technical.png",
+      "keyboard": {
+        "skipVisible": true,
+        "mainFocused": true,
+        "outline": {
+          "style": "solid",
+          "width": "3px"
+        },
+        "table": {
+          "focused": true,
+          "scrollBefore": 0,
+          "scrollAfter": 40
+        }
+      },
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ]
+      },
+      "status": "passed"
+    },
+    {
+      "id": "light-reflow-400-nested",
+      "colorScheme": "light",
+      "profile": {
+        "name": "reflow-400",
+        "width": 320,
+        "height": 225
+      },
+      "page": {
+        "name": "nested",
+        "route": "specimens/notes/nested",
+        "status": 200
+      },
+      "requests": [
+        {
+          "url": "http://127.0.0.1:8086/specimens/notes/nested",
+          "type": "document"
+        },
+        {
+          "url": "http://127.0.0.1:8086/themes/cabros/style.css",
+          "type": "stylesheet"
+        }
+      ],
+      "errors": [],
+      "external": [],
+      "layout": {
+        "width": 320,
+        "scrollWidth": 320,
+        "h1": 1,
+        "language": "es",
+        "bodyClass": "",
+        "scripts": 0,
+        "inlineHandlers": [],
+        "brokenImages": [],
+        "current": [
+          {
+            "href": "http://127.0.0.1:8086/specimens/notes/nested",
+            "visible": true
+          }
+        ],
+        "clipped": [],
+        "scrollRegions": [],
+        "contrast": [
+          {
+            "selector": ".brand",
+            "ratio": 18.096211979655724,
+            "minimum": 3
+          },
+          {
+            "selector": "main h1",
+            "ratio": 18.096211979655724,
+            "minimum": 3
+          },
+          {
+            "selector": "main p",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": "main p",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": "nav a",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": "nav a",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 7.004729208035935,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".site-footer",
+            "ratio": 7.004729208035935,
+            "minimum": 4.5
+          }
+        ]
+      },
+      "screenshot": "light-reflow-400-nested.png",
+      "keyboard": {
+        "skipVisible": true,
+        "mainFocused": true,
+        "outline": {
+          "style": "solid",
+          "width": "3px"
+        }
+      },
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ]
+      },
+      "status": "passed"
+    },
+    {
+      "id": "light-reflow-400-404",
+      "colorScheme": "light",
+      "profile": {
+        "name": "reflow-400",
+        "width": 320,
+        "height": 225
+      },
+      "page": {
+        "name": "404",
+        "route": "not-a-real-page",
+        "status": 404
+      },
+      "requests": [
+        {
+          "url": "http://127.0.0.1:8086/not-a-real-page",
+          "type": "document"
+        },
+        {
+          "url": "http://127.0.0.1:8086/themes/cabros/style.css",
+          "type": "stylesheet"
+        }
+      ],
+      "errors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "external": [],
+      "layout": {
+        "width": 320,
+        "scrollWidth": 320,
+        "h1": 1,
+        "language": "es",
+        "bodyClass": "",
+        "scripts": 0,
+        "inlineHandlers": [],
+        "brokenImages": [],
+        "current": [],
+        "clipped": [],
+        "scrollRegions": [],
+        "contrast": [
+          {
+            "selector": ".brand",
+            "ratio": 18.096211979655724,
+            "minimum": 3
+          },
+          {
+            "selector": "main h1",
+            "ratio": 18.096211979655724,
+            "minimum": 3
+          },
+          {
+            "selector": "main p",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": "main p",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": "nav a",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": "nav a",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 7.004729208035935,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 18.096211979655724,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".site-footer",
+            "ratio": 7.004729208035935,
+            "minimum": 4.5
+          }
+        ]
+      },
+      "screenshot": "light-reflow-400-404.png",
+      "keyboard": {
+        "skipVisible": true,
+        "mainFocused": true,
+        "outline": {
+          "style": "solid",
+          "width": "3px"
+        }
+      },
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ]
+      },
+      "status": "passed"
+    },
+    {
+      "id": "dark-desktop-home",
+      "colorScheme": "dark",
+      "profile": {
+        "name": "desktop",
+        "width": 1440,
+        "height": 1000
+      },
+      "page": {
+        "name": "home",
+        "route": "",
+        "status": 200
+      },
+      "requests": [
+        {
+          "url": "http://127.0.0.1:8086/",
+          "type": "document"
+        },
+        {
+          "url": "http://127.0.0.1:8086/themes/cabros/style.css",
+          "type": "stylesheet"
+        }
+      ],
+      "errors": [],
+      "external": [],
+      "layout": {
+        "width": 1440,
+        "scrollWidth": 1440,
+        "h1": 1,
+        "language": "es",
+        "bodyClass": "home",
+        "scripts": 0,
+        "inlineHandlers": [],
+        "brokenImages": [],
+        "current": [
+          {
+            "href": "http://127.0.0.1:8086/",
+            "visible": true
+          }
+        ],
+        "clipped": [],
+        "scrollRegions": [],
+        "contrast": [
+          {
+            "selector": ".brand",
+            "ratio": 16.59851177159462,
+            "minimum": 3
+          },
+          {
+            "selector": "main h1",
+            "ratio": 16.59851177159462,
+            "minimum": 3
+          },
+          {
+            "selector": "main p",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "main p",
+            "ratio": 16.59851177159462,
+            "minimum": 3
+          },
+          {
+            "selector": "nav a",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "nav a",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 8.825384700621184,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".site-footer",
+            "ratio": 8.825384700621184,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".features small",
+            "ratio": 8.825384700621184,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".features small",
+            "ratio": 8.825384700621184,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".stats dt",
+            "ratio": 8.825384700621184,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".stats dt",
+            "ratio": 8.825384700621184,
+            "minimum": 4.5
+          }
+        ]
+      },
+      "screenshot": "dark-desktop-home.png",
+      "keyboard": {
+        "skipVisible": true,
+        "mainFocused": true,
+        "outline": {
+          "style": "solid",
+          "width": "3px"
+        }
+      },
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ]
+      },
+      "status": "passed"
+    },
+    {
+      "id": "dark-desktop-manual",
+      "colorScheme": "dark",
+      "profile": {
+        "name": "desktop",
+        "width": 1440,
+        "height": 1000
+      },
+      "page": {
+        "name": "manual",
+        "route": "manual",
+        "status": 200
+      },
+      "requests": [
+        {
+          "url": "http://127.0.0.1:8086/manual",
+          "type": "document"
+        },
+        {
+          "url": "http://127.0.0.1:8086/themes/cabros/style.css",
+          "type": "stylesheet"
+        },
+        {
+          "url": "http://127.0.0.1:8086/assets/manual/archivo.svg",
+          "type": "image"
+        }
+      ],
+      "errors": [],
+      "external": [],
+      "layout": {
+        "width": 1440,
+        "scrollWidth": 1440,
+        "h1": 1,
+        "language": "es",
+        "bodyClass": "",
+        "scripts": 0,
+        "inlineHandlers": [],
+        "brokenImages": [],
+        "current": [
+          {
+            "href": "http://127.0.0.1:8086/manual",
+            "visible": true
+          },
+          {
+            "href": "http://127.0.0.1:8086/manual",
+            "visible": true
+          }
+        ],
+        "clipped": [],
+        "scrollRegions": [],
+        "contrast": [
+          {
+            "selector": ".brand",
+            "ratio": 16.59851177159462,
+            "minimum": 3
+          },
+          {
+            "selector": "main h1",
+            "ratio": 16.59851177159462,
+            "minimum": 3
+          },
+          {
+            "selector": "main p",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "main p",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "nav a",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "nav a",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 8.825384700621184,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".site-footer",
+            "ratio": 8.825384700621184,
+            "minimum": 4.5
+          }
+        ]
+      },
+      "screenshot": "dark-desktop-manual.png",
+      "keyboard": {
+        "skipVisible": true,
+        "mainFocused": true,
+        "outline": {
+          "style": "solid",
+          "width": "3px"
+        }
+      },
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ]
+      },
+      "status": "passed"
+    },
+    {
+      "id": "dark-desktop-markdown",
+      "colorScheme": "dark",
+      "profile": {
+        "name": "desktop",
+        "width": 1440,
+        "height": 1000
+      },
+      "page": {
+        "name": "markdown",
+        "route": "aprender/markdown",
+        "status": 200
+      },
+      "requests": [
+        {
+          "url": "http://127.0.0.1:8086/aprender/markdown",
+          "type": "document"
+        },
+        {
+          "url": "http://127.0.0.1:8086/themes/cabros/style.css",
+          "type": "stylesheet"
+        },
+        {
+          "url": "http://127.0.0.1:8086/assets/manual/archivo.svg",
+          "type": "image"
+        }
+      ],
+      "errors": [],
+      "external": [],
+      "layout": {
+        "width": 1440,
+        "scrollWidth": 1440,
+        "h1": 1,
+        "language": "es",
+        "bodyClass": "",
+        "scripts": 0,
+        "inlineHandlers": [],
+        "brokenImages": [],
+        "current": [
+          {
+            "href": "http://127.0.0.1:8086/aprender/markdown",
+            "visible": true
+          }
+        ],
+        "clipped": [],
+        "scrollRegions": [],
+        "contrast": [
+          {
+            "selector": ".brand",
+            "ratio": 16.59851177159462,
+            "minimum": 3
+          },
+          {
+            "selector": "main h1",
+            "ratio": 16.59851177159462,
+            "minimum": 3
+          },
+          {
+            "selector": "main p",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "main p",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "nav a",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "nav a",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 8.825384700621184,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".site-footer",
+            "ratio": 8.825384700621184,
+            "minimum": 4.5
+          },
+          {
+            "selector": "pre code",
+            "ratio": 14.59322338694774,
+            "minimum": 4.5
+          },
+          {
+            "selector": "pre code",
+            "ratio": 14.59322338694774,
+            "minimum": 4.5
+          },
+          {
+            "selector": "th",
+            "ratio": 14.59322338694774,
+            "minimum": 4.5
+          },
+          {
+            "selector": "th",
+            "ratio": 14.59322338694774,
+            "minimum": 4.5
+          },
+          {
+            "selector": "td",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "td",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          }
+        ]
+      },
+      "screenshot": "dark-desktop-markdown.png",
+      "keyboard": {
+        "skipVisible": true,
+        "mainFocused": true,
+        "outline": {
+          "style": "solid",
+          "width": "3px"
+        }
+      },
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ]
+      },
+      "status": "passed"
+    },
+    {
+      "id": "dark-desktop-technical",
+      "colorScheme": "dark",
+      "profile": {
+        "name": "desktop",
+        "width": 1440,
+        "height": 1000
+      },
+      "page": {
+        "name": "technical",
+        "route": "specimen",
+        "status": 200
+      },
+      "requests": [
+        {
+          "url": "http://127.0.0.1:8086/specimen",
+          "type": "document"
+        },
+        {
+          "url": "http://127.0.0.1:8086/themes/cabros/style.css",
+          "type": "stylesheet"
+        },
+        {
+          "url": "http://127.0.0.1:8086/assets/manual/archivo.svg",
+          "type": "image"
+        }
+      ],
+      "errors": [],
+      "external": [],
+      "layout": {
+        "width": 1440,
+        "scrollWidth": 1440,
+        "h1": 1,
+        "language": "es",
+        "bodyClass": "",
+        "scripts": 0,
+        "inlineHandlers": [],
+        "brokenImages": [],
+        "current": [
+          {
+            "href": "http://127.0.0.1:8086/specimen",
+            "visible": true
+          }
+        ],
+        "clipped": [],
+        "scrollRegions": [],
+        "contrast": [
+          {
+            "selector": ".brand",
+            "ratio": 16.59851177159462,
+            "minimum": 3
+          },
+          {
+            "selector": "main h1",
+            "ratio": 16.59851177159462,
+            "minimum": 3
+          },
+          {
+            "selector": "main p",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "main p",
+            "ratio": 8.825384700621184,
+            "minimum": 4.5
+          },
+          {
+            "selector": "nav a",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "nav a",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 8.825384700621184,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".page-meta",
+            "ratio": 8.825384700621184,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".site-footer",
+            "ratio": 8.825384700621184,
+            "minimum": 4.5
+          },
+          {
+            "selector": "pre code",
+            "ratio": 14.59322338694774,
+            "minimum": 4.5
+          },
+          {
+            "selector": "pre code",
+            "ratio": 14.59322338694774,
+            "minimum": 4.5
+          },
+          {
+            "selector": "th",
+            "ratio": 14.59322338694774,
+            "minimum": 4.5
+          },
+          {
+            "selector": "th",
+            "ratio": 14.59322338694774,
+            "minimum": 4.5
+          },
+          {
+            "selector": "td",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "td",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          }
+        ]
+      },
+      "screenshot": "dark-desktop-technical.png",
+      "keyboard": {
+        "skipVisible": true,
+        "mainFocused": true,
+        "outline": {
+          "style": "solid",
+          "width": "3px"
+        }
+      },
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ]
+      },
+      "status": "passed"
+    },
+    {
+      "id": "dark-desktop-nested",
+      "colorScheme": "dark",
+      "profile": {
+        "name": "desktop",
+        "width": 1440,
+        "height": 1000
+      },
+      "page": {
+        "name": "nested",
+        "route": "specimens/notes/nested",
+        "status": 200
+      },
+      "requests": [
+        {
+          "url": "http://127.0.0.1:8086/specimens/notes/nested",
+          "type": "document"
+        },
+        {
+          "url": "http://127.0.0.1:8086/themes/cabros/style.css",
+          "type": "stylesheet"
+        }
+      ],
+      "errors": [],
+      "external": [],
+      "layout": {
+        "width": 1440,
+        "scrollWidth": 1440,
+        "h1": 1,
+        "language": "es",
+        "bodyClass": "",
+        "scripts": 0,
+        "inlineHandlers": [],
+        "brokenImages": [],
+        "current": [
+          {
+            "href": "http://127.0.0.1:8086/specimens/notes/nested",
+            "visible": true
+          }
+        ],
+        "clipped": [],
+        "scrollRegions": [],
+        "contrast": [
+          {
+            "selector": ".brand",
+            "ratio": 16.59851177159462,
+            "minimum": 3
+          },
+          {
+            "selector": "main h1",
+            "ratio": 16.59851177159462,
+            "minimum": 3
+          },
+          {
+            "selector": "main p",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "main p",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "nav a",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "nav a",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 8.825384700621184,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".site-footer",
+            "ratio": 8.825384700621184,
+            "minimum": 4.5
+          }
+        ]
+      },
+      "screenshot": "dark-desktop-nested.png",
+      "keyboard": {
+        "skipVisible": true,
+        "mainFocused": true,
+        "outline": {
+          "style": "solid",
+          "width": "3px"
+        }
+      },
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ]
+      },
+      "status": "passed"
+    },
+    {
+      "id": "dark-desktop-404",
+      "colorScheme": "dark",
+      "profile": {
+        "name": "desktop",
+        "width": 1440,
+        "height": 1000
+      },
+      "page": {
+        "name": "404",
+        "route": "not-a-real-page",
+        "status": 404
+      },
+      "requests": [
+        {
+          "url": "http://127.0.0.1:8086/not-a-real-page",
+          "type": "document"
+        },
+        {
+          "url": "http://127.0.0.1:8086/themes/cabros/style.css",
+          "type": "stylesheet"
+        }
+      ],
+      "errors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "external": [],
+      "layout": {
+        "width": 1440,
+        "scrollWidth": 1440,
+        "h1": 1,
+        "language": "es",
+        "bodyClass": "",
+        "scripts": 0,
+        "inlineHandlers": [],
+        "brokenImages": [],
+        "current": [],
+        "clipped": [],
+        "scrollRegions": [],
+        "contrast": [
+          {
+            "selector": ".brand",
+            "ratio": 16.59851177159462,
+            "minimum": 3
+          },
+          {
+            "selector": "main h1",
+            "ratio": 16.59851177159462,
+            "minimum": 3
+          },
+          {
+            "selector": "main p",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "main p",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "nav a",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "nav a",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 8.825384700621184,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".site-footer",
+            "ratio": 8.825384700621184,
+            "minimum": 4.5
+          }
+        ]
+      },
+      "screenshot": "dark-desktop-404.png",
+      "keyboard": {
+        "skipVisible": true,
+        "mainFocused": true,
+        "outline": {
+          "style": "solid",
+          "width": "3px"
+        }
+      },
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ]
+      },
+      "status": "passed"
+    },
+    {
+      "id": "dark-mobile-home",
+      "colorScheme": "dark",
+      "profile": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "page": {
+        "name": "home",
+        "route": "",
+        "status": 200
+      },
+      "requests": [
+        {
+          "url": "http://127.0.0.1:8086/",
+          "type": "document"
+        },
+        {
+          "url": "http://127.0.0.1:8086/themes/cabros/style.css",
+          "type": "stylesheet"
+        }
+      ],
+      "errors": [],
+      "external": [],
+      "layout": {
+        "width": 390,
+        "scrollWidth": 390,
+        "h1": 1,
+        "language": "es",
+        "bodyClass": "home",
+        "scripts": 0,
+        "inlineHandlers": [],
+        "brokenImages": [],
+        "current": [
+          {
+            "href": "http://127.0.0.1:8086/",
+            "visible": true
+          }
+        ],
+        "clipped": [],
+        "scrollRegions": [],
+        "contrast": [
+          {
+            "selector": ".brand",
+            "ratio": 16.59851177159462,
+            "minimum": 3
+          },
+          {
+            "selector": "main h1",
+            "ratio": 16.59851177159462,
+            "minimum": 3
+          },
+          {
+            "selector": "main p",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "main p",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "nav a",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "nav a",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 8.825384700621184,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".site-footer",
+            "ratio": 8.825384700621184,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".features small",
+            "ratio": 8.825384700621184,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".features small",
+            "ratio": 8.825384700621184,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".stats dt",
+            "ratio": 8.825384700621184,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".stats dt",
+            "ratio": 8.825384700621184,
+            "minimum": 4.5
+          }
+        ]
+      },
+      "screenshot": "dark-mobile-home.png",
+      "keyboard": {
+        "skipVisible": true,
+        "mainFocused": true,
+        "outline": {
+          "style": "solid",
+          "width": "3px"
+        }
+      },
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ]
+      },
+      "status": "passed"
+    },
+    {
+      "id": "dark-mobile-manual",
+      "colorScheme": "dark",
+      "profile": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "page": {
+        "name": "manual",
+        "route": "manual",
+        "status": 200
+      },
+      "requests": [
+        {
+          "url": "http://127.0.0.1:8086/manual",
+          "type": "document"
+        },
+        {
+          "url": "http://127.0.0.1:8086/themes/cabros/style.css",
+          "type": "stylesheet"
+        },
+        {
+          "url": "http://127.0.0.1:8086/assets/manual/archivo.svg",
+          "type": "image"
+        }
+      ],
+      "errors": [],
+      "external": [],
+      "layout": {
+        "width": 390,
+        "scrollWidth": 390,
+        "h1": 1,
+        "language": "es",
+        "bodyClass": "",
+        "scripts": 0,
+        "inlineHandlers": [],
+        "brokenImages": [],
+        "current": [
+          {
+            "href": "http://127.0.0.1:8086/manual",
+            "visible": true
+          },
+          {
+            "href": "http://127.0.0.1:8086/manual",
+            "visible": true
+          }
+        ],
+        "clipped": [],
+        "scrollRegions": [],
+        "contrast": [
+          {
+            "selector": ".brand",
+            "ratio": 16.59851177159462,
+            "minimum": 3
+          },
+          {
+            "selector": "main h1",
+            "ratio": 16.59851177159462,
+            "minimum": 3
+          },
+          {
+            "selector": "main p",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "main p",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "nav a",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "nav a",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 8.825384700621184,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".site-footer",
+            "ratio": 8.825384700621184,
+            "minimum": 4.5
+          }
+        ]
+      },
+      "screenshot": "dark-mobile-manual.png",
+      "keyboard": {
+        "skipVisible": true,
+        "mainFocused": true,
+        "outline": {
+          "style": "solid",
+          "width": "3px"
+        }
+      },
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ]
+      },
+      "status": "passed"
+    },
+    {
+      "id": "dark-mobile-markdown",
+      "colorScheme": "dark",
+      "profile": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "page": {
+        "name": "markdown",
+        "route": "aprender/markdown",
+        "status": 200
+      },
+      "requests": [
+        {
+          "url": "http://127.0.0.1:8086/aprender/markdown",
+          "type": "document"
+        },
+        {
+          "url": "http://127.0.0.1:8086/themes/cabros/style.css",
+          "type": "stylesheet"
+        },
+        {
+          "url": "http://127.0.0.1:8086/assets/manual/archivo.svg",
+          "type": "image"
+        }
+      ],
+      "errors": [],
+      "external": [],
+      "layout": {
+        "width": 390,
+        "scrollWidth": 390,
+        "h1": 1,
+        "language": "es",
+        "bodyClass": "",
+        "scripts": 0,
+        "inlineHandlers": [],
+        "brokenImages": [],
+        "current": [
+          {
+            "href": "http://127.0.0.1:8086/aprender/markdown",
+            "visible": true
+          }
+        ],
+        "clipped": [],
+        "scrollRegions": [],
+        "contrast": [
+          {
+            "selector": ".brand",
+            "ratio": 16.59851177159462,
+            "minimum": 3
+          },
+          {
+            "selector": "main h1",
+            "ratio": 16.59851177159462,
+            "minimum": 3
+          },
+          {
+            "selector": "main p",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "main p",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "nav a",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "nav a",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 8.825384700621184,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".site-footer",
+            "ratio": 8.825384700621184,
+            "minimum": 4.5
+          },
+          {
+            "selector": "pre code",
+            "ratio": 14.59322338694774,
+            "minimum": 4.5
+          },
+          {
+            "selector": "pre code",
+            "ratio": 14.59322338694774,
+            "minimum": 4.5
+          },
+          {
+            "selector": "th",
+            "ratio": 14.59322338694774,
+            "minimum": 4.5
+          },
+          {
+            "selector": "th",
+            "ratio": 14.59322338694774,
+            "minimum": 4.5
+          },
+          {
+            "selector": "td",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "td",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          }
+        ]
+      },
+      "screenshot": "dark-mobile-markdown.png",
+      "keyboard": {
+        "skipVisible": true,
+        "mainFocused": true,
+        "outline": {
+          "style": "solid",
+          "width": "3px"
+        }
+      },
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ]
+      },
+      "status": "passed"
+    },
+    {
+      "id": "dark-mobile-technical",
+      "colorScheme": "dark",
+      "profile": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "page": {
+        "name": "technical",
+        "route": "specimen",
+        "status": 200
+      },
+      "requests": [
+        {
+          "url": "http://127.0.0.1:8086/specimen",
+          "type": "document"
+        },
+        {
+          "url": "http://127.0.0.1:8086/themes/cabros/style.css",
+          "type": "stylesheet"
+        },
+        {
+          "url": "http://127.0.0.1:8086/assets/manual/archivo.svg",
+          "type": "image"
+        }
+      ],
+      "errors": [],
+      "external": [],
+      "layout": {
+        "width": 390,
+        "scrollWidth": 390,
+        "h1": 1,
+        "language": "es",
+        "bodyClass": "",
+        "scripts": 0,
+        "inlineHandlers": [],
+        "brokenImages": [],
+        "current": [
+          {
+            "href": "http://127.0.0.1:8086/specimen",
+            "visible": true
+          }
+        ],
+        "clipped": [],
+        "scrollRegions": [
+          {
+            "tag": "TABLE",
+            "overflow": "auto"
+          }
+        ],
+        "contrast": [
+          {
+            "selector": ".brand",
+            "ratio": 16.59851177159462,
+            "minimum": 3
+          },
+          {
+            "selector": "main h1",
+            "ratio": 16.59851177159462,
+            "minimum": 3
+          },
+          {
+            "selector": "main p",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "main p",
+            "ratio": 8.825384700621184,
+            "minimum": 4.5
+          },
+          {
+            "selector": "nav a",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "nav a",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 8.825384700621184,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".page-meta",
+            "ratio": 8.825384700621184,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".site-footer",
+            "ratio": 8.825384700621184,
+            "minimum": 4.5
+          },
+          {
+            "selector": "pre code",
+            "ratio": 14.59322338694774,
+            "minimum": 4.5
+          },
+          {
+            "selector": "pre code",
+            "ratio": 14.59322338694774,
+            "minimum": 4.5
+          },
+          {
+            "selector": "th",
+            "ratio": 14.59322338694774,
+            "minimum": 4.5
+          },
+          {
+            "selector": "th",
+            "ratio": 14.59322338694774,
+            "minimum": 4.5
+          },
+          {
+            "selector": "td",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "td",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          }
+        ]
+      },
+      "screenshot": "dark-mobile-technical.png",
+      "keyboard": {
+        "skipVisible": true,
+        "mainFocused": true,
+        "outline": {
+          "style": "solid",
+          "width": "3px"
+        },
+        "table": {
+          "focused": true,
+          "scrollBefore": 0,
+          "scrollAfter": 40
+        }
+      },
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ]
+      },
+      "status": "passed"
+    },
+    {
+      "id": "dark-mobile-nested",
+      "colorScheme": "dark",
+      "profile": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "page": {
+        "name": "nested",
+        "route": "specimens/notes/nested",
+        "status": 200
+      },
+      "requests": [
+        {
+          "url": "http://127.0.0.1:8086/specimens/notes/nested",
+          "type": "document"
+        },
+        {
+          "url": "http://127.0.0.1:8086/themes/cabros/style.css",
+          "type": "stylesheet"
+        }
+      ],
+      "errors": [],
+      "external": [],
+      "layout": {
+        "width": 390,
+        "scrollWidth": 390,
+        "h1": 1,
+        "language": "es",
+        "bodyClass": "",
+        "scripts": 0,
+        "inlineHandlers": [],
+        "brokenImages": [],
+        "current": [
+          {
+            "href": "http://127.0.0.1:8086/specimens/notes/nested",
+            "visible": true
+          }
+        ],
+        "clipped": [],
+        "scrollRegions": [],
+        "contrast": [
+          {
+            "selector": ".brand",
+            "ratio": 16.59851177159462,
+            "minimum": 3
+          },
+          {
+            "selector": "main h1",
+            "ratio": 16.59851177159462,
+            "minimum": 3
+          },
+          {
+            "selector": "main p",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "main p",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "nav a",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "nav a",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 8.825384700621184,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".site-footer",
+            "ratio": 8.825384700621184,
+            "minimum": 4.5
+          }
+        ]
+      },
+      "screenshot": "dark-mobile-nested.png",
+      "keyboard": {
+        "skipVisible": true,
+        "mainFocused": true,
+        "outline": {
+          "style": "solid",
+          "width": "3px"
+        }
+      },
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ]
+      },
+      "status": "passed"
+    },
+    {
+      "id": "dark-mobile-404",
+      "colorScheme": "dark",
+      "profile": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "page": {
+        "name": "404",
+        "route": "not-a-real-page",
+        "status": 404
+      },
+      "requests": [
+        {
+          "url": "http://127.0.0.1:8086/not-a-real-page",
+          "type": "document"
+        },
+        {
+          "url": "http://127.0.0.1:8086/themes/cabros/style.css",
+          "type": "stylesheet"
+        }
+      ],
+      "errors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "external": [],
+      "layout": {
+        "width": 390,
+        "scrollWidth": 390,
+        "h1": 1,
+        "language": "es",
+        "bodyClass": "",
+        "scripts": 0,
+        "inlineHandlers": [],
+        "brokenImages": [],
+        "current": [],
+        "clipped": [],
+        "scrollRegions": [],
+        "contrast": [
+          {
+            "selector": ".brand",
+            "ratio": 16.59851177159462,
+            "minimum": 3
+          },
+          {
+            "selector": "main h1",
+            "ratio": 16.59851177159462,
+            "minimum": 3
+          },
+          {
+            "selector": "main p",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "main p",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "nav a",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "nav a",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 8.825384700621184,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".site-footer",
+            "ratio": 8.825384700621184,
+            "minimum": 4.5
+          }
+        ]
+      },
+      "screenshot": "dark-mobile-404.png",
+      "keyboard": {
+        "skipVisible": true,
+        "mainFocused": true,
+        "outline": {
+          "style": "solid",
+          "width": "3px"
+        }
+      },
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ]
+      },
+      "status": "passed"
+    },
+    {
+      "id": "dark-compact-home",
+      "colorScheme": "dark",
+      "profile": {
+        "name": "compact",
+        "width": 320,
+        "height": 800
+      },
+      "page": {
+        "name": "home",
+        "route": "",
+        "status": 200
+      },
+      "requests": [
+        {
+          "url": "http://127.0.0.1:8086/",
+          "type": "document"
+        },
+        {
+          "url": "http://127.0.0.1:8086/themes/cabros/style.css",
+          "type": "stylesheet"
+        }
+      ],
+      "errors": [],
+      "external": [],
+      "layout": {
+        "width": 320,
+        "scrollWidth": 320,
+        "h1": 1,
+        "language": "es",
+        "bodyClass": "home",
+        "scripts": 0,
+        "inlineHandlers": [],
+        "brokenImages": [],
+        "current": [
+          {
+            "href": "http://127.0.0.1:8086/",
+            "visible": true
+          }
+        ],
+        "clipped": [],
+        "scrollRegions": [],
+        "contrast": [
+          {
+            "selector": ".brand",
+            "ratio": 16.59851177159462,
+            "minimum": 3
+          },
+          {
+            "selector": "main h1",
+            "ratio": 16.59851177159462,
+            "minimum": 3
+          },
+          {
+            "selector": "main p",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "main p",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "nav a",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "nav a",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 8.825384700621184,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".site-footer",
+            "ratio": 8.825384700621184,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".features small",
+            "ratio": 8.825384700621184,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".features small",
+            "ratio": 8.825384700621184,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".stats dt",
+            "ratio": 8.825384700621184,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".stats dt",
+            "ratio": 8.825384700621184,
+            "minimum": 4.5
+          }
+        ]
+      },
+      "screenshot": "dark-compact-home.png",
+      "keyboard": {
+        "skipVisible": true,
+        "mainFocused": true,
+        "outline": {
+          "style": "solid",
+          "width": "3px"
+        }
+      },
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ]
+      },
+      "status": "passed"
+    },
+    {
+      "id": "dark-compact-manual",
+      "colorScheme": "dark",
+      "profile": {
+        "name": "compact",
+        "width": 320,
+        "height": 800
+      },
+      "page": {
+        "name": "manual",
+        "route": "manual",
+        "status": 200
+      },
+      "requests": [
+        {
+          "url": "http://127.0.0.1:8086/manual",
+          "type": "document"
+        },
+        {
+          "url": "http://127.0.0.1:8086/themes/cabros/style.css",
+          "type": "stylesheet"
+        },
+        {
+          "url": "http://127.0.0.1:8086/assets/manual/archivo.svg",
+          "type": "image"
+        }
+      ],
+      "errors": [],
+      "external": [],
+      "layout": {
+        "width": 320,
+        "scrollWidth": 320,
+        "h1": 1,
+        "language": "es",
+        "bodyClass": "",
+        "scripts": 0,
+        "inlineHandlers": [],
+        "brokenImages": [],
+        "current": [
+          {
+            "href": "http://127.0.0.1:8086/manual",
+            "visible": true
+          },
+          {
+            "href": "http://127.0.0.1:8086/manual",
+            "visible": true
+          }
+        ],
+        "clipped": [],
+        "scrollRegions": [],
+        "contrast": [
+          {
+            "selector": ".brand",
+            "ratio": 16.59851177159462,
+            "minimum": 3
+          },
+          {
+            "selector": "main h1",
+            "ratio": 16.59851177159462,
+            "minimum": 3
+          },
+          {
+            "selector": "main p",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "main p",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "nav a",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "nav a",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 8.825384700621184,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".site-footer",
+            "ratio": 8.825384700621184,
+            "minimum": 4.5
+          }
+        ]
+      },
+      "screenshot": "dark-compact-manual.png",
+      "keyboard": {
+        "skipVisible": true,
+        "mainFocused": true,
+        "outline": {
+          "style": "solid",
+          "width": "3px"
+        }
+      },
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ]
+      },
+      "status": "passed"
+    },
+    {
+      "id": "dark-compact-markdown",
+      "colorScheme": "dark",
+      "profile": {
+        "name": "compact",
+        "width": 320,
+        "height": 800
+      },
+      "page": {
+        "name": "markdown",
+        "route": "aprender/markdown",
+        "status": 200
+      },
+      "requests": [
+        {
+          "url": "http://127.0.0.1:8086/aprender/markdown",
+          "type": "document"
+        },
+        {
+          "url": "http://127.0.0.1:8086/themes/cabros/style.css",
+          "type": "stylesheet"
+        },
+        {
+          "url": "http://127.0.0.1:8086/assets/manual/archivo.svg",
+          "type": "image"
+        }
+      ],
+      "errors": [],
+      "external": [],
+      "layout": {
+        "width": 320,
+        "scrollWidth": 320,
+        "h1": 1,
+        "language": "es",
+        "bodyClass": "",
+        "scripts": 0,
+        "inlineHandlers": [],
+        "brokenImages": [],
+        "current": [
+          {
+            "href": "http://127.0.0.1:8086/aprender/markdown",
+            "visible": true
+          }
+        ],
+        "clipped": [],
+        "scrollRegions": [],
+        "contrast": [
+          {
+            "selector": ".brand",
+            "ratio": 16.59851177159462,
+            "minimum": 3
+          },
+          {
+            "selector": "main h1",
+            "ratio": 16.59851177159462,
+            "minimum": 3
+          },
+          {
+            "selector": "main p",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "main p",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "nav a",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "nav a",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 8.825384700621184,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".site-footer",
+            "ratio": 8.825384700621184,
+            "minimum": 4.5
+          },
+          {
+            "selector": "pre code",
+            "ratio": 14.59322338694774,
+            "minimum": 4.5
+          },
+          {
+            "selector": "pre code",
+            "ratio": 14.59322338694774,
+            "minimum": 4.5
+          },
+          {
+            "selector": "th",
+            "ratio": 14.59322338694774,
+            "minimum": 4.5
+          },
+          {
+            "selector": "th",
+            "ratio": 14.59322338694774,
+            "minimum": 4.5
+          },
+          {
+            "selector": "td",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "td",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          }
+        ]
+      },
+      "screenshot": "dark-compact-markdown.png",
+      "keyboard": {
+        "skipVisible": true,
+        "mainFocused": true,
+        "outline": {
+          "style": "solid",
+          "width": "3px"
+        }
+      },
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ]
+      },
+      "status": "passed"
+    },
+    {
+      "id": "dark-compact-technical",
+      "colorScheme": "dark",
+      "profile": {
+        "name": "compact",
+        "width": 320,
+        "height": 800
+      },
+      "page": {
+        "name": "technical",
+        "route": "specimen",
+        "status": 200
+      },
+      "requests": [
+        {
+          "url": "http://127.0.0.1:8086/specimen",
+          "type": "document"
+        },
+        {
+          "url": "http://127.0.0.1:8086/themes/cabros/style.css",
+          "type": "stylesheet"
+        },
+        {
+          "url": "http://127.0.0.1:8086/assets/manual/archivo.svg",
+          "type": "image"
+        }
+      ],
+      "errors": [],
+      "external": [],
+      "layout": {
+        "width": 320,
+        "scrollWidth": 320,
+        "h1": 1,
+        "language": "es",
+        "bodyClass": "",
+        "scripts": 0,
+        "inlineHandlers": [],
+        "brokenImages": [],
+        "current": [
+          {
+            "href": "http://127.0.0.1:8086/specimen",
+            "visible": true
+          }
+        ],
+        "clipped": [],
+        "scrollRegions": [
+          {
+            "tag": "TABLE",
+            "overflow": "auto"
+          }
+        ],
+        "contrast": [
+          {
+            "selector": ".brand",
+            "ratio": 16.59851177159462,
+            "minimum": 3
+          },
+          {
+            "selector": "main h1",
+            "ratio": 16.59851177159462,
+            "minimum": 3
+          },
+          {
+            "selector": "main p",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "main p",
+            "ratio": 8.825384700621184,
+            "minimum": 4.5
+          },
+          {
+            "selector": "nav a",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "nav a",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 8.825384700621184,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".page-meta",
+            "ratio": 8.825384700621184,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".site-footer",
+            "ratio": 8.825384700621184,
+            "minimum": 4.5
+          },
+          {
+            "selector": "pre code",
+            "ratio": 14.59322338694774,
+            "minimum": 4.5
+          },
+          {
+            "selector": "pre code",
+            "ratio": 14.59322338694774,
+            "minimum": 4.5
+          },
+          {
+            "selector": "th",
+            "ratio": 14.59322338694774,
+            "minimum": 4.5
+          },
+          {
+            "selector": "th",
+            "ratio": 14.59322338694774,
+            "minimum": 4.5
+          },
+          {
+            "selector": "td",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "td",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          }
+        ]
+      },
+      "screenshot": "dark-compact-technical.png",
+      "keyboard": {
+        "skipVisible": true,
+        "mainFocused": true,
+        "outline": {
+          "style": "solid",
+          "width": "3px"
+        },
+        "table": {
+          "focused": true,
+          "scrollBefore": 0,
+          "scrollAfter": 40
+        }
+      },
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ]
+      },
+      "status": "passed"
+    },
+    {
+      "id": "dark-compact-nested",
+      "colorScheme": "dark",
+      "profile": {
+        "name": "compact",
+        "width": 320,
+        "height": 800
+      },
+      "page": {
+        "name": "nested",
+        "route": "specimens/notes/nested",
+        "status": 200
+      },
+      "requests": [
+        {
+          "url": "http://127.0.0.1:8086/specimens/notes/nested",
+          "type": "document"
+        },
+        {
+          "url": "http://127.0.0.1:8086/themes/cabros/style.css",
+          "type": "stylesheet"
+        }
+      ],
+      "errors": [],
+      "external": [],
+      "layout": {
+        "width": 320,
+        "scrollWidth": 320,
+        "h1": 1,
+        "language": "es",
+        "bodyClass": "",
+        "scripts": 0,
+        "inlineHandlers": [],
+        "brokenImages": [],
+        "current": [
+          {
+            "href": "http://127.0.0.1:8086/specimens/notes/nested",
+            "visible": true
+          }
+        ],
+        "clipped": [],
+        "scrollRegions": [],
+        "contrast": [
+          {
+            "selector": ".brand",
+            "ratio": 16.59851177159462,
+            "minimum": 3
+          },
+          {
+            "selector": "main h1",
+            "ratio": 16.59851177159462,
+            "minimum": 3
+          },
+          {
+            "selector": "main p",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "main p",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "nav a",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "nav a",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 8.825384700621184,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".site-footer",
+            "ratio": 8.825384700621184,
+            "minimum": 4.5
+          }
+        ]
+      },
+      "screenshot": "dark-compact-nested.png",
+      "keyboard": {
+        "skipVisible": true,
+        "mainFocused": true,
+        "outline": {
+          "style": "solid",
+          "width": "3px"
+        }
+      },
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ]
+      },
+      "status": "passed"
+    },
+    {
+      "id": "dark-compact-404",
+      "colorScheme": "dark",
+      "profile": {
+        "name": "compact",
+        "width": 320,
+        "height": 800
+      },
+      "page": {
+        "name": "404",
+        "route": "not-a-real-page",
+        "status": 404
+      },
+      "requests": [
+        {
+          "url": "http://127.0.0.1:8086/not-a-real-page",
+          "type": "document"
+        },
+        {
+          "url": "http://127.0.0.1:8086/themes/cabros/style.css",
+          "type": "stylesheet"
+        }
+      ],
+      "errors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "external": [],
+      "layout": {
+        "width": 320,
+        "scrollWidth": 320,
+        "h1": 1,
+        "language": "es",
+        "bodyClass": "",
+        "scripts": 0,
+        "inlineHandlers": [],
+        "brokenImages": [],
+        "current": [],
+        "clipped": [],
+        "scrollRegions": [],
+        "contrast": [
+          {
+            "selector": ".brand",
+            "ratio": 16.59851177159462,
+            "minimum": 3
+          },
+          {
+            "selector": "main h1",
+            "ratio": 16.59851177159462,
+            "minimum": 3
+          },
+          {
+            "selector": "main p",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "main p",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "nav a",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "nav a",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 8.825384700621184,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".site-footer",
+            "ratio": 8.825384700621184,
+            "minimum": 4.5
+          }
+        ]
+      },
+      "screenshot": "dark-compact-404.png",
+      "keyboard": {
+        "skipVisible": true,
+        "mainFocused": true,
+        "outline": {
+          "style": "solid",
+          "width": "3px"
+        }
+      },
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ]
+      },
+      "status": "passed"
+    },
+    {
+      "id": "dark-reflow-400-home",
+      "colorScheme": "dark",
+      "profile": {
+        "name": "reflow-400",
+        "width": 320,
+        "height": 225
+      },
+      "page": {
+        "name": "home",
+        "route": "",
+        "status": 200
+      },
+      "requests": [
+        {
+          "url": "http://127.0.0.1:8086/",
+          "type": "document"
+        },
+        {
+          "url": "http://127.0.0.1:8086/themes/cabros/style.css",
+          "type": "stylesheet"
+        }
+      ],
+      "errors": [],
+      "external": [],
+      "layout": {
+        "width": 320,
+        "scrollWidth": 320,
+        "h1": 1,
+        "language": "es",
+        "bodyClass": "home",
+        "scripts": 0,
+        "inlineHandlers": [],
+        "brokenImages": [],
+        "current": [
+          {
+            "href": "http://127.0.0.1:8086/",
+            "visible": true
+          }
+        ],
+        "clipped": [],
+        "scrollRegions": [],
+        "contrast": [
+          {
+            "selector": ".brand",
+            "ratio": 16.59851177159462,
+            "minimum": 3
+          },
+          {
+            "selector": "main h1",
+            "ratio": 16.59851177159462,
+            "minimum": 3
+          },
+          {
+            "selector": "main p",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "main p",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "nav a",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "nav a",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 8.825384700621184,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".site-footer",
+            "ratio": 8.825384700621184,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".features small",
+            "ratio": 8.825384700621184,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".features small",
+            "ratio": 8.825384700621184,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".stats dt",
+            "ratio": 8.825384700621184,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".stats dt",
+            "ratio": 8.825384700621184,
+            "minimum": 4.5
+          }
+        ]
+      },
+      "screenshot": "dark-reflow-400-home.png",
+      "keyboard": {
+        "skipVisible": true,
+        "mainFocused": true,
+        "outline": {
+          "style": "solid",
+          "width": "3px"
+        }
+      },
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ]
+      },
+      "status": "passed"
+    },
+    {
+      "id": "dark-reflow-400-manual",
+      "colorScheme": "dark",
+      "profile": {
+        "name": "reflow-400",
+        "width": 320,
+        "height": 225
+      },
+      "page": {
+        "name": "manual",
+        "route": "manual",
+        "status": 200
+      },
+      "requests": [
+        {
+          "url": "http://127.0.0.1:8086/manual",
+          "type": "document"
+        },
+        {
+          "url": "http://127.0.0.1:8086/themes/cabros/style.css",
+          "type": "stylesheet"
+        },
+        {
+          "url": "http://127.0.0.1:8086/assets/manual/archivo.svg",
+          "type": "image"
+        }
+      ],
+      "errors": [],
+      "external": [],
+      "layout": {
+        "width": 320,
+        "scrollWidth": 320,
+        "h1": 1,
+        "language": "es",
+        "bodyClass": "",
+        "scripts": 0,
+        "inlineHandlers": [],
+        "brokenImages": [],
+        "current": [
+          {
+            "href": "http://127.0.0.1:8086/manual",
+            "visible": true
+          },
+          {
+            "href": "http://127.0.0.1:8086/manual",
+            "visible": true
+          }
+        ],
+        "clipped": [],
+        "scrollRegions": [],
+        "contrast": [
+          {
+            "selector": ".brand",
+            "ratio": 16.59851177159462,
+            "minimum": 3
+          },
+          {
+            "selector": "main h1",
+            "ratio": 16.59851177159462,
+            "minimum": 3
+          },
+          {
+            "selector": "main p",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "main p",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "nav a",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "nav a",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 8.825384700621184,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".site-footer",
+            "ratio": 8.825384700621184,
+            "minimum": 4.5
+          }
+        ]
+      },
+      "screenshot": "dark-reflow-400-manual.png",
+      "keyboard": {
+        "skipVisible": true,
+        "mainFocused": true,
+        "outline": {
+          "style": "solid",
+          "width": "3px"
+        }
+      },
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ]
+      },
+      "status": "passed"
+    },
+    {
+      "id": "dark-reflow-400-markdown",
+      "colorScheme": "dark",
+      "profile": {
+        "name": "reflow-400",
+        "width": 320,
+        "height": 225
+      },
+      "page": {
+        "name": "markdown",
+        "route": "aprender/markdown",
+        "status": 200
+      },
+      "requests": [
+        {
+          "url": "http://127.0.0.1:8086/aprender/markdown",
+          "type": "document"
+        },
+        {
+          "url": "http://127.0.0.1:8086/themes/cabros/style.css",
+          "type": "stylesheet"
+        },
+        {
+          "url": "http://127.0.0.1:8086/assets/manual/archivo.svg",
+          "type": "image"
+        }
+      ],
+      "errors": [],
+      "external": [],
+      "layout": {
+        "width": 320,
+        "scrollWidth": 320,
+        "h1": 1,
+        "language": "es",
+        "bodyClass": "",
+        "scripts": 0,
+        "inlineHandlers": [],
+        "brokenImages": [],
+        "current": [
+          {
+            "href": "http://127.0.0.1:8086/aprender/markdown",
+            "visible": true
+          }
+        ],
+        "clipped": [],
+        "scrollRegions": [],
+        "contrast": [
+          {
+            "selector": ".brand",
+            "ratio": 16.59851177159462,
+            "minimum": 3
+          },
+          {
+            "selector": "main h1",
+            "ratio": 16.59851177159462,
+            "minimum": 3
+          },
+          {
+            "selector": "main p",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "main p",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "nav a",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "nav a",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 8.825384700621184,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".site-footer",
+            "ratio": 8.825384700621184,
+            "minimum": 4.5
+          },
+          {
+            "selector": "pre code",
+            "ratio": 14.59322338694774,
+            "minimum": 4.5
+          },
+          {
+            "selector": "pre code",
+            "ratio": 14.59322338694774,
+            "minimum": 4.5
+          },
+          {
+            "selector": "th",
+            "ratio": 14.59322338694774,
+            "minimum": 4.5
+          },
+          {
+            "selector": "th",
+            "ratio": 14.59322338694774,
+            "minimum": 4.5
+          },
+          {
+            "selector": "td",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "td",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          }
+        ]
+      },
+      "screenshot": "dark-reflow-400-markdown.png",
+      "keyboard": {
+        "skipVisible": true,
+        "mainFocused": true,
+        "outline": {
+          "style": "solid",
+          "width": "3px"
+        }
+      },
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ]
+      },
+      "status": "passed"
+    },
+    {
+      "id": "dark-reflow-400-technical",
+      "colorScheme": "dark",
+      "profile": {
+        "name": "reflow-400",
+        "width": 320,
+        "height": 225
+      },
+      "page": {
+        "name": "technical",
+        "route": "specimen",
+        "status": 200
+      },
+      "requests": [
+        {
+          "url": "http://127.0.0.1:8086/specimen",
+          "type": "document"
+        },
+        {
+          "url": "http://127.0.0.1:8086/themes/cabros/style.css",
+          "type": "stylesheet"
+        },
+        {
+          "url": "http://127.0.0.1:8086/assets/manual/archivo.svg",
+          "type": "image"
+        }
+      ],
+      "errors": [],
+      "external": [],
+      "layout": {
+        "width": 320,
+        "scrollWidth": 320,
+        "h1": 1,
+        "language": "es",
+        "bodyClass": "",
+        "scripts": 0,
+        "inlineHandlers": [],
+        "brokenImages": [],
+        "current": [
+          {
+            "href": "http://127.0.0.1:8086/specimen",
+            "visible": true
+          }
+        ],
+        "clipped": [],
+        "scrollRegions": [
+          {
+            "tag": "TABLE",
+            "overflow": "auto"
+          }
+        ],
+        "contrast": [
+          {
+            "selector": ".brand",
+            "ratio": 16.59851177159462,
+            "minimum": 3
+          },
+          {
+            "selector": "main h1",
+            "ratio": 16.59851177159462,
+            "minimum": 3
+          },
+          {
+            "selector": "main p",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "main p",
+            "ratio": 8.825384700621184,
+            "minimum": 4.5
+          },
+          {
+            "selector": "nav a",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "nav a",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 8.825384700621184,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".page-meta",
+            "ratio": 8.825384700621184,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".site-footer",
+            "ratio": 8.825384700621184,
+            "minimum": 4.5
+          },
+          {
+            "selector": "pre code",
+            "ratio": 14.59322338694774,
+            "minimum": 4.5
+          },
+          {
+            "selector": "pre code",
+            "ratio": 14.59322338694774,
+            "minimum": 4.5
+          },
+          {
+            "selector": "th",
+            "ratio": 14.59322338694774,
+            "minimum": 4.5
+          },
+          {
+            "selector": "th",
+            "ratio": 14.59322338694774,
+            "minimum": 4.5
+          },
+          {
+            "selector": "td",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "td",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          }
+        ]
+      },
+      "screenshot": "dark-reflow-400-technical.png",
+      "keyboard": {
+        "skipVisible": true,
+        "mainFocused": true,
+        "outline": {
+          "style": "solid",
+          "width": "3px"
+        },
+        "table": {
+          "focused": true,
+          "scrollBefore": 0,
+          "scrollAfter": 40
+        }
+      },
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ]
+      },
+      "status": "passed"
+    },
+    {
+      "id": "dark-reflow-400-nested",
+      "colorScheme": "dark",
+      "profile": {
+        "name": "reflow-400",
+        "width": 320,
+        "height": 225
+      },
+      "page": {
+        "name": "nested",
+        "route": "specimens/notes/nested",
+        "status": 200
+      },
+      "requests": [
+        {
+          "url": "http://127.0.0.1:8086/specimens/notes/nested",
+          "type": "document"
+        },
+        {
+          "url": "http://127.0.0.1:8086/themes/cabros/style.css",
+          "type": "stylesheet"
+        }
+      ],
+      "errors": [],
+      "external": [],
+      "layout": {
+        "width": 320,
+        "scrollWidth": 320,
+        "h1": 1,
+        "language": "es",
+        "bodyClass": "",
+        "scripts": 0,
+        "inlineHandlers": [],
+        "brokenImages": [],
+        "current": [
+          {
+            "href": "http://127.0.0.1:8086/specimens/notes/nested",
+            "visible": true
+          }
+        ],
+        "clipped": [],
+        "scrollRegions": [],
+        "contrast": [
+          {
+            "selector": ".brand",
+            "ratio": 16.59851177159462,
+            "minimum": 3
+          },
+          {
+            "selector": "main h1",
+            "ratio": 16.59851177159462,
+            "minimum": 3
+          },
+          {
+            "selector": "main p",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "main p",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "nav a",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "nav a",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 8.825384700621184,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".site-footer",
+            "ratio": 8.825384700621184,
+            "minimum": 4.5
+          }
+        ]
+      },
+      "screenshot": "dark-reflow-400-nested.png",
+      "keyboard": {
+        "skipVisible": true,
+        "mainFocused": true,
+        "outline": {
+          "style": "solid",
+          "width": "3px"
+        }
+      },
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ]
+      },
+      "status": "passed"
+    },
+    {
+      "id": "dark-reflow-400-404",
+      "colorScheme": "dark",
+      "profile": {
+        "name": "reflow-400",
+        "width": 320,
+        "height": 225
+      },
+      "page": {
+        "name": "404",
+        "route": "not-a-real-page",
+        "status": 404
+      },
+      "requests": [
+        {
+          "url": "http://127.0.0.1:8086/not-a-real-page",
+          "type": "document"
+        },
+        {
+          "url": "http://127.0.0.1:8086/themes/cabros/style.css",
+          "type": "stylesheet"
+        }
+      ],
+      "errors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "external": [],
+      "layout": {
+        "width": 320,
+        "scrollWidth": 320,
+        "h1": 1,
+        "language": "es",
+        "bodyClass": "",
+        "scripts": 0,
+        "inlineHandlers": [],
+        "brokenImages": [],
+        "current": [],
+        "clipped": [],
+        "scrollRegions": [],
+        "contrast": [
+          {
+            "selector": ".brand",
+            "ratio": 16.59851177159462,
+            "minimum": 3
+          },
+          {
+            "selector": "main h1",
+            "ratio": 16.59851177159462,
+            "minimum": 3
+          },
+          {
+            "selector": "main p",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "main p",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "nav a",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": "nav a",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 8.825384700621184,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 16.59851177159462,
+            "minimum": 4.5
+          },
+          {
+            "selector": ".site-footer",
+            "ratio": 8.825384700621184,
+            "minimum": 4.5
+          }
+        ]
+      },
+      "screenshot": "dark-reflow-400-404.png",
+      "keyboard": {
+        "skipVisible": true,
+        "mainFocused": true,
+        "outline": {
+          "style": "solid",
+          "width": "3px"
+        }
+      },
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ]
+      },
+      "status": "passed"
+    }
+  ],
+  "failures": [],
+  "reflowMethod": "320 CSS px viewport equivalent to 1280 px at 400%; not a claim of actual browser zoom",
+  "versions": {
+    "node": "v24.19.0",
+    "playwright": "1.65.1",
+    "axe": "4.14.1",
+    "chromium": "159.0.8154.6"
+  },
+  "javascriptDisabled": {
+    "status": "passed",
+    "keyboard": "skip and native details",
+    "crawl": [
+      {
+        "url": "http://127.0.0.1:8086/manual",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:8086/proyecto",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:8086/",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:8086/aprender",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:8086/aprender/archivos-y-rutas",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:8086/aprender/markdown",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:8086/aprender/metadatos-y-fechas",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:8086/aprender/primera-pagina",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:8086/aprender/yaml",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:8086/cuaderno",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:8086/cuidar",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:8086/cuidar/copias-y-migracion",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:8086/cuidar/diagnostico",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:8086/cuidar/publicar-con-agentes",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:8086/cuidar/seguridad",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:8086/ejemplos",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:8086/ejemplos/diario",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:8086/ejemplos/proyecto",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:8086/ejemplos/recursos",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:8086/historia",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:8086/instalar",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:8086/publicar",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:8086/que-es-pico",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:8086/referencia",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:8086/referencia/configuracion",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:8086/referencia/plugins",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:8086/referencia/rendimiento",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:8086/referencia/seo",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:8086/referencia/temas-twig",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:8086/specimen",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:8086/specimens",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:8086/specimens/notes",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:8086/specimens/notes/nested",
+        "status": 200
+      }
+    ]
+  },
+  "personal": {
+    "status": "passed",
+    "url": "http://127.0.0.1:8087/",
+    "layout": {
+      "width": 390,
+      "scrollWidth": 390,
+      "h1": 1,
+      "language": "en",
+      "bodyClass": "",
+      "scripts": 0,
+      "inlineHandlers": [],
+      "brokenImages": [],
+      "current": [
+        {
+          "href": "http://127.0.0.1:8087/",
+          "visible": true
+        }
+      ],
+      "clipped": [],
+      "scrollRegions": [],
+      "contrast": [
+        {
+          "selector": ".brand",
+          "ratio": 18.096211979655724,
+          "minimum": 3
+        },
+        {
+          "selector": "main h1",
+          "ratio": 18.096211979655724,
+          "minimum": 3
+        },
+        {
+          "selector": "main p",
+          "ratio": 18.096211979655724,
+          "minimum": 4.5
+        },
+        {
+          "selector": "main p",
+          "ratio": 18.096211979655724,
+          "minimum": 4.5
+        },
+        {
+          "selector": "nav a",
+          "ratio": 18.096211979655724,
+          "minimum": 4.5
+        },
+        {
+          "selector": "nav a",
+          "ratio": 18.096211979655724,
+          "minimum": 4.5
+        },
+        {
+          "selector": ".eyebrow",
+          "ratio": 7.004729208035935,
+          "minimum": 4.5
+        },
+        {
+          "selector": ".eyebrow",
+          "ratio": 18.096211979655724,
+          "minimum": 4.5
+        },
+        {
+          "selector": ".site-footer",
+          "ratio": 7.004729208035935,
+          "minimum": 4.5
+        }
+      ]
+    }
+  },
+  "minimal": {
+    "status": "passed",
+    "url": "http://127.0.0.1:8089/",
+    "layout": {
+      "width": 390,
+      "scrollWidth": 390,
+      "h1": 1,
+      "language": "en",
+      "bodyClass": "",
+      "scripts": 0,
+      "inlineHandlers": [],
+      "brokenImages": [],
+      "current": [
+        {
+          "href": "http://127.0.0.1:8089/",
+          "visible": true
+        }
+      ],
+      "clipped": [],
+      "scrollRegions": [],
+      "contrast": [
+        {
+          "selector": ".brand",
+          "ratio": 18.096211979655724,
+          "minimum": 3
+        },
+        {
+          "selector": "main h1",
+          "ratio": 18.096211979655724,
+          "minimum": 3
+        },
+        {
+          "selector": "main p",
+          "ratio": 18.096211979655724,
+          "minimum": 4.5
+        },
+        {
+          "selector": "main p",
+          "ratio": 18.096211979655724,
+          "minimum": 4.5
+        },
+        {
+          "selector": "nav a",
+          "ratio": 18.096211979655724,
+          "minimum": 4.5
+        },
+        {
+          "selector": "nav a",
+          "ratio": 18.096211979655724,
+          "minimum": 4.5
+        },
+        {
+          "selector": ".eyebrow",
+          "ratio": 7.004729208035935,
+          "minimum": 4.5
+        },
+        {
+          "selector": ".eyebrow",
+          "ratio": 18.096211979655724,
+          "minimum": 4.5
+        },
+        {
+          "selector": ".site-footer",
+          "ratio": 7.004729208035935,
+          "minimum": 4.5
+        }
+      ]
+    }
+  }
+}

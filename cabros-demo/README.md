@@ -9,6 +9,7 @@ project. They contain no real personal or operational data.
   `manual.md`, while the new home exercises the optional editorial template.
   Its original title and body are retained; only `Nav: Manual completo` is
   added in the copy to distinguish the handbook link from the new home.
+  The copied 404 adds a directory cue; the original `demo-site/` stays unchanged.
   `specimen` adds an image, code and a wide table. `specimens/notes/nested`
   exercises navigation at three levels.
 - `personal/` is a fictional small notebook with ordinary pages and articles,

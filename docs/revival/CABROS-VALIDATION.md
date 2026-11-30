@@ -80,10 +80,15 @@ site on port 8087 and metadata-free minimum site on port 8089.
 The test produces actual browser PNGs before injecting its local accessibility
 checker. Full-page and first-screen desktop captures, light/dark home, technical
 content, mobile, personal and minimal captures are kept in
-`artifacts/cabros-browser-final/`, beside `summary.json` and detailed axe reports.
+`artifacts/cabros-browser-frozen/`, beside `summary.json` and detailed axe reports.
 They are development evidence outside the engine and optional theme ZIPs. The
 browser tools retain the repository's existing pinned versions; no production
 dependency was added.
+
+The final run used the clean implementation at `78c0544`, with both the engine
+and optional theme built from that commit. Committed machine-readable summaries
+are in [metrics/mission004](metrics/mission004); frozen archives, manifest
+inventories and authentic captures are indexed in [the delivery record](CABROS.md).
 
 ## Limits of these results
 

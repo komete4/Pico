@@ -30,7 +30,7 @@ try {
         const url = new URL(spec.route, spec.base ?? values.url).href;
         const response = await page.goto(url, {waitUntil: 'networkidle'});
         if (response.status() !== 200) throw new Error(`Capture failed: ${url}`);
-        if (spec.section) await page.getByRole('heading', {name: spec.section, exact: true}).scrollIntoViewIfNeeded();
+        if (spec.section) await page.getByRole('heading', {name: spec.section, exact: true}).evaluate(el => el.scrollIntoView({block: 'start'}));
         // Capture actual rendered pixels, with no content alteration or injected styling.
         await page.screenshot({path: path.join(output, `${spec.name}.png`)});
         captures.push({...spec, url, status: response.status(), file: `${spec.name}.png`});

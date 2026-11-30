@@ -1,0 +1,71 @@
+{
+  "source_commit": "78c0544755e295561f8b94c993c0b62dced9fa9a",
+  "browser": "159.0.8154.6",
+  "product_javascript": false,
+  "captures": [
+    {
+      "name": "home-light",
+      "route": "",
+      "mode": "light",
+      "width": 1440,
+      "height": 850,
+      "url": "http://127.0.0.1:8086/",
+      "status": 200,
+      "file": "home-light.png"
+    },
+    {
+      "name": "home-dark",
+      "route": "",
+      "mode": "dark",
+      "width": 1440,
+      "height": 850,
+      "url": "http://127.0.0.1:8086/",
+      "status": 200,
+      "file": "home-dark.png"
+    },
+    {
+      "name": "manual",
+      "route": "aprender/markdown",
+      "mode": "light",
+      "width": 1440,
+      "height": 1000,
+      "url": "http://127.0.0.1:8086/aprender/markdown",
+      "status": 200,
+      "file": "manual.png"
+    },
+    {
+      "name": "technical",
+      "route": "specimen",
+      "mode": "light",
+      "width": 1440,
+      "height": 1000,
+      "section": "Código con espacio propio",
+      "url": "http://127.0.0.1:8086/specimen",
+      "status": 200,
+      "file": "technical.png"
+    },
+    {
+      "name": "mobile",
+      "route": "",
+      "mode": "light",
+      "width": 390,
+      "height": 1000,
+      "url": "http://127.0.0.1:8086/",
+      "status": 200,
+      "file": "mobile.png"
+    },
+    {
+      "name": "native-comparison",
+      "route": "aprender/markdown",
+      "base": "http://127.0.0.1:8088/",
+      "mode": "light",
+      "width": 1440,
+      "height": 1000,
+      "url": "http://127.0.0.1:8088/aprender/markdown",
+      "status": 200,
+      "file": "native-comparison.png"
+    }
+  ],
+  "composition": "Labelled real captures, uniformly scaled/cropped; no mockup or invented UI",
+  "recommended_readme": "home-light.png"
+}

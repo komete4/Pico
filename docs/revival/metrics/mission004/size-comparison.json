@@ -1,0 +1,28 @@
+{
+  "native": {
+    "files": {
+      "index.twig": 1505,
+      "pico-theme.yml": 15,
+      "style.css": 4300
+    },
+    "total_bytes": 5820,
+    "runtime_bytes": 5820,
+    "css_gzip_bytes": 1594
+  },
+  "cabros": {
+    "files": {
+      "content.twig": 223,
+      "home.twig": 1158,
+      "index.twig": 4587,
+      "LICENSE.md": 1077,
+      "navigation.twig": 1266,
+      "pico-theme.yml": 49,
+      "README.md": 5883,
+      "style.css": 9820
+    },
+    "total_bytes": 24063,
+    "runtime_bytes": 17103,
+    "css_gzip_bytes": 2786
+  },
+  "runtime_difference_bytes": 11283
+}

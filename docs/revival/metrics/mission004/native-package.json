@@ -1,0 +1,11 @@
+{
+  "files": 379,
+  "extracted_bytes": 1642299,
+  "zip_bytes": 520910,
+  "tar_gz_bytes": 325944,
+  "dependencies": 7,
+  "archives_sha256": {
+    "pico-revival-candidate.zip": "c9e06d8dabc7d023936518e4bea1296c1ef5bb5a76d83dad2f9b104216838864",
+    "pico-revival-candidate.tar.gz": "65df0220f8ccb9c47ea3490dd65825d9085f9e8d0fab2a0aada5442cfa3cfd70"
+  }
+}

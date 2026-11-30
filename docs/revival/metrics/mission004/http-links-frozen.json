@@ -1,0 +1,593 @@
+{
+  "generated_at": "2026-11-30T00:38:30.543958+00:00",
+  "status": "pass",
+  "sites": [
+    {
+      "base": "http://127.0.0.1:8086/",
+      "status": "pass",
+      "page_count": 34,
+      "resource_count": 2,
+      "reference_count": 1491,
+      "fragment_checks": 103,
+      "external_navigation_count": 28,
+      "external_resources": [],
+      "requests": [
+        {
+          "url": "http://127.0.0.1:8086/",
+          "status": 200,
+          "type": "text/html",
+          "bytes": 11007
+        },
+        {
+          "url": "http://127.0.0.1:8086/themes/cabros/style.css",
+          "status": 200,
+          "type": "text/css",
+          "bytes": 9820
+        },
+        {
+          "url": "http://127.0.0.1:8086/manual",
+          "status": 200,
+          "type": "text/html",
+          "bytes": 12784
+        },
+        {
+          "url": "http://127.0.0.1:8086/proyecto",
+          "status": 200,
+          "type": "text/html",
+          "bytes": 13455
+        },
+        {
+          "url": "http://127.0.0.1:8086/aprender",
+          "status": 200,
+          "type": "text/html",
+          "bytes": 11568
+        },
+        {
+          "url": "http://127.0.0.1:8086/aprender/archivos-y-rutas",
+          "status": 200,
+          "type": "text/html",
+          "bytes": 13402
+        },
+        {
+          "url": "http://127.0.0.1:8086/aprender/markdown",
+          "status": 200,
+          "type": "text/html",
+          "bytes": 13349
+        },
+        {
+          "url": "http://127.0.0.1:8086/aprender/metadatos-y-fechas",
+          "status": 200,
+          "type": "text/html",
+          "bytes": 14145
+        },
+        {
+          "url": "http://127.0.0.1:8086/aprender/primera-pagina",
+          "status": 200,
+          "type": "text/html",
+          "bytes": 12451
+        },
+        {
+          "url": "http://127.0.0.1:8086/aprender/yaml",
+          "status": 200,
+          "type": "text/html",
+          "bytes": 13433
+        },
+        {
+          "url": "http://127.0.0.1:8086/cuaderno",
+          "status": 200,
+          "type": "text/html",
+          "bytes": 12869
+        },
+        {
+          "url": "http://127.0.0.1:8086/cuidar",
+          "status": 200,
+          "type": "text/html",
+          "bytes": 10342
+        },
+        {
+          "url": "http://127.0.0.1:8086/cuidar/copias-y-migracion",
+          "status": 200,
+          "type": "text/html",
+          "bytes": 13265
+        },
+        {
+          "url": "http://127.0.0.1:8086/cuidar/diagnostico",
+          "status": 200,
+          "type": "text/html",
+          "bytes": 13228
+        },
+        {
+          "url": "http://127.0.0.1:8086/cuidar/publicar-con-agentes",
+          "status": 200,
+          "type": "text/html",
+          "bytes": 13005
+        },
+        {
+          "url": "http://127.0.0.1:8086/cuidar/seguridad",
+          "status": 200,
+          "type": "text/html",
+          "bytes": 13246
+        },
+        {
+          "url": "http://127.0.0.1:8086/ejemplos",
+          "status": 200,
+          "type": "text/html",
+          "bytes": 11308
+        },
+        {
+          "url": "http://127.0.0.1:8086/ejemplos/diario",
+          "status": 200,
+          "type": "text/html",
+          "bytes": 11826
+        },
+        {
+          "url": "http://127.0.0.1:8086/ejemplos/proyecto",
+          "status": 200,
+          "type": "text/html",
+          "bytes": 11592
+        },
+        {
+          "url": "http://127.0.0.1:8086/ejemplos/recursos",
+          "status": 200,
+          "type": "text/html",
+          "bytes": 11922
+        },
+        {
+          "url": "http://127.0.0.1:8086/historia",
+          "status": 200,
+          "type": "text/html",
+          "bytes": 13067
+        },
+        {
+          "url": "http://127.0.0.1:8086/instalar",
+          "status": 200,
+          "type": "text/html",
+          "bytes": 18699
+        },
+        {
+          "url": "http://127.0.0.1:8086/publicar",
+          "status": 200,
+          "type": "text/html",
+          "bytes": 11494
+        },
+        {
+          "url": "http://127.0.0.1:8086/que-es-pico",
+          "status": 200,
+          "type": "text/html",
+          "bytes": 13249
+        },
+        {
+          "url": "http://127.0.0.1:8086/referencia",
+          "status": 200,
+          "type": "text/html",
+          "bytes": 10691
+        },
+        {
+          "url": "http://127.0.0.1:8086/referencia/configuracion",
+          "status": 200,
+          "type": "text/html",
+          "bytes": 13525
+        },
+        {
+          "url": "http://127.0.0.1:8086/referencia/plugins",
+          "status": 200,
+          "type": "text/html",
+          "bytes": 13083
+        },
+        {
+          "url": "http://127.0.0.1:8086/referencia/rendimiento",
+          "status": 200,
+          "type": "text/html",
+          "bytes": 13029
+        },
+        {
+          "url": "http://127.0.0.1:8086/referencia/seo",
+          "status": 200,
+          "type": "text/html",
+          "bytes": 13325
+        },
+        {
+          "url": "http://127.0.0.1:8086/referencia/temas-twig",
+          "status": 200,
+          "type": "text/html",
+          "bytes": 14190
+        },
+        {
+          "url": "http://127.0.0.1:8086/specimen",
+          "status": 200,
+          "type": "text/html",
+          "bytes": 12875
+        },
+        {
+          "url": "http://127.0.0.1:8086/specimens",
+          "status": 200,
+          "type": "text/html",
+          "bytes": 9117
+        },
+        {
+          "url": "http://127.0.0.1:8086/specimens/notes",
+          "status": 200,
+          "type": "text/html",
+          "bytes": 9047
+        },
+        {
+          "url": "http://127.0.0.1:8086/specimens/notes/nested",
+          "status": 200,
+          "type": "text/html",
+          "bytes": 9353
+        },
+        {
+          "url": "http://127.0.0.1:8086/assets/manual/archivo.svg",
+          "status": 200,
+          "type": "image/svg+xml",
+          "bytes": 1129
+        },
+        {
+          "url": "http://127.0.0.1:8086",
+          "status": 200,
+          "type": "text/html",
+          "bytes": 11007
+        }
+      ],
+      "failures": []
+    },
+    {
+      "base": "http://127.0.0.1:8087/",
+      "status": "pass",
+      "page_count": 5,
+      "resource_count": 1,
+      "reference_count": 70,
+      "fragment_checks": 15,
+      "external_navigation_count": 0,
+      "external_resources": [],
+      "requests": [
+        {
+          "url": "http://127.0.0.1:8087/",
+          "status": 200,
+          "type": "text/html",
+          "bytes": 3570
+        },
+        {
+          "url": "http://127.0.0.1:8087/themes/cabros/style.css",
+          "status": 200,
+          "type": "text/css",
+          "bytes": 9820
+        },
+        {
+          "url": "http://127.0.0.1:8087/about",
+          "status": 200,
+          "type": "text/html",
+          "bytes": 3540
+        },
+        {
+          "url": "http://127.0.0.1:8087/journal",
+          "status": 200,
+          "type": "text/html",
+          "bytes": 3292
+        },
+        {
+          "url": "http://127.0.0.1:8087/journal/notebook",
+          "status": 200,
+          "type": "text/html",
+          "bytes": 4039
+        },
+        {
+          "url": "http://127.0.0.1:8087/journal/walk",
+          "status": 200,
+          "type": "text/html",
+          "bytes": 3482
+        }
+      ],
+      "failures": []
+    },
+    {
+      "base": "http://127.0.0.1:8088/",
+      "status": "pass",
+      "page_count": 34,
+      "resource_count": 2,
+      "reference_count": 1335,
+      "fragment_checks": 35,
+      "external_navigation_count": 28,
+      "external_resources": [],
+      "requests": [
+        {
+          "url": "http://127.0.0.1:8088/",
+          "status": 200,
+          "type": "text/html",
+          "bytes": 8485
+        },
+        {
+          "url": "http://127.0.0.1:8088/themes/default/style.css",
+          "status": 200,
+          "type": "text/css",
+          "bytes": 4300
+        },
+        {
+          "url": "http://127.0.0.1:8088",
+          "status": 200,
+          "type": "text/html",
+          "bytes": 8485
+        },
+        {
+          "url": "http://127.0.0.1:8088/aprender",
+          "status": 200,
+          "type": "text/html",
+          "bytes": 7267
+        },
+        {
+          "url": "http://127.0.0.1:8088/aprender/archivos-y-rutas",
+          "status": 200,
+          "type": "text/html",
+          "bytes": 9054
+        },
+        {
+          "url": "http://127.0.0.1:8088/aprender/markdown",
+          "status": 200,
+          "type": "text/html",
+          "bytes": 9017
+        },
+        {
+          "url": "http://127.0.0.1:8088/aprender/metadatos-y-fechas",
+          "status": 200,
+          "type": "text/html",
+          "bytes": 9793
+        },
+        {
+          "url": "http://127.0.0.1:8088/aprender/primera-pagina",
+          "status": 200,
+          "type": "text/html",
+          "bytes": 8120
+        },
+        {
+          "url": "http://127.0.0.1:8088/aprender/yaml",
+          "status": 200,
+          "type": "text/html",
+          "bytes": 9122
+        },
+        {
+          "url": "http://127.0.0.1:8088/cuaderno",
+          "status": 200,
+          "type": "text/html",
+          "bytes": 8329
+        },
+        {
+          "url": "http://127.0.0.1:8088/cuidar",
+          "status": 200,
+          "type": "text/html",
+          "bytes": 6045
+        },
+        {
+          "url": "http://127.0.0.1:8088/cuidar/copias-y-migracion",
+          "status": 200,
+          "type": "text/html",
+          "bytes": 8930
+        },
+        {
+          "url": "http://127.0.0.1:8088/cuidar/diagnostico",
+          "status": 200,
+          "type": "text/html",
+          "bytes": 8907
+        },
+        {
+          "url": "http://127.0.0.1:8088/cuidar/publicar-con-agentes",
+          "status": 200,
+          "type": "text/html",
+          "bytes": 8666
+        },
+        {
+          "url": "http://127.0.0.1:8088/cuidar/seguridad",
+          "status": 200,
+          "type": "text/html",
+          "bytes": 8929
+        },
+        {
+          "url": "http://127.0.0.1:8088/ejemplos",
+          "status": 200,
+          "type": "text/html",
+          "bytes": 7007
+        },
+        {
+          "url": "http://127.0.0.1:8088/ejemplos/diario",
+          "status": 200,
+          "type": "text/html",
+          "bytes": 7244
+        },
+        {
+          "url": "http://127.0.0.1:8088/ejemplos/proyecto",
+          "status": 200,
+          "type": "text/html",
+          "bytes": 7273
+        },
+        {
+          "url": "http://127.0.0.1:8088/ejemplos/recursos",
+          "status": 200,
+          "type": "text/html",
+          "bytes": 7603
+        },
+        {
+          "url": "http://127.0.0.1:8088/historia",
+          "status": 200,
+          "type": "text/html",
+          "bytes": 8771
+        },
+        {
+          "url": "http://127.0.0.1:8088/instalar",
+          "status": 200,
+          "type": "text/html",
+          "bytes": 14377
+        },
+        {
+          "url": "http://127.0.0.1:8088/manual",
+          "status": 200,
+          "type": "text/html",
+          "bytes": 8472
+        },
+        {
+          "url": "http://127.0.0.1:8088/proyecto",
+          "status": 200,
+          "type": "text/html",
+          "bytes": 9139
+        },
+        {
+          "url": "http://127.0.0.1:8088/publicar",
+          "status": 200,
+          "type": "text/html",
+          "bytes": 7198
+        },
+        {
+          "url": "http://127.0.0.1:8088/que-es-pico",
+          "status": 200,
+          "type": "text/html",
+          "bytes": 8934
+        },
+        {
+          "url": "http://127.0.0.1:8088/referencia",
+          "status": 200,
+          "type": "text/html",
+          "bytes": 6373
+        },
+        {
+          "url": "http://127.0.0.1:8088/referencia/configuracion",
+          "status": 200,
+          "type": "text/html",
+          "bytes": 9192
+        },
+        {
+          "url": "http://127.0.0.1:8088/referencia/plugins",
+          "status": 200,
+          "type": "text/html",
+          "bytes": 8762
+        },
+        {
+          "url": "http://127.0.0.1:8088/referencia/rendimiento",
+          "status": 200,
+          "type": "text/html",
+          "bytes": 8700
+        },
+        {
+          "url": "http://127.0.0.1:8088/referencia/seo",
+          "status": 200,
+          "type": "text/html",
+          "bytes": 9012
+        },
+        {
+          "url": "http://127.0.0.1:8088/referencia/temas-twig",
+          "status": 200,
+          "type": "text/html",
+          "bytes": 9850
+        },
+        {
+          "url": "http://127.0.0.1:8088/specimen",
+          "status": 200,
+          "type": "text/html",
+          "bytes": 8350
+        },
+        {
+          "url": "http://127.0.0.1:8088/specimens",
+          "status": 200,
+          "type": "text/html",
+          "bytes": 4814
+        },
+        {
+          "url": "http://127.0.0.1:8088/specimens/notes",
+          "status": 200,
+          "type": "text/html",
+          "bytes": 4727
+        },
+        {
+          "url": "http://127.0.0.1:8088/specimens/notes/nested",
+          "status": 200,
+          "type": "text/html",
+          "bytes": 5019
+        },
+        {
+          "url": "http://127.0.0.1:8088/assets/manual/archivo.svg",
+          "status": 200,
+          "type": "image/svg+xml",
+          "bytes": 1129
+        }
+      ],
+      "failures": []
+    },
+    {
+      "base": "http://127.0.0.1:8089/",
+      "status": "pass",
+      "page_count": 3,
+      "resource_count": 1,
+      "reference_count": 27,
+      "fragment_checks": 9,
+      "external_navigation_count": 0,
+      "external_resources": [],
+      "requests": [
+        {
+          "url": "http://127.0.0.1:8089/",
+          "status": 200,
+          "type": "text/html",
+          "bytes": 2229
+        },
+        {
+          "url": "http://127.0.0.1:8089/themes/cabros/style.css",
+          "status": 200,
+          "type": "text/css",
+          "bytes": 9820
+        },
+        {
+          "url": "http://127.0.0.1:8089/note",
+          "status": 200,
+          "type": "text/html",
+          "bytes": 2256
+        },
+        {
+          "url": "http://127.0.0.1:8089",
+          "status": 200,
+          "type": "text/html",
+          "bytes": 2229
+        }
+      ],
+      "failures": []
+    }
+  ],
+  "logs": [
+    {
+      "path": "artifacts\\cabros-preview-manual\\server.stderr.log",
+      "bytes": 52082,
+      "errors": []
+    },
+    {
+      "path": "artifacts\\cabros-preview-manual\\server.stdout.log",
+      "bytes": 0,
+      "errors": []
+    },
+    {
+      "path": "artifacts\\cabros-preview-minimal\\server.stderr.log",
+      "bytes": 1459,
+      "errors": []
+    },
+    {
+      "path": "artifacts\\cabros-preview-minimal\\server.stdout.log",
+      "bytes": 0,
+      "errors": []
+    },
+    {
+      "path": "artifacts\\cabros-preview-native\\server.stderr.log",
+      "bytes": 7930,
+      "errors": []
+    },
+    {
+      "path": "artifacts\\cabros-preview-native\\server.stdout.log",
+      "bytes": 0,
+      "errors": []
+    },
+    {
+      "path": "artifacts\\cabros-preview-personal\\server.stderr.log",
+      "bytes": 1871,
+      "errors": []
+    },
+    {
+      "path": "artifacts\\cabros-preview-personal\\server.stdout.log",
+      "bytes": 0,
+      "errors": []
+    }
+  ],
+  "method": "Read-only same-origin HTTP crawl; no external requests; actual HTML id/named-anchor fragment checks; redirects reported"
+}

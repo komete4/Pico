@@ -1,0 +1,12 @@
+{
+  "archive": "pico-theme-cabros.zip",
+  "archive_sha256": "be774d034b43800559bb35be04310f93308f86788d06c0b9f7585c9c62b59858",
+  "zip_bytes": 10581,
+  "theme_files": 8,
+  "theme_bytes": 24063,
+  "css_bytes": 9820,
+  "twig_bytes": 7234,
+  "new_runtime_dependencies": 0,
+  "source_commit": "78c0544755e295561f8b94c993c0b62dced9fa9a",
+  "source_dirty": false
+}

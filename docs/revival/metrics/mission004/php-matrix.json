@@ -1,0 +1,182 @@
+[
+  {
+    "php": "8.3.37",
+    "test": "regressions",
+    "output": "13 core regression checks passed",
+    "exit": 0
+  },
+  {
+    "php": "8.3.37",
+    "test": "core-edge-cases",
+    "output": "16 core edge-case checks passed",
+    "exit": 0
+  },
+  {
+    "php": "8.3.37",
+    "test": "page-discovery",
+    "output": "20 page-discovery checks passed; navigation hashes 2ddcff9c67bf8a23689e31a36a4dcec12b3cb8826bfbae086c8c7f9b8897ab9a 2d0153b2b826401696d4d18bdc65f75dd6274530fee78d66e48f0f7cac96d528",
+    "exit": 0
+  },
+  {
+    "php": "8.3.37",
+    "test": "theme-api",
+    "output": "11 real theme descriptor cases passed",
+    "exit": 0
+  },
+  {
+    "php": "8.3.37",
+    "test": "date-compat",
+    "output": "52 date checks passed with E_ALL and no warnings/deprecations",
+    "exit": 0
+  },
+  {
+    "php": "8.3.37",
+    "test": "m003-metadata",
+    "output": "12 M003 metadata checks passed",
+    "exit": 0
+  },
+  {
+    "php": "8.3.37",
+    "test": "path-config",
+    "output": "13 path/configuration groups passed, including real junctions",
+    "exit": 0
+  },
+  {
+    "php": "8.3.37",
+    "test": "sort-stability",
+    "output": "4 large stable-sort checks passed",
+    "exit": 0
+  },
+  {
+    "php": "8.3.37",
+    "test": "markdown-compat",
+    "output": "14 Markdown compatibility checks passed (1.8.0 + Extra 0.9.0)",
+    "exit": 0
+  },
+  {
+    "php": "8.3.37",
+    "test": "cabros-theme",
+    "output": "618 CabrOS checks; 29 real manual pages; 0 failures",
+    "exit": 0
+  },
+  {
+    "php": "8.4.28",
+    "test": "regressions",
+    "output": "13 core regression checks passed",
+    "exit": 0
+  },
+  {
+    "php": "8.4.28",
+    "test": "core-edge-cases",
+    "output": "16 core edge-case checks passed",
+    "exit": 0
+  },
+  {
+    "php": "8.4.28",
+    "test": "page-discovery",
+    "output": "20 page-discovery checks passed; navigation hashes 2ddcff9c67bf8a23689e31a36a4dcec12b3cb8826bfbae086c8c7f9b8897ab9a 2d0153b2b826401696d4d18bdc65f75dd6274530fee78d66e48f0f7cac96d528",
+    "exit": 0
+  },
+  {
+    "php": "8.4.28",
+    "test": "theme-api",
+    "output": "11 real theme descriptor cases passed",
+    "exit": 0
+  },
+  {
+    "php": "8.4.28",
+    "test": "date-compat",
+    "output": "52 date checks passed with E_ALL and no warnings/deprecations",
+    "exit": 0
+  },
+  {
+    "php": "8.4.28",
+    "test": "m003-metadata",
+    "output": "12 M003 metadata checks passed",
+    "exit": 0
+  },
+  {
+    "php": "8.4.28",
+    "test": "path-config",
+    "output": "13 path/configuration groups passed, including real junctions",
+    "exit": 0
+  },
+  {
+    "php": "8.4.28",
+    "test": "sort-stability",
+    "output": "4 large stable-sort checks passed",
+    "exit": 0
+  },
+  {
+    "php": "8.4.28",
+    "test": "markdown-compat",
+    "output": "14 Markdown compatibility checks passed (1.8.0 + Extra 0.9.0)",
+    "exit": 0
+  },
+  {
+    "php": "8.4.28",
+    "test": "cabros-theme",
+    "output": "618 CabrOS checks; 29 real manual pages; 0 failures",
+    "exit": 0
+  },
+  {
+    "php": "8.5.13",
+    "test": "regressions",
+    "output": "13 core regression checks passed",
+    "exit": 0
+  },
+  {
+    "php": "8.5.13",
+    "test": "core-edge-cases",
+    "output": "16 core edge-case checks passed",
+    "exit": 0
+  },
+  {
+    "php": "8.5.13",
+    "test": "page-discovery",
+    "output": "20 page-discovery checks passed; navigation hashes 2ddcff9c67bf8a23689e31a36a4dcec12b3cb8826bfbae086c8c7f9b8897ab9a 2d0153b2b826401696d4d18bdc65f75dd6274530fee78d66e48f0f7cac96d528",
+    "exit": 0
+  },
+  {
+    "php": "8.5.13",
+    "test": "theme-api",
+    "output": "11 real theme descriptor cases passed",
+    "exit": 0
+  },
+  {
+    "php": "8.5.13",
+    "test": "date-compat",
+    "output": "52 date checks passed with E_ALL and no warnings/deprecations",
+    "exit": 0
+  },
+  {
+    "php": "8.5.13",
+    "test": "m003-metadata",
+    "output": "12 M003 metadata checks passed",
+    "exit": 0
+  },
+  {
+    "php": "8.5.13",
+    "test": "path-config",
+    "output": "13 path/configuration groups passed, including real junctions",
+    "exit": 0
+  },
+  {
+    "php": "8.5.13",
+    "test": "sort-stability",
+    "output": "4 large stable-sort checks passed",
+    "exit": 0
+  },
+  {
+    "php": "8.5.13",
+    "test": "markdown-compat",
+    "output": "14 Markdown compatibility checks passed (1.8.0 + Extra 0.9.0)",
+    "exit": 0
+  },
+  {
+    "php": "8.5.13",
+    "test": "cabros-theme",
+    "output": "618 CabrOS checks; 29 real manual pages; 0 failures",
+    "exit": 0
+  }
+]

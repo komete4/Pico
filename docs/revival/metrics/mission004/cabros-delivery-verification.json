@@ -1,0 +1,36 @@
+{
+  "status": "passed",
+  "profiles": {
+    "manual": {
+      "inventory_verified": true,
+      "files": 417,
+      "native_source_commit": "78c0544755e295561f8b94c993c0b62dced9fa9a",
+      "theme_source_commit": "78c0544755e295561f8b94c993c0b62dced9fa9a",
+      "manual_original_pages": 29
+    },
+    "personal": {
+      "inventory_verified": true,
+      "files": 388,
+      "native_source_commit": "78c0544755e295561f8b94c993c0b62dced9fa9a",
+      "theme_source_commit": "78c0544755e295561f8b94c993c0b62dced9fa9a",
+      "manual_original_pages": 0
+    },
+    "native": {
+      "inventory_verified": true,
+      "files": 417,
+      "native_source_commit": "78c0544755e295561f8b94c993c0b62dced9fa9a",
+      "theme_source_commit": "78c0544755e295561f8b94c993c0b62dced9fa9a",
+      "manual_original_pages": 29
+    },
+    "minimal": {
+      "inventory_verified": true,
+      "files": 385,
+      "native_source_commit": "78c0544755e295561f8b94c993c0b62dced9fa9a",
+      "theme_source_commit": "78c0544755e295561f8b94c993c0b62dced9fa9a",
+      "manual_original_pages": 0
+    }
+  },
+  "native_default_theme_source_bytes_preserved": true,
+  "theme_repeat_zip_identical": true,
+  "theme_zip_sha256": "be774d034b43800559bb35be04310f93308f86788d06c0b9f7585c9c62b59858"
+}
