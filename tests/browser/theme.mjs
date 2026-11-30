@@ -246,13 +246,17 @@ try {
     else assert.equal(new URL(page.url()).search, '?about');
     assert(await page.locator('h1').isVisible());
     if (values.profile === 'lab') {
-      const section = page.locator('details').filter({has: page.locator('a[href$="aprender/yaml"]')});
+      const section = page.locator('details').filter({has: page.locator('a[href$="en/learn/yaml"]')});
       const summary = section.locator('summary');
       await summary.focus();
       await page.keyboard.press('Enter');
       assert(await section.getAttribute('open') !== null, 'Keyboard opens the documentation section');
-      await section.getByRole('link', {name: 'Entender YAML', exact: true}).click();
+      await section.getByRole('link', {name: 'Understanding YAML', exact: true}).click();
+      assert.equal(new URL(page.url()).pathname, '/en/learn/yaml');
+      assert(await page.locator('nav [aria-current="page"]').isVisible());
+      await page.locator('.language-switch a[hreflang="es"]').click();
       assert.equal(new URL(page.url()).pathname, '/aprender/yaml');
+      assert.equal(await page.locator('html').getAttribute('lang'), 'es');
       assert(await page.locator('nav [aria-current="page"]').isVisible());
     }
     assert.deepEqual(externalRequests, [], 'No external resources with JavaScript disabled');
