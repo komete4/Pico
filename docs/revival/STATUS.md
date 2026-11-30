@@ -1,7 +1,7 @@
 # Current status and evidence
 
 Reviewed **2026-11-30**. Source baseline: accepted `revival` merge
-[`29818dfccac3a87573af56da62b1af3340bba1e8`](https://github.com/komete4/Pico/commit/29818dfccac3a87573af56da62b1af3340bba1e8).
+[`62a465bede17a04943fb3b8ab12549bd441043f4`](https://github.com/komete4/Pico/commit/62a465bede17a04943fb3b8ab12549bd441043f4).
 This page reports observed state and evidence. The [roadmap](../../ROADMAP.md)
 owns future work; [CHANGES.md](CHANGES.md) owns the concise change history.
 
@@ -18,13 +18,13 @@ visual acceptance; its optional CabrOS theme is not integrated into this baselin
 No official succession, recovery beta, tag, release or production deployment is
 established by these missions.
 
-GitHub reports these three runs **completed successfully on `29818df`**:
+GitHub reports these three runs **completed successfully on `62a465b`**:
 
 | Workflow | Exact-head evidence | Scope |
 | --- | --- | --- |
-| Revival functional checks | [46381276944](https://github.com/komete4/Pico/actions/runs/46381276944) | PHP 8.3/8.4/8.5, core/dates/paths/parsers, real archives, synthetic migration/rollback, reproducibility and 40 native theme scenarios. |
-| Revival deployment checks | [46381276844](https://github.com/komete4/Pico/actions/runs/46381276844) | Real HTTP requests in the defined Apache/Nginx/proxy profiles. This job checks local servers; its name does not mean deployment. |
-| Beta preparation checks | [46381276842](https://github.com/komete4/Pico/actions/runs/46381276842) | Separate manual ZIP/HTTP/repeatability, 100 lab theme scenarios, automated beginner-kit rehearsal, clean/ignored-input protections and local Docker. No remote deployment or human session. |
+| Revival functional checks | [46384095041](https://github.com/komete4/Pico/actions/runs/46384095041) | PHP 8.3/8.4/8.5, core/dates/paths/parsers, real archives, synthetic migration/rollback, reproducibility and 40 native theme scenarios. |
+| Revival deployment checks | [46384094920](https://github.com/komete4/Pico/actions/runs/46384094920) | Real HTTP requests in the defined Apache/Nginx/proxy profiles. This job checks local servers; its name does not mean deployment. |
+| Beta preparation checks | [46384094849](https://github.com/komete4/Pico/actions/runs/46384094849) | Separate manual ZIP/HTTP/repeatability, 100 lab theme scenarios, automated beginner-kit rehearsal, clean/ignored-input protections and local Docker. No remote deployment or human session. |
 
 The tested runtime is **PHP 8.3–8.5 with DOM and native mbstring**, using the
 seven-package [distribution lock](../../distribution/composer.lock).
@@ -49,18 +49,19 @@ source-bound manifests and checksums; do not reuse the frozen hash as its identi
 ## Measured artifacts
 
 The [frozen M005 candidates](metrics/mission005/candidates.json), source
-`b5c3757`, pass the three recovery workflows. Their native ZIP/tar and complete
+`62a465b`, pass the three recovery workflows. Their native ZIP/tar and complete
 manual ZIP are byte-identical between WIN11-WORK and Linux CI:
 
 | M005 artifact | Files | Extracted bytes | ZIP bytes | Libraries |
 | --- | ---: | ---: | ---: | ---: |
-| Native minimum | 379 | 1,642,473 | 520,955 | 7 |
-| Complete Spanish manual | 410 | 1,808,037 | 599,320 | 7 |
+| Native minimum | 379 | 1,642,469 | 520,958 | 7 |
+| Complete Spanish manual | 410 | 1,808,033 | 599,322 | 7 |
 
 The manual retains 29 Markdown pages and passes 115 real HTTP requests including
-publishing/withdrawal, route modes and rollback. M005 does not change native
-runtime/distribution inputs versus `29818df`; differences from earlier recorded
-packages include the previously integrated installation guidance and manifests.
+publishing/withdrawal, route modes and rollback. M005 preserves the engine, native theme and seven-library lock. The packaged
+security-policy wording is updated; its final clarification makes both native
+and manual installations four bytes smaller than the first frozen `b5c3757`
+candidates. Earlier candidate files and source-bound records remain preserved.
 These are prepared local artifacts, not a release or a completed GKS installation.
 The optional CabrOS package remains in PR #12 and carries separate provenance.
 
