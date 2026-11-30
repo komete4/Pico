@@ -137,6 +137,20 @@ try {
           assert.deepEqual(result.layout.brokenImages, [], 'All local images load');
           check(result.layout.scrollWidth <= result.layout.width + 1, 'No horizontal page overflow');
           assert.deepEqual(result.layout.clipped, [], 'Landmarks and content fit the viewport');
+          if (entry.name === 'home' && profile.name === 'compact') {
+            const title = page.locator('.hero h1');
+            const original = await title.textContent();
+            result.editorialTitleReflow = [];
+            try {
+              for (const text of ['Documentación', 'Documentation', 'Benutzerhandbuch']) {
+                await title.evaluate((element, value) => { element.textContent = value; }, text);
+                const dimensions = await page.evaluate(() => ({width: document.documentElement.clientWidth,
+                  scrollWidth: Math.max(document.body.scrollWidth, document.documentElement.scrollWidth)}));
+                result.editorialTitleReflow.push({text, ...dimensions});
+                check(dimensions.scrollWidth <= dimensions.width + 1, `Editorial title fits: ${text}`);
+              }
+            } finally { await title.evaluate((element, value) => { element.textContent = value; }, original); }
+          }
           for (const region of result.layout.scrollRegions) check(['auto', 'scroll'].includes(region.overflow),
             'Wide tables/code remain locally scrollable');
           if (entry.status === 404) {

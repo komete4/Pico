@@ -88,7 +88,7 @@ dd { margin-inline-start: 1.5rem; }
 .home .directory { max-width: 100%; border-top: 2px solid var(--ink); padding-top: 1.5rem; }
 .home .tree { columns: 3 15rem; column-gap: 3rem; }
 .home .tree > li { break-inside: avoid; }
-.hero { padding: clamp(3rem, 6vw, 6rem) 0 3rem; }
+.hero { padding: clamp(3rem, 6vw, 6rem) 0 3rem; overflow-wrap: anywhere; }
 .hero .eyebrow { margin: 0 0 2rem; }
 .hero h1 { max-width: 12ch; margin-bottom: 2rem; font-size: var(--display); line-height: .98; letter-spacing: -.065em; font-weight: 800; }
 .deck { margin: 0; font-size: clamp(1.1rem, 2vw, 1.5rem); line-height: 1.5; }

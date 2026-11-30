@@ -128,12 +128,14 @@ try {
 
     $documents = [
         'index' => "---\nTitle: Home\n---\n# A small site\n\nPublic demonstration.\n",
+        '0' => "---\nTitle: Zero page\n---\n# A real zero page\n",
         'article' => "---\nTitle: 'Title <svg onload=alert(1)> & text'\n"
             . "Description: 'Description \" onload=alert(1) <img src=x>'\n"
             . "Author: 'Writer <script>alert(1)</script>'\nDate: 2026-11-30\n---\n"
             . "# An article\n\n<strong>Trusted author HTML.</strong>\n\n"
             . "| Column | Value |\n| --- | --- |\n| Example | 42 |\n\n```php\necho '<x>';\n```\n",
         'author-only' => "---\nTitle: Author only\nAuthor: Example writer\n---\n# Author without date\n",
+        'display-zero' => "---\nTitle: Zero display\nFormatted Date: '0'\n---\n# Explicit display zero\n",
         'minimal' => "# No optional metadata\n\nA single Markdown file.\n",
         'translated' => "---\nTitle: Translated\nLanguage: fr\nRobots: noindex, follow\n---\n# Bonjour\n",
         'editorial' => "---\nTitle: Your website is a folder.\nTemplate: home\nKicker: 01 / Independent publishing\n"
@@ -181,6 +183,27 @@ try {
         cabrosCheck(str_contains($xpath->query('//main')->item(0)->textContent, 'Example writer'),
             'An author does not depend on a date');
         cabrosCheck($xpath->query('//main//time')->length === 0, 'No invented date');
+    });
+
+    cabrosCase('zero page metadata', static function () use ($fixture): void {
+        [$pico, , $xpath] = cabrosRender($fixture . '/content', '0');
+        cabrosCheck($pico->getCurrentPage()['id'] === '0' && !$pico->is404Content()
+            && http_response_code() === 200, 'Zero is a real page ID');
+        $canonical = $xpath->query('//link[@rel="canonical"]/@href');
+        cabrosCheck($canonical->length === 1 && $canonical->item(0)->nodeValue === $pico->getPageUrl('0'),
+            'The zero page keeps its canonical URL');
+        cabrosCheck($xpath->query('//meta[@name="robots"]')->length === 0, 'The zero page is not marked noindex');
+        cabrosCheck($xpath->query('//main/div[contains(@class,"page-heading")]/p[contains(@class,"eyebrow")]')
+            ->item(0)->textContent === '0', 'The zero page is not labelled 404');
+    });
+
+    cabrosCase('explicit formatted zero', static function () use ($fixture): void {
+        [$pico, , $xpath] = cabrosRender($fixture . '/content', 'display-zero');
+        cabrosCheck($pico->getFileMeta()['date_formatted'] === '0', 'Core preserves the explicit display string zero');
+        $display = $xpath->query('//main/div[contains(@class,"page-heading")]/p[contains(@class,"page-meta")]');
+        cabrosCheck($display->length === 1 && trim($display->item(0)->textContent) === '0',
+            'The explicit formatted zero is visible');
+        cabrosCheck($xpath->query('//main//time')->length === 0, 'A display override without a timestamp invents no time');
     });
 
     cabrosCase('no frontmatter', static function () use ($fixture): void {

@@ -1,6 +1,9 @@
 {# CabrOS for Pico. MIT. Markdown is trusted by Pico; metadata stays escaped. #}
 {% set labels = config.cabros|default({}) %}
 {% set current_id = current_page.content is defined ? current_page.id : '' %}
+{% set real_page = current_id is not same as('') %}
+{% set has_author = meta.author is not empty %}
+{% set has_date = meta.date_formatted is not empty %}
 {% set home = meta.template|default('') == 'home' %}
 <!doctype html>
 <html lang="{{ meta.Language|default(config.language)|default('en') }}">
@@ -11,8 +14,8 @@
     <title>{{ meta.title }}{% if meta.title %} · {% endif %}{{ site_title }}</title>
     {% if meta.description %}<meta name="description" content="{{ meta.description }}">{% endif %}
     {% if meta.author %}<meta name="author" content="{{ meta.author }}">{% endif %}
-    {% if not current_id %}<meta name="robots" content="noindex, nofollow">{% elseif meta.robots %}<meta name="robots" content="{{ meta.robots }}">{% endif %}
-    {% if current_id %}<link rel="canonical" href="{{ current_page.url }}">{% endif %}
+    {% if not real_page %}<meta name="robots" content="noindex, nofollow">{% elseif meta.robots %}<meta name="robots" content="{{ meta.robots }}">{% endif %}
+    {% if real_page %}<link rel="canonical" href="{{ current_page.url }}">{% endif %}
     <link rel="stylesheet" href="{{ theme_url }}/style.css">
 </head>
 <body{% if home %} class="home"{% endif %}>
@@ -46,10 +49,10 @@
             <main id="content" tabindex="-1">
                 {% block page %}
                 <div class="page-heading">
-                    <p class="eyebrow">{{ current_id ? current_id|replace({'/index': ''}) : '404' }}</p>
-                    {% if meta.author or meta.date_formatted %}<p class="page-meta">
-                        {% if meta.author %}<span>{{ meta.author }}</span>{% endif %}
-                        {% if meta.date_formatted %}{% if meta.time is not same as('') %}<time datetime="{{ meta.time|date('c') }}">{{ meta.date_formatted }}</time>{% else %}<span>{{ meta.date_formatted }}</span>{% endif %}{% endif %}
+                    <p class="eyebrow">{{ real_page ? current_id|replace({'/index': ''}) : '404' }}</p>
+                    {% if has_author or has_date %}<p class="page-meta">
+                        {% if has_author %}<span>{{ meta.author }}</span>{% endif %}
+                        {% if has_date %}{% if meta.time is not same as('') %}<time datetime="{{ meta.time|date('c') }}">{{ meta.date_formatted }}</time>{% else %}<span>{{ meta.date_formatted }}</span>{% endif %}{% endif %}
                     </p>{% endif %}
                 </div>
                 <article class="prose">{% include 'content.twig' %}</article>
