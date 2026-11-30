@@ -121,6 +121,43 @@ jobs:
               'preparer_source_commit' => '1fab3d806311fb8017660d1926adbe9f091175ab',
               'archive_sha256' => $manifest['candidate_archive_sha256']], JSON_PRETTY_PRINT) . "\n";
           PHP
+          python3 - <<'PY'
+          import http.client, json
+          from html.parser import HTMLParser
+          from pathlib import Path
+          class Document(HTMLParser):
+              def __init__(self, body):
+                  super().__init__(); self.language = None; self.canonical = []; self.feed(body)
+              def handle_starttag(self, tag, attributes):
+                  attributes = dict(attributes)
+                  if tag == 'html': self.language = attributes.get('lang')
+                  if tag == 'link' and attributes.get('rel') == 'canonical':
+                      self.canonical.append(attributes.get('href'))
+          results = []
+          for route, status, language, canonical in [
+              ('/?aprender%2Fmarkdown', 200, 'es', '/aprender/markdown'),
+              ('/aprender/markdown', 200, 'es', '/aprender/markdown'),
+              ('/?en%2Flearn%2Fmarkdown', 200, 'en', '/en/learn/markdown'),
+              ('/en/learn/markdown', 200, 'en', '/en/learn/markdown'),
+              ('/en%2Flearn%2Fmarkdown', 404, None, None),
+          ]:
+              connection = http.client.HTTPConnection('127.0.0.1', 8121, timeout=10)
+              connection.request('GET', route)
+              response = connection.getresponse(); body = response.read().decode('utf-8'); connection.close()
+              assert response.status == status, (route, response.status, status, body[:300])
+              document = Document(body)
+              if language:
+                  assert document.language == language, (route, document.language)
+                  assert document.canonical == ['http://127.0.0.1:8121' + canonical], (route, document.canonical)
+              results.append({'route': route, 'status': response.status, 'html_language': document.language,
+                              'canonical': document.canonical})
+          evidence = {'status': 'passed on actual Apache in disposable local Docker',
+                      'encoded_slash_path_policy': 'Apache default rejection retained; no AllowEncodedSlashes override',
+                      'artifact_source_commit': 'f54234a6e758a517c91e3d349369ee2ee30f73c5',
+                      'manual_archive_sha256': 'cc307aae68ac86b7d233a0d5494ed2c00a749a9e27168dca814f21c25d9b62a7',
+                      'requests': results}
+          Path('artifacts/compose-frozen-http.json').write_text(json.dumps(evidence, indent=2) + '\n')
+          PY
 
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
