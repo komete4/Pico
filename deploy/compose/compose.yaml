@@ -1,0 +1,55 @@
+# Generated installation directory: engine in context/, owner data in data/.
+# No application image is pulled or published; `up --build` builds it locally.
+services:
+  pico:
+    build:
+      context: ./context
+      args:
+        PICO_SOURCE_COMMIT: REVIEWED_SOURCE_SHA
+        PICO_ARTIFACT_SHA256: REVIEWED_ARCHIVE_SHA
+        PICO_DEMO_SHA256: REVIEWED_SITE_SHA
+    ports:
+      - "127.0.0.1:HTTP_PORT:8080"
+    user: "33:33"
+    read_only: true
+    volumes:
+      - type: bind
+        source: ./data/content
+        target: /var/www/html/content
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./data/config
+        target: /var/www/html/config
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./data/assets
+        target: /var/www/html/assets
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./data/themes
+        target: /var/www/html/themes
+        read_only: true
+        bind:
+          create_host_path: false
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=16m,mode=1777
+      - /var/run/apache2:rw,noexec,nosuid,size=8m,uid=33,gid=33,mode=0755
+      - /var/lock/apache2:rw,noexec,nosuid,size=8m,uid=33,gid=33,mode=0755
+    mem_limit: 256m
+    pids_limit: 64
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
