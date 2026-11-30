@@ -28,8 +28,8 @@ add `themes/lab` while retaining `themes/default` for the shared stylesheet.
 
 The remaining observations include a real beginner publishing session, actual
 browser zoom/editor use and assistive-technology testing. Automated browser
-and HTTP checks are separate evidence. Public Issues remain disabled and the
-default branch remains historical `master`; follow the current
+and HTTP checks are separate evidence. Issues are enabled and `revival` is now
+the default branch (verified 2026-11-30). Follow the current
 [contribution guide](../CONTRIBUTING.md) and fork-owned
 [security policy](../SECURITY.md), not historical upstream reporting guidance.
 
