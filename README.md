@@ -15,10 +15,16 @@
 <div align="center">
   <table>
     <tr>
-      <td align="center" width="25%"><h2>1.6 MB</h2><sub>Native install¹</sub></td>
-      <td align="center" width="25%"><h2>7</h2><sub>Runtime libraries</sub></td>
-      <td align="center" width="25%"><h2>0</h2><sub>Databases</sub></td>
-      <td align="center" width="25%"><h2>0</h2><sub>Native theme scripts</sub></td>
+      <td align="center" valign="top" width="25%"><h2>1.6 MB</h2></td>
+      <td align="center" valign="top" width="25%"><h2>7</h2></td>
+      <td align="center" valign="top" width="25%"><h2>0</h2></td>
+      <td align="center" valign="top" width="25%"><h2>0</h2></td>
+    </tr>
+    <tr>
+      <td align="center"><sub>Native install¹</sub></td>
+      <td align="center"><sub>Runtime libraries</sub></td>
+      <td align="center"><sub>Databases</sub></td>
+      <td align="center"><sub>Native theme scripts</sub></td>
     </tr>
   </table>
 </div>
