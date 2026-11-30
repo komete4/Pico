@@ -16,9 +16,11 @@ acceptance from older measured artifacts; [changes](docs/revival/CHANGES.md)
 link the merged PRs.
 
 Technical archive installation and synthetic migration/rollback are verified.
-Human usability and real-site adoption are still unobserved. Issues remain
-disabled, `master` remains default, and branch review gates are not enforced.
-Prepared policy/forms are not an operational intake channel.
+Human usability and real-site adoption are still unobserved. On 2026-11-30 the
+owner changed the default branch to `revival` and enabled Issues; both settings
+were read back, with historical refs preserved. The two issue forms and PR/security
+policy are present on the default branch. Actual chooser/private-route verification
+and enforced branch checks remain open; see [beta gates](docs/revival/BETA.md).
 
 ## Next decisions, in order
 
@@ -27,10 +29,10 @@ Prepared policy/forms are not an operational intake channel.
    experience, language, host setup, time, failures, help and restore result.
    Complete actual browser zoom/GUI editing and assistive-technology observations.
    Do not replace these with scripted HTTP or reduced-viewport results.
-2. **R11 / R18 / R20 — make intake usable.** Review the
-   [concrete repository settings proposal](docs/revival/BETA.md), then obtain the
-   owner's separate decision before changing defaults, Issues or branch rules.
-   Verify the fork policy/private route and correct PR base after any change.
+2. **R11 / R18 / R20 — finish intake verification.** The owner has enabled Issues
+   and selected `revival` as default. Verify the actual issue chooser and private
+   reporting route, then enforce the reviewed branch checks and read back the
+   remaining settings in [BETA.md](docs/revival/BETA.md).
 3. **R11 — pilot an existing site.** Preview that site's Markdown, themes/plugins,
    dates and hosting, then record its own update/rollback. The synthetic fixture
    does not close this gate. Contact/invitations are a separate action.
@@ -51,7 +53,7 @@ They do not establish universal compatibility, security or accessibility.
 | --- | --- | --- |
 | R00 | Done | Pin upstream `pico-3.0` at `da78ecc3177e9435191ff100a63aa298ad27c22d`; preserve original refs and history. |
 | R01 | Done | Product contract, audit, evidence and this single backlog. |
-| R02 | Done for revival | Guard inherited upstream publishers/stale jobs; pin recovery actions and restrict token permissions. Default-branch/settings risks remain an R19 gate; see [maintenance](docs/revival/MAINTENANCE.md). |
+| R02 | Done for revival | Guard inherited upstream publishers/stale jobs; pin recovery actions and restrict token permissions. Default branch corrected; remaining enforcement/settings verification stays an R19 gate. See [maintenance](docs/revival/MAINTENANCE.md). |
 | R03 | Done | Real-library core and HTTP acceptance on PHP 8.3/8.4/8.5. |
 | R04 | Done | Locked distribution, Composer validation/platform/advisory checks and recorded dependency evidence. Audit results are dated. |
 | R05 | Done | Reproducible package footprint, page-count latency and memory fixtures with machine/runtime and output hashes. |
@@ -60,7 +62,7 @@ They do not establish universal compatibility, security or accessibility.
 | R08 | Done for tested profiles | Native API 4 package; separate pinned API 3 theme/PicoDeprecated profile and synthetic migration. Other themes/plugins need their own preview. |
 | R09 | Done for tested profiles | Read-only Apache/Nginx/root-domain/proxy HTTP protection. TLS, IIS, panels and subdirectories remain outside acceptance. |
 | R10 | Done locally/CI | ZIP/tar manifests, SBOM, checksums, clean install, reproducibility and directory-switch rollback. Public release is R19. |
-| R11 | Open | User/support/install/migration guidance prepared; operational intake and one real-site pilot remain. |
+| R11 | Open | User/support/install/migration guidance prepared; intake verification and one real-site pilot remain (Issues enabled and default branch corrected). |
 | R12 | Done | Remove quadratic membership lookup with nested/conflicting/hidden-page regression evidence. |
 | R13 | Done for measured hotspot | Profile discovery/metadata/sorting/Twig; tied-author position map improves measured fixture with identical HTML/order hashes. No new cache/parser rewrite without evidence. |
 | R14 | Done for measured scope | Minimal distribution and generated-launcher trimming; seven libraries and license notices retained. Record net package growth honestly. |

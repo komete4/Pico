@@ -106,22 +106,27 @@ observed live upstream publisher. Recovery deploy/stale files on `revival` are
 guarded by the upstream repository identity. The native builder is the supported
 recovery path; inherited publishers remain outside beta operation.
 
-## Concrete remote change proposal — not executed
+## Repository settings — partially executed
 
-After these files are reviewed, merged into `revival`, and its final checks pass,
-request authorization for this exact repository-only settings change set:
+On 2026-11-30 the owner executed `gh repo edit komete4/Pico --default-branch revival`
+and `gh repo edit komete4/Pico --enable-issues`. GitHub read-back confirms
+`default_branch: revival`, `has_issues: true`, historical `master` unchanged and
+`revival` still unprotected. The two issue forms and their config, PR template
+and fork-owned policy were read directly on the new default branch. This is
+source/configuration evidence, not an authenticated rendering or a submitted
+issue. The following checklist separates verified changes from pending checks:
 
-1. Change `komete4/Pico`'s **default branch from `master` to `revival`**. Do not
+1. **Done, verified:** default branch changed from `master` to `revival`. Do not
    rename, delete, merge into or move any historical branch. Verify master still
    points to `5e8e0a03f4a14d4f70a109e8f5d905fbbad897f6` afterward. GitHub uses the
    default branch as the normal PR base; see its [default-branch guidance](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-branches-in-your-repository/changing-the-default-branch).
-2. Set **Issues enabled** after the default branch contains the two issue forms
-   and their configuration. Keep Discussions unchanged. Verify the new-issue
+2. **Done, verified:** Issues enabled; the two forms and their configuration
+   are present on the default branch. Keep Discussions unchanged. **Pending:** verify the new-issue
    chooser offers **Recovery-line bug** and **Candidate testing or migration**
    plus the private-security link. Do not create a test issue or send a public
    announcement as part of this verification. GitHub's [template guidance](https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/configuring-issue-templates-for-your-repository)
    explains default-branch availability.
-3. Add a rule targeting **only `revival`**: require a PR and successful required
+3. **Pending:** add a rule targeting **only `revival`**: require a PR and successful required
    checks, require conversation resolution, block force pushes and deletion.
    Require the five GitHub Actions checks observed on the accepted baseline:
    `functional (8.3)`, `functional (8.4)`, `functional (8.5)`, `theme`,
@@ -133,7 +138,7 @@ request authorization for this exact repository-only settings change set:
    approve their own PR; a written review/owner decision remains required by the
    project workflow. Add an independent approval requirement when a second
    reviewer is available. No bypass actor is proposed for automation.
-4. Keep token defaults **read** and **Actions may approve PRs = false**. Restrict
+4. **Pending read-back and restrictions:** keep token defaults **read** and **Actions may approve PRs = false**. Restrict
    allowed actions to the current three actions at their full recorded SHAs:
    `actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803`,
    `actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02`, and
@@ -144,7 +149,7 @@ request authorization for this exact repository-only settings change set:
    **Revival functional checks**, **Revival deployment checks**, and **Beta
    preparation checks**. If the historical stale workflow becomes registered,
    disable it rather than editing the preserved historical branch.
-5. Keep **private vulnerability reporting**, **secret scanning** and **push
+5. **Pending read-back:** keep **private vulnerability reporting**, **secret scanning** and **push
    protection enabled**. Enable **Dependabot vulnerability alerts**. Leave
    **automated security-fix PRs disabled** initially: the prepared lock's seven
    runtime packages are updated through a deliberate tested maintenance PR.
@@ -154,8 +159,9 @@ request authorization for this exact repository-only settings change set:
 Read back each setting and record its result before calling the intake gate
 complete. These changes do not authorize public content, tags/releases,
 Packagist, upstream edits, additional secrets or any production deployment.
-Until that authorization and verification occur, **issues/default-branch intake
-remain concrete beta blockers**, not completed work.
+The default-branch and Issues settings themselves are now complete. Live form
+and private reporting verification, branch enforcement and remaining settings
+read-back are still concrete beta gates. Do not repeat the completed changes.
 
 ## Maintenance and version naming
 

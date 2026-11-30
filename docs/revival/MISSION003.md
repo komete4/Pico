@@ -74,9 +74,11 @@ CI Docker daemon. There is no K4 connection, registry push or deployment step.
 [BETA.md](BETA.md) defines the minimum experimental-beta evidence and records
 the repository settings actually observed. Contribution/security guidance,
 two issue forms and a fork-owned PR template are prepared. The historical
-default branch, disabled Issues and missing branch rules are still remote
-intake blockers; no repository settings were changed. The proposal preserves
-all original branch refs and makes no unsupported response-time promise.
+default branch, disabled Issues and missing branch rules were remote intake
+blockers at M003; that mission changed no settings. On 2026-11-30 the owner
+selected `revival` as default and enabled Issues, both read back afterward.
+See [BETA.md](BETA.md) for remaining verification. Original branch refs and
+no-response-SLA policy are preserved.
 
 ## Evidence and remaining gates
 
@@ -110,7 +112,7 @@ not a load benchmark or a maximum. The native package stays independent of
 Docker. An image built for another architecture requires its own runtime check.
 
 Before an external beta invitation: finish one observed beginner session,
-complete the missing zoom/editor observations, activate and verify fork-owned
-reporting after the concrete repository settings are authorized, and select the
+complete the missing zoom/editor observations, finish verification of fork-owned
+reporting and branch protection (see [BETA.md](BETA.md)), and select the
 exact experimental artifact/communication. K4 deployment and release publication
 each remain separate owner decisions.

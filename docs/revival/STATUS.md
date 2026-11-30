@@ -8,8 +8,9 @@ owns future work; [CHANGES.md](CHANGES.md) owns the concise change history.
 ## Accepted source
 
 GitHub confirms `komete4/Pico` is a **public fork of `picocms/Pico`**.
-The historical default remains `master` at `5e8e0a03f4a14d4f70a109e8f5d905fbbad897f6`;
-recovery work targets `revival`. Original branches/history are preserved.
+The owner selected `revival` as default and enabled Issues on 2026-11-30;
+GitHub read-back confirms both. Historical `master` remains at
+`5e8e0a03f4a14d4f70a109e8f5d905fbbad897f6`. Original branches/history are preserved.
 PR [#5](https://github.com/komete4/Pico/pull/5) merged as `32f1c24`;
 PR [#6](https://github.com/komete4/Pico/pull/6) merged as `b506788`.
 No official succession, recovery beta, tag, release or production deployment is
@@ -27,6 +28,22 @@ The tested runtime is **PHP 8.3–8.5 with DOM and native mbstring**, using the
 seven-package [distribution lock](../../distribution/composer.lock).
 Composer advisory/platform checks belong to each run, not a permanent security
 warranty. New commits need their own checks and matching archive manifests.
+
+## Subsequent documentation and manual
+
+PRs [#7](https://github.com/komete4/Pico/pull/7), [#8](https://github.com/komete4/Pico/pull/8),
+[#9](https://github.com/komete4/Pico/pull/9), [#10](https://github.com/komete4/Pico/pull/10)
+and [#11](https://github.com/komete4/Pico/pull/11) integrated maintainer guidance,
+product-first presentation and the separate Spanish manual. The integrated
+`91f7b30` passed [functional](https://github.com/komete4/Pico/actions/runs/46328079506),
+[deployment](https://github.com/komete4/Pico/actions/runs/46328079547) and
+[beta preparation](https://github.com/komete4/Pico/actions/runs/46328079494) checks.
+The frozen manual has 29 Markdown pages, 410 package files, 1,807,650 extracted
+bytes and a 599,178-byte ZIP, including the same seven runtime libraries.
+[Manual evidence](MANUAL.md) records the exact source/hash, 115 HTTP requests
+and 100 browser cases; these are not human usability results. Later README
+polish in [PR #13](https://github.com/komete4/Pico/pull/13) does not change the
+frozen manual's identity.
 
 ## Measured artifacts
 
@@ -92,14 +109,12 @@ Supported server acceptance is limited to the documented root-domain profiles;
 TLS termination, IIS, panels, subdirectories and arbitrary plugins need their own
 review. Custom date/locale formats and ambiguous Markdown need migration review.
 
-Read-only GitHub checks on 2026-11-30 confirm Issues disabled, `revival`
-unprotected, no repository rulesets, **private vulnerability reporting enabled**,
-and exactly three registered recovery workflows active. GitHub Pages is not
-enabled; the repository homepage still points to upstream. This does not prove
-anything about external hosting. No settings were changed.
-
-The historical default security policy and scheduled stale source remain a
-[maintenance risk](MAINTENANCE.md). A documentation PR into `revival` cannot
-change what GitHub selects from `master`. Use the explicit
-[fork security policy](../../SECURITY.md), not inherited upstream contacts or
-response promises. The settings proposal in BETA is unexecuted.
+The original M003 settings inspection preceded the owner's changes. The later
+2026-11-30 read-back confirms `default_branch: revival`, `has_issues: true` and
+`revival` still unprotected. The default source contains the two issue forms,
+PR template and fork security policy. The live chooser/private reporting route
+and branch rules have not yet been independently verified. Earlier inspection
+confirmed private vulnerability reporting enabled; retain and recheck it.
+The historical publisher/stale sources remain documented in [maintenance](MAINTENANCE.md).
+The remaining [settings checks](BETA.md) are not complete. No issue was submitted,
+no release published, and no server was touched.

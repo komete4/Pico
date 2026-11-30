@@ -28,9 +28,9 @@ or large refactor is required to help.
 
 ## Report a problem or testing result
 
-Issues were **disabled at the 2026-11-30 inspection**. Use this fork's
-[issues](https://github.com/komete4/Pico/issues), when enabled, for
-reproducible recovery-line bugs and installation/migration feedback. Include the
+Issues are enabled and `revival` is the default branch (read back 2026-11-30).
+Use this fork's [issue chooser](https://github.com/komete4/Pico/issues/new/choose)
+for reproducible recovery-line bugs and installation/migration feedback. Include the
 exact commit or archive hash, PHP/server versions, minimal content/configuration,
 steps, expected/observed output and commands actually run. Remove credentials,
 private content and unrelated personal data. Say which theme/plugins are active.
@@ -39,8 +39,8 @@ Try a clean native package when separating a core problem from a third-party one
 Suspected vulnerabilities go through the fork's [private reporting route](https://github.com/komete4/Pico/security/advisories/new),
 not a public issue or PR. Read [SECURITY.md](SECURITY.md). Do not send fork-specific
 support or security reports to the original authors. No response SLA is promised.
-If issues are unavailable, the intake gate remains pending; this guide is not an
-instruction to open a workaround issue upstream.
+The two forms are present on the default branch. If the chooser is unavailable,
+report that to the fork owner; do not open a workaround issue upstream.
 
 ## Start a small branch
 
@@ -170,7 +170,7 @@ Please note that developing a *plugin* or *theme* for Pico is *not* assumed to b
 Explain the concrete trigger and resulting behavior, a small reproduction and
 before/after evidence. Document compatibility/migration and a practical rollback
 where relevant. Link roadmap work or an existing report when available; no issue
-number is required while intake is disabled. Avoid security-sensitive public
+number is required for an independent, reproducible improvement. Avoid security-sensitive public
 reproductions. Keep attribution and third-party notices in copied/edited material.
 
 The certificate and MIT contribution terms above are retained verbatim from
