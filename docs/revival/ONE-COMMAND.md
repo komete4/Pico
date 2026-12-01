@@ -28,7 +28,7 @@ Paste this single line in that directory. It downloads the complete installer
 to a temporary file before running Bash:
 
 ```sh
-( pico_installer=$(mktemp) && trap 'rm -f -- "$pico_installer"' EXIT && curl -fsSL 'https://raw.githubusercontent.com/komete4/Pico/fc90e8edfa67efacf0aff716eb3c15a94148ea47/scripts/install-native.sh' -o "$pico_installer" && bash "$pico_installer" )
+( pico_installer=$(mktemp) && trap 'rm -f -- "$pico_installer"' EXIT && curl -fsSL 'https://raw.githubusercontent.com/komete4/Pico/0174bdbc90532a99f8f8ef6168cbbd28129179c9/scripts/install-native.sh' -o "$pico_installer" && bash "$pico_installer" )
 ```
 
 The immutable installer reference above must be resolved and its exact line
