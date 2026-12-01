@@ -1,6 +1,6 @@
 # Current status and evidence
 
-Reviewed **2026-11-30**. Source baseline: accepted `revival` merge
+Reviewed **2026-12-01**. Source baseline: accepted `revival` merge
 [`bad311bcf73d342f2733b90733d90fd2253c3e85`](https://github.com/komete4/Pico/commit/bad311bcf73d342f2733b90733d90fd2253c3e85).
 This page reports observed state and evidence. The [roadmap](../../ROADMAP.md)
 owns future work; [CHANGES.md](CHANGES.md) owns the concise change history.
@@ -32,16 +32,22 @@ warranty. New commits need their own checks and matching archive manifests.
 
 ## Public observation and M006 candidate
 
-The owner reports installing the Spanish manual and publishing a page. A
-read-only public crawl observes 29 navigable pages: the 28 base manual routes
-plus `?hola`, which has no Markdown source in this repository. Root and `?hola`
-return HTTP 200 with Spanish language metadata. No SSH/private content was read.
-The deployed commit, archive hash and PHP version remain **not verified**.
-The site was not deployed by these implementation checks.
+The [30 November assisted K4 LAB session](user-test/ASSISTED-2026-11-30.md)
+is now recorded with its [evidence levels](metrics/mission006/assisted-session.json).
+It reports package/hash verification, a 15.5-second Docker build, healthy
+unprivileged execution, 10 internal HTTP and seven public HTTPS checks, later
+CabrOS installation and manual `content/hola.md` publication. SSH/transfers,
+manual build/Coolify setup and PowerShell/Linux confusion caused friction.
 
-This does not close R16: experience, timing, mistakes, assistance and backup/
-restore observations are absent. Actual browser zoom, GUI/assistive technology
-and real-site upgrade/rollback remain distinct from automated fixtures.
+Initial `bad311bc`, native ZIP and demo provenance match retained CI inputs.
+The current modified full tree/mount/image/runtime identity still requires an
+actual owner snapshot. The later public crawl independently observes 29 routes
+including hola; it does not reveal the private Markdown bytes. These
+implementation checks did not deploy or edit the server.
+
+Functional assisted success is not independent beginner acceptance. R16 remains
+open; total installation elapsed time, structured help/error counts, backup/
+restoration, actual zoom and assistive-technology observations remain distinct.
 
 Issues [#17](https://github.com/komete4/Pico/issues/17) and
 [#18](https://github.com/komete4/Pico/issues/18) prepare bilingual publication and
@@ -75,6 +81,26 @@ The Coolify variant passes locally on Docker, not in a Coolify panel. Images are
 about 515 MB uncompressed on the tested `linux/amd64` platform; that is the PHP/
 Apache container footprint, separate from the small Pico ZIP. No OCI bit-for-bit
 reproducibility, arm64 acceptance or registry publication is claimed.
+
+## M006 closure and beta review
+
+PR #19 stays open at `55f2273`, #20 at `1fab3d8`; all their checks are green.
+The conflict-free composition `e855e4a` passes seven jobs in four workflows:
+[functional/theme](https://github.com/komete4/Pico/actions/runs/46536651661),
+[servers](https://github.com/komete4/Pico/actions/runs/46536651747),
+[beta preparation](https://github.com/komete4/Pico/actions/runs/46536651757) and
+[Compose installation](https://github.com/komete4/Pico/actions/runs/46536652023).
+This evidence is reused; no frozen archive is relabelled or rebuilt.
+
+The 8-image EN/ES desktop/mobile comparison reuses the 48 existing captures in
+`artifacts/beta-review-2026-12-01/index.html`. Editorial B is recommended; owner
+acceptance is pending. [BETA.md](BETA.md) owns the single final checklist and
+separates integration, beta publication, actual-site changes and future work.
+The ready download copies/manifest are in that local review's `downloads/`;
+unique names resolve the two manual ZIP basenames without changing bytes.
+The editorial 69-page composition is a tested preview; a selected installable
+artifact is not yet asserted. Version `0.1.0-beta.1` and the English presentation
+under `komete4` remain proposals, not a release or upstream message.
 
 ## Integrated documentation and manual
 

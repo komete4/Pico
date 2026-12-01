@@ -1,10 +1,13 @@
 # Offline bilingual upgrade proposal · issue #17
 
-Status: procedure for review and local rehearsal. This document does not record
-a live upgrade, a human usability trial or a verified deployed commit, archive
-hash or PHP version. No GKS connection, SSH session, server write or deployment
-is part of this procedure. The configured public URL alone does not identify
-the files or runtime currently served there.
+Status, 1 December 2026: conditional procedure for review; no live upgrade has
+been performed by this work. The [owner-assisted installation on 30 November](user-test/ASSISTED-2026-11-30.md)
+now documents the initial `bad311bc` build origin retrospectively, with hashes
+matching retained CI provenance. It does not identify every file or the current
+runtime after the owner changed configuration, installed CabrOS and published
+`content/hola.md`. A fresh live snapshot and actual mount/resource definition
+are still required. No GKS connection, SSH session, panel login, server write or
+deployment is part of this preparation.
 
 The route contract is [BILINGUAL.md](BILINGUAL.md); exact page IDs are in
 [i18n-routes.json](i18n-routes.json). The automated previous-site fixture uses
@@ -109,14 +112,15 @@ of its language navigation and metadata.
 
 ## Rehearse old → new → old offline
 
-Use only disposable local copies and a loopback server. Capture the old copy's
-rendered HTML and owner-file inventory before the first switch. Select the new
-directory between requests, then check all mapped EN/ES pairs, preserved Spanish
-routes/fragments, query and rewritten URLs, encoded nested routes, localized
-404s, navigation, canonical/hreflang, local assets and language-switch labels.
-Exercise the selected theme and the synthetic unpaired owner page with its
-Spanish fallback. Keep any loopback URL override confined to the rehearsal
-copies; it is not a change to the owner's recorded public URL.
+Use only disposable copies for a restoration rehearsal. Existing M006 evidence
+already covers mapped EN/ES pairs, preserved Spanish routes/fragments,
+query/rewrite modes, localized 404s, metadata, assets, switch labels and the
+synthetic unpaired owner fixture. Do not repeat that full battery unless inputs
+change or a new failure requires it. For the actual owner snapshot, rehearse the
+remaining owner-specific differences: complete restore, unchanged extra-file
+bytes, reviewed config/branding/theme changes and old→new→old selection. Capture
+the old copy's rendered HTML and inventory before switching. Keep any loopback
+URL override confined to copies, separately from the owner's public URL.
 
 Switch back to the untouched old directory. Require the complete old inventory,
 every owner-file hash and the captured old HTML to match their original values.
@@ -124,8 +128,9 @@ Also verify that the source archives and backup have not changed. A switch test
 between idle requests does not establish atomic replacement, cache invalidation,
 zero downtime or compatibility with a production host.
 
-The planned test command uses actual archive inputs. Replace the illustrative
-paths below with reviewed files; the test does not retrieve the owner's site:
+The existing archive rehearsal can be reproduced with the command below when
+relevant. These illustrative paths must identify reviewed files; the test does
+not retrieve the owner's site or replace a restore test of its actual backup:
 
 ```sh
 python tests/bilingual-upgrade.py --previous-archive artifacts/previous-manual.zip --archive artifacts/bilingual-manual.zip --php /absolute/path/to/php --output artifacts/bilingual-upgrade.json
@@ -148,8 +153,125 @@ with owner-file bytes, preserved configuration/branding and exact old HTML/files
 after rollback. Source/archive inputs remain unchanged. The detailed local
 reports are `artifacts/mission006/frozen-upgrade-lab.json` and
 `artifacts/mission006/frozen-upgrade-cabros.json`; candidate CI reruns the same
-test. This is technical rehearsal evidence, separate from the still-required
-human observation and the unknown live-site inventory.
+test. This is technical rehearsal evidence, separate from the recorded assisted
+installation, independent beginner acceptance and the still-missing snapshot of
+the modified live site.
+
+Exact frozen native/manual ZIPs were also exercised on Apache in disposable
+Docker in [run 46532242868](https://github.com/komete4/Pico/actions/runs/46532242868).
+Encoded query separators work, including `/?aprender%2Fmarkdown` and
+`/?en%2Flearn%2Fmarkdown`; normal rewritten chapter paths work. A slash encoded
+inside the rewritten path, `/en%2Flearn%2Fmarkdown`, returns 404 under Apache's
+default policy. Keep that distinction; the PHP preview's encoded-path behavior
+is not permission to relax Apache's `AllowEncodedSlashes` policy.
+
+## Existing Coolify resource: required live inputs
+
+The target is the owner's **existing editable installation**, not the original
+first-install immutable demo. The [older K4 proposal](K4-LAB.md) retains its
+historical scope and must not be used as today's mount inventory. A rebuild or
+image-only rollback cannot by itself preserve or restore external owner data.
+
+The following input record is incomplete. An authorized operator must capture
+it before any change, retaining sensitive values privately. No server path,
+network name, resource ID or private file URL is supplied by guesswork here.
+
+| Required input | Current evidence / required completion |
+| --- | --- |
+| Existing target | Public domain `https://pico.gks.es/` is known. Record the actual Coolify destination/project/environment/resource, its Service/Application kind and installed versions. |
+| Current image/runtime | Initial source/tag and short image ID are recorded in the assisted-session report. Obtain the actual full current image ID/digest, architecture, PHP version and retained rollback image; do not substitute the CI image ID or infer a full digest from its short prefix. |
+| Rendered resource definition | Preserve current Compose/runtime settings, domain/internal port, health check, mounts and relevant environment. Keep secrets in the private operator backup. Record a redacted review diff. |
+| Actual data locations | Inventory every host source → container destination for content, config, assets and themes, plus custom external paths/plugins. Identify which files exist only in the image or current container. Missing mounts must not be guessed from the new kit's defaults. |
+| Complete backup | Capture engine, dependencies and all owner data/settings while publication is paused. Record backup archive SHA256 and a relative-path/SHA256 inventory, including actual `content/hola.md`; retain a protected copy outside the served tree and another failure domain. |
+| Restore evidence | Restore that exact backup into a fresh disposable copy and match the full inventory, owner-file bytes, parsed config values and critical old HTML. The synthetic CRLF hola fixture does not satisfy this input. |
+| New input | Record the selected source/archive SHA and optional theme. Frozen `f54234a` candidates keep their identities in [candidates.json](metrics/mission006/candidates.json); later review or composition commits do not rename them. |
+
+## Conditional update and rollback sequence
+
+These are ordered operator steps for a later explicitly authorized change. They
+are not executable server commands: actual paths and resource settings remain
+unset until the input record above is complete. The [single beta checklist](BETA.md)
+owns owner acceptance; this procedure does not create another readiness list.
+
+1. **Capture before changing.** With publication paused, preserve the current
+   rendered definition, full image identity, data/mount inventory, source
+   snapshot and complete backup. Keep the existing image and old data directory
+   unchanged. If the owner cannot establish where `hola.md`, main config or
+   another file lives, stop before a deploy could remove a container-only copy.
+2. **Prove restoration in a copy.** Verify the backup's SHA256, restore to a fresh
+   directory and compare every file hash with the snapshot. Confirm the actual
+   owner hola bytes, extra files and old HTML. Record failures or required help.
+   No destructive restore into the live directory is part of this proof.
+3. **Classify and prepare separately.** Apply the classification table above to
+   the real snapshot and chosen candidate. Stage a fresh sibling engine/data
+   copy. Preserve `content/hola.md` and extra owner files exactly. Stop on changed
+   shipped files, unknown ownership, case collisions or conflicts with new paths;
+   resolve each explicitly instead of overlaying the ZIP on the live tree.
+4. **Review the owner's config and theme.** Apply only the bounded YAML proposal
+   described above, preserving URL, title, timezone, custom values, path settings,
+   ES fallback and selected theme/branding. Keep original config bytes in the
+   backup; inspect the serialized diff as well as parsed values. The fresh
+   Compose kit sets `rewrite_url: true` for its tested Apache profile: that is
+   not authorization to overwrite the owner's existing preference. Reconcile
+   any mismatch against the actual server/routing contract and record the
+   approved change. Stop on unsafe or incompatible settings rather than silently
+   dropping the tested restrictions.
+5. **Accept the copy's specific differences.** Reuse the frozen technical
+   evidence and perform the owner's bounded EN/ES comparison from BETA. Check
+   same-chapter switching, canonical/reciprocal alternates, preserved ES routes,
+   404 metadata, owner hola and branding. Rehearse selection of new and untouched
+   old directories with this actual snapshot. If publication resumed since the
+   backup, pause and reconcile those new edits before proposing a switch.
+6. **Make the Coolify diff concrete.** Use the actual existing resource and
+   approved absolute host paths. Identify the selected new build/image plus
+   four data-directory sources; preserve the current domain and internal 8080
+   only after confirming that is the resource's real contract. Retain one
+   service, UID/GID33:33, read-only root/data binds, dropped capabilities,
+   no-new-privileges and required tmpfs/health settings. Review the rendered
+   definition against that policy. Retain the current image workflow or
+   explicitly approve adopting the new build-context profile; a bilingual
+   content update must not silently change the hosting method, theme or proxy.
+7. **Approve one named host action.** The review record must now contain actual
+   target identifiers, old/new full image IDs, old/new data/mount sources,
+   backup SHA256, snapshot inventory and proposed config/resource diff. Obtain
+   authorization for that concrete switch before transfer, build/load, panel
+   save or deploy. A local image must be built/loaded on the selected daemon and
+   architecture; no registry push, DNS change or shared-proxy restart is implied.
+8. **Switch and check the integration.** Only after that authorization, apply
+   the reviewed resource definition and fresh data sources. Check health/logs,
+   EN root and ES home, one preserved ES chapter and EN counterpart, owner hola,
+   local assets, unknown404 and previously known private-path denials without
+   retrieving private bodies. Confirm correct canonical/language/switch behavior
+   for those pages and compare preserved owner hashes. This is a bounded host
+   integration check, not another full browser/dependency battery.
+9. **Return image and data together on failure.** Triggers include changed owner
+   bytes, lost content/branding, bad routes or metadata, failed health/private
+   protection, wrong paths or discarded runtime restrictions. Return the same
+   resource to its recorded old image **and** old content/config/assets/themes
+   sources, Compose/settings and any custom mounts. Verify old owner hashes,
+   critical HTML/routes and health. Do not rely on an image-only UI action.
+   Keep the backup and both directories; reconcile post-snapshot edits before
+   accepting any rollback that could otherwise lose writing. No zero-downtime
+   or atomic-switch claim is made.
+
+Coolify distinguishes [Compose Applications and Empty Services](https://coolify.io/docs/applications/builds/docker-compose).
+Its [rollback documentation](https://coolify.io/docs/applications/deployments/rollbacks)
+describes restoring retained application images with current runtime settings,
+not restoring persistent files. Do not assume that UI also covers the existing
+Compose Service. [Storage persistence is not backup](https://coolify.io/docs/core/persistent-storage/storage-mounts/overview).
+The four-directory restoration contract above is therefore separate from image
+retention. **Inference:** the locally tested build/mount profile can be used by
+a compatible Coolify version once its actual rendered definition is reviewed;
+the container CI does not establish panel, proxy/TLS or architecture acceptance.
+
+## Present limit
+
+Initial build origin has been reconstructed; the edited live snapshot, current
+mount definition and full image/runtime identity have not been captured here.
+That missing inventory currently prevents an exact executable host diff and
+real-site restoration proof. No private source is invented to remove the block,
+and no access or deployment is assumed. The operator can review the preservation
+rules and frozen candidates now; actual-host approval waits for those inputs.
 
 The operator retains the complete backup and unchanged old directory throughout.
 Any unresolved collision, changed owner hash, missing route/fragment, failed

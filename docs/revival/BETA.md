@@ -10,6 +10,11 @@ The current consolidation baseline is accepted `revival`
 
 ## Current acceptance
 
+Review snapshot: **2026-12-01**. `revival` remains `bad311bc`; PR #19 (`55f2273`)
+and #20 (`1fab3d8`) are open, mergeable and green. Their conflict-free review
+composition `e855e4a` passes seven jobs in four workflows. It is not integrated
+source. Frozen `f54234a` packages retain their original identities.
+
 The three recovery workflows pass on that accepted baseline. Measured M003 and
 frozen manual artifacts retain their original commit/hash identities; a new
 candidate needs its own checksums and checks. Green automation does not replace
@@ -25,13 +30,18 @@ site while [#18](https://github.com/komete4/Pico/issues/18) reuses the establish
 artifact/build path for simpler installation. These candidates require review;
 this work does not authorize merging, publishing or changing the live server.
 
-The owner reports a manual installation and publication of `?hola`. A public
-read-only crawl observes the working Spanish site and that extra page. Its
-deployed commit, archive hash and PHP version are **not independently verified**.
-This is real use evidence, not the R16 observation record: technical experience,
-elapsed time, errors, assistance and backup/restoration have not been recorded.
-Actual zoom, GUI/assistive-technology observation and a real-site upgrade/rollback
-remain separate from synthetic fixtures.
+The [30 November assisted K4 LAB session](user-test/ASSISTED-2026-11-30.md)
+is now documented: verified packages, reported 15.5-second Docker build,
+healthy unprivileged container, 10 internal HTTP and seven public HTTPS checks,
+CabrOS installation and manual publication of `content/hola.md`. SSH/transfers,
+manual build/Coolify setup and PowerShell/Linux confusion caused real friction.
+The 15.5 seconds measures the build, not installation ease or total elapsed time.
+
+This is genuine assisted functional use, **not independent beginner acceptance**.
+R16 remains open. Initial `bad311bc`/archive/demo provenance is reconstructed;
+the edited live tree, current mounts and full image identity need an actual
+snapshot. Earlier audit snapshots are not silently rewritten as new evidence.
+Actual zoom, assistive technology and real-site upgrade/restore remain distinct.
 
 ## Intended experimental beta scope
 
@@ -50,49 +60,85 @@ authorization; the observed public site's exact deployed identity is unknown.
 Production deployment is not an automatic prerequisite for a limited experimental
 beta, and beta approval does not authorize deployment.
 
-## Minimum evidence before an external beta invitation
+<a id="minimum-evidence-before-an-external-beta-invitation"></a>
 
-An experimental beta can have documented limits. It still needs all of these
-reviewed against the chosen commit/artifact:
+## Single definitive beta checklist
 
-- **No unresolved blocking regression.** Confirmed defects that prevent basic
-  installation, publishing, safe file protection or recovery are fixed and
-  covered by real tests. Record remaining nonblocking limitations honestly.
-- **Green source and artifact checks.** PHP 8.3/8.4/8.5, native-theme/browser and
-  deployment checks pass on the exact candidate. ZIP and tar install from empty
-  directories, render real Markdown, publish/restore a file, and reproduce with
-  the recorded toolchain. Include lock, SBOM, licenses, manifest and checksums.
-- **Security and attribution are reviewable.** Preserve MIT/original author and
-  third-party notices, keep advisory audit/platform checks current, exercise
-  private-file/read-only protections, and provide the fork-owned private report
-  route. Document the trusted-author/theme/plugin boundary and known limits.
-- **At least one observed human installation/publishing session.** Record the
-  participant's relevant experience, prepared hosting/tooling, actual steps,
-  elapsed time, failures, assistance and the resulting page/backup restoration.
-  A scripted install is separate evidence. Five minutes is a usability target,
-  not a claim to advertise without observations. The real session remains
-  pending until its evidence is recorded; do not invent a successful trial.
-- **Migration and rollback are explicit.** Retain the tested old/new/old
-  directory-switch evidence, explain date-format decisions with the practical
-  [exercise](DATE-MIGRATION-EXERCISE.md), and state which legacy profile was tested.
-  A localized site must choose an acceptable display policy; English DateTime
-  names are not a transparent replacement for every old locale.
-- **Contributor/reporting intake actually works.** The fork's current policy,
-  contribution guide, PR template and issue forms are visible through GitHub's
-  default branch, issues are enabled, and private vulnerability reporting stays
-  enabled. Prepared files alone do not satisfy this gate.
-- **The owner approves the concrete beta artifact and communication.** Identify
-  its independent/experimental name, source commit, hashes, support scope and
-  unresolved limits. A later tag/release, public announcement or deployment
-  requires its own authorization. This document grants none of those actions.
+This is the release acceptance checklist for the [existing roadmap](../../ROADMAP.md),
+not another product backlog. A missing required item blocks **its stated action**;
+site deployment and an upstream post each require their own authorization.
 
-Stable positioning needs a separate decision and broader adoption/hosting
-evidence. Meeting a limited beta gate does not establish universal security,
-plugin compatibility, accessibility certification or an upstream handover.
+| Existing work | Scope | Already checked | Required before the next action |
+| --- | --- | --- | --- |
+| R11/R15: presentation | M006 integration | Complete EN/ES manual and editorial previews; 48 real captures, keyboard/mobile/contrast checks. | Owner selects and accepts one homepage in EN/ES on desktop/mobile; record observed issues. Unchecked manual accessibility checkpoints remain required before the public beta below. |
+| R03/R10: integration | M006 integration | #19 and #20 green; composed `e855e4a` green on all seven jobs. | After owner acceptance, merge #19 first, check the exact merge CI, then merge #20 and check its exact merge CI. Stop on failure; do not merge both before the first result. |
+| R04/R09/R14: security and licenses | Public beta | Seven locked libraries, real advisory/platform checks, MIT/third-party notices, private-file denial and read-only server profiles. | Confirm no unresolved blocking finding; use the integration checks for the selected commit and retain the evidence. Recheck advisories only if the release is delayed or inputs change. Do not promise universal security. |
+| R10/R19: downloadable distribution | Public beta | Seven frozen native/manual/theme/Compose archives; hashes, inventories, SBOM, clean installation, publication and synthetic rollback. | Approve the exact asset catalog and unique download names. The seven copies are review snapshots: selected public assets still need their pre-publication wording reconciled, then one final packaging from the accepted commit with matching checks. The editorial homepage is currently a tested 69-page preview, not one of those ZIPs. Preserve every frozen f54234a original; never rename it as a new source. |
+| R11/R16: human use and accessibility | Public beta | Assisted owner installation/publication is documented separately from automation. | Publish the limits: assistance was needed, total install time is unmeasured, independent beginner validation is pending. Actual selected-page keyboard/zoom review must have a result; no accessibility certification claim. |
+| R11: site update | Server update only | Bounded copy/rollback fixtures and the [Coolify preservation procedure](BILINGUAL-ROLLOUT.md). | Capture the actual resource/mount/image definition and live owner snapshot; verify backup and restoration in a copy, preserve hola/config/other owner files, review the exact diff, then obtain explicit deployment authorization. Verify post-update EN root/ES, content/private/404 behavior and rollback triggers. |
+| R18/R20: maintenance | Public beta | Fork-owned issue/security intake works; PHP 8.3–8.5 are the tested range. | Owner confirms `komete4` as the best-effort contact/maintainer and accepts the initial support limits. Decide the concrete enforcement/alerts proposal below without pretending it is already applied. No SLA or untested plugin/architecture promise. |
+| R18/R19: version and communication | Publication | Version proposal, asset catalog and [English community draft](COMMUNITY-DRAFT.md) prepared. | Owner approves the version, exact manifest/commit/limits and the concrete release action. Separately approve any registry image, site deployment or upstream message. Verify links exist before announcing downloads. |
+
+A limited experimental beta can invite independent testing with R16 still open,
+provided that limitation is explicit and the owner accepts the scope. Independent
+beginner success remains necessary evidence before claiming easy unassisted use
+or a measured five-minute install. This decision does not convert the assisted
+trial into an independent one or relax an actual installation/security defect.
+
+Before final publication, update phase-specific wording in the selected native/
+manual assets: `INSTALL.md` still says there is no public recovery release,
+normal EN/ES homes say no public download exists, and the editorial describes
+local evaluation. These are valid frozen review snapshots, not finished public
+release copy. This small publication-status update and the chosen homepage
+justify **one** final packaging/validation after acceptance; they do not justify
+rebuilding the old frozen artifacts or adding functionality.
+
+## Owner acceptance
+
+The two current choices are **A: complete manual homepage** (8110) and
+**B: editorial homepage, “Your website is a folder”** (8111). Both use optional
+CabrOS; the native package continues to default to its native theme.
+
+**Recommendation: B for pico.gks.es.** Its short headline, Markdown/files message
+and three entry points explain Pico before presenting the reference material.
+The complete manual remains one link away. A is useful for documentation-first
+reading but starts with more prose. This is a presentation choice, not a feature
+or performance change. The editorial has 69 Markdown files including its
+translated hubs/specimens; the packaged base manual has 59. Its final installable
+site artifact therefore depends on the choice and must not borrow a 59-page hash.
+
+| View on WIN11-WORK | English | Spanish |
+| --- | --- | --- |
+| A: manual homepage | [8110](http://127.0.0.1:8110/) | [8110/es](http://127.0.0.1:8110/es) |
+| B: editorial homepage | [8111](http://127.0.0.1:8111/) | [8111/es](http://127.0.0.1:8111/es) |
+
+The local comparison is `artifacts/beta-review-2026-12-01/index.html`; it reuses
+frozen `f54234a` captures in EN/ES at 1440/390 CSS px. These local files/previews
+are not public URLs or evidence of actual zoom.
+
+Record one short decision: selected A/B, accepted or changes requested, pages/
+device used, assistance and issues. On that selection, check the EN/ES switch
+for `/aprender/markdown`, the mobile Menu/Índice jump and independent skip link,
+visible keyboard focus, and actual browser zoom at 200% (reset afterwards).
+Save the observed result before public beta; do not mark unchecked items passed.
+Homepage acceptance permits the ordered PR integration requested by the owner,
+not server/release changes.
+
+## Future improvements, outside this beta closure
+
+- R16: independent beginner trial and measured unassisted installation; retain the
+  existing observer kit instead of creating another protocol.
+- R15: broader assistive-technology/device/hosting evaluation; disclose the current
+  narrow scope and treat a reported blocking regression as a blocker.
+- R11: additional real-site migrations and third-party theme/plugin combinations.
+- R20: broader architecture support, prebuilt registry delivery or stronger
+  maintenance commitments only after capacity and evidence exist.
+- Pico Local stays deferred in [#21](https://github.com/komete4/Pico/issues/21).
+  Trilium migration and new core features are outside this scope.
 
 ## Verified repository state
 
-The current [maintenance snapshot](MAINTENANCE.md#repository-and-inherited-automation)
+The recorded 2026-11-30 [maintenance snapshot](MAINTENANCE.md#repository-and-inherited-automation)
 and [machine-readable record](metrics/mission005/community.json) centralize the
 2026-11-30 read-back. Default `revival` and Issues are enabled; the actual chooser
 shows both recovery forms and the private/security-scope links. Private reporting
@@ -101,7 +147,7 @@ No issue or vulnerability report was submitted during verification.
 
 `revival` remains unprotected with no rulesets. All actions are allowed without
 repository-wide SHA enforcement, although recovery sources themselves pin them.
-Nine workflows are registered active: three recovery and six inherited; guarded
+The historical snapshot had nine active registrations: three recovery and six inherited; guarded
 publisher/stale jobs are not the same thing as disabled registrations. Dependency
 alerts and automated security fixes remain off. Read-token/no-autoapproval and
 secret-scanning/push-protection settings are already correct and should remain.
@@ -114,7 +160,7 @@ repeat the completed default-branch or Issues actions:
 1. Add a rule targeting **only `revival`**: require a PR, successful checks and
    resolved conversations; block force pushes/deletion. Verify the final check
    names before enforcing `functional (8.3)`, `functional (8.4)`,
-   `functional (8.5)`, `theme`, `apache-nginx` and `beta-local`. Initially require
+   `functional (8.5)`, `theme`, `apache-nginx`, `beta-local` and `local-compose`. Initially require
    **0 approving reviews** because a sole maintainer cannot approve their own
    PR; retain the project's written review/owner decision. Add independent
    approval when another reviewer is available. No automation bypass is proposed.
@@ -124,8 +170,9 @@ repeat the completed default-branch or Issues actions:
    `actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803`,
    `actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02`, and
    `shivammathur/setup-php@d52fc211a0436f8839a587b3b5b8efddab4744ea`.
-   Retain the **Revival functional checks**, **Revival deployment checks** and
-   **Beta preparation checks** workflows. Disable the six registered inherited
+   Retain the **Revival functional checks**, **Revival deployment checks**,
+   **Beta preparation checks** and **Container installation checks** workflows
+   after integration. Disable the six registered inherited
    workflows (`build.yml`, `test.yml`, `test-pr.yml`, `deploy-branch.yml`,
    `deploy-release.yml`, `stale.yml`) through repository workflow settings,
    preserving their historical source refs. Confirm the recovery workflows still
@@ -153,4 +200,11 @@ decision. A future experimental artifact must identify itself as the
 **independent revival**, give its exact source/hash, and distinguish a prerelease
 from stable. Semantic Versioning remains the reference for API/configuration
 compatibility; do not claim the official Pico 3 release or reuse upstream assets
-as evidence of succession. No version/tag has been assigned by this preparation.
+as evidence of succession. **Proposal only:** independent distribution version `0.1.0-beta.1`, possible tag
+`revival-v0.1.0-beta.1`, displayed as **Pico Revival — Experimental Beta 1**.
+Do not change the inherited core version or API 4 for this label. No tag or
+release has been created. The final manifest must distinguish accepted integration
+commit, frozen runtime/content source `f54234a` and installer source `1fab3d8`;
+byte-identical copied assets keep those identities. The [asset catalog](metrics/mission006/beta-assets.json) records proposed unique
+filenames and exact frozen hashes. Local download copies and checksums are in
+`artifacts/beta-review-2026-12-01/downloads/`; nothing is publicly uploaded.

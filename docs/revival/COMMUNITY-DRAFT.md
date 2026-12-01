@@ -1,7 +1,7 @@
 # Community presentation · draft, not sent
 
 Owner review is required before posting or announcing anything. This file does
-not authorize a message to upstream or a release. Reviewed on 2026-11-30.
+not authorize a message to upstream or a release. Reviewed on 2026-12-01.
 
 ## Context checked before drafting
 
@@ -20,40 +20,42 @@ not authorize a message to upstream or a release. Reviewed on 2026-11-30.
 
 Hi Daniel and everyone,
 
-Since my previous comments, I have continued experimenting in the independent
-[komete4/Pico fork](https://github.com/komete4/Pico/tree/revival), starting from
-the existing `pico-3.0` work and preserving Pico's authorship, history and MIT
-license. My aim remains deliberately small: publish Markdown files, keep the
-engine understandable and avoid a mandatory database, administration panel or
-external service. External agents can edit the same files as people; there is
-no AI runtime in the CMS.
+Following my earlier comments, I have been preparing a small experimental
+continuation in the [komete4/Pico fork](https://github.com/komete4/Pico/tree/revival).
+It starts from the existing `pico-3.0` work and preserves Pico's history,
+Gilbert Pellegrom's and Daniel Rudolf's authorship, the community's contributions
+and the MIT license. I am not claiming an official succession.
 
-The recovery line now has real-dependency checks on PHP 8.3, 8.4 and 8.5,
-regression reproductions, reproducible prepared archives and a separate tested
-historical theme/adapter profile. We have documented compatibility decisions,
-including the explicit migration from historical date formats. The seven runtime
-libraries remain deliberate. The optional Twig/CSS theme is integrated; a complete bilingual handbook and
-its language controls are proposed as reviewable candidates, separately from
-the native minimum.
+The idea is still simple: **your website is a folder**. Write Markdown, keep
+your files and publish on a PHP host. There is no mandatory database,
+administration panel or external service. People and external agents can edit
+the same files; the CMS itself does not call an AI service.
 
-This remains experimental. Scripted installation and rollback do not establish
-beginner usability, compatibility with arbitrary third-party plugins or a stable
-support promise. There is a public Spanish installation, but its exact deployed
-artifact has not been independently identified by these checks. No independent
-beta release or official succession is claimed.
+The current candidates provide checks against real dependencies on PHP 8.3,
+8.4 and 8.5, focused regression fixes, reproducible prepared ZIP/tar archives,
+a complete English/Spanish handbook and an optional Twig/CSS theme. The native
+installation keeps seven runtime libraries and needs no Composer on the host.
+The [bilingual proposal](https://github.com/komete4/Pico/pull/19) and
+[installation proposal](https://github.com/komete4/Pico/pull/20) are available
+for review, with their tests and compatibility limits.
 
-I have read the gradual-transition discussion in #722 and the website migration
-work already shared there. I would be happy to coordinate rather than duplicate
-that work, share focused regression or installation improvements, and understand
-where they would be useful to the existing community. For now the recovery work
-is clearly identified as an independent fork while ownership and long-term
-maintainership remain matters for the people involved to agree.
+An owner-assisted installation and Markdown publication worked on a real site.
+It also exposed installation friction, which we have recorded rather than
+calling it an easy independent beginner trial. Backup/rollback fixtures,
+automated accessibility checks and mobile views are useful evidence, but do
+not establish universal plugin compatibility, accessibility certification or
+a stable support promise. This remains an independent experimental beta
+candidate, intended for careful testing and feedback.
 
-Would comparing the test/migration coverage and agreeing a small first area of
-collaboration be useful?
+I have read the gradual-transition discussion in #722 and the site-migration
+work shared by Project OSS Revival. I would like to coordinate with the people
+already involved, avoid duplicating that work and share focused tests or fixes
+where they are useful. Feedback on the candidate and its compatibility scope
+would be very welcome.
 
-Best regards,
-Manu
+Thank you for Pico and for keeping the discussion open.
+
+komete4
 
 ## Before any actual posting
 
@@ -61,3 +63,8 @@ Confirm the owner's wording, target thread, scope of commitment and the exact
 reviewable source/CI links. Keep the existing authors and other contributors in
 the conversation. An approved code PR does not approve this announcement,
 repository governance changes, a release, a registry image or deployment.
+
+The proposed distribution version is `0.1.0-beta.1`, not an assigned upstream
+Pico version. Before a release announcement, identify the accepted commit,
+manifest and actual published download links; update the candidate wording only
+when those facts exist. Do not invent a release URL or imply a post has been sent.
