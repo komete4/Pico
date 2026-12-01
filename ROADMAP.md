@@ -31,6 +31,12 @@ is reconstructed, but the edited live snapshot/mounts/full image remain needed.
 ## Next decisions, in order
 
 1. **R10/R19 — accept the prepared beta and finish its publication checks.**
+   The owner retains B's editorial concept and requests smaller headings and
+   header navigation before final visual acceptance. The revised CabrOS preview
+   is [8141 EN](http://127.0.0.1:8141/) / [ES](http://127.0.0.1:8141/es), with
+   desktop document sidebar and native mobile disclosure. Review that bounded
+   adjustment in PR #22 before promoting new beta assets; no core/content/route
+   change or wider redesign is included.
    Editorial B, English first with complete Spanish, is packaged as distribution
    `0.1.0-beta.1` from frozen **package source `179e449f6da62f0446c43cdd50e135f0bf42eb72`**.
    The [final candidate record](docs/revival/metrics/mission006/beta-final.json)
@@ -38,7 +44,8 @@ is reconstructed, but the edited live snapshot/mounts/full image remain needed.
    is complete and verified. [PR #22](https://github.com/komete4/Pico/pull/22)
    retains final CI; all required checks must be green before publication and
    PR #22 will not be merged before final owner acceptance. A later documentation-only
-   receipt records that package source; it must not rebuild or relabel the assets.
+   receipt records that package source; the existing files retain their earlier
+   presentation and are never overwritten or relabelled by this visual proposal.
    [BETA.md](docs/revival/BETA.md) is the single acceptance checklist. Historical
    `f54234a` files remain separate.
 2. **R11 — prepare the actual site switch.** Complete the real owner inventory,

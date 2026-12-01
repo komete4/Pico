@@ -72,6 +72,87 @@ const report = {status: 'running', url: base.href, mode: values.mode,
   versions: {node: process.version, playwright: require('playwright/package.json').version},
   limits: ['CSS viewports at deviceScaleFactor 1; not actual browser zoom',
     'No human usability, assistive-technology or production-server acceptance']};
+
+async function cabrosNavigation(page, profile, realPage, url, languageSwitch) {
+  const header = page.locator('header#site-navigation[tabindex="-1"]');
+  assert.equal(await header.count(), 1, 'One focusable header navigation target');
+  assert.equal(await header.locator('.header-bar .brand').count(), 1, 'Brand belongs to the header bar');
+  const primary = header.locator('.header-bar nav.top-nav');
+  assert(await primary.count() <= 1, 'Quick navigation is not duplicated');
+  assert.equal(await page.locator('nav.top-nav').count(), await primary.count(), 'Any quick navigation belongs to the header bar');
+  if (await primary.count()) {
+    assert((await primary.getAttribute('aria-label'))?.trim(), 'Quick navigation is named');
+    assert(await primary.locator('a[href]').count() > 0, 'Quick navigation contains resolved links');
+    assert(await primary.isVisible(), 'Configured quick navigation is visible');
+  }
+  assert.equal(await header.locator('.header-bar nav.language-switch').count(), 1, 'Language remains in the header bar');
+  assert(await languageSwitch.isVisible(), 'Language stays available outside the disclosure');
+  const menu = header.locator('details.site-menu');
+  const summary = menu.locator(':scope > summary');
+  const directory = menu.locator('nav.menu-directory');
+  assert.equal(await menu.count(), 1, 'One native header disclosure');
+  assert.equal(await summary.count(), 1, 'Disclosure has one direct summary');
+  assert((await summary.textContent()).trim(), 'Disclosure is visibly named');
+  assert.equal(await directory.count(), 1, 'Disclosure contains the directory landmark');
+  assert((await directory.getAttribute('aria-label'))?.trim(), 'Complete header directory is named');
+  assert.equal(await menu.locator('nav.language-switch').count(), 0, 'Language is outside the disclosure');
+  assert.equal(await menu.getAttribute('open'), null, 'Header disclosure starts closed');
+  const duplicateIds = await page.locator('[id]').evaluateAll(elements => {
+    const ids = elements.map(element => element.id);
+    return [...new Set(ids.filter((id, index) => ids.indexOf(id) !== index))];
+  });
+  assert.deepEqual(duplicateIds, [], 'Header and sidebar have no duplicate IDs');
+  const home = await page.locator('body').evaluate(element => element.classList.contains('home'));
+  const sidebar = page.locator('aside.directory#page-directory');
+  assert.equal(await sidebar.count(), home ? 0 : 1, 'Only document pages have a sidebar');
+  assert.equal(await page.locator('.site-footer').count(), 1, 'One footer remains outside the content');
+  assert.equal(await page.locator('header .site-footer, main .site-footer').count(), 0, 'Footer has its own location');
+  const usesMenu = home || profile.name !== 'desktop';
+  assert.equal(await menu.isVisible(), usesMenu, 'Disclosure visibility follows home/mobile layout');
+  assert.equal(await directory.isVisible(), false, 'Closed disclosure hides its directory');
+  if (!home) {
+    assert.equal(await sidebar.isVisible(), !usesMenu, 'Document sidebar is desktop-only');
+    const links = selector => selector.locator('.tree a[href]').evaluateAll(elements => elements.map(element => element.href));
+    assert.deepEqual(await links(directory), await links(sidebar), 'Both directory presentations contain the same routed links');
+  }
+  const activeDirectory = usesMenu ? directory : sidebar;
+  if (usesMenu) {
+    await summary.focus();
+    assert(await summary.evaluate(element => element === document.activeElement), 'Summary receives keyboard focus');
+    const outline = await summary.evaluate(element => ({style: getComputedStyle(element).outlineStyle,
+      width: getComputedStyle(element).outlineWidth}));
+    assert(outline.style !== 'none' && parseFloat(outline.width) >= 2, 'Summary has visible keyboard focus');
+    await page.keyboard.press('Enter');
+    assert.notEqual(await menu.getAttribute('open'), null, 'Enter opens the native header directory');
+    assert(await directory.isVisible(), 'Expanded directory is visible');
+    assert(await summary.evaluate(element => element === document.activeElement), 'Opening keeps focus on its summary');
+    const dimensions = await page.evaluate(() => ({width: document.documentElement.clientWidth,
+      scrollWidth: Math.max(document.body.scrollWidth, document.documentElement.scrollWidth)}));
+    assert(dimensions.scrollWidth <= dimensions.width + 1, 'Expanded header directory has no page overflow');
+  }
+  if (realPage) {
+    const current = activeDirectory.locator('a[aria-current="page"]');
+    assert(await current.count() > 0, 'Active directory identifies this page');
+    for (const link of await current.all()) {
+      assert(sameUrl(await link.getAttribute('href'), url), 'Active directory current marker names this unit');
+      assert(await link.isVisible(), 'Current page is visible in the active directory');
+    }
+  }
+  if (usesMenu) {
+    await page.keyboard.press('Space');
+    assert.equal(await menu.getAttribute('open'), null, 'Space closes the header directory');
+    assert(await summary.evaluate(element => element === document.activeElement), 'Closing keeps focus on its summary');
+    await page.keyboard.press('Tab');
+    assert(await directory.evaluate(element => !element.contains(document.activeElement)), 'Closed directory is absent from the Tab route');
+    await summary.focus();
+    await page.keyboard.press('Space');
+    assert.notEqual(await menu.getAttribute('open'), null, 'Space also opens the header directory');
+    await page.keyboard.press('Enter');
+    assert.equal(await menu.getAttribute('open'), null, 'Enter also closes the header directory');
+  }
+  return {usesMenu, initiallyClosed: true, activeDirectory: usesMenu ? 'header' : 'sidebar'};
+}
+
 let browser;
 try {
   browser = await chromium.launch({headless: true, ...(values.executable ? {executablePath: values.executable} : {})});
@@ -101,6 +182,7 @@ try {
             assert.equal(await page.locator('html').getAttribute('lang'), entry.language);
             assert.equal(await page.locator('main h1').count(), 1, 'One content h1');
             assert.equal(await page.locator('script').count(), 0, 'No product JavaScript');
+            const cabros = await page.locator('.site-header .brand').count() === 1;
             const dimensions = await page.evaluate(() => ({width: document.documentElement.clientWidth,
               scrollWidth: Math.max(document.body.scrollWidth, document.documentElement.scrollWidth)}));
             result.dimensions = dimensions;
@@ -125,7 +207,7 @@ try {
               assert(await current.count() > 0, 'Navigation identifies the current page');
               for (const link of await current.all()) {
                 assert(sameUrl(await link.getAttribute('href'), url), 'Current marker points at this unit');
-                assert(await link.isVisible(), 'Current page remains visible in the open directory');
+                if (!cabros) assert(await link.isVisible(), 'Current page remains visible in the open directory');
               }
               const other = entry.language === 'en' ? 'es' : 'en';
               const switchLink = languageSwitch.locator(`a[hreflang="${other}"]`);
@@ -165,12 +247,16 @@ try {
             assert(outline.style !== 'none' && parseFloat(outline.width) >= 2, 'Focused skip link has a visible outline');
             await page.keyboard.press('Enter');
             assert(await page.locator('#content').evaluate(element => element === document.activeElement), 'Skip focuses main without JavaScript');
-            const menu = page.locator('a[href="#site-navigation"]');
-            assert.equal(await menu.count(), 1, 'A visible menu link names the directory');
-            assert(await menu.isVisible());
-            await menu.focus();
-            await page.keyboard.press('Enter');
-            assert(await page.locator('#site-navigation').evaluate(element => element === document.activeElement), 'Menu focuses directory without JavaScript');
+            if (cabros) {
+              result.navigation = await cabrosNavigation(page, profile, entry.status === 200, url, languageSwitch);
+            } else {
+              const menu = page.locator('a[href="#site-navigation"]');
+              assert.equal(await menu.count(), 1, 'A visible menu link names the directory');
+              assert(await menu.isVisible());
+              await menu.focus();
+              await page.keyboard.press('Enter');
+              assert(await page.locator('#site-navigation').evaluate(element => element === document.activeElement), 'Menu focuses directory without JavaScript');
+            }
             if (entry.status === 200 && profile.name === 'mobile') {
               const other = entry.language === 'en' ? 'es' : 'en';
               const switchLink = languageSwitch.locator(`a[hreflang="${other}"]`);

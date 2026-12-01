@@ -107,6 +107,17 @@ release/tag, registry image or community message is implied. M007/Pico Local and
 
 ## Owner acceptance
 
+The subsequent visual review retains B and **reopens final visual acceptance**
+for a bounded CabrOS adjustment: smaller headlines, complete navigation in the
+header, a desktop documentation sidebar and a native mobile disclosure. The
+single EN/ES selector stays at the upper right; the footer keeps credits/license
+and secondary information. Content, routes, core and dependencies are unchanged.
+The new preview is [8141 EN](http://127.0.0.1:8141/) / [ES](http://127.0.0.1:8141/es).
+The existing `179e449` assets keep their prior appearance and hashes; they are
+preserved review artifacts, not rebuilt packages of this new visual proposal.
+Prepare any replacement release assets only after the revised presentation is
+accepted. This is still M006/PR #22; M007 stays deferred.
+
 The owner accepted **B: editorial homepage, “Your website is a folder”** (8111),
 English first with complete Spanish, and the ordered integrations. **A: complete
 manual homepage** (8110) remains a comparison reference, not a pending selection.
@@ -122,7 +133,8 @@ and is not the historical 59-page manual.
 
 | View on WIN11-WORK | English | Spanish |
 | --- | --- | --- |
-| Current `179e449` website | [8130](http://127.0.0.1:8130/) | [8130/es](http://127.0.0.1:8130/es) |
+| Revised typography/header proposal | [8141](http://127.0.0.1:8141/) | [8141/es](http://127.0.0.1:8141/es) |
+| Previous frozen `179e449` website | [8130](http://127.0.0.1:8130/) | [8130/es](http://127.0.0.1:8130/es) |
 | Historical A: manual homepage | [8110](http://127.0.0.1:8110/) | [8110/es](http://127.0.0.1:8110/es) |
 | Historical f542 B: editorial homepage | [8111](http://127.0.0.1:8111/) | [8111/es](http://127.0.0.1:8111/es) |
 

@@ -7,6 +7,15 @@ Reviewed **2026-12-01**. Integrated `revival` merge:
 This page reports observed state and evidence. The [roadmap](../../ROADMAP.md)
 owns future work; [CHANGES.md](CHANGES.md) owns the concise change history.
 
+Latest visual review: B's concept remains selected, while final visual approval
+is pending smaller CabrOS headlines and navigation moved to the header. The
+isolated [new EN preview](http://127.0.0.1:8141/) / [ES](http://127.0.0.1:8141/es)
+uses a desktop documentation sidebar and a native mobile disclosure without
+product JavaScript. It reuses the verified native engine; content/routes and
+dependencies are unchanged. Existing `179e449` beta assets below keep their old
+appearance, source and hashes. The preview manifest records its separate theme
+source; this proposal neither replaces those files nor establishes a release.
+
 ## Accepted source
 
 GitHub confirms `komete4/Pico` is a **public fork of `picocms/Pico`**.

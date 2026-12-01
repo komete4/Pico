@@ -51,7 +51,8 @@ async function inspect(page) {
       v /= 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4;
     }).reduce((s, v, i) => s + v * [.2126, .7152, .0722][i], 0);
     const contrast = ['.brand', 'main h1', 'main p', 'nav a', '.eyebrow', '.page-meta',
-      '.site-footer', 'pre code', 'th', 'td', '.features small', '.stats dt']
+      '.site-footer', '.site-footer a', '.site-menu > summary', '.menu-directory a',
+      'pre code', 'th', 'td', '.features small', '.stats dt']
       .flatMap(selector => [...document.querySelectorAll(selector)].filter(el => el.getClientRects().length)
         .slice(0, 2).map(el => {
           const ancestors = [];
@@ -99,6 +100,95 @@ async function keyboard(page) {
   await page.keyboard.press('Enter');
   check(await page.locator('#content').evaluate(el => el === document.activeElement), 'Skip link focuses main');
   return {skipVisible: true, mainFocused: true, outline};
+}
+
+async function navigation(page, profile, realPage = true) {
+  const currentUrl = page.url().split('#', 1)[0];
+  const header = page.locator('header#site-navigation[tabindex="-1"]');
+  check(await header.count() === 1, 'One focusable header navigation target');
+  check(await header.locator('.header-bar .brand').count() === 1, 'Brand belongs to the header bar');
+  const primary = header.locator('.header-bar nav.top-nav');
+  check(await primary.count() <= 1, 'Quick navigation is not duplicated');
+  assert.equal(await page.locator('nav.top-nav').count(), await primary.count(), 'Any quick navigation belongs to the header bar');
+  if (await primary.count()) {
+    check((await primary.getAttribute('aria-label'))?.trim(), 'Quick navigation is named');
+    check(await primary.locator('a[href]').count() > 0, 'Quick navigation contains resolved links');
+    check(await primary.isVisible(), 'Configured quick navigation is visible');
+  }
+  const switches = page.locator('nav.language-switch');
+  check(await switches.count() <= 1, 'Language switch is not duplicated');
+  if (await switches.count()) {
+    check(await header.locator('.header-bar nav.language-switch').count() === 1, 'Language belongs to the header bar');
+    check(await switches.isVisible(), 'Language stays available outside the disclosure');
+  }
+  const menu = header.locator('details.site-menu');
+  const summary = menu.locator(':scope > summary');
+  const directory = menu.locator('nav.menu-directory');
+  check(await menu.count() === 1 && await summary.count() === 1, 'One native header disclosure with a direct summary');
+  check((await summary.textContent()).trim(), 'Header disclosure is visibly named');
+  check(await directory.count() === 1, 'Header disclosure contains a directory landmark');
+  check((await directory.getAttribute('aria-label'))?.trim(), 'Complete header directory is named');
+  check(await menu.locator('nav.language-switch').count() === 0, 'Language is outside the disclosure');
+  assert.equal(await menu.getAttribute('open'), null, 'Header disclosure starts closed');
+  const duplicateIds = await page.locator('[id]').evaluateAll(elements => {
+    const ids = elements.map(element => element.id);
+    return [...new Set(ids.filter((id, index) => ids.indexOf(id) !== index))];
+  });
+  assert.deepEqual(duplicateIds, [], 'Header and sidebar have no duplicate IDs');
+  const home = await page.locator('body').evaluate(element => element.classList.contains('home'));
+  const sidebar = page.locator('aside.directory#page-directory');
+  assert.equal(await sidebar.count(), home ? 0 : 1, 'Only document pages have a sidebar');
+  check(await page.locator('.site-footer').count() === 1, 'One footer remains outside the content');
+  check(await page.locator('header .site-footer, main .site-footer').count() === 0, 'Footer has its own location');
+  const usesMenu = home || profile.name !== 'desktop';
+  assert.equal(await menu.isVisible(), usesMenu, 'Disclosure visibility follows home/mobile layout');
+  check(!await directory.isVisible(), 'Closed disclosure hides its directory');
+  if (!home) {
+    assert.equal(await sidebar.isVisible(), !usesMenu, 'Document sidebar is desktop-only');
+    const links = selector => selector.locator('.tree a[href]').evaluateAll(elements => elements.map(element => element.href));
+    assert.deepEqual(await links(directory), await links(sidebar), 'Both directory presentations contain the same routed links');
+  }
+  const activeDirectory = usesMenu ? directory : sidebar;
+  let expandedContrast = [];
+  if (usesMenu) {
+    await summary.focus();
+    check(await summary.evaluate(element => element === document.activeElement), 'Summary receives keyboard focus');
+    const outline = await summary.evaluate(element => ({style: getComputedStyle(element).outlineStyle,
+      width: getComputedStyle(element).outlineWidth}));
+    check(outline.style !== 'none' && parseFloat(outline.width) >= 2, 'Summary has visible keyboard focus');
+    await page.keyboard.press('Enter');
+    check(await menu.getAttribute('open') !== null, 'Enter opens the native header directory');
+    check(await directory.isVisible(), 'Expanded directory is visible');
+    check(await summary.evaluate(element => element === document.activeElement), 'Opening keeps focus on its summary');
+    const expanded = await inspect(page);
+    check(expanded.scrollWidth <= expanded.width + 1, 'Expanded directory has no page overflow');
+    assert.deepEqual(expanded.clipped, [], 'Expanded navigation fits the viewport');
+    expandedContrast = expanded.contrast.filter(sample => sample.selector === '.menu-directory a');
+    check(expandedContrast.length > 0, 'Expanded directory links are included in contrast checks');
+    for (const sample of expandedContrast) check(sample.ratio + .001 >= sample.minimum,
+      `Expanded directory contrast: ${sample.ratio.toFixed(2)} < ${sample.minimum}`);
+  }
+  if (realPage) {
+    const current = activeDirectory.locator('a[aria-current="page"]');
+    check(await current.count() > 0, 'Active directory identifies this page');
+    for (const link of await current.all()) {
+      assert.equal(await link.evaluate(element => element.href), currentUrl, 'Active directory current marker names this page');
+      check(await link.isVisible(), 'Current page is visible in the active directory');
+    }
+  }
+  if (usesMenu) {
+    await page.keyboard.press('Space');
+    assert.equal(await menu.getAttribute('open'), null, 'Space closes the header directory');
+    check(await summary.evaluate(element => element === document.activeElement), 'Closing keeps focus on its summary');
+    await page.keyboard.press('Tab');
+    check(await directory.evaluate(element => !element.contains(document.activeElement)), 'Closed directory is absent from the Tab route');
+    await summary.focus();
+    await page.keyboard.press('Space');
+    check(await menu.getAttribute('open') !== null, 'Space also opens the header directory');
+    await page.keyboard.press('Enter');
+    assert.equal(await menu.getAttribute('open'), null, 'Enter also closes the header directory');
+  }
+  return {usesMenu, initiallyClosed: true, activeDirectory: usesMenu ? 'header' : 'sidebar', expandedContrast};
 }
 
 let browser;
@@ -158,8 +248,8 @@ try {
             assert.equal(await page.locator('link[rel="canonical"]').count(), 0, '404 has no canonical');
             check((await page.locator('meta[name="robots"]').getAttribute('content')).includes('noindex'), '404 is noindex');
           } else {
-            check(result.layout.current.length > 0 && result.layout.current.every(item => item.visible),
-              'Current page is visible in the open hierarchical navigation');
+            check(result.layout.current.length > 0 && result.layout.current.every(item => item.href === page.url()),
+              'Every current marker in either presentation names this page');
             const canonical = await page.locator('link[rel="canonical"]').getAttribute('href');
             assert.equal(canonical, page.url(), 'Canonical matches the real page');
           }
@@ -172,6 +262,7 @@ try {
             await page.screenshot({path: path.join(output, `${id}-viewport.png`)});
           }
           result.keyboard = await keyboard(page);
+          result.navigation = await navigation(page, profile, entry.status === 200);
           if (entry.name === 'technical' && profile.name !== 'desktop') {
             const table = page.locator('main table').first();
             await table.focus();
@@ -213,7 +304,13 @@ try {
     const page = await context.newPage();
     await page.goto(base.href);
     await keyboard(page);
-    const firstSection = page.locator('.tree details').first();
+    const menuState = await navigation(page, {name: 'mobile'});
+    check(menuState.usesMenu, 'No-JavaScript mobile case uses the header disclosure');
+    const menu = page.locator('details.site-menu');
+    await menu.locator(':scope > summary').focus();
+    await page.keyboard.press('Enter');
+    const firstSection = menu.locator('nav.menu-directory .tree details').first();
+    check(await firstSection.isVisible(), 'Native subsection is inside the active header directory');
     await firstSection.locator('summary').first().focus();
     await page.keyboard.press('Enter');
     check(await firstSection.getAttribute('open') !== null, 'Keyboard opens native details without JavaScript');
@@ -239,8 +336,10 @@ try {
       const layout = await inspect(page);
       check(layout.scrollWidth <= layout.width + 1 && layout.h1 === 1, `${name} has readable mobile layout`);
       check(layout.scripts === 0, `${name} requires no JavaScript`);
+      await keyboard(page);
+      const menu = await navigation(page, {name: 'mobile'});
       await page.screenshot({path: path.join(output, `${name}-mobile.png`), fullPage: true});
-      report[name] = {status: 'passed', url: address, layout};
+      report[name] = {status: 'passed', url: address, layout, navigation: menu};
     } finally { await context.close(); }
   }
   report.status = report.failures.length ? 'failed' : 'passed';
