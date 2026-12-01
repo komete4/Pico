@@ -135,7 +135,12 @@ defines the mount and runtime settings used here.
 
 ## Use the prepared directory with Coolify
 
-This is a recipe for a later approved destination, not a connection to a panel.
+For the tested Coolify **4.7.10** panel procedure, use
+[the English recipe](COOLIFY.md) / [la receta en español](COOLIFY-ES.md).
+The isolated #31 pilot reused the published native beta, preserved edited data
+across panel replacement, and restored a verified backup in a second resource.
+Those guides record the exact paths, Compose, checks and limits.
+
 The generated `coolify-compose.yaml` reuses the same service/security template.
 It replaces the loopback publication with `expose: ["8080"]` and resolves the
 build context and four data mounts under `${PICO_INSTALLATION_DIR:?required}`.
@@ -145,15 +150,16 @@ It has no image registry reference, host port, assumed network or server path.
    its Docker host**. Prepare a fresh installation using the final HTTPS
    `--base-url`, then copy its entire directory there using an approved method.
    Preserve `context/` and owner-editable `data/`; do not recreate starter data
-   on each deployment. This work has not copied anything to a server.
-2. In the chosen Coolify project/environment, create **Docker Compose Empty**
-   and paste the generated `coolify-compose.yaml` into its Compose editor.
-   Set `PICO_INSTALLATION_DIR` to that approved absolute directory in the
-   resource's variables, available for Compose interpolation/build and runtime.
+   on each deployment.
+2. Follow the [tested recipe](COOLIFY.md) to render the five
+   `${PICO_INSTALLATION_DIR:?required}` references as the approved absolute
+   Linux installation path. Create **Docker Compose Empty** and paste that
+   rendered definition into its editor. This is the literal-path variant tested
+   in the real panel; resource-variable interpolation was not tested there.
    Do not paste a local Windows path when the daemon runs on a Linux server.
 3. Assign the selected domain to service `pico`, targeting internal port `8080`.
-   Coolify's domain notation is `https://YOUR_APPROVED_DOMAIN:8080`; the suffix
-   selects the backend port. The site's `base_url` remains
+   Coolify 4.7.10 uses separate protocol, hostname and internal-port fields;
+   older versions may use `https://YOUR_APPROVED_DOMAIN:8080` notation. The site's `base_url` remains
    `https://YOUR_APPROVED_DOMAIN/`, with normal public HTTPS on port 443.
 4. Review the rendered definition: the build context must be the copied
    `context/`, all four binds must point at that installation's `data/`, and
@@ -169,12 +175,9 @@ and [required Compose variables](https://coolify.io/docs/applications/configurat
 Its [proxy documentation](https://coolify.io/docs/core/networking/proxy/traefik/overview)
 describes generated routing and HTTPS certificates. The current upstream
 [service starter](https://github.com/coollabsio/coolify/blob/main/app/Actions/Service/StartService.php)
-invokes Compose with `up --build`. **Inference:** combining
-those documented features with this absolute build-context/data profile should
-support a prepared-directory install. We verify its Docker Compose contract
-locally; we have not verified a particular installed Coolify version or panel.
-Confirm that the selected version accepts the rendered build and mount paths
-before deployment; do not silently weaken the policy to make a parser accept it.
+invokes Compose with `up --build`. The #31 panel test confirmed that the
+build-only service accepts absolute host paths without weakening its policy.
+Other panel versions and hosts still need their own path and routing checks.
 
 ## Backup, restore, upgrade and rollback
 

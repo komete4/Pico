@@ -1,0 +1,55 @@
+# Generated installation directory: engine in context/, owner data in data/.
+# No application image is pulled or published; `up --build` builds it locally.
+services:
+  pico:
+    build:
+      context: /srv/pico-native-restore-31/pico-compose-native/context
+      args:
+        PICO_SOURCE_COMMIT: 1c9f353265ce14dcf42542e1afa43c612c9d66a1
+        PICO_ARTIFACT_SHA256: d7b859648a19dc108c164652e0559ae23f7468f5bb223bb1d54b7a75d726f811
+        PICO_DEMO_SHA256: 3fa72ae9f2e5eb2b448d50358a20773e16d09367ca370389c9560c456bdd61c8
+    expose:
+      - "8080"
+    user: "33:33"
+    read_only: true
+    volumes:
+      - type: bind
+        source: /srv/pico-native-restore-31/pico-compose-native/data/content
+        target: /var/www/html/content
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /srv/pico-native-restore-31/pico-compose-native/data/config
+        target: /var/www/html/config
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /srv/pico-native-restore-31/pico-compose-native/data/assets
+        target: /var/www/html/assets
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /srv/pico-native-restore-31/pico-compose-native/data/themes
+        target: /var/www/html/themes
+        read_only: true
+        bind:
+          create_host_path: false
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=16m,mode=1777
+      - /var/run/apache2:rw,noexec,nosuid,size=8m,uid=33,gid=33,mode=0755
+      - /var/lock/apache2:rw,noexec,nosuid,size=8m,uid=33,gid=33,mode=0755
+    mem_limit: 256m
+    pids_limit: 64
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"

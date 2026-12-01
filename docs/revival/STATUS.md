@@ -1,6 +1,17 @@
 # Current status and evidence
 
-## Authorized beta publication · 0.1.0-beta.1
+## Native Coolify panel pilot · #31 · 2026-12-01
+
+The [EN](COOLIFY.md) / [ES](COOLIFY-ES.md) recipe records a completed, isolated
+Coolify 4.7.10 deployment of the **published** native beta from `1c9f353`.
+Edited content/configuration survived container replacement from the panel;
+a verified backup restored in a second resource. The
+[dated receipts](metrics/coolify-panel-2026-12-01/evidence.json) distinguish this
+actual hosting test from earlier CI contracts and beginner usability. This
+documentation branch starts from `revival` `bcf8a63`; it creates no new release
+or production Pico deployment. Historical package identities below are unchanged.
+
+## Historical authorization before beta publication · 0.1.0-beta.1
 
 Reviewed **2026-12-01**. Accepted `revival` baseline:
 [`ecfe2449df79c2739340e694423ec838efbe169d`](https://github.com/komete4/Pico/commit/ecfe2449df79c2739340e694423ec838efbe169d).

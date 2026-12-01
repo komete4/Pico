@@ -1,0 +1,21 @@
+{
+  "phase": "both-running-after-backup-and-restore",
+  "checks": [
+    {
+      "url": "https://pico-native-31.187-33-149-20.nip.io/",
+      "status": 200,
+      "sha256": "4a95c270844fe8e13e40a8814c730b1e31e8035412888aadeb12d499610b0343",
+      "tls_verified": true,
+      "content_and_configuration_markers": "pass",
+      "x_robots_tag": "noindex, nofollow"
+    },
+    {
+      "url": "https://pico-restore-31.187-33-149-20.nip.io/",
+      "status": 200,
+      "sha256": "19036b549895df61ad8f90d39fdf4e6b4e3806b55ea4216525cff0da4a6f70fb",
+      "tls_verified": true,
+      "content_and_configuration_markers": "pass",
+      "x_robots_tag": "noindex, nofollow"
+    }
+  ]
+}

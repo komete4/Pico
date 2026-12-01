@@ -1,7 +1,7 @@
 # Pico revival roadmap
 
 Experimental independent continuation in `komete4/Pico`. Reviewed 2026-12-01
-against integrated `revival` `7ef8060` (#29 documentation follow-up).
+against integrated `revival` `bcf8a63` (through #36), before the #31 recipe PR.
 [Experimental beta 0.1.0-beta.1](https://github.com/komete4/Pico/releases/tag/revival-v0.1.0-beta.1)
 is published from `1c9f353265ce14dcf42542e1afa43c612c9d66a1` after its seven green
 checks. Its frozen packages retain that source and their published checksums.
@@ -35,11 +35,26 @@ installer for the **existing published native Compose kit**, pinned to
 `revival-v0.1.0-beta.1`. It verifies the package before extraction, starts only a
 local Docker project and retains owner content/configuration on rerun. The
 [English](docs/revival/ONE-COMMAND.md) and [Spanish](docs/revival/UN-COMANDO.md)
-guides describe requirements, stop, backup and recovery. The linked PR owns its
-exact-command disposable-Linux evidence; integration remains pending review.
+guides describe requirements, stop, backup and recovery. PR #34 is integrated;
+its disposable-Linux evidence and the #35 guide links retain their own scope.
 The homepage command stays deferred until its final installer URL and the same
 copyable line have been verified end to end. Production and published release
 assets are outside this change. Sitemap, llms content and Pico Local remain deferred.
+
+## Native Coolify panel pilot · #31
+
+[#31](https://github.com/komete4/Pico/issues/31) is verified on Coolify **4.7.10**
+in two new K4 LAB resources. Docker Compose Empty accepted the published native
+`0.1.0-beta.1` kit with only five absolute-path substitutions. Panel Restart
+replaced the container while retaining every edited content/configuration hash.
+A stopped-resource backup restored all **405 files** identically in a separate
+directory before its own URL/path overlay; that copy also deployed from the panel.
+Both resources passed health, UID 33/read-only/write-denial and public HTTPS
+checks. [EN](docs/revival/COOLIFY.md) / [ES](docs/revival/COOLIFY-ES.md) contain the
+recipe, exact Compose and [dated evidence](docs/revival/metrics/coolify-panel-2026-12-01/evidence.json).
+The pilot does not modify `pico.gks.es`, other services or released assets.
+R11 gains this hosting profile; R16 independent beginner acceptance remains open.
+Permanent-domain promotion and the official catalogue (#32) remain separate work.
 
 ## Historical #23 follow-up · before #24–#26 integration
 
@@ -153,9 +168,9 @@ They do not establish universal compatibility, security or accessibility.
 | R06 | Done | Reproduce and fix core regressions: theme APIs, numeric IDs/keys, sorting, routing and plugin/discovery behavior. |
 | R07 | Done for tested range | PHP 8.3–8.5, DOM/native mbstring; paired parser update and explicit DateTime migration. No silent locale conversion or untested-runtime support. |
 | R08 | Done for tested profiles | Native API 4 package; separate pinned API 3 theme/PicoDeprecated profile and synthetic migration. Other themes/plugins need their own preview. |
-| R09 | Done for tested profiles | Read-only Apache/Nginx/root-domain/proxy HTTP protection. TLS, IIS, panels and subdirectories remain outside acceptance. |
+| R09 | Done for tested profiles | Read-only Apache/Nginx/root-domain/proxy HTTP protection; #31 adds actual Coolify 4.7.10 HTTPS/read-only acceptance. IIS, other panels/versions and subdirectories remain outside acceptance. |
 | R10 | Done locally/CI | ZIP/tar manifests, SBOM, checksums, clean install, reproducibility and directory-switch rollback. Public release is R19. |
-| R11 | Open | User/support/install/migration guidance and live intake verified; one real-site pilot and hosting acceptance remain. Repository enforcement proposals need specific authorization. |
+| R11 | Open for remaining profiles | User/support/install/migration guidance and live intake verified; #31 native Coolify panel redeploy/restore passed. Independent real-site migration and other hosting profiles remain. Repository enforcement proposals need specific authorization. |
 | R12 | Done | Remove quadratic membership lookup with nested/conflicting/hidden-page regression evidence. |
 | R13 | Done for measured hotspot | Profile discovery/metadata/sorting/Twig; tied-author position map improves measured fixture with identical HTML/order hashes. No new cache/parser rewrite without evidence. |
 | R14 | Done for measured scope | Minimal distribution and generated-launcher trimming; seven libraries and license notices retained. Record net package growth honestly. |
