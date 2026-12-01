@@ -20,12 +20,12 @@
 <div class="home-bridge">
     <div>
         {% if hasReport %}
+        <p class="home-bridge-note"><a href="{{ meta.BridgeLink }}">{{ meta.BridgeLinkLabel }} <span aria-hidden="true">&#8599;</span></a></p>
         <dl class="home-scores">
             {% for score in meta.BridgeScores %}
             <div><dt>{{ score.label }}</dt><dd>{{ score.value }}<span class="score-scale">/100</span></dd></div>
             {% endfor %}
         </dl>
-        <p class="home-bridge-note"><a href="{{ meta.BridgeLink }}">{{ meta.BridgeLinkLabel }} <span aria-hidden="true">&#8599;</span></a></p>
         {% else %}
         <p>{{ meta.Bridge }}</p>
         {% endif %}
