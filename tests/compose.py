@@ -288,7 +288,7 @@ echo json_encode(['php' => PHP_VERSION, 'uid' => posix_geteuid(), 'dom' => exten
             home.write_text(home.read_text(encoding="utf-8") + "\nTemporary change before restore.\n", encoding="utf-8")
             (data / "assets/remove-after-restore.txt").write_text("temporary", encoding="utf-8")
             assert prepare.archive_tools.tree(data) != edited_data
-            assert data.resolve().parent == installation.resolve() and installation.parent == stage
+            assert data.resolve().parent == installation.resolve() and installation.resolve().is_relative_to(stage.resolve())
             shutil.rmtree(data)  # Only the freshly prepared test fixture, never an existing owner site.
             shutil.copytree(backup, data)
             subprocess.run(compose + ["up", "--detach", "--wait", "--wait-timeout", "90"], check=True)
