@@ -269,10 +269,9 @@ dd { margin-inline-start: 1.5rem; }
     .home-bridge:has(.home-scores) { padding: 1.25rem 0 1.5rem; }
     .home-bridge:has(.home-scores) > div { width: 100%; }
     .home-bridge .home-bridge-note { margin-bottom: 1rem; }
-    .home-scores { gap: 0; font-size: .6875rem; }
-    .home-scores > div { padding-inline: .2rem; }
-    .home-scores dt { overflow-wrap: anywhere; }
-    .home-scores dd { font-size: clamp(1.25rem, 5vw, 1.75rem); }
+    .home-scores { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .home-scores > div { padding-block: .875rem; }
+    .home-scores > div + div { border-inline-start: 0; border-block-start: var(--rule); }
     .home-intro:has(.home-scores) + .home-prose { margin-block-start: 1.5rem; }
 }
 
