@@ -222,9 +222,9 @@ dd { margin-inline-start: 1.5rem; }
 /* Pico Lab: franjas simetricas */
 .home-bridge { display: grid; place-items: center; padding-inline: 1rem; text-align: center; }
 @media (width > 56rem) {
-    .home-bands:has(> .home-bridge) { display: grid; grid-auto-rows: 1fr; }
     .home-bands:has(> .home-bridge) > :is(.stats, .features) { margin-block: 0; }
-    .home-bands:has(> .home-bridge) > .features { align-content: center; }
+    .home-bands:has(.home-scores) .home-bridge { padding-block: 1rem; }
+    .home-bands:has(.home-scores) .home-bridge-note { margin-bottom: .75rem; }
 }
 
 /* Pico Lab: aire entre el indice y los textos */
