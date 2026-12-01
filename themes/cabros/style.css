@@ -241,7 +241,7 @@ dd { margin-inline-start: 1.5rem; }
 }
 
 .home-bridge p { margin: 0; }
-.home-bridge .home-bridge-note { margin-top: .5rem; color: var(--muted); font: var(--small)/1.5 var(--mono); }
+.home-bridge .home-bridge-note { margin-bottom: .75rem; color: var(--muted); font: var(--small)/1.5 var(--mono); }
 
 .home-scores {
     display: grid;
@@ -266,8 +266,14 @@ dd { margin-inline-start: 1.5rem; }
 }
 .score-scale { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 @media (width <= 32rem) {
-    .home-scores { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .home-scores > div:nth-child(odd) { border-inline-start: 0; }
+    .home-bridge:has(.home-scores) { padding: 1.25rem 0 1.5rem; }
+    .home-bridge:has(.home-scores) > div { width: 100%; }
+    .home-bridge .home-bridge-note { margin-bottom: 1rem; }
+    .home-scores { gap: 0; font-size: .6875rem; }
+    .home-scores > div { padding-inline: .2rem; }
+    .home-scores dt { overflow-wrap: anywhere; }
+    .home-scores dd { font-size: clamp(1.25rem, 5vw, 1.75rem); }
+    .home-intro:has(.home-scores) + .home-prose { margin-block-start: 1.5rem; }
 }
 
 @media (width > 56rem) {
