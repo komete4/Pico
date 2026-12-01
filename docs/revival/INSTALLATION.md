@@ -6,6 +6,12 @@ Use a prepared candidate ZIP and record its full source commit and SHA256.
 An installation does not require a database, administration panel, AI service
 or Composer at runtime.
 
+For Linux with Docker and Compose already available, use the fixed-release
+[one-command native installer](ONE-COMMAND.md) / [instalador nativo con un
+comando, en español](UN-COMANDO.md). Its quickstart includes stop, backup and
+recovery instructions; the public-homepage command remains gated on its final
+URL and exact-line verification.
+
 ## Choose the input and destination
 
 | Input | What it contains | What to do |

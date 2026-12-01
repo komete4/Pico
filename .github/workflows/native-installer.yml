@@ -1,0 +1,52 @@
+name: Native one-command installation
+
+on:
+  pull_request:
+    branches: [revival]
+    paths:
+      - scripts/install-native.sh
+      - tests/install-native.py
+      - docs/revival/ONE-COMMAND.md
+      - docs/revival/UN-COMANDO.md
+      - .github/workflows/native-installer.yml
+  push:
+    branches: [revival]
+    paths:
+      - scripts/install-native.sh
+      - tests/install-native.py
+      - docs/revival/ONE-COMMAND.md
+      - docs/revival/UN-COMANDO.md
+      - .github/workflows/native-installer.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  native-installer:
+    # Disposable local Docker only. No K4 access, registry push or release changes.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Check the existing unprivileged Linux prerequisites
+        run: |
+          test "$(id -u)" -ne 0
+          command -v bash curl unzip sha256sum docker python3
+          docker version
+          docker compose version
+          bash -n scripts/install-native.sh
+      - name: Install using the documented public command and exercise recovery
+        env:
+          PYTHONUNBUFFERED: '1'
+        run: python3 tests/install-native.py --output artifacts/native-installer
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: native-installer-evidence
+          path: artifacts/native-installer
+          if-no-files-found: warn
+          retention-days: 14
