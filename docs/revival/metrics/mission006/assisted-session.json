@@ -1,0 +1,90 @@
+{
+  "status": "retrospectively recovered owner-assisted installation/publication; independent beginner R16 remains open",
+  "session_date_local": "2026-11-30",
+  "timezone": "Europe/Madrid",
+  "recovered_date_local": "2026-12-01",
+  "public_url": "https://pico.gks.es/",
+  "sources": {
+    "direction": {
+      "title": "Dirección Pico",
+      "thread_id": "6ac23131-e168-83ed-ab7c-67f1c1f343de",
+      "owner_confirmation_message": "5f041619-5d78-48fb-9f1b-f5e050d60e2b",
+      "assistant_recap_messages": [
+        "706b027f-8e1d-4148-a6d2-977056042750",
+        "61932ecf-ddb5-4a5c-a542-894422b1eede"
+      ],
+      "access_limit": "five recent turns returned, no older cursor; original terminal transcript not retrieved"
+    },
+    "audit": {
+      "title": "Auditar y planificar Pico beta",
+      "thread_id": "01a22e78-3b61-7803-9b92-00510b60da01",
+      "handoff_message": "01a22e78-42f1-70f3-b5cc-d9d02d63a74c",
+      "owner_confirmation_scope": "bounded handoff quotes owner functional confirmation; original earlier ChatGPT turn not independently retrieved"
+    }
+  },
+  "initial_origin_reported": {
+    "source_commit": "bad311bcf73d342f2733b90733d90fd2253c3e85",
+    "native_archive_sha256": "765c92be25cdf94cd68a6cad8fe5af805ec728465ab04109f4d9ba57d3a1248d",
+    "demo_tree_sha256": "ff945e17ba28d797cc9b33ae75ca07d95a287f7dcc1daf6bfad0ed4a2ede5ece",
+    "ci_run": 46389411964,
+    "ci_artifact": 15363130994,
+    "image_tag": "pico-k4-lab:bad311bcf73d-765c92be25cd-ff945e17ba28",
+    "image_id_short": "efa4cb2b7087",
+    "php": "8.4.28",
+    "stack": "Apache, Docker, Coolify",
+    "input_hashes_match_retained_baseline_ci_provenance": true,
+    "ci_image_id_is_not_attributed_to_owner": true
+  },
+  "functional_results_reported_by_session_recap": {
+    "download_hash_checks_and_manual_preparation": "successful",
+    "build_seconds": 15.5,
+    "build_time_is_not_total_installation_time": true,
+    "container": "running, healthy, UID/GID33:33, root read-only",
+    "internal_http_passed": 10,
+    "public_https_passed": 7,
+    "known_private_routes": "denied for checked paths",
+    "cabros": "installed later and confirmed",
+    "owner_markdown": "content/hola.md published without image rebuild or container restart",
+    "evidence_level": "explicit assistant recap attributed to terminal output; not fresh server inspection"
+  },
+  "friction_reported": [
+    "SSH setup/operation and package transfers",
+    "manual image construction and Coolify configuration",
+    "PowerShell versus Linux command confusion",
+    "duplicate Contents and incomplete EN/ES presentation"
+  ],
+  "later_read_only_audit": {
+    "public_routes_crawled": 29,
+    "includes_owner_hola": true,
+    "known_private_paths_403": 5,
+    "unknown_page_status": 404,
+    "visual_routes": [
+      "/",
+      "/?instalar",
+      "/?proyecto",
+      "/?aprender",
+      "/?aprender/markdown"
+    ],
+    "viewports": [
+      "desktop approximately1270px",
+      "390x844",
+      "320x800"
+    ],
+    "all29routes_visually_tested_at_all_widths": false
+  },
+  "current_live_identity": "initial origin recovered; subsequent config, mounts, CabrOS and owner Markdown require a new actual snapshot; complete live inventory/runtime not independently verified",
+  "not_established": [
+    "independent beginner acceptance or complete help/error log",
+    "total installation/publishing elapsed time",
+    "structured edit/recreate/backup-restore human protocol",
+    "real-site upgrade/rollback",
+    "real browser zoom or assistive technology",
+    "current complete file inventory, full image ID or current PHP verification"
+  ],
+  "retained_local_evidence_sha256": {
+    "artifacts/direccion-2026-11-30/audit.json": "2bb18e9fef7b32c7cfa7d14f8b7aea7305f7bd002a2ae7064e7be156c0e245ae",
+    "artifacts/mission006/baseline-manual-ci/artifacts/k4-lab/review.json": "c4e36e45d190a18f1930c60d60d0a74818af25a54951ed748e6f9cadf2f8a9c6",
+    "artifacts/mission006/baseline-manual-ci/artifacts/k4-lab/context/provenance.json": "b3ef9e55dece607540a02b5177e80134c5ae4261d9e6b5e06c0ca145606c0bdb"
+  },
+  "privacy_and_scope": "No raw transcript, credentials or private server paths exported. Other chats read only; no messages, SSH/server connection or mutation. This record grants no integration/deployment/publication authorization."
+}
