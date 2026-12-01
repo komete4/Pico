@@ -8,6 +8,7 @@ Translations:
 Template: home
 Kicker: INDEPENDENT PUBLISHING
 Deck: Write Markdown. Keep your files. Publish.
+Bridge: Copy the folder. Take your content with you.
 Stats:
     - {value: '509 KiB', label: Native ZIP}
     - {value: '.md', label: Markdown content}
@@ -19,15 +20,9 @@ Links:
     - {page: en/project, label: The project, description: Independent. Open source. MIT.}
 ---
 
-## Small by design.
+<div class="home-sections" markdown="1">
 
-Pico turns a folder of Markdown files into a website. You own the words, the
-structure and the files. No database. No administration panel. No external
-service to render a page.
-
-The handbook is available in English and Spanish. Start with your first Markdown page, then explore templates, plugins and how to maintain your site.
-
-[Read the handbook →](%base_url%?manual)
+<section markdown="1">
 
 ## Content sets the pace.
 
@@ -39,3 +34,21 @@ real HTML generated from Markdown.
 Pico retains its history, original authorship and MIT license. This is an
 experimental independent revival. Check your package's manifest, installation
 instructions and support scope before using it.
+
+</section>
+
+<section markdown="1">
+
+## Small by design.
+
+Pico turns a folder of Markdown files into a website. You own the words, the
+structure and the files. No database. No administration panel. No external
+service to render a page.
+
+The handbook is available in English and Spanish. Start with your first Markdown page, then explore templates, plugins and how to maintain your site.
+
+[Read the handbook →](%base_url%?manual)
+
+</section>
+
+</div>

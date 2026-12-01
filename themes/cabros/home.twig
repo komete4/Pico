@@ -1,10 +1,12 @@
 {% extends 'index.twig' %}
 {% block page %}
+<div class="home-intro">
 <section class="hero" aria-labelledby="home-title">
     {% if meta.Kicker %}<p class="eyebrow">{{ meta.Kicker }}</p>{% endif %}
     <h1 id="home-title">{{ meta.title }}</h1>
     {% if meta.Deck %}<p class="deck">{{ meta.Deck }}</p>{% endif %}
 </section>
+<div class="home-bands">
 {% if meta.Stats %}<dl class="stats">
     {% for stat in meta.Stats %}<div><dt>{{ stat.label }}</dt><dd>{{ stat.value }}</dd></div>{% endfor %}
 </dl>{% endif %}
@@ -13,5 +15,8 @@
     <a href="{{ target.url }}"><span class="feature-number" aria-hidden="true">{{ loop.index < 10 ? '0' : '' }}{{ loop.index }}</span><span><strong>{{ link.label|default(target.title) }}</strong>{% if link.description %}<small>{{ link.description }}</small>{% endif %}</span><span class="feature-arrow" aria-hidden="true">↗</span></a>
     {% endif %}{% endfor %}
 </nav>{% endif %}
+{% if meta.Bridge %}<p class="home-bridge">{{ meta.Bridge }}</p>{% endif %}
+</div>
+</div>
 <article class="prose home-prose">{% include 'content.twig' %}</article>
 {% endblock %}

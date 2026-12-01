@@ -8,6 +8,7 @@ Translations:
 Template: home
 Kicker: PUBLICACIÓN INDEPENDIENTE
 Deck: Escribe Markdown. Conserva tus archivos. Publica.
+Bridge: Copia la carpeta y llévate tu contenido.
 Stats:
     - {value: '509 KiB', label: ZIP nativo}
     - {value: '.md', label: Contenido Markdown}
@@ -19,15 +20,9 @@ Links:
     - {page: proyecto, label: El proyecto, description: Independiente. Código abierto. MIT.}
 ---
 
-## Pequeño por diseño.
+<div class="home-sections" markdown="1">
 
-Pico convierte una carpeta de archivos Markdown en una web. Las palabras,
-la estructura y los archivos son tuyos. Sin base de datos. Sin panel de
-administración. Sin servicio externo para renderizar una página.
-
-El manual está disponible en español e inglés. Empieza por tu primera página en Markdown y sigue con las plantillas, los plugins y el mantenimiento de tu web.
-
-[Leer el manual →](%base_url%?manual-es)
+<section markdown="1">
 
 ## El contenido marca el ritmo.
 
@@ -39,3 +34,21 @@ con HTML real generado a partir de Markdown.
 Pico conserva su historia, autoría original y licencia MIT. Esta es una
 recuperación independiente y experimental. Comprueba el manifiesto de tu copia,
 las instrucciones de instalación y su alcance antes de utilizarla.
+
+</section>
+
+<section markdown="1">
+
+## Pequeño por diseño.
+
+Pico convierte una carpeta de archivos Markdown en una web. Las palabras,
+la estructura y los archivos son tuyos. Sin base de datos. Sin panel de
+administración. Sin servicio externo para renderizar una página.
+
+El manual está disponible en español e inglés. Empieza por tu primera página en Markdown y sigue con las plantillas, los plugins y el mantenimiento de tu web.
+
+[Leer el manual →](%base_url%?manual-es)
+
+</section>
+
+</div>

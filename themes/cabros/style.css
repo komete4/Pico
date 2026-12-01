@@ -120,6 +120,24 @@ dd { margin-inline-start: 1.5rem; }
 .features a:hover strong { text-decoration: underline; text-underline-offset: .25em; }
 .feature-arrow { font-size: 1.25rem; line-height: 1.3; }
 .home-prose { margin-inline: auto; }
+.home-sections { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+.home-sections h2 { margin-top: 0; }
+.home-intro .features:has(+ .home-bridge) { margin-bottom: 0; }
+.home-bridge { margin: 0; padding-block: 1.25rem; border-bottom: var(--rule); font-size: var(--text); font-weight: 700; }
+@media (width > 56rem) {
+    .home .page-grid { grid-template-rows: auto auto auto; row-gap: 1.5rem; }
+    .home .directory { grid-area: 1 / 1; position: relative; z-index: 1; }
+    .home main {
+        grid-area: 1 / 1 / -1 / -1;
+        display: grid;
+        grid-template: subgrid / subgrid;
+    }
+    .home-intro { grid-area: 1 / 2; min-width: 0; }
+    .home-prose { grid-area: 2 / 1 / 3 / -1; min-width: 0; }
+    .home-prose:has(> .home-sections) { width: 100%; max-width: none; }
+    .home .endnote { grid-area: 3 / 1 / 4 / -1; width: 100%; margin-top: 0; }
+    .home-sections { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
+}
 @media (max-width: 56rem) {
     .header-bar { grid-template-columns: minmax(0, 1fr) auto; gap: .25rem 1rem; }
     .header-controls { grid-column: 2; }
@@ -198,5 +216,26 @@ dd { margin-inline-start: 1.5rem; }
         max-width: none;
         font-size: clamp(2.5rem, 4.5vw, 4.25rem);
         text-wrap: wrap;
+    }
+}
+
+/* Pico Lab: franjas simetricas */
+.home-bridge { display: grid; place-items: center; padding-inline: 1rem; text-align: center; }
+@media (width > 56rem) {
+    .home-bands:has(> .home-bridge) { display: grid; grid-auto-rows: 1fr; }
+    .home-bands:has(> .home-bridge) > :is(.stats, .features) { margin-block: 0; }
+    .home-bands:has(> .home-bridge) > .features { align-content: center; }
+}
+
+/* Pico Lab: aire entre el indice y los textos */
+.home .endnote { text-align: center; }
+@media (width > 56rem) {
+    .home-prose:has(> .home-sections) { margin-block-start: 1.5rem; }
+    .home .directory .tree a[aria-current="page"] {
+        background: var(--surface);
+        color: var(--ink);
+        border-inline-start: 2px solid currentColor;
+        padding-inline-start: calc(.5rem - 2px);
+        font-weight: 700;
     }
 }
