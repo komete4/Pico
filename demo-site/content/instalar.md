@@ -186,4 +186,4 @@ Una instalación relatada en GKS no cierra por sí sola R16.
 
 ## Coolify
 
-[Guía de despliegue, persistencia y restauración en Coolify 4.7.10](https://github.com/komete4/Pico/blob/revival/docs/revival/COOLIFY-ES.md)
+[Guía de despliegue, persistencia y restauración en Coolify 4.7.10](%base_url%?coolify)
