@@ -8,15 +8,16 @@ available in [INSTALAR.md](INSTALAR.md).
 
 ## Before uploading
 
-1. Use `pico-lab-manual.zip` to install the engine and complete manual.
-   `pico-revival-candidate.zip` is the native minimum and retains its welcome
-   pages. The source ZIP downloaded with GitHub's Code button is not this
+1. Use `pico-website-0.1.0-beta.1.zip` for the bilingual editorial website
+   and complete manual. The native minimum is `pico-revival-0.1.0-beta.1.zip`,
+   with its own welcome pages. CI builds call these `pico-lab-manual.zip`
+   and `pico-revival-candidate.zip`, respectively. The source ZIP downloaded with GitHub's Code button is not this
    installable package. Obtain prepared packages from
    [release assets, when available](https://github.com/komete4/Pico/releases),
    or the artifacts of an identified successful
    [manual build](https://github.com/komete4/Pico/actions/workflows/beta-preparation.yml).
 2. Compare the ZIP's SHA-256 with its `SHA256SUMS`. In PowerShell:
-   `Get-FileHash -Algorithm SHA256 -LiteralPath .\pico-lab-manual.zip`.
+   `Get-FileHash -Algorithm SHA256 -LiteralPath .\pico-website-0.1.0-beta.1.zip`.
    On Linux: `sha256sum -c SHA256SUMS` from the directory containing the files.
    If it does not match, do not continue with that copy. Keep the ZIP, list
    and manifests outside the public directory; the hash does not replace
@@ -39,7 +40,7 @@ available in [INSTALAR.md](INSTALAR.md).
        config/config.yml
        content/index.md
        themes/default/
-       themes/lab/
+       themes/cabros/      # editorial package; ordinary manual uses lab/
        assets/manual/archivo.svg
        assets/manual/file.svg
        lib/
@@ -52,7 +53,8 @@ available in [INSTALAR.md](INSTALAR.md).
 6. Edit `pico/config/config.yml` before uploading, or `config/config.yml` from
    inside the site: change `base_url: https://example.com/` to the real URL,
    with a final `/` and any installation prefix. Change `site_title` if desired.
-   Retain `theme: lab`, `debug: false`, `autoescape: html` and disabled caching.
+   Retain the packaged theme (`cabros` for the editorial website, `lab` for
+   the ordinary manual), `debug: false`, `autoescape: html` and disabled caching.
    The manual ZIP starts with `rewrite_url: false`: English pages use routes
    such as `?en/publish`; the English home is `/` and the Spanish home is `?es`.
    Keep `language: es` as the fallback for unmarked owner content; the shipped
@@ -77,7 +79,7 @@ available in [INSTALAR.md](INSTALAR.md).
 9. Open the home page and `?en/install`. Visit pages, the image and stylesheet.
    Using the correct installation prefix, check that `/config/config.yml`,
    `/content/index.md`, `/vendor/autoload.php`, `/lib/Pico.php` and
-   `/themes/lab/index.twig` return 403/404 without displaying content. A home
+   `/themes/cabros/index.twig` (or the selected theme) return 403/404 without displaying content. A home
    page returning 200 is not enough. Open an invented route and check HTTP 404.
    If protection fails, remove public exposure until it is corrected.
 

@@ -1,9 +1,9 @@
 # Pico revival roadmap
 
 Experimental independent continuation in `komete4/Pico`. Reviewed 2026-12-01
-against integrated `revival` `f4f222bc55d5fd0e490a497a149f805a8c25ccd8` (#22).
-The earlier #20 merge passed all four workflows/seven jobs; preceding #19 merge
-`8a31348` passed its three recovery workflows before #20 integration.
+against integrated `revival` `ecfe2449df79c2739340e694423ec838efbe169d`:
+#24/#25/#26 are merged and all seven baseline checks pass. The three final
+homepage adjustments require their own PR and final-merge checks.
 This is the **single ordered backlog**; mission records retain completed evidence,
 not parallel plans. No official succession or stable release is implied.
 
@@ -14,9 +14,8 @@ paths, sorting and the native theme. M003 fixed the reproduced date-metadata
 regression and prepared a real demo, human observation kit and isolated container
 context. Later PRs #7–#11 and #13–#14 integrated the product README, complete
 Spanish manual, maintainer guidance and verified community-settings changes.
-M006 #19 and #20 are now integrated in the owner's approved order. The #19 merge
-passed functional, server and beta checks before #20 was merged; all four
-workflows/seven jobs now pass on #20's exact merge. Links are in [STATUS.md](docs/revival/STATUS.md).
+M006 #19/#20 and the subsequent #22/#24/#25/#26 work are integrated. The accepted
+baseline and the authorized beta publication gates are in [STATUS.md](docs/revival/STATUS.md).
 [Current status and exact metrics](docs/revival/STATUS.md) separate source
 acceptance from older measured artifacts; [changes](docs/revival/CHANGES.md)
 link the merged PRs.
@@ -28,7 +27,21 @@ CabrOS and manual `content/hola.md` publication, including installation friction
 It is not independent beginner acceptance; R16 remains open. Initial build origin
 is reconstructed, but the edited live snapshot/mounts/full image remain needed.
 
-## Current #23 follow-up
+## Authorized beta closure · 0.1.0-beta.1
+
+The owner authorizes the three final homepage adjustments, their reviewed PR
+and integration, **new assets built from the final green merge**, and the fork
+prerelease tag `revival-v0.1.0-beta.1`. Publication is pending those technical
+gates; it is not already completed. Final source identity and checksums belong
+in the release notes/manifests produced after merge. Frozen `179e449`, `f54234a`
+and `7ef71c2` artifacts keep their identities and are not promoted as new builds.
+No current deployment or upstream message is included. Sitemap generation,
+llms content and Pico Local remain deferred. [BETA.md](docs/revival/BETA.md)
+owns the bounded publication checklist.
+
+## Historical #23 follow-up · before #24–#26 integration
+
+The following candidate state predates the accepted baseline above.
 
 The bounded [#23](https://github.com/komete4/Pico/issues/23) candidate corrects
 root crawler-file fallback: native default-allow robots, and real 404s for absent
@@ -77,7 +90,7 @@ Core, themes and configuration are unchanged; frozen `179e449`, `7ef71c2` and
    features are outside this closure. Independent beginner/assistive-technology
    work remains explicit future evidence, not a reason to expand the product.
 
-## M006 — bilingual publication and simpler installation
+## Historical M006 — bilingual publication and frozen preparation
 
 - **[#17](https://github.com/komete4/Pico/issues/17), R11/R17:** complete EN/ES
   presentation and handbook. English root, Spanish home `?es`, preserved Spanish
@@ -148,7 +161,7 @@ They do not establish universal compatibility, security or accessibility.
 | R16 | Open | Assisted owner installation/publication is recorded separately. Observe an independent beginner extracting, editing/publishing and backing up/restoring; five minutes remains an unmeasured target. No such claim is required for a bounded experimental beta. |
 | R17 | Done for file contract | Human/external-agent Markdown/YAML examples, preview and restore; no AI runtime, writable HTTP API or MCP in core. |
 | R18 | Open | Decide independent compatibility/governance commitments with community evidence. No official handover is agreed. |
-| R19 | Open | Owner-approved independent prerelease only after artifact, migration, licenses, reporting, maintenance scope and beta evidence are reviewed. Stable needs a separate decision and broader evidence. |
+| R19 | Authorized; technical gates pending | Publish only `0.1.0-beta.1` / `revival-v0.1.0-beta.1` after the final reviewed merge passes CI and new source-bound assets are verified. No deployment/upstream message; stable needs a separate decision and broader evidence. |
 | R20 | Open | Sustainable report/security/dependency/runtime review and contributor participation; no SLA without capacity. |
 
 ## Product and operating rules
@@ -171,7 +184,7 @@ settings change is authorized by a checked roadmap item. Security-sensitive
 findings use the [private policy](SECURITY.md). English is the public documentation
 language; Spanish working discussion is welcome.
 
-## M005 — consolidation and optional CabrOS acceptance
+## Historical M005 — consolidation and optional CabrOS acceptance
 
 PR [#12](https://github.com/komete4/Pico/pull/12), merged in `bad311bc`, implements CabrOS as an optional
 API 4 theme selected with `theme: cabros`. M005 reconciles it with the current

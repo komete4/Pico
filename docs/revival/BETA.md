@@ -1,6 +1,31 @@
-# Independent revival: beta readiness and contributor intake
+# Independent revival: authorized 0.1.0-beta.1 publication
 
-This is a preparation and decision record for **komete4/Pico**, not a beta
+Reviewed **2026-12-01** against accepted `revival` baseline
+`ecfe2449df79c2739340e694423ec838efbe169d`: #24/#25/#26 are merged and seven checks
+pass. The owner authorizes the three final homepage adjustments, their reviewed
+PR/integration, **new assets from the final green merge**, and fork prerelease
+tag `revival-v0.1.0-beta.1`. This is a bounded experimental release authorization,
+not a completed publication or an official Pico succession/stable-support claim.
+
+<a id="minimum-evidence-before-an-external-beta-invitation"></a>
+
+## Current publication gates
+
+1. Review/integrate the final adjustment PR and verify CI on the exact final merge.
+2. Build and verify new source-bound assets; put the final SHA, manifests,
+   checksums and applicable evidence in the release notes/manifests after merge.
+3. Publish those assets as the authorized fork prerelease `revival-v0.1.0-beta.1`,
+   disclosing the existing beginner/accessibility/hosting and best-effort maintenance limits.
+
+Frozen `179e449`, `f54234a` and `7ef71c2` artifacts retain their original identities
+and metrics; they are not replacement release inputs. No current deployment,
+upstream message or registry action is included. Sitemap generation, llms content
+and Pico Local remain deferred. The following snapshots preserve earlier evidence,
+not outstanding requests to approve this same publication again.
+
+## Historical M006 readiness snapshot · superseded publication decision
+
+The following is the earlier preparation and decision record for **komete4/Pico**, not a beta
 announcement, public tag, stable release or claim of official Pico succession.
 Integrated `revival` now includes #19 at `8a31348` and #20 at
 `f04cb61c62dc2bd95a77894436607ccb671e74ed`, following the owner's accepted
@@ -9,7 +34,7 @@ jobs on #20's exact merge, including beta preparation 46611680244. The earlier `
 [STATUS.md](STATUS.md) owns exact-head CI and artifact evidence;
 [CHANGES.md](CHANGES.md) distinguishes integrated work from prepared PRs.
 
-## Current acceptance
+### Acceptance at that historical snapshot
 
 Review snapshot: **2026-12-01**. The owner selected **B: “Your website is a
 folder”**, English first with complete Spanish, and authorized #19 → CI → #20 →
@@ -69,11 +94,9 @@ edited live inventory, current mounts and full image identity remain unverified.
 Production deployment is not an automatic prerequisite for a limited experimental
 beta, and beta approval does not authorize deployment.
 
-<a id="minimum-evidence-before-an-external-beta-invitation"></a>
+## Historical M006 acceptance checklist
 
-## Single definitive beta checklist
-
-This is the release acceptance checklist for the [existing roadmap](../../ROADMAP.md),
+This was the release acceptance checklist for the [existing roadmap](../../ROADMAP.md),
 not another product backlog. A missing required item blocks **its stated action**;
 site deployment and an upstream post each require their own authorization.
 
@@ -105,9 +128,9 @@ Final CI remains linked in PR22 and must be green before publication. No public
 release/tag, registry image or community message is implied. M007/Pico Local and
 #21 remain deferred.
 
-## Owner acceptance
+## Historical presentation reviews
 
-The subsequent visual review retains B and **reopens final visual acceptance**
+Before #22 integration, the subsequent visual review retained B and **reopened final visual acceptance**
 for a bounded CabrOS adjustment: smaller headlines, complete navigation in the
 header, a desktop documentation sidebar and a native mobile disclosure. The
 single EN/ES selector stays at the upper right; the footer keeps credits/license
@@ -170,7 +193,7 @@ does not authorize server/release changes.
 - Pico Local stays deferred in [#21](https://github.com/komete4/Pico/issues/21).
   Trilium migration and new core features are outside this scope.
 
-## Verified repository state
+## Recorded repository snapshot · 2026-11-30
 
 The recorded 2026-11-30 [maintenance snapshot](MAINTENANCE.md#repository-and-inherited-automation)
 and [machine-readable record](metrics/mission005/community.json) centralize the
@@ -216,10 +239,10 @@ repeat the completed default-branch or Issues actions:
    tested maintenance. Keep private vulnerability reporting, secret scanning and
    push protection enabled. Read back each authorized change and its outcome.
 
-This proposal does not authorize tags/releases, public announcements, Packagist,
-upstream edits, extra secrets or production deployment. Intake is verified;
-enforcement/alert proposals and the human/pilot/artifact decision remain distinct
-work. The [roadmap](../../ROADMAP.md) is the single ordered backlog.
+These settings remain separate from the bounded prerelease authorization above;
+they do not authorize upstream edits, extra secrets, registry actions or production
+deployment. Intake is verified; enforcement/alerts and human/pilot work remain
+distinct. The [roadmap](../../ROADMAP.md) is the single ordered backlog.
 
 ## Maintenance and version naming
 
@@ -234,15 +257,19 @@ decision. Each experimental artifact must identify itself as the
 **independent revival**, give its exact source/hash, and distinguish a prerelease
 from stable. Semantic Versioning remains the reference for API/configuration
 compatibility; do not claim the official Pico 3 release or reuse upstream assets
-as evidence of succession. Independent distribution **`0.1.0-beta.1` is prepared
+as evidence of succession.
+
+### Frozen historical `179e449` package record
+
+Independent distribution **`0.1.0-beta.1` was prepared
 from package source `179e449`**, separate from inherited core version/API4. The [final candidate record](metrics/mission006/beta-final.json)
 identifies its actual source, six assets, manifests, sizes and hashes. No public
 tag/release is established here. Keep #19/#20 integration commits and installer
 origin distinct from that package source. Frozen `f54234a` archives and the [earlier catalog](metrics/mission006/beta-assets.json)
 stay historical, not new B69 identities. Local delivery is retained in
 `artifacts/beta-0.1.0-beta.1/delivery/`. A later documentation-only receipt does not
-change that package source, its bytes or hashes; publication approval must identify the
-existing `179e449` assets and exact release/tag action.
+change that package source, its bytes or hashes. The current authorization above
+instead requires new assets from the final reviewed green merge.
 
 The frozen `179e449` catalog has **six actual** assets: native ZIP and tar, the selected
 B69 website ZIP, optional theme ZIP, and native/website Compose ZIPs. The older

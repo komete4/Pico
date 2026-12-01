@@ -150,6 +150,86 @@ async function cabrosNavigation(page, profile, realPage, url, languageSwitch) {
   return {usesMenu, initiallyClosed: true, activeDirectory: usesMenu ? 'header' : 'sidebar'};
 }
 
+async function editorialHomeScores(page, profile, language) {
+  const scores = page.locator('main .home-scores');
+  // The ordinary handbook and optional owner homes need not publish audit scores.
+  if (await scores.count() === 0) return null;
+  assert.equal(await scores.count(), 1, 'One editorial audit summary');
+  assert(await page.locator('body').evaluate(element => element.classList.contains('home')),
+    'Audit summary belongs to an editorial home');
+  const labels = language === 'en'
+    ? ['Performance', 'Accessibility', 'Best practices', 'SEO']
+    : ['Rendimiento', 'Accesibilidad', 'Buenas prácticas', 'SEO'];
+  const normalize = text => text.replace(/\s+/g, ' ').trim();
+  assert.deepEqual((await scores.locator('dt').allTextContents()).map(normalize), labels,
+    'The four audit categories use this home language');
+  const values = (await scores.locator('dd').allTextContents()).map(text => text.replace(/\s+/g, ''));
+  assert.equal(values.length, 4, 'Four published audit values');
+  assert(values.every(value => /^100(?:\/100)?$/.test(value)), 'All four recorded audit scores are 100');
+  for (const item of await scores.locator('dt, dd').all()) assert(await item.isVisible(), 'Audit value and label remain visible');
+  const bridge = page.locator('main .home-bridge:has(.home-scores)');
+  const reportLink = bridge.locator('.home-bridge-note a[href]');
+  assert.equal(await reportLink.count(), 1, 'One dated source accompanies the four audit values');
+  const reportUrl = new URL(await reportLink.getAttribute('href'));
+  assert.equal(reportUrl.origin, 'https://pagespeed.web.dev', 'Audit source uses the real HTTPS PageSpeed origin');
+  assert.equal(reportUrl.username + reportUrl.password, '', 'Audit link has no embedded credentials');
+  assert.equal(reportUrl.pathname, '/analysis/https-pico-gks-es/kp21jhftac8kzpum3iaynh',
+    'Audit link identifies the recorded site report');
+  assert.equal(reportUrl.searchParams.get('form_factor'), 'desktop', 'The published scores link to the desktop audit');
+  const reportLabel = normalize(await reportLink.textContent());
+  assert(reportLabel.includes(language === 'en' ? 'Desktop PageSpeed, 1 Dec 2026' : 'PageSpeed en escritorio, 1 dic 2026'),
+    'Audit source visibly states its desktop scope and recorded date in this language');
+  const scoreBox = await scores.boundingBox();
+  const reportBox = await reportLink.boundingBox();
+  assert(scoreBox && reportBox && reportBox.y >= scoreBox.y + scoreBox.height - 1,
+    'The dated report link sits below all four audit scores');
+  const layout = await page.evaluate(() => {
+    const inspect = selector => [...document.querySelectorAll(selector)].map(element => {
+      const {x, y, width, height} = element.getBoundingClientRect();
+      const font = child => {
+        const style = getComputedStyle(element.querySelector(child));
+        return {family: style.fontFamily, weight: style.fontWeight, size: parseFloat(style.fontSize),
+          lineHeight: parseFloat(style.lineHeight), tracking: parseFloat(style.letterSpacing),
+          transform: style.textTransform, color: style.color};
+      };
+      return {x, y, width, height, label: font('dt'), value: font('dd')};
+    });
+    return {scores: inspect('main .home-scores > div'), stats: inspect('main .stats > div')};
+  });
+  assert.equal(layout.scores.length, 4, 'Four audit layout cells');
+  const near = (left, right, message, tolerance = 1) => assert(Number.isFinite(left) && Number.isFinite(right)
+    && Math.abs(left - right) <= tolerance, `${message}: ${left} / ${right}`);
+  if (profile.width <= 390) {
+    const [first, second, third, fourth] = layout.scores;
+    near(first.y, second.y, 'First mobile audit row');
+    near(third.y, fourth.y, 'Second mobile audit row');
+    near(first.x, third.x, 'First mobile audit column');
+    near(second.x, fourth.x, 'Second mobile audit column');
+    assert(second.x >= first.x + first.width - 1 && fourth.x >= third.x + third.width - 1,
+      'Mobile audit columns do not overlap');
+    assert(third.y >= Math.max(first.y + first.height, second.y + second.height) - 1,
+      'Mobile audit summary forms two distinct rows');
+    for (const cell of layout.scores) near(cell.width, first.width, 'Equal-width mobile audit columns');
+  } else {
+    assert.equal(layout.stats.length, 4, 'Desktop audit and site statistics each have four columns');
+    for (const [index, cell] of layout.scores.entries()) {
+      near(cell.y, layout.scores[0].y, 'Desktop audit stays in one row');
+      near(cell.x, layout.stats[index].x, 'Desktop audit column aligns with its site statistic');
+      near(cell.width, layout.stats[index].width, 'Desktop audit and statistic column widths agree');
+      for (const role of ['label', 'value']) {
+        const actual = cell[role], expected = layout.stats[index][role];
+        for (const property of ['family', 'weight', 'transform', 'color']) {
+          assert.equal(actual[property], expected[property], `Desktop ${role} ${property} follows the statistics`);
+        }
+        for (const property of ['size', 'lineHeight', 'tracking']) {
+          near(actual[property], expected[property], `Desktop ${role} ${property} follows the statistics`, .02);
+        }
+      }
+    }
+  }
+  return {labels, values, reportUrl: reportUrl.href, reportLabel, layout};
+}
+
 let browser;
 try {
   browser = await chromium.launch({headless: true, ...(values.executable ? {executablePath: values.executable} : {})});
@@ -180,6 +260,10 @@ try {
             assert.equal(await page.locator('main h1').count(), 1, 'One content h1');
             assert.equal(await page.locator('script:not([src$="/cabros/appearance.js"])').count(), 0, 'Only the optional appearance script is allowed');
             const cabros = await page.locator('link[rel="stylesheet"][href*="/themes/cabros/"]').count() === 1;
+            if (cabros && entry.status === 200) {
+              const homeScores = await editorialHomeScores(page, profile, entry.language);
+              if (homeScores) result.homeScores = homeScores;
+            }
             const dimensions = await page.evaluate(() => ({width: document.documentElement.clientWidth,
               scrollWidth: Math.max(document.body.scrollWidth, document.documentElement.scrollWidth)}));
             result.dimensions = dimensions;
