@@ -242,3 +242,28 @@ dd { margin-inline-start: 1.5rem; }
 
 .home-bridge p { margin: 0; }
 .home-bridge .home-bridge-note { margin-top: .5rem; color: var(--muted); font: var(--small)/1.5 var(--mono); }
+
+.home-scores {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: .75rem 1rem;
+    margin: 0;
+    font: var(--small)/1.4 var(--mono);
+}
+.home-scores > div { display: flex; flex-direction: column-reverse; align-items: center; gap: .4rem; }
+.home-scores dt { color: var(--muted); }
+.home-scores dd {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    aspect-ratio: 1;
+    margin: 0;
+    border: 2px solid #24976c;
+    border-radius: 50%;
+    font-size: .875rem;
+    font-weight: 700;
+}
+.score-scale { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (width <= 32rem) {
+    .home-scores { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

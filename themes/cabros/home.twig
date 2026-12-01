@@ -15,12 +15,19 @@
     <a href="{{ target.url }}"><span class="feature-number" aria-hidden="true">{{ loop.index < 10 ? '0' : '' }}{{ loop.index }}</span><span><strong>{{ link.label|default(target.title) }}</strong>{% if link.description %}<small>{{ link.description }}</small>{% endif %}</span><span class="feature-arrow" aria-hidden="true">↗</span></a>
     {% endif %}{% endfor %}
 </nav>{% endif %}
-{% if meta.Bridge %}
+{% set hasReport = meta.BridgeScores and meta.BridgeLinkLabel and meta.BridgeLink starts with 'https://pagespeed.web.dev/' %}
+{% if hasReport or meta.Bridge %}
 <div class="home-bridge">
     <div>
+        {% if hasReport %}
+        <dl class="home-scores">
+            {% for score in meta.BridgeScores %}
+            <div><dt>{{ score.label }}</dt><dd>{{ score.value }}<span class="score-scale">/100</span></dd></div>
+            {% endfor %}
+        </dl>
+        <p class="home-bridge-note"><a href="{{ meta.BridgeLink }}">{{ meta.BridgeLinkLabel }} <span aria-hidden="true">&#8599;</span></a></p>
+        {% else %}
         <p>{{ meta.Bridge }}</p>
-        {% if meta.BridgeNote and meta.BridgeLinkLabel and meta.BridgeLink starts with 'https://pagespeed.web.dev/' %}
-        <p class="home-bridge-note">{{ meta.BridgeNote }} &middot; <a href="{{ meta.BridgeLink }}">{{ meta.BridgeLinkLabel }} <span aria-hidden="true">&#8599;</span></a></p>
         {% endif %}
     </div>
 </div>
