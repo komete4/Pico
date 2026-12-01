@@ -13,6 +13,18 @@ Esta guía es para una instalación manual nueva en un alojamiento que tú
 controlas. Puedes usarla para tu primera prueba y conservar el manual como
 contenido de tu sitio.
 
+<!-- pico-one-command:start -->
+<h2 id="pico-one-command">Instala Pico en un comando</h2>
+
+En Linux con Docker y Docker Compose ya instalados, ejecuta esto desde una carpeta vacía. Pico quedará disponible en `http://127.0.0.1:8132/` en ese equipo.
+
+```bash
+( pico_installer=$(mktemp) && trap 'rm -f -- "$pico_installer"' EXIT && curl -fsSL 'https://raw.githubusercontent.com/komete4/Pico/0174bdbc90532a99f8f8ef6168cbbd28129179c9/scripts/install-native.sh' -o "$pico_installer" && bash "$pico_installer" )
+```
+
+[Guía del instalador, acceso remoto y recuperación](https://github.com/komete4/Pico/blob/revival/docs/revival/UN-COMANDO.md)
+<!-- pico-one-command:end -->
+
 ## 1. Elige el paquete correcto
 
 | Archivo preparado | Contenido | Uso |
