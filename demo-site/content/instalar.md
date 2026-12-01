@@ -17,14 +17,10 @@ contenido de tu sitio.
 
 | Archivo preparado | Contenido | Uso |
 | --- | --- | --- |
-| `pico-revival-candidate.zip` | Motor, siete bibliotecas y bienvenida nativa | Empezar con el mínimo |
-| `pico-lab-manual.zip` | Mismo motor y esta web completa | Aprender y editar contenido real |
+| [`pico-revival-0.1.0-beta.1.zip`](https://github.com/komete4/Pico/releases/download/revival-v0.1.0-beta.1/pico-revival-0.1.0-beta.1.zip) | Motor, siete bibliotecas y bienvenida nativa | Empezar con el mínimo |
+| [`pico-website-0.1.0-beta.1.zip`](https://github.com/komete4/Pico/releases/download/revival-v0.1.0-beta.1/pico-website-0.1.0-beta.1.zip) | Mismo motor, manual bilingüe y CabrOS | Aprender y editar contenido real |
 
-Son paquetes experimentales de la recuperación independiente, no una release
-estable. Obtén una copia preparada de los
-[assets de una release, cuando esté disponible](https://github.com/komete4/Pico/releases),
-o de una ejecución identificada y correcta del
-[constructor del manual](https://github.com/komete4/Pico/actions/workflows/beta-preparation.yml).
+Estos paquetes pertenecen a la [beta experimental 0.1.0-beta.1](https://github.com/komete4/Pico/releases/tag/revival-v0.1.0-beta.1).
 No confundas estos archivos con **Code → Download ZIP** de GitHub: el ZIP de
 fuentes no equivale al instalable con bibliotecas.
 
@@ -35,15 +31,16 @@ de verificación en tu equipo, fuera del directorio publicado.
 
 ## 2. Comprueba el archivo antes de extraerlo
 
-Guarda el ZIP y su `SHA256SUMS` juntos. En PowerShell, dentro de esa carpeta:
+Guarda el ZIP y su [`SHA256SUMS`](https://github.com/komete4/Pico/releases/download/revival-v0.1.0-beta.1/SHA256SUMS) juntos. En PowerShell, dentro de esa carpeta:
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath .\pico-lab-manual.zip
+Get-FileHash -Algorithm SHA256 -LiteralPath .\pico-website-0.1.0-beta.1.zip
 Get-Content -LiteralPath .\SHA256SUMS
 ```
 
-En Linux, desde la misma carpeta, puedes usar `sha256sum -c SHA256SUMS`.
-Compara los 64 caracteres de SHA-256, sin importar mayúsculas. Si no coinciden,
+En Linux, desde la misma carpeta, puedes usar `sha256sum --ignore-missing -c SHA256SUMS`.
+Comprueba que el resultado del ZIP descargado sea `OK`. Si lo verificas
+manualmente, compara los 64 caracteres de SHA-256, sin importar mayúsculas. Si no coinciden,
 consigue una copia correcta antes de seguir. El hash comprueba integridad
 respecto a la lista recibida; no autentica al autor si ambos archivos vienen
 de una fuente desconocida. Guarda también el commit del manifiesto.
@@ -72,8 +69,8 @@ pico-prueba/             ← document root que configuras en el alojamiento
 ├── .htaccess
 ├── content/index.md
 ├── config/config.yml
-├── themes/default/      ← se conserva; lab reutiliza su CSS
-├── themes/lab/          ← sólo en el paquete del manual
+├── themes/default/      ← tema nativo
+├── themes/cabros/       ← solo en el paquete bilingüe
 ├── assets/manual/       ← imagen pública del manual
 ├── lib/
 └── vendor/
@@ -97,7 +94,7 @@ debug: false
 timezone: Europe/Madrid
 language: es
 date_format: 'php:d/m/Y'
-theme: lab
+theme: cabros
 twig_config:
     autoescape: html
     debug: false
@@ -121,7 +118,7 @@ no sustituyas esos archivos por los del paquete sin compararlos.
 Pico tiene una estructura plana: hay archivos privados junto a `index.php`.
 Que PHP renderice la portada no demuestra que estén protegidos.
 
-**Apache 2.4:** conserva el `.htaccess` completo del candidato. El perfil
+**Apache 2.4:** conserva el `.htaccess` completo del paquete. El perfil
 comprobado usa `AllowOverride All`, `mod_rewrite`, `mod_authz_core`, `mod_dir`
 y un manejador PHP. Desactiva listados y MultiViews, como hacen esas reglas.
 Si el alojamiento ignora `.htaccess`, espera a tener reglas equivalentes
@@ -145,7 +142,7 @@ pruebas locales, nunca la receta de producción.
 1. Abre portada y página interior. Los enlaces y la imagen deben usar tu propia
    dirección; comprueba también que carga el estilo.
 2. Solicita `/config/config.yml`, `/content/index.md`, `/vendor/autoload.php`,
-   `/lib/Pico.php` y `/themes/lab/index.twig`, con el prefijo de instalación si
+   `/lib/Pico.php` y `/themes/cabros/index.twig`, con el prefijo de instalación si
    lo hay. Deben devolver 403 o 404 **sin mostrar su contenido**. Una portada
    de error con respuesta 200 no demuestra una denegación correcta.
 3. Prueba una dirección inventada: debe devolver HTTP 404. Puedes ver el estado
@@ -157,23 +154,6 @@ pruebas locales, nunca la receta de producción.
 
 Si falla una protección, retira la exposición pública hasta corregirla. No
 copies secretos ni borradores al árbol web para hacer la prueba.
-
-## Si quieres añadir el manual al ZIP nativo
-
-Trabaja en una **copia nueva** de la instalación nativa. Copia únicamente:
-
-| Origen del repositorio | Destino dentro de la instalación |
-| --- | --- |
-| `demo-site/content/` | `content/`, sustituyendo la bienvenida de la copia |
-| `demo-site/themes/lab/` | `themes/lab/`, conservando `themes/default/` |
-| `demo-site/assets/` | `assets/`, conservando otros recursos públicos necesarios |
-| `demo-site/config/config.yml` | Referencia para editar tu `config/config.yml` |
-
-No sobrescribas la configuración de una web existente: conserva lo necesario
-y cambia deliberadamente tema, dirección y formato de fechas. No copies el
-repositorio completo ni reemplaces `index.php`, `lib/`, `vendor/`, `.htaccess`,
-las licencias o los secretos del alojamiento. El ZIP del manual evita este
-montaje adicional.
 
 ## Tu ejercicio de primera sesión
 
