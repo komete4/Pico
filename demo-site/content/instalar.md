@@ -182,3 +182,8 @@ técnica previa: una sesión de alguien acostumbrado a servidores no equivale
 automáticamente a una prueba de principiante no técnico. R11 y R16 siguen
 abiertos hasta evaluar la evidencia correspondiente a cada requisito.
 Una instalación relatada en GKS no cierra por sí sola R16.
+
+
+## Coolify
+
+[Guía de despliegue, persistencia y restauración en Coolify 4.7.10](https://github.com/komete4/Pico/blob/revival/docs/revival/COOLIFY-ES.md)
