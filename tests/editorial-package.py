@@ -92,9 +92,9 @@ def check(args):
         assert pages["index.md"]["Template"] == pages["es.md"]["Template"] == "home"
         assert "Template" not in pages["manual.md"] and "Template" not in pages["manual-es.md"]
         assert pages["manual.md"]["Translations"] == {"en": "manual", "es": "manual-es"}
-        assert [row["value"] for row in pages["index.md"]["Stats"]] == ["02", "07", "00"]
-        assert [row["label"] for row in pages["index.md"]["Stats"]] == ["Languages", "Libraries", "Databases"]
-        assert [row["label"] for row in pages["es.md"]["Stats"]] == ["Idiomas", "Bibliotecas", "Bases de datos"]
+        assert [row["value"] for row in pages["index.md"]["Stats"]] == ["509 KiB", ".md", "0", "MIT"]
+        assert [row["label"] for row in pages["index.md"]["Stats"]] == ["Native ZIP", "Markdown content", "Databases", "Open-source license"]
+        assert [row["label"] for row in pages["es.md"]["Stats"]] == ["ZIP nativo", "Contenido Markdown", "Bases de datos", "Licencia de código abierto"]
         original_config = (site / "config/config.yml").read_bytes()
         with socket.socket() as probe:
             probe.bind(("127.0.0.1", 0))
@@ -123,7 +123,7 @@ def check(args):
                         body = response.read().decode("utf-8")
                         assert response.status == 200
                     parsed = manual.Document(body)
-                    assert parsed.h1 == 1 and not parsed.scripts, identifier
+                    assert parsed.h1 == 1 and parsed.scripts == [base + "themes/cabros/appearance.js"] and not parsed.unsafe, identifier
                     assert re.search(r'<html\s+lang="' + language + '"', body), identifier
                     assert ('class="home"' in body) == (identifier in ("index", "es")), identifier
                     assert len(parsed.canonical) == 1 and parsed.canonical[0] == url, identifier

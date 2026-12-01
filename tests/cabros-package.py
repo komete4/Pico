@@ -38,7 +38,9 @@ def check(args):
         assert set(names) == set(manifest["files_sha256"]) | {"cabros-manifest.json"}, "Theme inventory differs"
         files = {name: source.read(name) for name in manifest["files_sha256"]}
         assert all(hashlib.sha256(data).hexdigest() == manifest["files_sha256"][name] for name, data in files.items())
-        assert not any(Path(name).suffix.lower() in {".js", ".woff", ".woff2", ".php"} for name in files)
+        scripts = {name for name in files if Path(name).suffix.lower() == ".js"}
+        assert scripts == {"themes/cabros/appearance.js"}, scripts
+        assert not any(Path(name).suffix.lower() in {".woff", ".woff2", ".php"} for name in files)
         assert b"Copyright (c) 2012 Dev7studios Ltd" in files["themes/cabros/LICENSE.md"]
     results = []
     with tempfile.TemporaryDirectory(prefix="pico-cabros-package-test-") as temporary:
@@ -81,7 +83,9 @@ echo $pico->run();
             result = subprocess.run([args.php, "-d", "display_errors=1", "-r", php, str(site)],
                                     capture_output=True, text=True, check=True)
             assert "themes/cabros/style.css" in result.stdout, result.stdout[:500]
-            assert "<script" not in result.stdout
+            scripts = re.findall(r"<script\b[^>]*>", result.stdout, re.IGNORECASE)
+            assert len(scripts) == 1 and re.fullmatch(
+                r'<script src="[^"]*/themes/cabros/appearance\.js">', scripts[0]), scripts
             assert not re.search(r"(?:Warning|Deprecated|Fatal error|Parse error):", result.stdout + result.stderr)
             assert not result.stderr, result.stderr
             if profile == "existing":

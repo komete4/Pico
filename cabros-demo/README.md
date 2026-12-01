@@ -42,8 +42,8 @@ those declarations and the existing Pico page tree; this is authored bilingual
 content, not a core translation engine. The config retains Spanish as the
 fallback for unmarked owner content, configures English/Spanish homes, and
 localizes labels and top links. English links to `manual` and `en/project`;
-Spanish links to `manual-es` and `proyecto`. The home stats show 02 languages,
-07 runtime libraries and 00 databases, with labels in the page language.
+Spanish links to `manual-es` and `proyecto`. The home stats show the native beta ZIP size (521,039 bytes, rounded to 509 KiB),
+Markdown content, zero databases and the MIT license, with labels in the page language.
 
 Only real reciprocal, visible translations are linked as alternates. An unpaired
 owner page is not given an invented translation: the other-language switch is

@@ -125,7 +125,7 @@ jobs:
           npm audit --audit-level=high
           npx playwright install --with-deps chromium
 
-      - name: Test every bilingual page with no product JavaScript, query and rewrite routing
+      - name: Test every bilingual page with JavaScript disabled, query and rewrite routing
         run: |
           python3 tests/bilingual-site.py --archive artifacts/manual-lab/pico-lab-manual.zip \
             --theme-archive artifacts/bilingual-theme/pico-theme-cabros.zip --browser \

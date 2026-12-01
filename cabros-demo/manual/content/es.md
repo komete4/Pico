@@ -6,30 +6,23 @@ Translations:
     en: index
     es: es
 Template: home
-Kicker: 01 / PUBLICACIÓN INDEPENDIENTE
+Kicker: PUBLICACIÓN INDEPENDIENTE
 Deck: Escribe Markdown. Conserva tus archivos. Publica.
+Bridge: Copia la carpeta y llévate tu contenido.
 Stats:
-    - {value: '02', label: Idiomas}
-    - {value: '07', label: Bibliotecas}
-    - {value: '00', label: Bases de datos}
+    - {value: '509 KiB', label: ZIP nativo}
+    - {value: '.md', label: Contenido Markdown}
+    - {value: '0', label: Bases de datos}
+    - {value: 'MIT', label: Licencia de código abierto}
 Links:
     - {page: instalar, label: Primeros pasos, description: De una carpeta a tu primera página.}
     - {page: manual-es, label: El manual, description: Aprende en la web que estás leyendo.}
     - {page: proyecto, label: El proyecto, description: Independiente. Código abierto. MIT.}
 ---
 
-## Pequeño por diseño.
+<div class="home-sections" markdown="1">
 
-Pico convierte una carpeta de archivos Markdown en una web. Las palabras,
-la estructura y los archivos son tuyos. Sin base de datos. Sin panel de
-administración. Sin servicio externo para renderizar una página.
-
-Este es un tema funcional sobre el **manual en inglés y español**. Las rutas
-originales de los capítulos españoles se conservan junto a sus traducciones
-inglesas completas. Sigue el directorio para leer sobre Markdown, YAML, Twig,
-plugins, seguridad y mantenimiento.
-
-[Leer el manual →](%base_url%?manual-es)
+<section markdown="1">
 
 ## El contenido marca el ritmo.
 
@@ -41,3 +34,21 @@ con HTML real generado a partir de Markdown.
 Pico conserva su historia, autoría original y licencia MIT. Esta es una
 recuperación independiente y experimental. Comprueba el manifiesto de tu copia,
 las instrucciones de instalación y su alcance antes de utilizarla.
+
+</section>
+
+<section markdown="1">
+
+## Pequeño por diseño.
+
+Pico convierte una carpeta de archivos Markdown en una web. Las palabras,
+la estructura y los archivos son tuyos. Sin base de datos. Sin panel de
+administración. Sin servicio externo para renderizar una página.
+
+El manual está disponible en español e inglés. Empieza por tu primera página en Markdown y sigue con las plantillas, los plugins y el mantenimiento de tu web.
+
+[Leer el manual →](%base_url%?manual-es)
+
+</section>
+
+</div>

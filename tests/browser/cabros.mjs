@@ -135,19 +135,16 @@ async function navigation(page, profile, realPage = true) {
     return [...new Set(ids.filter((id, index) => ids.indexOf(id) !== index))];
   });
   assert.deepEqual(duplicateIds, [], 'Header and sidebar have no duplicate IDs');
-  const home = await page.locator('body').evaluate(element => element.classList.contains('home'));
   const sidebar = page.locator('aside.directory#page-directory');
-  assert.equal(await sidebar.count(), home ? 0 : 1, 'Only document pages have a sidebar');
+  assert.equal(await sidebar.count(), 1, 'The site has one desktop sidebar');
   check(await page.locator('.site-footer').count() === 1, 'One footer remains outside the content');
   check(await page.locator('header .site-footer, main .site-footer').count() === 0, 'Footer has its own location');
-  const usesMenu = home || profile.name !== 'desktop';
+  const usesMenu = profile.name !== 'desktop';
   assert.equal(await menu.isVisible(), usesMenu, 'Disclosure visibility follows home/mobile layout');
   check(!await directory.isVisible(), 'Closed disclosure hides its directory');
-  if (!home) {
-    assert.equal(await sidebar.isVisible(), !usesMenu, 'Document sidebar is desktop-only');
-    const links = selector => selector.locator('.tree a[href]').evaluateAll(elements => elements.map(element => element.href));
-    assert.deepEqual(await links(directory), await links(sidebar), 'Both directory presentations contain the same routed links');
-  }
+  assert.equal(await sidebar.isVisible(), !usesMenu, 'The sidebar is desktop-only');
+  const links = selector => selector.locator('.tree a[href]').evaluateAll(elements => elements.map(element => element.href));
+  assert.deepEqual(await links(directory), await links(sidebar), 'Both directory presentations contain the same routed links');
   const activeDirectory = usesMenu ? directory : sidebar;
   let expandedContrast = [];
   if (usesMenu) {
@@ -203,6 +200,7 @@ try {
         report.cases.push(result);
         const context = await browser.newContext({viewport: {width: profile.width, height: profile.height},
           colorScheme, reducedMotion: 'reduce', deviceScaleFactor: 1});
+        await context.addInitScript(scheme => { localStorage.setItem('pico.cabros.appearance', scheme); }, colorScheme);
         const page = await context.newPage();
         page.setDefaultTimeout(8000);
         page.on('pageerror', error => result.errors.push(error.message));
@@ -222,7 +220,7 @@ try {
           assert.equal(result.layout.h1, 1, 'Exactly one h1');
           check(result.layout.language, 'Language is set');
           if (entry.name === 'home') check(result.layout.bodyClass.split(' ').includes('home'), 'Editorial home selected');
-          assert.equal(result.layout.scripts, 0, 'Product adds no scripts');
+          assert.equal(result.layout.scripts, 1, 'Only the appearance script is present');
           assert.deepEqual(result.layout.inlineHandlers, [], 'No product inline JavaScript');
           assert.deepEqual(result.layout.brokenImages, [], 'All local images load');
           check(result.layout.scrollWidth <= result.layout.width + 1, 'No horizontal page overflow');
@@ -281,7 +279,7 @@ try {
           await save(`${id}.axe.json`, axe);
           assert.equal(axe.violations.length, 0, 'Axe violations: ' + axe.violations.map(rule => rule.id).join(', '));
           assert.deepEqual(result.external, [], 'No external resource requests');
-          assert.deepEqual(result.requests.filter(item => item.type === 'script'), [], 'Product requests no JavaScript');
+          assert.equal(result.requests.filter(item => item.type === 'script' && !item.url.endsWith('/cabros/appearance.js')).length, 0, 'No other scripts loaded');
           // Browser emits an expected resource error for the deliberate HTTP 404 document.
           const unexpectedErrors = result.errors.filter(message => entry.status !== 404
             || !message.includes('404 (Not Found)'));
@@ -335,7 +333,7 @@ try {
       assert.equal((await page.goto(address, {waitUntil: 'networkidle'})).status(), 200);
       const layout = await inspect(page);
       check(layout.scrollWidth <= layout.width + 1 && layout.h1 === 1, `${name} has readable mobile layout`);
-      check(layout.scripts === 0, `${name} requires no JavaScript`);
+      check(!await page.locator('.appearance-switch').isVisible(), `${name} hides the appearance switch when scripting is disabled`);
       await keyboard(page);
       const menu = await navigation(page, {name: 'mobile'});
       await page.screenshot({path: path.join(output, `${name}-mobile.png`), fullPage: true});

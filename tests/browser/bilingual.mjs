@@ -102,19 +102,16 @@ async function cabrosNavigation(page, profile, realPage, url, languageSwitch) {
     return [...new Set(ids.filter((id, index) => ids.indexOf(id) !== index))];
   });
   assert.deepEqual(duplicateIds, [], 'Header and sidebar have no duplicate IDs');
-  const home = await page.locator('body').evaluate(element => element.classList.contains('home'));
   const sidebar = page.locator('aside.directory#page-directory');
-  assert.equal(await sidebar.count(), home ? 0 : 1, 'Only document pages have a sidebar');
+  assert.equal(await sidebar.count(), 1, 'The site has one desktop sidebar');
   assert.equal(await page.locator('.site-footer').count(), 1, 'One footer remains outside the content');
   assert.equal(await page.locator('header .site-footer, main .site-footer').count(), 0, 'Footer has its own location');
-  const usesMenu = home || profile.name !== 'desktop';
+  const usesMenu = profile.name !== 'desktop';
   assert.equal(await menu.isVisible(), usesMenu, 'Disclosure visibility follows home/mobile layout');
   assert.equal(await directory.isVisible(), false, 'Closed disclosure hides its directory');
-  if (!home) {
-    assert.equal(await sidebar.isVisible(), !usesMenu, 'Document sidebar is desktop-only');
-    const links = selector => selector.locator('.tree a[href]').evaluateAll(elements => elements.map(element => element.href));
-    assert.deepEqual(await links(directory), await links(sidebar), 'Both directory presentations contain the same routed links');
-  }
+  assert.equal(await sidebar.isVisible(), !usesMenu, 'The sidebar is desktop-only');
+  const links = selector => selector.locator('.tree a[href]').evaluateAll(elements => elements.map(element => element.href));
+  assert.deepEqual(await links(directory), await links(sidebar), 'Both directory presentations contain the same routed links');
   const activeDirectory = usesMenu ? directory : sidebar;
   if (usesMenu) {
     await summary.focus();
@@ -181,7 +178,7 @@ try {
             await page.evaluate(() => document.fonts.ready);
             assert.equal(await page.locator('html').getAttribute('lang'), entry.language);
             assert.equal(await page.locator('main h1').count(), 1, 'One content h1');
-            assert.equal(await page.locator('script').count(), 0, 'No product JavaScript');
+            assert.equal(await page.locator('script:not([src$="/cabros/appearance.js"])').count(), 0, 'Only the optional appearance script is allowed');
             const cabros = await page.locator('link[rel="stylesheet"][href*="/themes/cabros/"]').count() === 1;
             const dimensions = await page.evaluate(() => ({width: document.documentElement.clientWidth,
               scrollWidth: Math.max(document.body.scrollWidth, document.documentElement.scrollWidth)}));
