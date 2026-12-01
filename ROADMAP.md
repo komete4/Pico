@@ -132,7 +132,7 @@ Core, themes and configuration are unchanged; frozen `179e449`, `7ef71c2` and
   input/rejection checks and real disposable Docker CI for
   native/manual startup, 45/24 HTTP requests, host edits, recreation, all-data
   restore, the Coolify Compose variant and rollback to the exact previous image.
-  Docker is absent on WIN11-WORK; the actual Coolify panel remains unobserved.
+  Docker is absent on WIN11-WORK. The subsequent #31 pilot verified the native beta in Coolify 4.7.10.
   Registry/architecture/maintenance choices remain a proposal, with no image push.
 - [Frozen candidate metrics](docs/revival/metrics/mission006/candidates.json)
   bind the historical archives to clean `f54234a`, separately from the installation
