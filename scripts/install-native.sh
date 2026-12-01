@@ -88,7 +88,7 @@ pico_main() {
         curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' \
             --connect-timeout 10 --max-time 180 --retry 2 --output "$pico_stage/$archive" \
             "$release/$archive" || pico_fail 'Cannot download the native kit; nothing was installed.'
-        actual_sha=$(sha256sum "$pico_stage/$archive")
+        actual_sha=$(sha256sum < "$pico_stage/$archive")
         [[ ${actual_sha%% *} == "$expected_sha" ]] || pico_fail 'Package SHA-256 checksum mismatch; nothing was extracted.'
 
         # Extraction is only reached after both the published and pinned hashes
