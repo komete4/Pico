@@ -241,7 +241,7 @@ dd { margin-inline-start: 1.5rem; }
 }
 
 .home-bridge p { margin: 0; }
-.home-bridge .home-bridge-note { margin-bottom: .75rem; color: var(--muted); font: var(--small)/1.5 var(--mono); }
+.home-bridge .home-bridge-note { margin-bottom: 1.25rem; color: var(--muted); font: var(--small)/1.5 var(--mono); }
 
 .home-scores {
     display: grid;
@@ -268,7 +268,6 @@ dd { margin-inline-start: 1.5rem; }
 @media (width <= 32rem) {
     .home-bridge:has(.home-scores) { padding: 1.25rem 0 1.5rem; }
     .home-bridge:has(.home-scores) > div { width: 100%; }
-    .home-bridge .home-bridge-note { margin-bottom: 1rem; }
     .home-scores { grid-template-columns: minmax(0, 1fr); gap: 0; }
     .home-scores > div { padding-block: .875rem; }
     .home-scores > div + div { border-inline-start: 0; border-block-start: var(--rule); }
