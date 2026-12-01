@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Real loopback preview requests must protect canonical targets of directory aliases. MIT."""
+"""Real preview routing and canonical directory-alias protections. MIT."""
 import argparse
 import os
 from pathlib import Path
@@ -11,11 +11,14 @@ import tempfile
 import time
 import urllib.error
 import urllib.request
+import urllib.parse
 
 ROOT = Path(__file__).resolve().parents[1]
 PRIVATE = b"PICO_PREVIEW_PRIVATE_ALIAS_SENTINEL"
 OUTSIDE = b"PICO_PREVIEW_OUTSIDE_ALIAS_SENTINEL"
 PUBLIC = b"PICO_PREVIEW_PUBLIC_ALIAS_SENTINEL"
+PAGE = b"PICO_PREVIEW_NESTED_PAGE_SENTINEL"
+ENCODED_PAGE = b"PICO_PREVIEW_ENCODED_PAGE_SENTINEL"
 
 
 def link_directory(target, alias):
@@ -39,6 +42,12 @@ def main(args):
         site = root / "pico"
         shutil.copytree(source, site)
         (site / "content/preview-private.txt").write_bytes(PRIVATE)
+        nested = site / "content/preview-routes"
+        nested.mkdir()
+        (nested / "chapter.md").write_text("---\nTitle: Preview chapter\n---\n\n" + PAGE.decode() + "\n", encoding="utf-8")
+        encoded_route = "preview-routes/caf\u00e9 & equals=proof"
+        (site / "content" / (encoded_route + ".md")).write_text(
+            "---\nTitle: Encoded preview chapter\n---\n\n" + ENCODED_PAGE.decode() + "\n", encoding="utf-8")
         public = site / "assets/preview-public"
         public.mkdir()
         (public / "probe.txt").write_bytes(PUBLIC)
@@ -92,6 +101,27 @@ def main(args):
                     request("assets/preview-public/probe.txt", 200, PUBLIC)
                     request("assets/preview-alias/probe.txt", 200, PUBLIC)
                     request("themes/default/style.css", 200, b"color-scheme")
+                    # The native package uses rewrite_url: false. A direct path
+                    # must select the page, rather than silently rendering home.
+                    request("?preview-routes/chapter", 200, PAGE)
+                    request("preview-routes/chapter", 200, PAGE)
+                    request("preview-routes/chapter?tracking=preview", 200, PAGE)
+                    request("?preview-routes/missing", 404)
+                    request("preview-routes/missing", 404)
+                    request("preview-routes/missing?tracking=preview", 404)
+                    request("index.php?preview-routes/chapter", 200, PAGE)
+                    # Preserve Pico's explicit query-route precedence.
+                    request("preview-routes/missing?preview-routes/chapter", 200, PAGE)
+                    request("preview-routes/chapter?preview-routes/missing", 404)
+                    encoded = urllib.parse.quote(encoded_route, safe="/")
+                    request("?" + encoded, 200, ENCODED_PAGE)
+                    request(encoded, 200, ENCODED_PAGE)
+                    request(encoded.replace("/", "%2F"), 200, ENCODED_PAGE)
+                    request("config/config.yml", 403)
+                    request("content/index.md", 403)
+                    request("vendor/autoload.php", 403)
+                    request("lib/Pico.php", 403)
+                    request("themes/default/index.twig", 403)
                     # Publishers may supply these optional static documents without PHP/plugins.
                     (site / "llms.txt").write_bytes(b"# Local fixture\n\n[Home](./)\n")
                     (site / "sitemap.xml").write_bytes(b'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"/>')
@@ -117,7 +147,7 @@ def main(args):
             # Remove junctions explicitly before TemporaryDirectory's recursive cleanup.
             for alias in reversed(aliases):
                 os.rmdir(alias) if os.name == "nt" else alias.unlink()
-    print("PASS preview HTTP: private/outside aliases denied; public alias preserved; root crawler alias denied on Linux")
+    print("PASS preview HTTP: direct/query/encoded routes and real 404s; private/outside aliases denied; public alias preserved; root crawler alias denied on Linux")
 
 
 if __name__ == "__main__":
