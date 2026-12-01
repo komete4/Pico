@@ -182,7 +182,7 @@ try {
             assert.equal(await page.locator('html').getAttribute('lang'), entry.language);
             assert.equal(await page.locator('main h1').count(), 1, 'One content h1');
             assert.equal(await page.locator('script').count(), 0, 'No product JavaScript');
-            const cabros = await page.locator('.site-header .brand').count() === 1;
+            const cabros = await page.locator('link[rel="stylesheet"][href*="/themes/cabros/"]').count() === 1;
             const dimensions = await page.evaluate(() => ({width: document.documentElement.clientWidth,
               scrollWidth: Math.max(document.body.scrollWidth, document.documentElement.scrollWidth)}));
             result.dimensions = dimensions;
