@@ -67,7 +67,7 @@ def build(args):
     if output.exists():
         raise SystemExit("Choose a fresh --output directory; existing paths are never overwritten")
     epoch = int(git("show", "-s", "--format=%ct", source["commit"]).decode())
-    manifest = {"status": "optional experimental theme; no release or deployment",
+    manifest = {"status": "optional experimental theme",
                 "theme": "cabros", "api_version": 4, "source_commit": source["commit"],
                 "source_dirty": source["dirty"], "source_date_epoch": epoch,
                 "files_sha256": {name: sha(data) for name, data in source["files"].items()}}

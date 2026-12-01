@@ -35,9 +35,13 @@ The current candidates provide checks against real dependencies on PHP 8.3,
 8.4 and 8.5, focused regression fixes, reproducible prepared ZIP/tar archives,
 a complete English/Spanish handbook and an optional Twig/CSS theme. The native
 installation keeps seven runtime libraries and needs no Composer on the host.
-The [bilingual proposal](https://github.com/komete4/Pico/pull/19) and
-[installation proposal](https://github.com/komete4/Pico/pull/20) are available
-for review, with their tests and compatibility limits.
+The review history for [the bilingual work](https://github.com/komete4/Pico/pull/19)
+and [installation work](https://github.com/komete4/Pico/pull/20) includes their
+tests and compatibility limits. Prepared build artifacts are identified by their
+source commit, manifests and checksums. Use the repository's
+[build workflow](https://github.com/komete4/Pico/actions/workflows/beta-preparation.yml),
+or [release assets when available](https://github.com/komete4/Pico/releases);
+GitHub's source ZIP is different from the prepared installation.
 
 An owner-assisted installation and Markdown publication worked on a real site.
 It also exposed installation friction, which we have recorded rather than
@@ -64,7 +68,8 @@ reviewable source/CI links. Keep the existing authors and other contributors in
 the conversation. An approved code PR does not approve this announcement,
 repository governance changes, a release, a registry image or deployment.
 
-The proposed distribution version is `0.1.0-beta.1`, not an assigned upstream
-Pico version. Before a release announcement, identify the accepted commit,
-manifest and actual published download links; update the candidate wording only
-when those facts exist. Do not invent a release URL or imply a post has been sent.
+Any distribution version belongs to this independent fork, not an assigned
+upstream Pico version. Before a release announcement, identify the accepted
+commit, manifest and actual published download links; update candidate wording
+only when those facts exist. Do not invent a release URL or imply a post has
+been sent.

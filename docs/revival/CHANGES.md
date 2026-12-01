@@ -2,8 +2,28 @@
 
 This records integrated recovery work, not releases. Historical upstream version
 entries remain unchanged in [CHANGELOG.md](../../CHANGELOG.md). No recovery
-version/tag or stable support promise is assigned here. The [current evidence](STATUS.md)
+tag or stable support promise is assigned here. Distribution-version preparation
+is separate from inherited core/API numbering. The [current evidence](STATUS.md)
 and [single roadmap](../../ROADMAP.md) own status and remaining work.
+
+## M006 · integrated #19 and #20 · 2026-12-01
+
+The owner accepted editorial B, “Your website is a folder”, English first with
+complete Spanish, and the order #19 → exact merge CI → #20 → exact merge CI.
+
+| PR | Integrated result | Merge / evidence |
+| --- | --- | --- |
+| [#19](https://github.com/komete4/Pico/pull/19) | Complete EN/ES handbook, chapter switch, preserved ES routes and optional editorial presentation. | `8a313487af67f65b82af8439424f2836976d211b`; [functional](https://github.com/komete4/Pico/actions/runs/46610239856), [servers](https://github.com/komete4/Pico/actions/runs/46610239827) and [beta preparation](https://github.com/komete4/Pico/actions/runs/46610239830) passed. |
+| [#20](https://github.com/komete4/Pico/pull/20) | Verified ZIP preparation and Compose/Coolify contract, read-only persistent data, recreation/restore and artifact rollback. | `f04cb61c62dc2bd95a77894436607ccb671e74ed`; [functional](https://github.com/komete4/Pico/actions/runs/46611680419), [servers](https://github.com/komete4/Pico/actions/runs/46611680353) and [Compose](https://github.com/komete4/Pico/actions/runs/46611680256) and [beta preparation](https://github.com/komete4/Pico/actions/runs/46611680244) all passed: four workflows/seven jobs on the exact merge. |
+
+The conflict-free composition `e855e4a` and older candidate checks remain prior
+evidence, not a substitute for #20's merge checks. Frozen `f54234a` native,
+59-Markdown manual and theme archives keep their source/hash identities.
+The accepted 69-Markdown editorial B is being packaged for independent
+distribution `0.1.0-beta.1`, with a new final source, manifest and hashes still
+to be recorded. The label does not change Pico's inherited core version or API4.
+No public tag/release, registry image, site update or community post is implied.
+M007/Pico Local and issue #21 remain deferred.
 
 ## Optional CabrOS · integrated `bad311bc` · 2026-11-30
 
@@ -11,11 +31,12 @@ and [single roadmap](../../ROADMAP.md) own status and remaining work.
 optional; the native starter and its seven-library lock are unchanged. Earlier
 frozen candidates retain their original commits and measurements.
 
-The proposed [bilingual handbook (#17)](https://github.com/komete4/Pico/issues/17)
+At that historical point, the [bilingual handbook (#17)](https://github.com/komete4/Pico/issues/17)
 and [simpler ZIP/Compose installation (#18)](https://github.com/komete4/Pico/issues/18)
-are M006 review work, not integrated releases. The publicly observed site exists,
-but its exact deployed source/runtime identity has not been verified. This work
-neither deploys it nor completes the recorded beginner-session gate.
+were M006 review work; their later integrations are recorded above. Initial
+live build origin is now reconstructed in the [assisted session](user-test/ASSISTED-2026-11-30.md),
+while the modified live inventory/runtime still needs a snapshot. Code
+integration does not deploy it or close independent beginner acceptance.
 
 ## M005 consolidation · integrated `62a465b` · 2026-11-30
 

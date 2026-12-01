@@ -43,9 +43,9 @@ cambies de alojamiento. Git es opcional.
 
 La instalación nativa preparada incluye sus siete librerías. El alojamiento no
 necesita Composer ni herramientas de construcción. El manual completo y CabrOS
-opcional se empaquetan por separado; todavía no hay una descarga pública de una
-release de recuperación. La [guía de instalación](%base_url%?instalar) distingue
-los artefactos reales y los requisitos de PHP y del servidor.
+opcional se empaquetan por separado. La [guía de instalación](%base_url%?instalar)
+indica dónde encontrar los artefactos preparados y sus hashes, y los requisitos
+de PHP y del servidor para tu copia.
 
 ## Un proyecto con historia
 
@@ -66,9 +66,9 @@ y los [formularios](https://github.com/komete4/Pico/issues/new/choose) explican 
 Las posibles vulnerabilidades van por el
 [canal privado](https://github.com/komete4/Pico/security/advisories/new) del fork.
 
-El [manual público español actual](https://pico.gks.es/) es una instalación real
-de Pico. Este candidato bilingüe se prepara para revisión; una instalación
-pública no demuestra una versión estable ni una prueba principiante completada.
+La [web de demostración](https://pico.gks.es/) muestra Pico en uso. Evalúa cada
+paquete mediante su manifiesto y alcance documentado; una instalación pública
+no demuestra una versión estable ni una prueba principiante completada.
 
 ## Qué estamos comprobando
 

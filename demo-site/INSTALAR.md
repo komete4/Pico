@@ -2,13 +2,17 @@
 
 Este paquete es experimental y pertenece a la recuperación independiente de
 Pico en komete4/Pico, rama revival. Conserva autores y licencia MIT originales.
-No es una release estable ni un relevo oficial. No despliega ni modifica servidores.
+No es una release estable ni un relevo oficial. Utiliza esta guía para una
+instalación nueva en un alojamiento que controlas.
 
 ## Antes de subir
 
 1. Usa `pico-lab-manual.zip` para instalar motor y manual completo. El ZIP
    `pico-revival-candidate.zip` es el mínimo nativo y conserva su bienvenida.
    El ZIP de fuentes descargado con el botón Code de GitHub no es este instalable.
+   Obtén el paquete de los [assets de una release, cuando esté disponible](https://github.com/komete4/Pico/releases),
+   o de los artefactos de una ejecución identificada y correcta del
+   [constructor del manual](https://github.com/komete4/Pico/actions/workflows/beta-preparation.yml).
 2. Compara el SHA-256 del ZIP con su `SHA256SUMS`. En PowerShell:
    `Get-FileHash -Algorithm SHA256 -LiteralPath .\pico-lab-manual.zip`.
    En Linux: `sha256sum -c SHA256SUMS` desde la carpeta de los archivos.
@@ -95,7 +99,8 @@ No es una release estable ni un relevo oficial. No despliega ni modifica servido
 14. Registra qué hiciste, dónde dudaste, los errores, la ayuda recibida y tu
     experiencia técnica previa. Mide el tiempo sólo si realmente lo observas.
     Una primera sesión técnica no equivale por sí sola a una prueba de
-    principiante no técnico. No se da por completada ninguna sesión humana.
+    principiante independiente. Registra tu sesión por separado: una instalación
+    asistida satisfactoria no demuestra por sí sola aceptación de principiantes.
 
 ## Si montas el manual sobre el ZIP nativo
 
@@ -104,11 +109,11 @@ Hazlo en una copia nueva. Desde el repositorio, copia `demo-site/content/` a
 `themes/lab/` y `demo-site/assets/` a `assets/`. Conserva `themes/default/`:
 Lab utiliza su CSS. Usa `demo-site/config/config.yml` como referencia para editar
 tu configuración; fija tu URL y no sobrescribas configuraciones de una web real.
-La fuente conserva el destino propuesto pico.gks.es/rewrite:true para el contexto
-M003; el ZIP manual cambia sólo su copia a example.com/rewrite:false y lo registra.
-Se ha observado una web pública en pico.gks.es, pero no se conocen su commit,
-hash del artefacto ni versión PHP. Esa observación no identifica un candidato
-local concreto ni demuestra que este trabajo lo haya desplegado.
+La configuración fuente utiliza la dirección de demostración del proyecto.
+El ZIP manual cambia sólo su copia a example.com/rewrite:false y lo registra.
+Fija tu propia URL y las rutas adecuadas al servidor. El origen inicial de la
+demostración está documentado, pero sus cambios posteriores no sustituyen el
+manifiesto de este paquete ni una copia de seguridad de tus archivos.
 No reemplaces `index.php`, `lib/`, `vendor/`, `.htaccess` ni licencias al añadir
 contenido; nunca copies secretos o borradores al árbol público.
 

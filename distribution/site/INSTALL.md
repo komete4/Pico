@@ -3,11 +3,14 @@
 An independent continuation of Pico. Original authorship and MIT licensing are
 preserved in LICENSE.md. This is not an official Pico release or a stable release.
 
-Evaluate the candidate against its own `build-manifest.json` source commit and
-`SHA256SUMS`. There is no published recovery release yet. The
+Choose a prepared package from the repository's
+[release assets, when available](https://github.com/komete4/Pico/releases), or
+an identified successful [candidate build](https://github.com/komete4/Pico/actions/workflows/revival-ci.yml).
+Check its own `build-manifest.json` source commit and `SHA256SUMS`; GitHub's
+Code → Download ZIP contains source, not the prepared runtime. The
 [current evidence and support limits](https://github.com/komete4/Pico/blob/revival/docs/revival/STATUS.md)
-distinguish integrated source from measured historical artifacts; a beginner
-installation/publishing observation and real-site pilot remain open.
+identify the tested scope of each candidate. A beta is experimental and needs
+evaluation on your hosting and content before use.
 
 ## Install on a prepared PHP host
 

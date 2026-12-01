@@ -2,8 +2,8 @@
 
 This experimental package belongs to the independent Pico revival in
 komete4/Pico, branch `revival`. Original authorship and the MIT license are
-preserved. It is not a stable release or an official succession. These
-instructions do not deploy to or modify any server. The Spanish guide remains
+preserved. It is not a stable release or an official succession. Use these
+instructions for a new installation on hosting you control. The Spanish guide is
 available in [INSTALAR.md](INSTALAR.md).
 
 ## Before uploading
@@ -11,7 +11,10 @@ available in [INSTALAR.md](INSTALAR.md).
 1. Use `pico-lab-manual.zip` to install the engine and complete manual.
    `pico-revival-candidate.zip` is the native minimum and retains its welcome
    pages. The source ZIP downloaded with GitHub's Code button is not this
-   installable package.
+   installable package. Obtain prepared packages from
+   [release assets, when available](https://github.com/komete4/Pico/releases),
+   or the artifacts of an identified successful
+   [manual build](https://github.com/komete4/Pico/actions/workflows/beta-preparation.yml).
 2. Compare the ZIP's SHA-256 with its `SHA256SUMS`. In PowerShell:
    `Get-FileHash -Algorithm SHA256 -LiteralPath .\pico-lab-manual.zip`.
    On Linux: `sha256sum -c SHA256SUMS` from the directory containing the files.
@@ -103,9 +106,9 @@ available in [INSTALAR.md](INSTALAR.md).
     response and restore it. Restore the original home page too if you wish.
 14. Record what you did, where you hesitated, errors, assistance and previous
     technical experience. Measure time only if you actually observe it. A first
-    technical session is not by itself a nontechnical beginner trial. No human
-    session is declared complete here; a reported GKS installation does not by
-    itself close R16.
+    technical session is not by itself an independent beginner trial. Record
+    your session separately; a successful assisted installation does not by
+    itself establish beginner acceptance.
 
 ## If you assemble the manual on top of the native ZIP
 
@@ -115,12 +118,11 @@ and `demo-site/assets/` to `assets/`. Retain `themes/default/`: Lab uses its CSS
 Use `demo-site/config/config.yml` as a reference for editing your configuration;
 set your URL and do not overwrite a real website's configuration.
 
-The source retains the proposed pico.gks.es address and `rewrite_url: true`
-for the M003 context; the manual ZIP changes only its copy to example.com and
-`rewrite_url: false`, recording the change. A public site has been observed at
-pico.gks.es, but its source commit, archive hash and PHP version are unknown;
-that observation does not identify it as a particular local candidate or
-establish that this work deployed it.
+The source config uses the project's demonstration address. The manual ZIP
+changes only its copy to example.com and `rewrite_url: false`, recording the
+change. Set your own URL and server-appropriate routing. The demonstration's
+initial build origin is documented, but subsequent owner changes mean its live
+files are not a substitute for this package's manifest or your own backup.
 
 Do not replace `index.php`, `lib/`, `vendor/`, `.htaccess` or licenses when
 adding content; never copy secrets or drafts into the public tree.

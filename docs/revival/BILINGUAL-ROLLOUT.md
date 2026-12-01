@@ -9,6 +9,15 @@ runtime after the owner changed configuration, installed CabrOS and published
 are still required. No GKS connection, SSH session, panel login, server write or
 deployment is part of this preparation.
 
+The owner has accepted **B: “Your website is a folder”**, English first with
+complete Spanish. #19 merged as `8a313487af67f65b82af8439424f2836976d211b` after
+that decision; its three recovery workflows passed before #20 merged as
+`f04cb61c62dc2bd95a77894436607ccb671e74ed`. All four #20 workflows/seven jobs
+passed, including beta preparation 46611680244; [STATUS.md](STATUS.md) retains
+these exact-source results.
+The homepage selection is settled. Neither code integration nor that selection
+authorizes a change to the live owner data, resource settings or domain.
+
 The route contract is [BILINGUAL.md](BILINGUAL.md); exact page IDs are in
 [i18n-routes.json](i18n-routes.json). The automated previous-site fixture uses
 the 29-page Spanish manual from `bad311bcf73d342f2733b90733d90fd2253c3e85`.
@@ -184,7 +193,7 @@ network name, resource ID or private file URL is supplied by guesswork here.
 | Actual data locations | Inventory every host source → container destination for content, config, assets and themes, plus custom external paths/plugins. Identify which files exist only in the image or current container. Missing mounts must not be guessed from the new kit's defaults. |
 | Complete backup | Capture engine, dependencies and all owner data/settings while publication is paused. Record backup archive SHA256 and a relative-path/SHA256 inventory, including actual `content/hola.md`; retain a protected copy outside the served tree and another failure domain. |
 | Restore evidence | Restore that exact backup into a fresh disposable copy and match the full inventory, owner-file bytes, parsed config values and critical old HTML. The synthetic CRLF hola fixture does not satisfy this input. |
-| New input | Record the selected source/archive SHA and optional theme. Frozen `f54234a` candidates keep their identities in [candidates.json](metrics/mission006/candidates.json); later review or composition commits do not rename them. |
+| New input | Record the new selected B69 source/archive SHA, versioned distribution manifest and theme. Beta `0.1.0-beta.1` is being prepared with its own final source/hashes, separate from core/API numbering. Frozen `f54234a` candidates keep their identities in [candidates.json](metrics/mission006/candidates.json); their 59-page manual SHA is not the new B69 SHA. |
 
 ## Conditional update and rollback sequence
 
@@ -216,8 +225,9 @@ owns owner acceptance; this procedure does not create another readiness list.
    any mismatch against the actual server/routing contract and record the
    approved change. Stop on unsafe or incompatible settings rather than silently
    dropping the tested restrictions.
-5. **Accept the copy's specific differences.** Reuse the frozen technical
-   evidence and perform the owner's bounded EN/ES comparison from BETA. Check
+5. **Review the snapshot-specific differences.** B is already accepted. Reuse
+   the frozen technical evidence and the owner's comparison recorded in BETA;
+   review the actual owner-copy differences instead of reopening A/B. Check
    same-chapter switching, canonical/reciprocal alternates, preserved ES routes,
    404 metadata, owner hola and branding. Rehearse selection of new and untouched
    old directories with this actual snapshot. If publication resumed since the

@@ -1,7 +1,9 @@
 # Pico revival roadmap
 
 Experimental independent continuation in `komete4/Pico`. Reviewed 2026-12-01
-against integrated `revival` baseline `bad311bcf73d342f2733b90733d90fd2253c3e85`.
+against integrated `revival` `f04cb61c62dc2bd95a77894436607ccb671e74ed`.
+Its #20 merge passes all four workflows/seven jobs; preceding #19 merge
+`8a31348` passed its three recovery workflows before #20 integration.
 This is the **single ordered backlog**; mission records retain completed evidence,
 not parallel plans. No official succession or stable release is implied.
 
@@ -12,8 +14,9 @@ paths, sorting and the native theme. M003 fixed the reproduced date-metadata
 regression and prepared a real demo, human observation kit and isolated container
 context. Later PRs #7–#11 and #13–#14 integrated the product README, complete
 Spanish manual, maintainer guidance and verified community-settings changes.
-All three recovery workflows pass on integrated `bad311bc`; their exact-source links are in
-[STATUS.md](docs/revival/STATUS.md).
+M006 #19 and #20 are now integrated in the owner's approved order. The #19 merge
+passed functional, server and beta checks before #20 was merged; all four
+workflows/seven jobs now pass on #20's exact merge. Links are in [STATUS.md](docs/revival/STATUS.md).
 [Current status and exact metrics](docs/revival/STATUS.md) separate source
 acceptance from older measured artifacts; [changes](docs/revival/CHANGES.md)
 link the merged PRs.
@@ -27,20 +30,23 @@ is reconstructed, but the edited live snapshot/mounts/full image remain needed.
 
 ## Next decisions, in order
 
-1. **R11/R15 — accept the M006 homepage.** Review the existing EN/ES desktop/mobile
-   comparison and select A (manual) or B (editorial; recommended). The
-   [single beta checklist](docs/revival/BETA.md#owner-acceptance) records owner
-   acceptance. Integrate #19 first after that decision, verify its exact merge CI,
-   then #20 and its exact merge CI. Composed `e855e4a` already passes seven jobs;
-   it remains a proposal, with frozen `f54234a` packages unchanged.
+1. **R10/R19 — package and validate the accepted B.** The
+   owner selected editorial B, “Your website is a folder”, English first with
+   complete Spanish, and authorized #19 → CI → #20 → CI. #19 merged as `8a31348`
+   and passed all three workflows; #20 merged as `f04cb61` and passed all four
+   workflows/seven jobs. Stop publication on any final-package failure. Prepare the versioned 69-Markdown
+   B site from its own final source/manifest, with new hashes after validation.
+   The [single beta checklist](docs/revival/BETA.md#owner-acceptance) records the
+   decision. Frozen `f54234a` packages remain unchanged historical evidence.
 2. **R11 — prepare the actual site switch.** Complete the real owner inventory,
    verified backup and restore-in-copy, then review the concrete Coolify
    image/mount/config diff. Preserve hola and all owner files. The
    [existing procedure](docs/revival/BILINGUAL-ROLLOUT.md) requires separate host
-   authorization; no live update has been performed here.
+   authorization; no live update has been performed here. This is the server
+   update gate, not an automatic prerequisite for a bounded beta publication.
 3. **R18/R19/R20 — approve the bounded public beta.** Use BETA.md as the one final
    acceptance checklist: artifact identities/licenses, applicable security and
-   accessibility results, maintenance scope, proposed `0.1.0-beta.1` and English
+   accessibility results, maintenance scope, `0.1.0-beta.1` preparation and English
    draft under `komete4`. Release/tag, registry, server and upstream actions each
    need explicit approval. No invented download URLs or official succession.
 4. **Defer further product work.** Pico Local stays an idea in
@@ -55,10 +61,11 @@ is reconstructed, but the edited live snapshot/mounts/full image remain needed.
   chapter URLs, explicit same-unit pairs, language-filtered menus and real 404s.
   The [route table](docs/revival/BILINGUAL.md) precedes implementation. Preserve
   owner-authored files such as `?hola`; their source is not in this repository.
-  Implemented for review in [PR #19](https://github.com/komete4/Pico/pull/19):
+  Integrated in [PR #19](https://github.com/komete4/Pico/pull/19), merge `8a31348`:
   59 Markdown files, 28 real pages per language, three localized error documents,
   complete examples/assets/package instructions and a paired editorial overlay.
-  The native runtime is byte-identical to `bad311bc` except its build manifest.
+  The historical `f54234a` native package differs from `bad311bc` only in its
+  build manifest; new versioned packages need their own byte inventories.
   Both offline upgrade profiles pass old/new/old checks and four collision stops;
   [the rollout proposal](docs/revival/BILINGUAL-ROLLOUT.md) preserves owner files
   instead of overlaying a ZIP. Full no-JavaScript page/route/browser checks belong
@@ -67,24 +74,27 @@ is reconstructed, but the edited live snapshot/mounts/full image remain needed.
   manual and protected container builders for clear ZIP vs source instructions
   and a local Compose/Coolify build-and-run contract with persistent host data.
   Check edit/recreate/backup/restore without giving the web worker write access.
-  Implemented for review in [PR #20](https://github.com/komete4/Pico/pull/20),
-  `1fab3d8`: 13 input/rejection checks and real disposable Docker CI pass for
+  Integrated in [PR #20](https://github.com/komete4/Pico/pull/20), merge `f04cb61`;
+  its four merge workflows/seven jobs pass. Preparer `1fab3d8` already passes 13
+  input/rejection checks and real disposable Docker CI for
   native/manual startup, 45/24 HTTP requests, host edits, recreation, all-data
   restore, the Coolify Compose variant and rollback to the exact previous image.
   Docker is absent on WIN11-WORK; the actual Coolify panel remains unobserved.
   Registry/architecture/maintenance choices remain a proposal, with no image push.
 - [Frozen candidate metrics](docs/revival/metrics/mission006/candidates.json)
-  bind the new archives to clean `f54234a`, separately from the installation
-  preparer's commit. The native ZIP stays 379 files/520,956 bytes; the lab manual
+  bind the historical archives to clean `f54234a`, separately from the installation
+  preparer's commit. That frozen native ZIP has 379 files/520,956 bytes; the lab manual
   is 443 files/662,926 bytes (+33 files/+63,599 ZIP bytes over `bad311bc`).
   CabrOS remains optional, with no new runtime library or product JavaScript.
 - **R16:** the assisted session and its installation friction are now recorded;
   total installation time/help counts, independent beginner success and real-site
   restoration remain unverified. Actual zoom/assistive technology are separate.
-- The owner now requests #19 then #20 integration **after homepage acceptance**.
-  Until that decision both PRs remain open. Releases, tags, registry publication,
+- The owner has accepted B and the ordered integrations. Public beta
+  `0.1.0-beta.1` is being prepared with a new B69 ZIP and distribution manifest;
+  that label is separate from inherited core/API numbering. Final source,
+  hashes and checks remain to be recorded. Release/tag, registry publication,
   server changes, sensitive settings and the community post remain separately
-  authorized actions. Existing frozen packages are not rebuilt for this review.
+  authorized actions. No frozen `f54234a` file is relabelled as the new beta.
 
 ## Ordered backlog
 

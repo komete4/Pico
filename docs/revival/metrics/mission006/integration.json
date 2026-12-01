@@ -1,0 +1,48 @@
+{
+  "recorded_on": "2026-12-01",
+  "repository": "komete4/Pico",
+  "base_branch": "revival",
+  "previous_revival": "bad311bcf73d342f2733b90733d90fd2253c3e85",
+  "owner_decision": {
+    "homepage": "B: Your website is a folder",
+    "primary_language": "en",
+    "complete_alternative": "es",
+    "authorized_order": "merge #19, await its merge CI, merge #20, await its merge CI",
+    "release_publication_authorized": false,
+    "deployment_authorized": false
+  },
+  "integrations": [
+    {
+      "pr": 19,
+      "head_commit": "55f2273888229ff060aef7a3477bde1edde33c02",
+      "merge_commit": "8a313487af67f65b82af8439424f2836976d211b",
+      "ci_completed_successfully_before_pr20_merge": true,
+      "runs": [
+        {"id": 46610239856, "workflow": "Revival functional checks", "conclusion": "success"},
+        {"id": 46610239827, "workflow": "Revival deployment checks", "conclusion": "success"},
+        {"id": 46610239830, "workflow": "Beta preparation checks", "conclusion": "success"}
+      ]
+    },
+    {
+      "pr": 20,
+      "head_commit": "1fab3d806311fb8017660d1926adbe9f091175ab",
+      "merge_commit": "f04cb61c62dc2bd95a77894436607ccb671e74ed",
+      "first_parent": "8a313487af67f65b82af8439424f2836976d211b",
+      "runs": [
+        {"id": 46611680419, "workflow": "Revival functional checks", "conclusion": "success"},
+        {"id": 46611680353, "workflow": "Revival deployment checks", "conclusion": "success"},
+        {"id": 46611680244, "workflow": "Beta preparation checks", "conclusion": "success"},
+        {"id": 46611680256, "workflow": "Container installation checks", "conclusion": "success"}
+      ]
+    }
+  ],
+  "frozen_artifact_source_preserved": "f54234a6e758a517c91e3d349369ee2ee30f73c5",
+  "new_distribution_version": "0.1.0-beta.1",
+  "new_beta_artifacts": "separately built from the final clean packaging commit; never relabel f54234a",
+  "pico_local_issue_21": "deferred",
+  "limits": [
+    "Runner checks are not a server deployment or human usability session",
+    "The edited live site requires its own inventory, verified backup and restore-in-copy",
+    "No public release, tag, image, upstream post or server change was performed"
+  ]
+}
