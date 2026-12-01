@@ -154,8 +154,8 @@ function cabrosCommon(Pico $pico, string $html, DOMXPath $xpath): void
     $accessibleContent = str_replace('<table>', '<table tabindex="0">', (string) $pico->getFileContent());
     cabrosCheck(str_contains($html, $accessibleContent),
         'Full trusted Markdown HTML is retained, with only generated table keyboard focus added');
-    cabrosCheck($xpath->query('//script|//*[@onload or @onclick or @onerror]')->length === 0,
-        'Theme adds no JavaScript');
+    cabrosCheck($xpath->query('//script[not(@src) or not(contains(@src, "/cabros/appearance.js"))]|//*[@onload or @onclick or @onerror]')->length === 0,
+        'The only permitted script is the CabrOS appearance control');
     cabrosCheck($xpath->query('//link[@rel="stylesheet"]')->length === 1, 'One independent theme stylesheet');
     foreach ($xpath->query('//link[@rel="stylesheet"]/@href|//img/@src|//iframe/@src|//script/@src') as $attribute) {
         cabrosCheck(!preg_match('~^(?:https?:)?//(?!localhost(?:/|:))~i', $attribute->nodeValue),
@@ -258,7 +258,7 @@ try {
             'language' => 'es" onload="alert(1)',
         ]);
         cabrosCommon($pico, $html, $xpath);
-        cabrosCheck($xpath->query('//svg|//script|//*[@onload]')->length === 0, 'Metadata cannot become HTML or attributes');
+        cabrosCheck($xpath->query('//svg|//script[not(@src)]|//*[@onload]')->length === 0, 'Metadata cannot become HTML or attributes');
         cabrosCheck(str_contains($xpath->query('//title')->item(0)->textContent, 'Title <svg onload=alert(1)>'),
             'Escaped title retains its literal value');
         cabrosCheck($xpath->query('//meta[@name="description"]/@content')->item(0)->nodeValue

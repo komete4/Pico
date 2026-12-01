@@ -200,6 +200,7 @@ try {
         report.cases.push(result);
         const context = await browser.newContext({viewport: {width: profile.width, height: profile.height},
           colorScheme, reducedMotion: 'reduce', deviceScaleFactor: 1});
+        await context.addInitScript(scheme => { localStorage.setItem('pico.cabros.appearance', scheme); }, colorScheme);
         const page = await context.newPage();
         page.setDefaultTimeout(8000);
         page.on('pageerror', error => result.errors.push(error.message));
@@ -219,7 +220,7 @@ try {
           assert.equal(result.layout.h1, 1, 'Exactly one h1');
           check(result.layout.language, 'Language is set');
           if (entry.name === 'home') check(result.layout.bodyClass.split(' ').includes('home'), 'Editorial home selected');
-          assert.equal(result.layout.scripts, 0, 'Product adds no scripts');
+          assert.equal(result.layout.scripts, 1, 'Only the appearance script is present');
           assert.deepEqual(result.layout.inlineHandlers, [], 'No product inline JavaScript');
           assert.deepEqual(result.layout.brokenImages, [], 'All local images load');
           check(result.layout.scrollWidth <= result.layout.width + 1, 'No horizontal page overflow');
@@ -278,7 +279,7 @@ try {
           await save(`${id}.axe.json`, axe);
           assert.equal(axe.violations.length, 0, 'Axe violations: ' + axe.violations.map(rule => rule.id).join(', '));
           assert.deepEqual(result.external, [], 'No external resource requests');
-          assert.deepEqual(result.requests.filter(item => item.type === 'script'), [], 'Product requests no JavaScript');
+          assert.equal(result.requests.filter(item => item.type === 'script' && !item.url.endsWith('/cabros/appearance.js')).length, 0, 'No other scripts loaded');
           // Browser emits an expected resource error for the deliberate HTTP 404 document.
           const unexpectedErrors = result.errors.filter(message => entry.status !== 404
             || !message.includes('404 (Not Found)'));
@@ -332,7 +333,7 @@ try {
       assert.equal((await page.goto(address, {waitUntil: 'networkidle'})).status(), 200);
       const layout = await inspect(page);
       check(layout.scrollWidth <= layout.width + 1 && layout.h1 === 1, `${name} has readable mobile layout`);
-      check(layout.scripts === 0, `${name} requires no JavaScript`);
+      check(!await page.locator('.appearance-switch').isVisible(), `${name} hides the appearance switch when scripting is disabled`);
       await keyboard(page);
       const menu = await navigation(page, {name: 'mobile'});
       await page.screenshot({path: path.join(output, `${name}-mobile.png`), fullPage: true});

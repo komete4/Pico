@@ -1,7 +1,7 @@
-/* CabrOS / Pico · MIT. No imports, remote fonts, scripts or build step.
+/* CabrOS / Pico · MIT. No imports, remote fonts or build step.
    Personalize the tokens below. See README.md for light/dark and layout guidance. */
 :root {
-    color-scheme: light dark;
+    color-scheme: light;
     --paper: #fff; --ink: #161616; --muted: #595959;
     --line: #a3a3a3; --surface: #f5f5f5; --focus: #161616;
     --font: Arial, Helvetica, sans-serif;
@@ -17,8 +17,9 @@
     font-family: var(--font); font-size: 100%; line-height: 1.65;
     background: var(--paper); color: var(--ink);
 }
-@media (prefers-color-scheme: dark) {
-    :root {
+@media screen {
+    :root[data-appearance="dark"] {
+        color-scheme: dark;
         --paper: #161616; --ink: #f5f5f5; --muted: #b5b5b5;
         --line: #737373; --surface: #222; --focus: #fff;
     }
@@ -34,7 +35,14 @@ a:hover { text-decoration-thickness: 2px; }
 .header-bar { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .5rem 2rem; }
 .brand { grid-column: 1; grid-row: 1; }
 .top-nav { grid-column: 2; grid-row: 1; }
-.language-switch { grid-column: 3; grid-row: 1; justify-self: end; }
+.header-controls { grid-column: 3; grid-row: 1; justify-self: end; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: .25rem .75rem; }
+.appearance-switch:not([hidden]) { display: flex; }
+.appearance-switch button {
+    border: 0; border-bottom: 2px solid transparent; background: transparent; color: inherit;
+    min-width: 32px; min-height: 44px; padding: 0 .25rem; font: 1.125rem/1 var(--font); cursor: pointer;
+}
+.appearance-switch button:hover { background: var(--surface); }
+.appearance-switch [aria-pressed="true"] { border-bottom-color: currentColor; }
 .brand { color: var(--ink); font-size: 2rem; font-weight: 900; line-height: 1; letter-spacing: -.08em; text-decoration: none; text-transform: uppercase; overflow-wrap: anywhere; }
 .top-nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .5rem 1.75rem; font: .75rem/1.4 var(--mono); text-transform: uppercase; letter-spacing: .045em; }
 .top-nav a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
@@ -114,7 +122,7 @@ dd { margin-inline-start: 1.5rem; }
 .home-prose { margin-inline: auto; }
 @media (max-width: 56rem) {
     .header-bar { grid-template-columns: minmax(0, 1fr) auto; gap: .25rem 1rem; }
-    .language-switch { grid-column: 2; }
+    .header-controls { grid-column: 2; }
     .top-nav { grid-column: 1 / -1; grid-row: 2; justify-content: flex-start; gap: .5rem 1rem; }
     .site-menu { display: block; }
     .home .page-grid { padding-top: 0; }

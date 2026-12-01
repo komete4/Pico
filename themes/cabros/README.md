@@ -2,7 +2,7 @@
 
 An optional API 4 theme for the independent Pico revival. Editorial black and
 white, native system fonts, recursive navigation and automatic light/dark
-appearance. No JavaScript, external fonts, runtime packages or build step.
+appearance. A small local script remembers the manual appearance choice. The site defaults to light and remains readable without JavaScript. No external fonts, runtime packages or build step.
 Pico's existing starter theme remains the default.
 
 ## Install and select

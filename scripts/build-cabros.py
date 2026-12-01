@@ -10,7 +10,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 PREFIX = "themes/cabros/"
-TEXT = {".twig", ".css", ".yml", ".yaml", ".md", ".txt"}
+TEXT = {".twig", ".css", ".js", ".yml", ".yaml", ".md", ".txt"}
 
 
 def git(*args):
@@ -55,7 +55,7 @@ def theme_inputs(allow_dirty=False):
             continue
         data = path.read_bytes() if dirty else git("show", commit + ":" + name)
         files[name] = data.replace(b"\r\n", b"\n")
-    for required in ("index.twig", "home.twig", "navigation.twig", "content.twig", "style.css", "pico-theme.yml", "README.md", "LICENSE.md"):
+    for required in ("index.twig", "home.twig", "navigation.twig", "content.twig", "style.css", "appearance.js", "pico-theme.yml", "README.md", "LICENSE.md"):
         if PREFIX + required not in files:
             raise SystemExit("Theme requires " + required)
     return {"commit": commit, "dirty": dirty, "files": files}

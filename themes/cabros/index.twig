@@ -30,6 +30,7 @@
     {% if not real_page %}<meta name="robots" content="noindex, nofollow">{% elseif meta.robots %}<meta name="robots" content="{{ meta.robots }}">{% endif %}
     {% if real_page %}<link rel="canonical" href="{{ current_page.url }}">{% endif %}
     {% if real_page and multilingual %}{{ i18n.alternates(pages, meta, current_id, locale, languages, config.language) }}{% endif %}
+    <script src="{{ theme_url }}/appearance.js"></script>
     <link rel="stylesheet" href="{{ theme_url }}/style.css">
 </head>
 <body{% if home %} class="home"{% endif %}>
@@ -43,7 +44,13 @@
                 {{ top_links }}
             </nav>
             {% endif %}
-            {{ i18n.switch(pages, meta, current_id, locale, languages, labels, config.language) }}
+            <div class="header-controls">
+                {{ i18n.switch(pages, meta, current_id, locale, languages, labels, config.language) }}
+                <div class="appearance-switch" role="group" aria-label="{{ locale == 'es' ? 'Apariencia' : 'Appearance' }}" hidden>
+                    <button type="button" data-appearance="light" aria-pressed="true" aria-label="{{ locale == 'es' ? 'Modo claro' : 'Light mode' }}"><span aria-hidden="true">&#9728;&#65038;</span></button>
+                    <button type="button" data-appearance="dark" aria-pressed="false" aria-label="{{ locale == 'es' ? 'Modo oscuro' : 'Dark mode' }}"><span aria-hidden="true">&#9790;&#65038;</span></button>
+                </div>
+            </div>
             </div>
             <details class="site-menu">
                 <summary>{{ labels.menu_label|default(labels.contents_label)|default('Contents') }}</summary>
