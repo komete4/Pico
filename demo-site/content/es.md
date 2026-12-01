@@ -16,6 +16,18 @@ externos trabajan con los mismos archivos; Pico no llama a un modelo de IA.
 **[Instala una copia preparada](%base_url%?instalar)** ·
 **[Publica tu primera página](%base_url%?publicar)**
 
+<!-- pico-one-command:start -->
+<h2 id="pico-one-command">Instala Pico en un comando</h2>
+
+En Linux con Docker y Docker Compose ya instalados, ejecuta esto desde una carpeta vacía. Pico quedará disponible en `http://127.0.0.1:8132/` en ese equipo.
+
+```bash
+( pico_installer=$(mktemp) && trap 'rm -f -- "$pico_installer"' EXIT && curl -fsSL 'https://raw.githubusercontent.com/komete4/Pico/0174bdbc90532a99f8f8ef6168cbbd28129179c9/scripts/install-native.sh' -o "$pico_installer" && bash "$pico_installer" )
+```
+
+[Requisitos, copias y recuperación](%base_url%?instalar#pico-one-command)
+<!-- pico-one-command:end -->
+
 ## Aprende a tu ritmo
 
 Este manual está construido con Pico. Su Markdown, YAML, Twig e imágenes locales
