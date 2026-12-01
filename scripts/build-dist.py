@@ -28,7 +28,7 @@ def stage_sources(stage, ref, dirty):
     # git archive honors export-ignore, which intentionally hides distribution/.
     # Read tracked blobs explicitly so ignored local files can never enter a build.
     selected = ["distribution/site", "lib", "distribution/composer.json", "distribution/composer.lock",
-                "index.php.dist", ".htaccess", "LICENSE.md", "SECURITY.md"]
+                "index.php.dist", ".htaccess", "robots.txt", "LICENSE.md", "SECURITY.md"]
     command = ["git", "ls-files", "-z"] if dirty else ["git", "ls-tree", "-r", "--name-only", "-z", ref]
     names = subprocess.check_output(command + ["--"] + selected, cwd=ROOT).split(b"\0")
     for raw_name in names:

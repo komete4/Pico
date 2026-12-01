@@ -1,0 +1,4 @@
+# Public pages may be crawled; page-level Robots metadata still applies.
+# Private files are protected by the server, not by this file.
+User-agent: *
+Disallow:

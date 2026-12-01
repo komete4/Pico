@@ -19,6 +19,10 @@
     # Plugins still execute through Pico; their static assets remain public.
     RewriteRule ^(?!index\.php$).*\.(php[0-9]?|phtml|phar)(/|$) - [F,L,NC]
 
+    # Crawler documents are static files, never rendered Markdown pages.
+    # An absent optional sitemap or llms file must return a real 404.
+    RewriteRule ^(robots\.txt|sitemap\.xml|llms\.txt)$ - [L]
+
     # Enable URL rewriting
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteCond %{REQUEST_FILENAME} !-d

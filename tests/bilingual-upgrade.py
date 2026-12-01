@@ -313,7 +313,15 @@ def check(args):
         candidate, new_manifest = extract_manual(archive, stage / "candidate-archive")
         assert old_manifest["demo_source_commit"] == contract["base_source"], "Use the exact reviewed pre-bilingual fixture"
         assert len(list((old / "content").rglob("*.md"))) == len(contract["routes"]), "Previous fixture is not the 29-page manual"
-        assert engine_files(tree(old)) == engine_files(tree(candidate)), "This rehearsal requires the same compatible engine/default theme/seven-library lock"
+        old_engine, new_engine = engine_files(tree(old)), engine_files(tree(candidate))
+        server_rules = {"previous_sha256": old_engine.pop(".htaccess"),
+                        "candidate_sha256": new_engine.pop(".htaccess")}
+        # Only the reviewed static-crawler routing transition may differ. The
+        # PHP engine, default theme and seven-library lock must stay identical.
+        assert server_rules["previous_sha256"] == "af5791f2ecfa39a390deab801f752c7ff8b52f89c7eb07e471e3db240c70e00b"
+        assert server_rules["candidate_sha256"] == "a388bb48a41f836786cf0a19f48c814166f74de7a13fc2a2604d1cc911958c8b" == manual.builder.digest(
+            (ROOT / ".htaccess").read_bytes().replace(b"\r\n", b"\n"))
+        assert old_engine == new_engine, "This rehearsal requires the same compatible engine/default theme/seven-library lock"
         previous_theme = install_previous_theme(Path(args.previous_theme), old) if args.previous_theme else None
         previous_files = tree(old)
         candidate_before = tree(candidate)
@@ -352,6 +360,10 @@ def check(args):
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(b"OWNER_COLLISION_BYTES\r\n")
 
+        def modify_server_rules(site):
+            path = site / ".htaccess"
+            path.write_bytes(path.read_bytes() + b"\n# Owner hosting rule\n")
+
         def collide_config(site):
             config = read_config(site, php)
             config["cabros"]["languages"] = {"en": {"name": "Owner customization", "home": "owner-home"}}
@@ -363,6 +375,7 @@ def check(args):
             (site / "config/config.yml").write_bytes(dump_config(site, php, config))
 
         negatives = [negative_case(stage, "modified-source", old, previous_files, candidate, php, modify_source, "modified-known-source"),
+                     negative_case(stage, "modified-server-rules", old, previous_files, candidate, php, modify_server_rules, "modified-known-source"),
                      negative_case(stage, "owner-new-markdown-collision", old, previous_files, candidate, php, collide_owner, "owner-path-collision"),
                      negative_case(stage, "owner-language-config-collision", old, previous_files, candidate, php, collide_config, "owner-config-collision"),
                      negative_case(stage, "owner-top-links-collision", old, previous_files, candidate, php, collide_links, "owner-config-collision")]
@@ -392,6 +405,7 @@ def check(args):
                                      "source_commit": previous_theme["source_commit"]} if previous_theme else None,
                   "php": version, "theme_preserved": owner_config["theme"], "runtime_libraries": 7,
                   "same_compatible_engine": True, "config_merge": "Symfony YAML; only cabros.languages/locales added, with owner brand/footer/tagline copied verbatim into both proposed locales",
+                  "server_rules_transition": server_rules,
                   "cabros_owner_branding_visibly_preserved": bool(previous_theme),
                   "owner_settings_preserved": ["base_url", "site_title", "timezone", "language", "rewrite_url", "theme", "owner_keep", "cabros.brand", "cabros.footer", "cabros.tagline"],
                   "owner_files_sha256": owner_hashes, "negative_cases": negatives,

@@ -12,6 +12,7 @@ import tempfile
 import time
 import urllib.error
 import urllib.request
+import urllib.robotparser
 import zipfile
 
 
@@ -47,7 +48,7 @@ def check_archive(archive, php, router=None):
             server = subprocess.Popen(command,
                                       stdout=log, stderr=log)
             try:
-                def request(route, status, text):
+                def request(route, status, text, content_type=None):
                     try:
                         response = urllib.request.urlopen(url + route, timeout=10)
                     except urllib.error.HTTPError as error:
@@ -56,6 +57,8 @@ def check_archive(archive, php, router=None):
                         body = response.read().decode("utf-8")
                         assert response.status == status, (route, response.status, body)
                         assert text in body, (route, text, body)
+                        if content_type:
+                            assert response.headers.get('Content-Type', '').split(';', 1)[0].strip().lower() == content_type, (route, response.headers)
                         assert not any(term in body for term in ("Fatal error:", "Warning:", "Deprecated:"))
                         return body
                 for attempt in range(50):
@@ -73,6 +76,10 @@ def check_archive(archive, php, router=None):
                 request("?missing", 404, "Page not found")
                 request("?404", 404, "Page not found")
                 request("themes/default/style.css", 200, "color-scheme")
+                robots = request("robots.txt", 200, "User-agent: *", "text/plain")
+                policy = urllib.robotparser.RobotFileParser()
+                policy.parse(robots.splitlines())
+                assert policy.can_fetch("Googlebot", url + "?about"), "Public indexing policy changed"
                 page = site / "content/hello.md"
                 page.write_bytes((Path(__file__).resolve().parents[1] / 'examples/publishing/hello.md').read_bytes())
                 body = request("?hello", 200, "<strong>Works.</strong>")
@@ -91,6 +98,8 @@ def check_archive(archive, php, router=None):
                 home.write_bytes(backup)
                 request("", 200, "A small home for your words.")
                 if router:
+                    request("llms.txt", 404, "Not found", "text/plain")
+                    request("sitemap.xml", 404, "Not found", "text/plain")
                     for private in ("content/index.md", "config/config.yml", "vendor/autoload.php",
                                     "themes/default/index.twig", ".git/config", "composer.json"):
                         request(private, 403, "Private file")
@@ -99,7 +108,7 @@ def check_archive(archive, php, router=None):
                 server.wait(timeout=10)
         log_text = log_path.read_text()
         assert not any(term in log_text for term in ("Fatal error:", "Warning:", "Deprecated:")), log_text
-        print(f"PASS {Path(archive).name}: complete hashes/SBOM, clean install, {17 if router else 11} HTTP assertions, publish both examples, rollback")
+        print(f"PASS {Path(archive).name}: complete hashes/SBOM, clean install, crawler documents, HTTP publishing and rollback")
 
 
 if __name__ == "__main__":

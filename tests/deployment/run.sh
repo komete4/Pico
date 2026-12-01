@@ -63,6 +63,12 @@ nginx -v
 for port in 8081 8082 8083; do
     python3 tests/deployment/check.py "$port"
 done
+# Reproduce Pico Lab's query-mode configuration without weakening HTTP protection.
+sudo sed -i 's/^rewrite_url: true$/rewrite_url: false/' "$site/config/config.yml"
+for port in 8081 8082 8083; do
+    python3 tests/deployment/check.py "$port" query
+done
+sudo sed -i 's/^rewrite_url: false$/rewrite_url: true/' "$site/config/config.yml"
 # Cause a real exception after healthy checks; details must stay off HTTP.
 sudo sed -i 's/^theme: default$/theme: nonexistent-deployment-theme/' "$site/config/config.yml"
 for port in 8081 8082 8083; do
