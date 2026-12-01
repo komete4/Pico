@@ -92,7 +92,9 @@ The native theme adds visible pages to navigation.
 
 ## Start publishing
 
-1. **[Install a prepared candidate](distribution/site/INSTALL.md)** or **[build one from source](docs/revival/BUILD.md)**.
+On Linux with Docker Compose, [install Pico in one command](docs/revival/ONE-COMMAND.md) · [Instalar en un comando](docs/revival/UN-COMANDO.md).
+
+1. **[Download the prepared beta](https://github.com/komete4/Pico/releases/tag/revival-v0.1.0-beta.1)** or **[build one from source](docs/revival/BUILD.md)**.
 2. Set your public `base_url` and verify [server protection](docs/revival/DEPLOYMENT.md).
 3. Edit `content/index.md`, then add your own pages.
 
@@ -103,7 +105,7 @@ are build tools, not requirements of the installed site.
 [Explore the Spanish demo sources](demo-site/README.md) ·
 [Build the separate manual](demo-site/INSTALAR.md)
 
-> **Experimental.** This independent fork has no public beta or release download yet.
+> **Experimental.** The public beta is available for evaluation.
 > Evaluate on a copy; production use is not recommended. Human usability,
 > assistive-technology and real-site pilot checks remain open.
 
