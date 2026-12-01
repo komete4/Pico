@@ -7,9 +7,12 @@ Translations:
     es: es
 Template: home
 Kicker: PUBLICACIÓN INDEPENDIENTE
-Deck: Escribe Markdown. Conserva tus archivos. Publica.
-Bridge: Copia la carpeta y llévate tu contenido.
-BridgeNote: 100/100 en las cuatro categorías
+Deck: Escribe en Markdown, publica tu web y llévate el contenido copiando la carpeta.
+BridgeScores:
+    - {label: Rendimiento, value: 100}
+    - {label: Accesibilidad, value: 100}
+    - {label: Buenas prácticas, value: 100}
+    - {label: SEO, value: 100}
 BridgeLinkLabel: PageSpeed en escritorio, 1 dic 2026
 BridgeLink: https://pagespeed.web.dev/analysis/https-pico-gks-es/kp21jhftac8kzpum3iaynh?form_factor=desktop
 Stats:

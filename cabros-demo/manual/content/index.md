@@ -7,9 +7,12 @@ Translations:
     es: es
 Template: home
 Kicker: INDEPENDENT PUBLISHING
-Deck: Write Markdown. Keep your files. Publish.
-Bridge: Copy the folder. Take your content with you.
-BridgeNote: 100/100 in all four categories
+Deck: Write in Markdown, publish your site, and take your content with you by copying the folder.
+BridgeScores:
+    - {label: Performance, value: 100}
+    - {label: Accessibility, value: 100}
+    - {label: Best practices, value: 100}
+    - {label: SEO, value: 100}
 BridgeLinkLabel: Desktop PageSpeed, 1 Dec 2026
 BridgeLink: https://pagespeed.web.dev/analysis/https-pico-gks-es/kp21jhftac8kzpum3iaynh?form_factor=desktop
 Stats:
