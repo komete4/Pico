@@ -9,9 +9,8 @@ Translations:
 
 # Install, check, write.
 
-This guide is for a new manual installation on hosting you control. It does not
-change GKS or any server. You can use it for your first experiment and keep the
-manual as content on your own site.
+This guide is for a new manual installation on hosting you control. You can use
+it for your first experiment and keep the manual as content on your own site.
 
 ## 1. Choose the right package
 
@@ -20,7 +19,10 @@ manual as content on your own site.
 | `pico-revival-candidate.zip` | Engine, seven libraries and native welcome pages | Start with the minimum |
 | `pico-lab-manual.zip` | The same engine and this complete website | Learn and edit real content |
 
-These are local candidates from the independent revival, not a stable release.
+These are experimental packages from the independent revival, not a stable
+release. Obtain a prepared copy from
+[release assets, when available](https://github.com/komete4/Pico/releases), or
+an identified successful [manual build](https://github.com/komete4/Pico/actions/workflows/beta-preparation.yml).
 Do not confuse them with GitHub's **Code → Download ZIP**: the source ZIP is not
 the installable package with its libraries.
 
@@ -106,13 +108,13 @@ use queries, such as `?en/publish`. Links using Pico's placeholder adapt.
 The `language: es` fallback deliberately preserves unmarked Spanish owner
 content; shipped English pages identify themselves with `Language: en`.
 
-The repository's `demo-site/config/config.yml` retains the proposed address
-`https://pico.gks.es/` and enabled rewriting for the isolated M003 context.
-A public website has been observed at that address, but its source commit,
-archive hash and PHP version have not been verified. This configuration does
-not identify what it serves. The manual ZIP builder changes **only its copy**
-to `https://example.com/` with rewriting disabled; the manifest records that
-difference. Always change the URL to the address of your own copy.
+The repository's `demo-site/config/config.yml` uses the project's demonstration
+address with rewriting enabled. The manual ZIP builder changes **only its copy**
+to `https://example.com/` with rewriting disabled; its manifest records that
+difference. Always set your own copy's address and check its routing contract.
+The demonstration's initial origin is documented, but owner changes require
+their own inventory before an upgrade; compare those files before replacing
+them with package contents.
 
 ## 6. Protect the sources before opening the site
 

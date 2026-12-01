@@ -5,6 +5,7 @@ import hashlib
 import importlib.util
 import json
 from pathlib import Path
+import re
 import stat
 import subprocess
 import sys
@@ -20,6 +21,7 @@ spec.loader.exec_module(prepare)
 
 def regression(args):
     checks = []
+    manual_selection = None
     with tempfile.TemporaryDirectory(prefix="pico-compose-inputs-") as temporary:
         stage = Path(temporary)
 
@@ -66,8 +68,24 @@ def regression(args):
             assert not list((output / "context/pico").rglob("index.md"))
             assert b"pico.gks.es" not in (output / "context/apache.conf").read_bytes()
             if profile == "manual":
-                assert (output / "data/themes/lab/index.twig").is_file()
+                with zipfile.ZipFile(archive) as source:
+                    package = json.loads(source.read("lab-manifest.json"))
+                selected_theme = package["selected_theme"]
+                assert selected_theme in ("lab", "cabros"), "Unexpected manual theme"
+                config = (output / "data/config/config.yml").read_text(encoding="utf-8")
+                assert re.search(r"(?m)^theme:[ \t]*" + re.escape(selected_theme) + r"[ \t]*$", config)
+                assert (output / "data/themes" / selected_theme / "index.twig").is_file()
                 assert (output / "data/themes/default/style.css").is_file()
+                markdown_pages = len(list((output / "data/content").rglob("*.md")))
+                if package.get("selected_profile") == "editorial":
+                    assert selected_theme == "cabros" and markdown_pages == 69
+                    assert not (output / "data/themes/lab").exists()
+                    assert package["overlay_source_dirty"] is False
+                    assert sum(name.startswith("content/") and name.endswith(".md")
+                               for name in package["overlay_files_sha256"]) == 14
+                manual_selection = {"theme": selected_theme,
+                                    "selected_profile": package.get("selected_profile", "manual"),
+                                    "markdown_pages": markdown_pages, "native_default_preserved": True}
             before = prepare.archive_tools.tree(output)
             result = subprocess.run([sys.executable, str(PREPARE), "--archive", str(archive),
                                      "--artifact-sha256", info["candidate_archive_sha256"],
@@ -105,6 +123,7 @@ def regression(args):
         linked = altered("linked", added=(link_info, b"../../secret"))
         run(linked, "symlink-input", error="links and special")
     evidence = {"status": "passed; no Docker daemon or remote host used", "checks": checks,
+                "manual_selection": manual_selection,
                 "archives": {name: {"archive": path.name, "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
                              for name, path in archives.items()}}
     output = Path(args.output)

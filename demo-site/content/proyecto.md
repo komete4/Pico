@@ -42,11 +42,10 @@ sirve para aprender y evaluar una instalación real. Su
 
 Consulta [cómo contribuir](https://github.com/komete4/Pico/blob/revival/CONTRIBUTING.md)
 antes de preparar un cambio. Las [incidencias públicas del fork](https://github.com/komete4/Pico/issues)
-están activadas y `revival` es la rama predeterminada, según la comprobación del
-30 de noviembre de 2026. Las PR de recuperación se dirigen a `revival`. No envíes
-los problemas del fork a los autores originales. M005 verificó el selector de
-formularios y el canal privado de seguridad; la protección de la rama sigue
-siendo una propuesta.
+son el lugar para los problemas reproducibles de esta recuperación. Las PR se
+dirigen a `revival`. Utiliza sus formularios y no envíes los problemas del fork
+a los autores originales. El estado de mantenimiento y las decisiones del
+repositorio se conservan en su documentación de estado.
 
 Para posibles vulnerabilidades, sigue la
 [política de seguridad de esta rama](https://github.com/komete4/Pico/blob/revival/SECURITY.md)
@@ -70,15 +69,15 @@ Contribuir no requiere adoptar un calendario de soporte ni autoriza despliegues.
 
 ## Antes de hablar de beta
 
-Necesitamos pruebas verdes, un paquete reproducible, instrucciones claras,
-una instalación observada y una vuelta atrás comprobada. El sitio se ha
-observado accesible en `https://pico.gks.es/`; publicar una beta sigue siendo
-una decisión explícita y distinta de esa observación.
+Cada beta debe identificar su fuente, paquete, hashes, pruebas y límites.
+Comprueba el manifiesto de tu copia y las instrucciones antes de instalarla;
+experimental no significa una promesa de estabilidad o compatibilidad universal.
 
 El propietario editó `?hola`, pero su Markdown no está en este repositorio.
-No conocemos por esa observación el commit, el hash del paquete ni el PHP
-desplegado. Tampoco equivale a una sesión de principiante documentada ni cierra
-R16; no inventamos el contenido ni su traducción.
+La sesión asistida ha permitido reconstruir el origen de la primera imagen,
+pero los cambios posteriores del sitio necesitan un inventario real antes de
+actualizar. Esa sesión no equivale a aceptación de un principiante independiente;
+no inventamos el contenido del propietario ni su traducción.
 
 La [hoja de ruta única](https://github.com/komete4/Pico/blob/revival/ROADMAP.md)
 ordena el trabajo. El [estado actual](https://github.com/komete4/Pico/blob/revival/docs/revival/STATUS.md)
@@ -87,7 +86,7 @@ separa los resultados medidos de la prueba humana y los canales todavía pendien
 R11 conserva el piloto real; R16, la prueba de principiante observada. R18 trata
 los compromisos de compatibilidad y continuidad; R19, la decisión de publicación;
 R20, una cadencia sostenible. Este resumen explica los temas, pero sus estados
-se mantienen únicamente en el roadmap. Tu sesión técnica inicial se registrará
-con su experiencia previa y no cerrará automáticamente esos requisitos.
+se mantienen únicamente en el roadmap. Registra cada sesión con la experiencia
+previa, ayuda, errores y resultado, distinguiendo asistencia y uso independiente.
 
 [Prueba la publicación](%base_url%?publicar) · [Consulta el cuaderno](%base_url%?cuaderno)

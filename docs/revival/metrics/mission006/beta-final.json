@@ -1,0 +1,172 @@
+{
+  "recorded_on": "2026-12-01",
+  "status": "Frozen local beta candidate for final owner acceptance; not published or deployed",
+  "distribution_version": "0.1.0-beta.1",
+  "source_commit": "179e449f6da62f0446c43cdd50e135f0bf42eb72",
+  "source_dirty": false,
+  "integrated_revival": "f04cb61c62dc2bd95a77894436607ccb671e74ed",
+  "review_pr": "https://github.com/komete4/Pico/pull/22",
+  "homepage": {
+    "selection": "B: Your website is a folder",
+    "primary_language": "en",
+    "complete_alternative": "es",
+    "markdown_files": 69
+  },
+  "freeze_rule": "Listed assets retain source commit 179e449. Later documentation receipts do not rename, rebuild or reattribute them; reproduce from a clean checkout of that full source commit.",
+  "native_metrics": {
+    "distribution_version": "0.1.0-beta.1",
+    "files": 379,
+    "extracted_bytes": 1642717,
+    "zip_bytes": 521039,
+    "tar_gz_bytes": 326114,
+    "dependencies": 7,
+    "archives_sha256": {
+      "pico-revival-candidate.zip": "4065c46cd65e721241d93056ee6969ed245787890647c24a33ae50f77a0a7228",
+      "pico-revival-candidate.tar.gz": "b62d7537bd396fdcb35d3a302ca1dbd6bc8d27034f1871a6dc9738c674b12dcd"
+    }
+  },
+  "website_metrics": {
+    "files": 458,
+    "extracted_bytes": 1965241,
+    "zip_bytes": 679471,
+    "markdown_pages": 69,
+    "runtime_dependencies": 7
+  },
+  "assets": {
+    "pico-revival-0.1.0-beta.1.zip": {
+      "bytes": 521039,
+      "sha256": "4065c46cd65e721241d93056ee6969ed245787890647c24a33ae50f77a0a7228",
+      "byte_copy": true,
+      "original_archive": "pico-revival-candidate.zip"
+    },
+    "pico-revival-0.1.0-beta.1.tar.gz": {
+      "bytes": 326114,
+      "sha256": "b62d7537bd396fdcb35d3a302ca1dbd6bc8d27034f1871a6dc9738c674b12dcd",
+      "byte_copy": true,
+      "original_archive": "pico-revival-candidate.tar.gz"
+    },
+    "pico-website-0.1.0-beta.1.zip": {
+      "bytes": 679471,
+      "sha256": "e5d86c1313eaeb9966e4c6a6c22323f902c99c0b009240796b98d4c21edc5d3a",
+      "byte_copy": true,
+      "original_archive": "pico-lab-manual.zip"
+    },
+    "pico-theme-cabros-0.1.0-beta.1.zip": {
+      "bytes": 12774,
+      "sha256": "2fc559ebe1bf6a73c69469109069f694c745506eb41b26cf62ad82020cff7511",
+      "byte_copy": true,
+      "original_archive": "pico-theme-cabros.zip"
+    },
+    "pico-compose-native-0.1.0-beta.1.zip": {
+      "bytes": 613288,
+      "sha256": "6b6cffeceeb44310c8708722d38a1c76abf648f2306c4821965be60c7d905cab",
+      "kit_manifest_sha256": "c9d022d1574ee117c8f00a3daa2319e6e444a6496edba29966a347903a92fdec"
+    },
+    "pico-compose-website-0.1.0-beta.1.zip": {
+      "bytes": 757121,
+      "sha256": "e72afa6276967e8a7935c45218779a1ab36c0fec528a1f171963c7110041df6c",
+      "kit_manifest_sha256": "f01cb1c231612c86facd29665d20fee35434ff9d59870ed3c96d25ebf04eb84e"
+    }
+  },
+  "local_checks": {
+    "editorial_package": "pass; exact69-source composition,373 native files,4 HTTP, wrong-theme rejection, byte repeatability",
+    "manual_http_requests": 224,
+    "bilingual_http_requests": 281,
+    "no_product_javascript_browser_cases": 876,
+    "browser_failures": 0,
+    "compose_input_checks": 13,
+    "selected_synthetic_upgrade_http_requests": 46,
+    "selected_synthetic_upgrade_stop_cases": 4,
+    "owner_fixture_bytes_config_branding_and_exact_rollback_preserved": true,
+    "real_owner_snapshot_used": false,
+    "final_visual_cases": 12,
+    "visual_critical_defects_observed": 0,
+    "zip_wrapper_repeatability_and_full_extraction": "pass; includes hidden files, empty directories and recorded ZIP modes"
+  },
+  "cross_platform_and_footprint": {
+    "status": "pass",
+    "source_commit": "179e449f6da62f0446c43cdd50e135f0bf42eb72",
+    "native_windows_linux_identical_metrics": true,
+    "website_windows_linux_identical_metrics": true,
+    "theme_windows_linux_identical_metrics": true,
+    "native_zip_sha256": "4065c46cd65e721241d93056ee6969ed245787890647c24a33ae50f77a0a7228",
+    "website_zip_sha256": "e5d86c1313eaeb9966e4c6a6c22323f902c99c0b009240796b98d4c21edc5d3a",
+    "native_changed_files_vs_f54234a": [
+      "pico/INSTALL.md",
+      "pico/build-manifest.json"
+    ],
+    "native_engine_files_identical": 368,
+    "native_zip_delta_bytes_vs_f54234a": 83,
+    "native_extracted_delta_bytes_vs_f54234a": 248,
+    "composer_advisories": 0,
+    "composer_abandoned": 0,
+    "linux_functional_run": 46613597088,
+    "linux_compose_run": 46613596883,
+    "scope": "Same selected archive SHA checked on Windows and disposable Linux runner; not a deployment"
+  },
+  "ci_evidence": {
+    "source_commit": "179e449f6da62f0446c43cdd50e135f0bf42eb72",
+    "must_be_successful_before_publication": true,
+    "push_runs": {
+      "functional_theme": 46613597088,
+      "servers": 46613596843,
+      "beta": 46613596916,
+      "compose": 46613596883
+    },
+    "pull_request_runs": {
+      "functional_theme": 46613650896,
+      "servers": 46613650739,
+      "beta": 46613650820,
+      "compose": 46613652264
+    },
+    "result_location": "Review each exact run and PR22 checks; this receipt does not infer a result for a still-running job",
+    "linux_compose_requests": {
+      "native": 45,
+      "selected_website": 24
+    },
+    "linux_selected_website_sha256": "e5d86c1313eaeb9966e4c6a6c22323f902c99c0b009240796b98d4c21edc5d3a",
+    "windows_linux_native_website_theme_metrics_identical": true
+  },
+  "preview": {
+    "url": "http://127.0.0.1:8130/",
+    "spanish_url": "http://127.0.0.1:8130/es",
+    "config_only_copy_overrides": [
+      "base_url",
+      "rewrite_url"
+    ],
+    "health_requests": 10
+  },
+  "evidence_files_sha256": {
+    "artifacts/beta-0.1.0-beta.1/editorial-package.json": "87bbdf75a557aa9c0a912a4eb94ab1724d48fe69f452634e4b44471e153ea192",
+    "artifacts/beta-0.1.0-beta.1/manual-site.json": "8e17e45caa0ca3989c2ea1a4be634cff6091c97a6c993ca990e59b3709cddcf6",
+    "artifacts/beta-0.1.0-beta.1/bilingual-site.json": "35d952a9eb51e148f61cd2b599462dc71888ddc55bc6b7d5f5be0314c8908506",
+    "artifacts/beta-0.1.0-beta.1/compose-inputs.json": "39dc7ea57394ef7c4dea50cefbdf12314ece440e9d8dffd9e5c10e9d3d29f0fe",
+    "artifacts/beta-0.1.0-beta.1/selected-upgrade.json": "84f83e8abe9366ef056910bba0c263edbe92ba970af00b08ac69319424f34200",
+    "artifacts/beta-0.1.0-beta.1/cross-platform-and-footprint.json": "520527b2a9fbead1c5fd5d67e67acafa4d6058f9717c8a99c6bf2d44a07c9424",
+    "artifacts/beta-0.1.0-beta.1/visual-final/manifest.json": "027e3bd91d07d8b33e4ada132198c323d50551f024dc1173a1813f154e21e6e5",
+    "artifacts/beta-0.1.0-beta.1/preview-website/health.json": "c9ac9ce87c82550549b10540fabb695e8d67415cbd628d550dbe3b39eb05f734",
+    "artifacts/beta-0.1.0-beta.1/delivery/EXTRACTION-CHECKS.json": "abfd3026f43b90d03e8396a7b6610eeec4834f4876adb9b796b7b6295f7e6c13",
+    "artifacts/beta-0.1.0-beta.1/delivery/delivery-manifest.json": "8de05c076bbbf1386cc678749f0d47fb800155bbb384004f9b5b0f3de07061de",
+    "artifacts/beta-0.1.0-beta.1/delivery/SHA256SUMS": "d184cc8dba390464491732dd38e5bba611665398114469854259eb7c37c9494c"
+  },
+  "actual_native_zoom": {
+    "source_commit": "f54234a6e758a517c91e3d349369ee2ee30f73c5",
+    "scope": "Earlier frozen editorial preview, not the rebuilt ZIP",
+    "EN_ES_200_percent_and_skip_links": "observed; no horizontal overflow",
+    "EN_menu_target": "observed",
+    "ES_menu_and_reset_to_100_percent": "not accredited; native helper blocked",
+    "report": "C:/Users/komet/Documents/ChatGPT/Pico-beta-final/artifacts/beta-final-qa/zoom-keyboard.json"
+  },
+  "pending_acceptance": [
+    "Exact beta assets/version and best-effort maintenance scope",
+    "Release/tag publication authorization",
+    "Actual live inventory, verified backup/restore-in-copy and concrete Coolify diff before separate deployment authorization"
+  ],
+  "limits": [
+    "Assisted owner use is documented but independent beginner and assistive-technology trials remain open",
+    "Prepared Compose wrapper ZIPs were not themselves started on WIN11-WORK; underlying exact input archives and preparer ran on disposable linux/amd64 Docker",
+    "No real Coolify-panel, TLS/host deployment or real-site rollback result is inferred",
+    "No OCI byte reproducibility, arm64 or stable support claim",
+    "No release, tag, registry image, upstream message or server change; Pico Local remains deferred in issue21"
+  ]
+}

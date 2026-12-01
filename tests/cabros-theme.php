@@ -68,6 +68,83 @@ function cabrosRender(string $contentDirectory, string $route, array $config = [
     return [$pico, $html, new DOMXPath($document)];
 }
 
+function cabrosNavigation(Pico $pico, DOMXPath $xpath): void
+{
+    $ids = [];
+    foreach ($xpath->query('//*[@id]') as $element) {
+        $ids[] = $element->getAttribute('id');
+    }
+    cabrosCheck(!in_array('', $ids, true) && count($ids) === count(array_unique($ids)),
+        'Rendered desktop/mobile navigation retains unique nonempty HTML IDs');
+
+    $header = $xpath->query('//header[@id="site-navigation" and @tabindex="-1"]');
+    cabrosCheck($header->length === 1, 'One focusable header is the navigation target');
+    $bar = $xpath->query('.//*[contains(concat(" ", normalize-space(@class), " "), " header-bar ")]', $header->item(0));
+    cabrosCheck($bar->length === 1, 'One header bar contains the primary controls');
+    cabrosCheck($xpath->query('.//a[contains(concat(" ", normalize-space(@class), " "), " brand ")]', $bar->item(0))->length === 1,
+        'The brand is in the header bar');
+    $config = $pico->getConfig();
+    $meta = $pico->getFileMeta();
+    // Match Twig's default for YAML values without treating the string '0' as empty.
+    $withDefault = static fn($value, $fallback) => in_array($value, ['', false, null, []], true) ? $fallback : $value;
+    $locale = $withDefault($meta['Language'] ?? null, $withDefault($config['language'] ?? null, 'en'));
+    $cabros = $config['cabros'] ?? [];
+    $labels = $withDefault($cabros['locales'][$locale] ?? null, $cabros);
+    $pages = $pico->getPages();
+    $expectedPrimary = [];
+    foreach ($labels['top_links'] ?? [] as $link) {
+        $target = $pages[$link['page'] ?? ''] ?? null;
+        if ($target && !$target['hidden']) {
+            $expectedPrimary[] = $target['url'];
+        }
+    }
+    $primary = $xpath->query('.//nav[contains(concat(" ", normalize-space(@class), " "), " top-nav ")]', $bar->item(0));
+    cabrosCheck($primary->length === ($expectedPrimary ? 1 : 0),
+        'Primary navigation exists only when effective labels resolve visible page links');
+    if ($expectedPrimary) {
+        cabrosCheck(trim($primary->item(0)->getAttribute('aria-label')) !== '', 'Primary navigation is named');
+        $actualPrimary = [];
+        foreach ($xpath->query('.//a', $primary->item(0)) as $link) {
+            $actualPrimary[] = $link->getAttribute('href');
+        }
+        cabrosCheck($actualPrimary === $expectedPrimary, 'Primary navigation retains exactly the configured visible destinations');
+    }
+    $switches = $xpath->query('//nav[contains(concat(" ", normalize-space(@class), " "), " language-switch ")]');
+    cabrosCheck($switches->length <= 1, 'Language navigation is not duplicated with the directory');
+    cabrosCheck($xpath->query('.//nav[contains(concat(" ", normalize-space(@class), " "), " language-switch ")]',
+        $bar->item(0))->length === $switches->length, 'Any language switch remains in the header bar');
+
+    $menus = $xpath->query('.//details[contains(concat(" ", normalize-space(@class), " "), " site-menu ")]', $header->item(0));
+    cabrosCheck($menus->length === 1, 'One native header menu contains the mobile directory');
+    $menu = $menus->item(0);
+    cabrosCheck(!$menu->hasAttribute('open'), 'The header menu starts closed even on the current page');
+    cabrosCheck($xpath->query('./summary[normalize-space(.)!=""]', $menu)->length === 1,
+        'The native header menu has one named summary');
+    $mobile = $xpath->query('./summary/following-sibling::*[1][self::nav and contains(concat(" ", normalize-space(@class), " "), " menu-directory ") and normalize-space(@aria-label)!=""]', $menu);
+    cabrosCheck($mobile->length === 1, 'A named menu directory immediately follows the summary');
+    $mobileTree = $xpath->query('.//ul[contains(concat(" ", normalize-space(@class), " "), " tree ")]', $mobile->item(0));
+    cabrosCheck($mobileTree->length === 1, 'The header menu contains one complete directory tree');
+
+    $home = $xpath->query('//body[contains(concat(" ", normalize-space(@class), " "), " home ")]')->length === 1;
+    if ($home) {
+        cabrosCheck($xpath->query('//aside')->length === 0, 'Editorial home has no documentation sidebar');
+    } else {
+        $sidebar = $xpath->query('//aside[@id="page-directory" and contains(concat(" ", normalize-space(@class), " "), " directory ")]');
+        cabrosCheck($sidebar->length === 1, 'Documentation has one separate page directory');
+        $desktopTree = $xpath->query('.//nav[normalize-space(@aria-label)!=""]//ul[contains(concat(" ", normalize-space(@class), " "), " tree ")]', $sidebar->item(0));
+        cabrosCheck($desktopTree->length === 1, 'The documentation sidebar contains one named directory tree');
+        $links = static function (DOMNode $tree) use ($xpath): array {
+            $result = [];
+            foreach ($xpath->query('.//a', $tree) as $link) {
+                $result[] = [$link->getAttribute('href'), trim($link->textContent), $link->getAttribute('aria-current')];
+            }
+            return $result;
+        };
+        cabrosCheck($links($mobileTree->item(0)) === $links($desktopTree->item(0)),
+            'Header and desktop directories preserve the same links, order and current markers');
+    }
+}
+
 function cabrosCommon(Pico $pico, string $html, DOMXPath $xpath): void
 {
     cabrosCheck($pico->getThemeApiVersion() === 4, 'Theme uses API 4');
@@ -78,6 +155,7 @@ function cabrosCommon(Pico $pico, string $html, DOMXPath $xpath): void
     cabrosCheck($xpath->query('//a[@href="#content" and contains(concat(" ", normalize-space(@class), " "), " skip-link ")]')->length === 1,
         'Skip link targets main content');
     cabrosCheck($xpath->query('//main[@id="content" and @tabindex="-1"]')->length === 1, 'Skip target can receive focus');
+    cabrosNavigation($pico, $xpath);
     $accessibleContent = str_replace('<table>', '<table tabindex="0">', (string) $pico->getFileContent());
     cabrosCheck(str_contains($html, $accessibleContent),
         'Full trusted Markdown HTML is retained, with only generated table keyboard focus added');
@@ -128,6 +206,25 @@ try {
             }
         });
     }
+
+    cabrosCase('bilingual header controls', static function () use ($repository): void {
+        [$pico, $html, $xpath] = cabrosRender($repository . '/demo-site/content', '', [
+            'cabros' => [
+                'languages' => [
+                    'en' => ['name' => 'English', 'home' => 'index'],
+                    'es' => ['name' => 'Español', 'home' => 'es'],
+                ],
+                'top_links' => [
+                    ['page' => 'aprender/index', 'label' => 'Manual'],
+                    ['page' => 'proyecto', 'label' => 'Proyecto'],
+                    ['page' => 'missing-primary-destination', 'label' => 'Must be omitted'],
+                ],
+            ],
+        ]);
+        cabrosCommon($pico, $html, $xpath);
+        cabrosCheck($xpath->query('//nav[contains(concat(" ", normalize-space(@class), " "), " language-switch ")]')->length === 1,
+            'Configured languages produce one switch in the shared header bar');
+    });
 
     $documents = [
         'index' => "---\nTitle: Home\n---\n# A small site\n\nPublic demonstration.\n",
@@ -270,6 +367,11 @@ try {
                 cabrosCheck($link->getAttribute('href') === $pico->getPageUrl($route)
                     && str_starts_with($link->getAttribute('href'), 'http://localhost/journal/'),
                     'Navigation respects a subdirectory and query routing');
+            }
+            $directoryCurrent = $xpath->query('//nav[contains(concat(" ", normalize-space(@class), " "), " menu-directory ")]//a[@aria-current="page"]'
+                . '|//aside[@id="page-directory"]//nav//a[@aria-current="page"]');
+            cabrosCheck($directoryCurrent->length === 2, 'Both directory copies retain the third-level current page');
+            foreach ($directoryCurrent as $link) {
                 cabrosCheck($xpath->query('ancestor::ul', $link)->length >= 2, 'Tree hierarchy survives rendering');
             }
         });

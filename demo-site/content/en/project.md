@@ -42,10 +42,10 @@ for learning and evaluating a real installation. Its
 
 Read [how to contribute](https://github.com/komete4/Pico/blob/revival/CONTRIBUTING.md)
 before preparing a change. The [fork's public Issues](https://github.com/komete4/Pico/issues)
-are enabled and `revival` is the default branch, as verified on 30 November
-2026. Revival PRs target `revival`. Do not send fork-specific problems to the
-original authors. M005 verified the form chooser and private security channel;
-branch protection remains a proposal.
+are the place for this revival's reproducible problems. PRs target `revival`.
+Use its forms and do not send fork-specific problems to the original authors.
+Maintenance status and repository decisions are kept in the project's status
+documentation.
 
 For suspected vulnerabilities, follow this branch's
 [security policy](https://github.com/komete4/Pico/blob/revival/SECURITY.md) and
@@ -70,15 +70,15 @@ Contributing does not create a support schedule or authorize deployment.
 
 ## Before calling it a beta
 
-We need passing tests, a reproducible package, clear instructions, an observed
-installation and a verified way back. The site has been observed accessible
-at `https://pico.gks.es/`; publishing a beta remains an explicit decision,
-separate from that observation.
+Each beta must identify its source, package, hashes, checks and limits. Check
+your copy's manifest and instructions before installing; experimental does not
+promise stability or universal compatibility.
 
 The owner edited `?hola`, but its Markdown is absent from this repository.
-That observation does not identify the deployed commit, package hash or PHP
-version. Nor does it constitute a documented beginner session or complete
-R16; we do not invent its content or translation.
+The assisted session recovered the initial image's origin, but later live-site
+changes require an actual inventory before upgrading. That session does not
+establish independent beginner acceptance; we do not invent the owner's content
+or translation.
 
 The [single roadmap](https://github.com/komete4/Pico/blob/revival/ROADMAP.md)
 orders the work. [Current status](https://github.com/komete4/Pico/blob/revival/docs/revival/STATUS.md)
@@ -87,8 +87,7 @@ separates measured results from the human trial and outstanding gates.
 R11 retains the real-site pilot; R16 the observed beginner trial. R18 addresses
 compatibility and continuation commitments; R19 the publication decision;
 R20 a sustainable cadence. This overview explains those topics, but their
-statuses live only in the roadmap. Your first technical session will be
-recorded with your prior experience and will not automatically complete
-those requirements.
+statuses live only in the roadmap. Record each session's prior experience,
+assistance, errors and outcome, distinguishing assisted and independent use.
 
 [Try publishing](%base_url%?en/publish) · [Read the journal](%base_url%?en/journal)

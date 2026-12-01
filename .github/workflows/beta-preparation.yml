@@ -71,6 +71,17 @@ jobs:
             --previous-theme artifacts/bilingual-previous-theme/pico-theme-cabros.zip \
             --archive artifacts/bilingual-cabros/pico-lab-manual.zip --output artifacts/bilingual-upgrade-cabros.json
 
+      - name: Build and verify the accepted editorial B installation ZIP
+        shell: bash
+        run: |
+          native_sha=$(sha256sum dist/pico-revival-candidate.zip | cut -d' ' -f1)
+          python3 scripts/build-lab.py --archive dist/pico-revival-candidate.zip \
+            --artifact-sha256 "$native_sha" --theme cabros --editorial --output artifacts/editorial-b
+          python3 tests/editorial-package.py --archive artifacts/editorial-b/pico-lab-manual.zip \
+            --native-archive dist/pico-revival-candidate.zip --output artifacts/editorial-package.json
+          python3 tests/manual-site.py --archive artifacts/editorial-b/pico-lab-manual.zip \
+            --output artifacts/editorial-manual-site.json
+
       - name: Prepare a reviewable context from the clean archive and demo commit
         shell: bash
         run: |
@@ -119,6 +130,11 @@ jobs:
           python3 tests/bilingual-site.py --archive artifacts/manual-lab/pico-lab-manual.zip \
             --theme-archive artifacts/bilingual-theme/pico-theme-cabros.zip --browser \
             --output artifacts/bilingual-browser.json
+
+      - name: Test the selected editorial ZIP in the browser, including both languages and routing modes
+        run: |
+          python3 tests/bilingual-site.py --archive artifacts/editorial-b/pico-lab-manual.zip --browser \
+            --output artifacts/editorial-browser.json
 
       - name: Copy the lab site and change only the preview copy's base URL
         run: |
@@ -207,4 +223,10 @@ jobs:
             artifacts/bilingual-previous-manual/metrics.json
             artifacts/bilingual-previous-manual/pico-lab-manual.zip
             artifacts/bilingual-previous-theme/metrics.json
+            artifacts/editorial-b/pico-lab-manual.zip
+            artifacts/editorial-b/metrics.json
+            artifacts/editorial-b/SHA256SUMS
+            artifacts/editorial-b/unpacked/lab-manifest.json
+            artifacts/editorial-*.json
+            artifacts/editorial-browser-*
           if-no-files-found: warn

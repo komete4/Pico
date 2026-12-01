@@ -33,7 +33,7 @@ jobs:
           python3 scripts/build-dist.py
           native_sha=$(sha256sum dist/pico-revival-candidate.zip | cut -d' ' -f1)
           python3 scripts/build-lab.py --archive dist/pico-revival-candidate.zip \
-            --artifact-sha256 "$native_sha" --output artifacts/compose-manual
+            --artifact-sha256 "$native_sha" --theme cabros --editorial --output artifacts/compose-manual
 
       - name: Verify preparation, repeatability and rejected inputs
         run: |
@@ -70,6 +70,8 @@ jobs:
             artifacts/compose-inputs.json
             artifacts/compose-*-smoke.json
             artifacts/compose-manual/metrics.json
+            artifacts/compose-manual/SHA256SUMS
+            artifacts/compose-manual/unpacked/lab-manifest.json
             artifacts/compose-previous/metrics.json
             dist/metrics.json
           if-no-files-found: warn

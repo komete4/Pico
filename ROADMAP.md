@@ -1,7 +1,9 @@
 # Pico revival roadmap
 
-Experimental independent continuation in `komete4/Pico`. Reviewed 2026-11-30
-against integrated `revival` baseline `bad311bcf73d342f2733b90733d90fd2253c3e85`.
+Experimental independent continuation in `komete4/Pico`. Reviewed 2026-12-01
+against integrated `revival` `f04cb61c62dc2bd95a77894436607ccb671e74ed`.
+Its #20 merge passes all four workflows/seven jobs; preceding #19 merge
+`8a31348` passed its three recovery workflows before #20 integration.
 This is the **single ordered backlog**; mission records retain completed evidence,
 not parallel plans. No official succession or stable release is implied.
 
@@ -12,45 +14,55 @@ paths, sorting and the native theme. M003 fixed the reproduced date-metadata
 regression and prepared a real demo, human observation kit and isolated container
 context. Later PRs #7–#11 and #13–#14 integrated the product README, complete
 Spanish manual, maintainer guidance and verified community-settings changes.
-All three recovery workflows pass on integrated `bad311bc`; their exact-source links are in
-[STATUS.md](docs/revival/STATUS.md).
+M006 #19 and #20 are now integrated in the owner's approved order. The #19 merge
+passed functional, server and beta checks before #20 was merged; all four
+workflows/seven jobs now pass on #20's exact merge. Links are in [STATUS.md](docs/revival/STATUS.md).
 [Current status and exact metrics](docs/revival/STATUS.md) separate source
 acceptance from older measured artifacts; [changes](docs/revival/CHANGES.md)
 link the merged PRs.
 
-Technical archive installation and synthetic migration/rollback are verified.
-The owner reports a manual installation and a published page; the public Spanish
-site and `?hola` are observed. Deployed commit/hash/PHP identity is unknown. A
-recorded beginner session and real-site upgrade/rollback are still unobserved. On 2026-11-30 the
-owner changed the default branch to `revival` and enabled Issues; both settings
-were read back, with historical refs preserved. The two issue forms and PR/security
-policy are present on the default branch. M005 verified the live issue chooser,
-both forms and the enabled private-reporting route without submitting a report.
-Enforced branch checks and dependency alerts still require specifically
-authorized settings changes; see [beta gates](docs/revival/BETA.md).
+Technical installation and synthetic migration/rollback are verified. The
+[30 November K4 LAB session](docs/revival/user-test/ASSISTED-2026-11-30.md)
+records assisted owner installation, 10 internal HTTP/7 public HTTPS checks,
+CabrOS and manual `content/hola.md` publication, including installation friction.
+It is not independent beginner acceptance; R16 remains open. Initial build origin
+is reconstructed, but the edited live snapshot/mounts/full image remain needed.
 
 ## Next decisions, in order
 
-1. **R11 / R16 — observe use.** Run the existing
-   [fresh-archive beginner protocol](docs/revival/user-test/OBSERVER.md); record
-   experience, language, host setup, time, failures, help and restore result.
-   Complete actual browser zoom/GUI editing and assistive-technology observations.
-   Do not replace these with scripted HTTP or reduced-viewport results.
-2. **R11 / R18 / R20 — finish repository enforcement.** Default branch, Issues,
-   the live chooser/forms and private reporting are verified. Review the remaining
-   branch/check, Actions and dependency-alert proposals in
-   [MAINTENANCE.md](docs/revival/MAINTENANCE.md), authorize the concrete settings
-   separately, then read them back. M005 changes none of those settings.
-3. **R11 — pilot an existing site.** Preview that site's Markdown, themes/plugins,
-   dates and hosting, then record its own update/rollback. The synthetic fixture
-   does not close this gate. Contact/invitations are a separate action.
-4. **R18 / R19 — decide on a bounded experimental beta.** Select the exact source,
-   artifacts/hashes, independent name, support limits and communication after the
-   [minimum beta gates](docs/revival/BETA.md) are met. Publication, tags/releases
-   and any deployment remain separate owner decisions.
-5. **R20 — maintain within capacity.** Review dependency/security reports and
-   supported runtimes through small tested PRs. Establish commitments only when
-   people and capacity exist; no response or release schedule is promised.
+1. **R10/R19 — accept the prepared beta and finish its publication checks.**
+   The owner retains B's editorial concept and requests smaller headings and
+   header navigation before final visual acceptance. The revised CabrOS preview
+   is [8141 EN](http://127.0.0.1:8141/) / [ES](http://127.0.0.1:8141/es), with
+   desktop document sidebar and native mobile disclosure. Review that bounded
+   adjustment in PR #22 before promoting new beta assets; no core/content/route
+   change or wider redesign is included.
+   Editorial B, English first with complete Spanish, is packaged as distribution
+   `0.1.0-beta.1` from frozen **package source `179e449f6da62f0446c43cdd50e135f0bf42eb72`**.
+   The [final candidate record](docs/revival/metrics/mission006/beta-final.json)
+   owns its six actual assets, hashes, sizes and evidence. M006 #19/#20 integration
+   is complete and verified. [PR #22](https://github.com/komete4/Pico/pull/22)
+   retains final CI; all required checks must be green before publication and
+   PR #22 will not be merged before final owner acceptance. A later documentation-only
+   receipt records that package source; the existing files retain their earlier
+   presentation and are never overwritten or relabelled by this visual proposal.
+   [BETA.md](docs/revival/BETA.md) is the single acceptance checklist. Historical
+   `f54234a` files remain separate.
+2. **R11 — prepare the actual site switch.** Complete the real owner inventory,
+   verified backup and restore-in-copy, then review the concrete Coolify
+   image/mount/config diff. Preserve hola and all owner files. The
+   [existing procedure](docs/revival/BILINGUAL-ROLLOUT.md) requires separate host
+   authorization; no live update has been performed here. This is the server
+   update gate, not an automatic prerequisite for a bounded beta publication.
+3. **R18/R19/R20 — approve the bounded public beta.** Use BETA.md as the one final
+   acceptance checklist: artifact identities/licenses, applicable security and
+   accessibility results, maintenance scope, prepared `0.1.0-beta.1` assets and English
+   draft under `komete4`. Release/tag, registry, server and upstream actions each
+   need explicit approval. No invented download URLs or official succession.
+4. **Defer further product work.** Pico Local stays an idea in
+   [#21](https://github.com/komete4/Pico/issues/21); Trilium migration and new core
+   features are outside this closure. Independent beginner/assistive-technology
+   work remains explicit future evidence, not a reason to expand the product.
 
 ## M006 — bilingual publication and simpler installation
 
@@ -59,10 +71,11 @@ authorized settings changes; see [beta gates](docs/revival/BETA.md).
   chapter URLs, explicit same-unit pairs, language-filtered menus and real 404s.
   The [route table](docs/revival/BILINGUAL.md) precedes implementation. Preserve
   owner-authored files such as `?hola`; their source is not in this repository.
-  Implemented for review in [PR #19](https://github.com/komete4/Pico/pull/19):
+  Integrated in [PR #19](https://github.com/komete4/Pico/pull/19), merge `8a31348`:
   59 Markdown files, 28 real pages per language, three localized error documents,
   complete examples/assets/package instructions and a paired editorial overlay.
-  The native runtime is byte-identical to `bad311bc` except its build manifest.
+  The historical `f54234a` native package differs from `bad311bc` only in its
+  build manifest; new versioned packages need their own byte inventories.
   Both offline upgrade profiles pass old/new/old checks and four collision stops;
   [the rollout proposal](docs/revival/BILINGUAL-ROLLOUT.md) preserves owner files
   instead of overlaying a ZIP. Full no-JavaScript page/route/browser checks belong
@@ -71,24 +84,30 @@ authorized settings changes; see [beta gates](docs/revival/BETA.md).
   manual and protected container builders for clear ZIP vs source instructions
   and a local Compose/Coolify build-and-run contract with persistent host data.
   Check edit/recreate/backup/restore without giving the web worker write access.
-  Implemented for review in [PR #20](https://github.com/komete4/Pico/pull/20),
-  `1fab3d8`: 13 input/rejection checks and real disposable Docker CI pass for
+  Integrated in [PR #20](https://github.com/komete4/Pico/pull/20), merge `f04cb61`;
+  its four merge workflows/seven jobs pass. Preparer `1fab3d8` already passes 13
+  input/rejection checks and real disposable Docker CI for
   native/manual startup, 45/24 HTTP requests, host edits, recreation, all-data
   restore, the Coolify Compose variant and rollback to the exact previous image.
   Docker is absent on WIN11-WORK; the actual Coolify panel remains unobserved.
   Registry/architecture/maintenance choices remain a proposal, with no image push.
 - [Frozen candidate metrics](docs/revival/metrics/mission006/candidates.json)
-  bind the new archives to clean `f54234a`, separately from the installation
-  preparer's commit. The native ZIP stays 379 files/520,956 bytes; the lab manual
+  bind the historical archives to clean `f54234a`, separately from the installation
+  preparer's commit. That frozen native ZIP has 379 files/520,956 bytes; the lab manual
   is 443 files/662,926 bytes (+33 files/+63,599 ZIP bytes over `bad311bc`).
   CabrOS remains optional, with no new runtime library or product JavaScript.
-- **R16:** owner-reported installation and the visible page are genuine use
-  evidence, not the unrecorded beginner protocol. Experience, elapsed time,
-  failures, assistance and restoration remain missing. Actual zoom, GUI/assistive
-  technology and a real site's upgrade/rollback are separate observations.
-- Stop at reviewable PRs and new source-bound artifacts. No M006 merge, server
-  access, release/tag, registry publication, upstream post or sensitive settings
-  change is authorized. The community-presentation draft requires owner review.
+- **R16:** the assisted session and its installation friction are now recorded;
+  total installation time/help counts, independent beginner success and real-site
+  restoration remain unverified. Actual zoom/assistive technology are separate.
+- The owner accepted B and the ordered integrations. Beta `0.1.0-beta.1` now
+  has six prepared assets bound to package source `179e449`, including the 69-Markdown website. The
+  distribution version is separate from inherited core/API numbering. The native
+  ZIP is 521,039 bytes (+83 from historical f542); only INSTALL and its manifest
+  differ, adding 248 extracted bytes. Core/default theme/lock remain identical.
+  Final owner acceptance, required PR22 CI, maintenance/limits and the concrete
+  release/tag action remain distinct from preparation. Registry, server/settings
+  and community actions require separate authorization. A later documentation-only receipt
+  neither changes those package hashes nor reattributes historical f542 files.
 
 ## Ordered backlog
 
@@ -113,7 +132,7 @@ They do not establish universal compatibility, security or accessibility.
 | R13 | Done for measured hotspot | Profile discovery/metadata/sorting/Twig; tied-author position map improves measured fixture with identical HTML/order hashes. No new cache/parser rewrite without evidence. |
 | R14 | Done for measured scope | Minimal distribution and generated-launcher trimming; seven libraries and license notices retained. Record net package growth honestly. |
 | R15 | Done for starter profile | Semantic keyboard/mobile/light/dark theme; 40 native automated cases plus manual narrow-view/skip checks. Actual zoom and assistive-technology observation remain open acceptance work. |
-| R16 | Open | Observe a beginner extracting, configuring, editing/publishing, backing up/restoring. Under five minutes on a prepared host is a target, not a measured claim. |
+| R16 | Open | Assisted owner installation/publication is recorded separately. Observe an independent beginner extracting, editing/publishing and backing up/restoring; five minutes remains an unmeasured target. No such claim is required for a bounded experimental beta. |
 | R17 | Done for file contract | Human/external-agent Markdown/YAML examples, preview and restore; no AI runtime, writable HTTP API or MCP in core. |
 | R18 | Open | Decide independent compatibility/governance commitments with community evidence. No official handover is agreed. |
 | R19 | Open | Owner-approved independent prerelease only after artifact, migration, licenses, reporting, maintenance scope and beta evidence are reviewed. Stable needs a separate decision and broader evidence. |

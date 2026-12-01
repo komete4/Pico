@@ -65,6 +65,10 @@ def build(args):
     dirty = bool(subprocess.check_output(["git", "status", "--porcelain"], cwd=ROOT, text=True).strip())
     if dirty and not args.allow_dirty:
         raise SystemExit("Build from a clean committed checkout, or pass --allow-dirty for a development build.")
+    version_path = "distribution/revival-version.txt"
+    distribution_version = ((ROOT / version_path).read_text(encoding="utf-8") if dirty else
+                            subprocess.check_output(["git", "show", ref + ":" + version_path],
+                                                    cwd=ROOT, text=True)).strip()
     epoch = int(os.environ.get("SOURCE_DATE_EPOCH") or subprocess.check_output(
         ["git", "show", "-s", "--format=%ct", ref], cwd=ROOT, text=True).strip())
     composer = [args.php, args.composer] if args.composer.endswith(".phar") else [args.composer]
@@ -105,7 +109,8 @@ def build(args):
         files = {p.relative_to(stage).as_posix(): sha256(p)
                  for p in sorted(stage.rglob("*"), key=lambda p: p.relative_to(stage).as_posix()) if p.is_file()}
         write_json(stage / "build-manifest.json", {
-            "status": "experimental independent candidate; not a public release",
+            "status": "experimental independent distribution",
+            "distribution_version": distribution_version,
             "source_commit": ref, "source_date_epoch": epoch,
             "source_dirty": dirty,
             "omitted_generated_files": OMITTED_GENERATED_FILES,
@@ -154,7 +159,8 @@ def build(args):
                 else:
                     archive.addfile(info)
     package_files = [p for p in target.rglob("*") if p.is_file()]
-    metrics = {"files": len(package_files), "extracted_bytes": sum(p.stat().st_size for p in package_files),
+    metrics = {"distribution_version": distribution_version,
+               "files": len(package_files), "extracted_bytes": sum(p.stat().st_size for p in package_files),
                "zip_bytes": zip_path.stat().st_size, "tar_gz_bytes": tar_path.stat().st_size,
                "dependencies": len(lock["packages"]), "archives_sha256": {
                    p.name: sha256(p) for p in (zip_path, tar_path)}}

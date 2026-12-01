@@ -1,9 +1,20 @@
 # Current status and evidence
 
-Reviewed **2026-11-30**. Source baseline: accepted `revival` merge
-[`bad311bcf73d342f2733b90733d90fd2253c3e85`](https://github.com/komete4/Pico/commit/bad311bcf73d342f2733b90733d90fd2253c3e85).
+Reviewed **2026-12-01**. Integrated `revival` merge:
+[`f04cb61c62dc2bd95a77894436607ccb671e74ed`](https://github.com/komete4/Pico/commit/f04cb61c62dc2bd95a77894436607ccb671e74ed)
+(#20). All four workflows/seven jobs pass on this exact merge. The preceding
+#19 merge `8a31348` passed all three recovery workflows before #20 was integrated.
 This page reports observed state and evidence. The [roadmap](../../ROADMAP.md)
 owns future work; [CHANGES.md](CHANGES.md) owns the concise change history.
+
+Latest visual review: B's concept remains selected, while final visual approval
+is pending smaller CabrOS headlines and navigation moved to the header. The
+isolated [new EN preview](http://127.0.0.1:8141/) / [ES](http://127.0.0.1:8141/es)
+uses a desktop documentation sidebar and a native mobile disclosure without
+product JavaScript. It reuses the verified native engine; content/routes and
+dependencies are unchanged. Existing `179e449` beta assets below keep their old
+appearance, source and hashes. The preview manifest records its separate theme
+source; this proposal neither replaces those files nor establishes a release.
 
 ## Accepted source
 
@@ -12,49 +23,70 @@ The owner selected `revival` as default and enabled Issues on 2026-11-30;
 GitHub read-back confirms both. Historical `master` remains at
 `5e8e0a03f4a14d4f70a109e8f5d905fbbad897f6`. Original branches/history are preserved.
 PRs #7–#16, including optional CabrOS [#12](https://github.com/komete4/Pico/pull/12),
-are integrated after M003; [CHANGES.md](CHANGES.md) records the history. CabrOS
+and now #19/#20 are integrated; [CHANGES.md](CHANGES.md) records the history. CabrOS
 remains selectable, with the native starter unchanged as the default.
-No official succession, recovery beta, tag, release or production deployment is
-established by these missions.
+Source integration does not establish official succession, a public tag/release
+or a server rollout. Independent beta `0.1.0-beta.1` is prepared separately at
+package source `179e449f6da62f0446c43cdd50e135f0bf42eb72`; PR22 is open, not merged.
 
-GitHub reports these three runs **completed successfully on `bad311bc`**:
+These three runs **completed successfully on #19 merge
+`8a313487af67f65b82af8439424f2836976d211b`**:
 
 | Workflow | Exact-head evidence | Scope |
 | --- | --- | --- |
-| Revival functional checks | [46389412030](https://github.com/komete4/Pico/actions/runs/46389412030) | PHP 8.3/8.4/8.5, core/dates/paths/parsers, real archives, synthetic migration/rollback, reproducibility, 40 native and 48 optional CabrOS theme scenarios. |
-| Revival deployment checks | [46389412169](https://github.com/komete4/Pico/actions/runs/46389412169) | Real HTTP requests in the defined Apache/Nginx/proxy profiles. This job checks local servers; its name does not mean deployment. |
-| Beta preparation checks | [46389411964](https://github.com/komete4/Pico/actions/runs/46389411964) | Separate manual ZIP/HTTP/repeatability, 100 lab theme scenarios, automated beginner-kit rehearsal, clean/ignored-input protections and local Docker. No remote deployment or human session. |
+| Revival functional checks | [46610239856](https://github.com/komete4/Pico/actions/runs/46610239856) | PHP 8.3/8.4/8.5, real core/dependencies/archives, migration/rollback, reproducibility and themes. |
+| Revival deployment checks | [46610239827](https://github.com/komete4/Pico/actions/runs/46610239827) | Real HTTP in the defined local Apache/Nginx/proxy profiles; the name does not imply a server deployment. |
+| Beta preparation checks | [46610239830](https://github.com/komete4/Pico/actions/runs/46610239830) | Manual/bilingual archives, browser/HTTP evidence, input protection, local Docker and scripted rehearsal; no independent human or remote-host acceptance. |
+
+For #20 merge `f04cb61`, [functional](https://github.com/komete4/Pico/actions/runs/46611680419),
+[servers](https://github.com/komete4/Pico/actions/runs/46611680353) and
+[Compose installation](https://github.com/komete4/Pico/actions/runs/46611680256)
+passed. [Beta preparation 46611680244](https://github.com/komete4/Pico/actions/runs/46611680244)
+also completed successfully: #20's four workflows/seven jobs are green on
+`f04cb61c62dc2bd95a77894436607ccb671e74ed`.
+
+Earlier `bad311bc` checks remain historical evidence:
+[functional 46389412030](https://github.com/komete4/Pico/actions/runs/46389412030),
+[servers 46389412169](https://github.com/komete4/Pico/actions/runs/46389412169) and
+[beta 46389411964](https://github.com/komete4/Pico/actions/runs/46389411964).
 
 The tested runtime is **PHP 8.3–8.5 with DOM and native mbstring**, using the
 seven-package [distribution lock](../../distribution/composer.lock).
 Composer advisory/platform checks belong to each run, not a permanent security
 warranty. New commits need their own checks and matching archive manifests.
 
-## Public observation and M006 candidate
+## Public observation and historical M006 candidates
 
-The owner reports installing the Spanish manual and publishing a page. A
-read-only public crawl observes 29 navigable pages: the 28 base manual routes
-plus `?hola`, which has no Markdown source in this repository. Root and `?hola`
-return HTTP 200 with Spanish language metadata. No SSH/private content was read.
-The deployed commit, archive hash and PHP version remain **not verified**.
-The site was not deployed by these implementation checks.
+The [30 November assisted K4 LAB session](user-test/ASSISTED-2026-11-30.md)
+is now recorded with its [evidence levels](metrics/mission006/assisted-session.json).
+It reports package/hash verification, a 15.5-second Docker build, healthy
+unprivileged execution, 10 internal HTTP and seven public HTTPS checks, later
+CabrOS installation and manual `content/hola.md` publication. SSH/transfers,
+manual build/Coolify setup and PowerShell/Linux confusion caused friction.
 
-This does not close R16: experience, timing, mistakes, assistance and backup/
-restore observations are absent. Actual browser zoom, GUI/assistive technology
-and real-site upgrade/rollback remain distinct from automated fixtures.
+Initial `bad311bc`, native ZIP and demo provenance match retained CI inputs.
+The current modified full tree/mount/image/runtime identity still requires an
+actual owner snapshot. The later public crawl independently observes 29 routes
+including hola; it does not reveal the private Markdown bytes. These
+implementation checks did not deploy or edit the server.
+
+Functional assisted success is not independent beginner acceptance. R16 remains
+open; total installation elapsed time, structured help/error counts, backup/
+restoration, actual zoom and assistive-technology observations remain distinct.
 
 Issues [#17](https://github.com/komete4/Pico/issues/17) and
-[#18](https://github.com/komete4/Pico/issues/18) prepare bilingual publication and
-simpler artifact/container installation. The [route contract](BILINGUAL.md)
+[#18](https://github.com/komete4/Pico/issues/18) delivered bilingual publication and
+simpler artifact/container installation through the integrated #19/#20. The [route contract](BILINGUAL.md)
 preserves Spanish chapters while giving the root an English counterpart. New
 candidate hashes belong to their own commits; earlier measured artifacts below
-remain unchanged. No M006 merge, release, registry push or deployment is implied.
+remain unchanged. The source merges do not publish those files or deploy a site.
 
-Review candidates are [PR #19](https://github.com/komete4/Pico/pull/19) (EN/ES)
-and [PR #20](https://github.com/komete4/Pico/pull/20) (installation). The
+The [PR #19](https://github.com/komete4/Pico/pull/19) (EN/ES) and
+[PR #20](https://github.com/komete4/Pico/pull/20) (installation) history retains
+their earlier review heads `55f2273` and `1fab3d8`. The
 [frozen metrics](metrics/mission006/candidates.json) identify clean `f54234a`
 archives; later evidence/documentation commits do not rename those archives.
-The native ZIP changes only `build-manifest.json` from the exact `bad311bc` CI
+That frozen native ZIP changes only `build-manifest.json` from the exact `bad311bc` CI
 ZIP. Its runtime, default theme, seven libraries, 379 files and 1,642,469 extracted
 bytes are unchanged. The separate lab manual grows from 29 to 59 Markdown files:
 28 real pages per language plus three error files. Its 662,926-byte ZIP adds
@@ -75,6 +107,76 @@ The Coolify variant passes locally on Docker, not in a Coolify panel. Images are
 about 515 MB uncompressed on the tested `linux/amd64` platform; that is the PHP/
 Apache container footprint, separate from the small Pico ZIP. No OCI bit-for-bit
 reproducibility, arm64 acceptance or registry publication is claimed.
+
+## M006 closure and beta review
+
+The owner accepted **B: “Your website is a folder”**, English first with complete
+Spanish, and the order #19 → CI → #20 → CI. #19 merged `8a31348` with its three
+checks passed before #20 merged `f04cb61`; all four #20 workflows/seven jobs
+now pass, completing the ordered integration verification.
+The earlier conflict-free composition `e855e4a` passed seven jobs in four workflows:
+[functional/theme](https://github.com/komete4/Pico/actions/runs/46536651661),
+[servers](https://github.com/komete4/Pico/actions/runs/46536651747),
+[beta preparation](https://github.com/komete4/Pico/actions/runs/46536651757) and
+[Compose installation](https://github.com/komete4/Pico/actions/runs/46536652023).
+This remains prior composition evidence, not a substitute for #20's merge CI;
+no frozen archive is relabelled or rebuilt.
+
+The 8-image EN/ES desktop/mobile comparison reuses the 48 existing captures in
+`artifacts/beta-review-2026-12-01/index.html`. Editorial B is accepted, not a pending
+selection. [BETA.md](BETA.md) owns the single final checklist and
+separates integration, beta publication, actual-site changes and future work.
+The ready download copies/manifest are in that local review's `downloads/`;
+unique names resolve the two manual ZIP basenames without changing bytes.
+The selected B69 is now a prepared artifact from package source `179e449`, not just a preview.
+[The final candidate record](metrics/mission006/beta-final.json) owns its six
+actual native ZIP/tar, website ZIP, theme ZIP and native/website Compose assets.
+No prepared `179e449` asset borrows a historical f542 hash. M007/Pico Local and #21 remain deferred.
+
+## Prepared experimental beta 0.1.0-beta.1 · package source `179e449`
+
+The package source is `179e449f6da62f0446c43cdd50e135f0bf42eb72`, proposed in
+[PR #22](https://github.com/komete4/Pico/pull/22), which remains open pending
+final owner acceptance. Distribution versioning is separate from inherited
+core/API numbering. Files are retained in
+`artifacts/beta-0.1.0-beta.1/delivery/`; their manifests/checksums identify package source `179e449`.
+
+| Package | Files | Extracted bytes | ZIP bytes | ZIP SHA256 |
+| --- | ---: | ---: | ---: | --- |
+| Native | 379 | 1,642,717 | 521,039 | `4065c46cd65e721241d93056ee6969ed245787890647c24a33ae50f77a0a7228`|
+| B69 website | 458 | 1,965,241 | 679,471 | `e5d86c1313eaeb9966e4c6a6c22323f902c99c0b009240796b98d4c21edc5d3a`|
+
+Against frozen f542, the native differs only in INSTALL and its build manifest:
++83 ZIP bytes and +248 extracted bytes. Core, default theme and distribution
+lock stay byte-identical; seven runtime libraries remain. These figures belong
+to package source `179e449` and do not rewrite any earlier metric.
+
+Local `179e449` evidence passes editorial-package/repeatability, manual 224 HTTP,
+bilingual 281 HTTP/876 no-JavaScript browser cases and 13 Compose input checks.
+The synthetic `bad311bc` with CabrOS → `179e449` with 69 Markdown → old rehearsal passes 46 HTTP/four safe stops,
+including owner-fixture bytes, config/branding and exact rollback. No actual
+owner hola source or real-site rollback is implied.
+
+Exact-source Linux [functional 46613597088](https://github.com/komete4/Pico/actions/runs/46613597088),
+[servers 46613596843](https://github.com/komete4/Pico/actions/runs/46613596843) and
+[Compose 46613596883](https://github.com/komete4/Pico/actions/runs/46613596883) passed.
+Native/website/theme metrics and ZIP bytes match Windows/Linux; the same e5d8
+website ZIP passed Docker. Final beta/PR checks are linked in PR22, including
+[source beta 46613596916](https://github.com/komete4/Pico/actions/runs/46613596916) and
+[PR beta 46613650820](https://github.com/komete4/Pico/actions/runs/46613650820).
+Their completion is not asserted here: all required checks must be green before
+publication.
+
+The new preview is [8130 EN](http://127.0.0.1:8130/) / [ES](http://127.0.0.1:8130/es).
+Twelve current EN/ES home captures at 1440/390/320 CSS px, light/dark, no product JS,
+found no critical defect in those views. The real 200% observation remains tied
+to historical f542 B; it is not reattributed to the `179e449` package. No independent beginner or
+assistive-technology certification is claimed.
+
+A following documentation-only commit is a receipt for package source
+`179e449`. It neither rebuilds nor rehashes that source; any archives automatically
+built from the receipt checkout are not substituted for this frozen set. No public release/tag, registry upload, server change or
+upstream message under `komete4` is asserted.
 
 ## Integrated documentation and manual
 
@@ -165,10 +267,15 @@ this is a footprint comparison, not proof of equivalent third-party support.
 
 ## Open acceptance and repository limits
 
-The [beta gates](BETA.md) remain open: a real beginner observation (the result
-record is blank), actual browser zoom/GUI editing, remaining repository
-enforcement/alert proposals and approval of a concrete artifact/communication. Real-site adoption and
-assistive-technology observation also remain open; stable needs broader evidence.
+The [single beta checklist](BETA.md) distinguishes completed owner/integration
+decisions, remaining final-package/asset checks and disclosed limits. A bounded
+200% EN/ES observation belongs to historical `f54234a` B (see BETA); it is not
+reattributed to the new ZIP. Unchecked keyboard/zoom actions and the final
+artifact/publication decision are not inferred from B acceptance. Independent beginner observation
+(its result record is blank), broader assistive technology and real-site
+upgrade/restore remain separate evidence; a bounded experimental beta may
+disclose those limits, while stable needs broader evidence. Repository
+enforcement/alert choices are likewise recorded separately, not silently applied.
 Supported server acceptance is limited to the documented root-domain profiles;
 TLS termination, IIS, panels, subdirectories and arbitrary plugins need their own
 review. Custom date/locale formats and ambiguous Markdown need migration review.

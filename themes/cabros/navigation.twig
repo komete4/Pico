@@ -1,4 +1,15 @@
 {# Walk Pico's actual tree once; hidden pages never become navigation links. #}
+{% macro directory(pages, current_id, labels, locale, multilingual, fallback, home_id) %}
+    <ul class="tree">
+        {% if pages[home_id] is defined and not pages[home_id].hidden %}<li><a href="{{ pages[home_id].url }}"{% if current_id == home_id %} aria-current="page"{% endif %}>{{ labels.home_label|default('Home') }}</a></li>{% endif %}
+        {% if pages.index.tree_node.children is defined %}
+            {{ _self.branch(pages.index.tree_node.children, current_id, labels, locale, multilingual, fallback, home_id) }}
+        {% else %}
+            {% for page in pages %}{% if not page.hidden and page.id != home_id and (not multilingual or page.meta.Language|default(fallback) == locale) %}<li><a href="{{ page.url }}"{% if current_id == page.id %} aria-current="page"{% endif %}>{{ page.meta.Nav|default(page.title)|default(page.id) }}</a></li>{% endif %}{% endfor %}
+        {% endif %}
+    </ul>
+{% endmacro %}
+
 {% macro branch(nodes, current_id, labels, locale = '', multilingual = false, fallback = 'en', home_id = 'index') %}
     {% for node in nodes %}
         {% set page = node.page|default(null) %}

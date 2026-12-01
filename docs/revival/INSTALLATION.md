@@ -1,7 +1,7 @@
 # Install the independent Pico candidate
 
 This is an experimental independent recovery of Pico, under its original MIT
-license and authorship. It is not an official successor or a public release.
+license and authorship. It is not an official successor or a stable release.
 Use a prepared candidate ZIP and record its full source commit and SHA256.
 An installation does not require a database, administration panel, AI service
 or Composer at runtime.

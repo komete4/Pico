@@ -39,4 +39,5 @@ language, room for different kinds of writing. The
 real HTML generated from Markdown.
 
 Pico retains its history, original authorship and MIT license. This is an
-experimental independent revival, prepared for local evaluation.
+experimental independent revival. Check your package's manifest, installation
+instructions and support scope before using it.

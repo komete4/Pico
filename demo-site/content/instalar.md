@@ -10,8 +10,8 @@ Translations:
 # Instalar, comprobar, escribir.
 
 Esta guía es para una instalación manual nueva en un alojamiento que tú
-controlas. No cambia GKS ni ningún servidor. Puedes usarla para tu primera
-prueba y conservar el manual como contenido de tu sitio.
+controlas. Puedes usarla para tu primera prueba y conservar el manual como
+contenido de tu sitio.
 
 ## 1. Elige el paquete correcto
 
@@ -20,9 +20,13 @@ prueba y conservar el manual como contenido de tu sitio.
 | `pico-revival-candidate.zip` | Motor, siete bibliotecas y bienvenida nativa | Empezar con el mínimo |
 | `pico-lab-manual.zip` | Mismo motor y esta web completa | Aprender y editar contenido real |
 
-Son candidatos locales de la recuperación independiente, no una release
-estable. No confundas estos archivos con **Code → Download ZIP** de GitHub:
-el ZIP de fuentes no equivale al instalable con bibliotecas.
+Son paquetes experimentales de la recuperación independiente, no una release
+estable. Obtén una copia preparada de los
+[assets de una release, cuando esté disponible](https://github.com/komete4/Pico/releases),
+o de una ejecución identificada y correcta del
+[constructor del manual](https://github.com/komete4/Pico/actions/workflows/beta-preparation.yml).
+No confundas estos archivos con **Code → Download ZIP** de GitHub: el ZIP de
+fuentes no equivale al instalable con bibliotecas.
 
 El paquete del manual añade `LEEME.md`, un manifiesto del laboratorio y el
 manifiesto original del candidato fuera de la carpeta `pico/`. **Sólo el
@@ -104,13 +108,13 @@ twig_config:
 subdominio, la dirección no lleva `/pico/`. Con `rewrite_url: false`, las páginas
 usan consulta, como `?publicar`. Los enlaces con el marcador de Pico se adaptan.
 
-La fuente `demo-site/config/config.yml` del repositorio conserva el destino
-propuesto `https://pico.gks.es/` y reescritura activada para el contexto aislado
-M003. Se ha observado una web pública en esa dirección, pero no se han
-verificado su commit, hash ni versión PHP; esta configuración no identifica
-lo que sirve. El constructor del ZIP manual
-cambia **sólo su copia** a `https://example.com/` y reescritura desactivada;
-el manifiesto registra esa diferencia. Cambia siempre la URL a la de tu copia.
+La fuente `demo-site/config/config.yml` utiliza la dirección de demostración
+del proyecto y reescritura activada. El constructor del ZIP manual cambia
+**sólo su copia** a `https://example.com/` y reescritura desactivada; el manifiesto
+registra esa diferencia. Cambia siempre la URL a la de tu copia y comprueba su
+contrato de rutas. El origen inicial de la demostración está documentado, pero
+los cambios del propietario requieren su propio inventario antes de actualizar;
+no sustituyas esos archivos por los del paquete sin compararlos.
 
 ## 6. Protege las fuentes antes de abrir el sitio
 

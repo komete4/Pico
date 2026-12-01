@@ -39,4 +39,5 @@ lenguaje visual con espacio para distintas formas de escribir. La
 con HTML real generado a partir de Markdown.
 
 Pico conserva su historia, autoría original y licencia MIT. Esta es una
-recuperación independiente y experimental, preparada para evaluación local.
+recuperación independiente y experimental. Comprueba el manifiesto de tu copia,
+las instrucciones de instalación y su alcance antes de utilizarla.

@@ -1,7 +1,7 @@
 # Instalar el candidato independiente de Pico
 
 Este proyecto recupera Pico de forma independiente, conservando su autoría y
-licencia MIT. Es experimental: no es un sucesor oficial ni una release pública.
+licencia MIT. Es experimental: no es un sucesor oficial ni una release estable.
 Utiliza un ZIP preparado y conserva su commit completo y SHA256. La instalación
 no requiere base de datos, panel de administración, servicio de IA ni Composer
 durante la ejecución.

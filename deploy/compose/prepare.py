@@ -179,7 +179,8 @@ def prepare(args):
                 content = content.replace(b"K4 LAB candidate", b"local Compose candidate")
             (context / name).write_bytes(content)
         provenance = {
-            "status": "prepared local Compose installation; not a public release or deployment",
+            "status": "prepared Compose installation; execution and deployment are separate actions",
+            "distribution_version": native.get("distribution_version"),
             "profile": profile, "candidate_source_commit": source_commit,
             "candidate_archive": archive.name, "candidate_archive_sha256": artifact_sha,
             "base_image": archive_tools.BASE_IMAGE, "base_url": url,

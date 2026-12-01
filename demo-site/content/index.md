@@ -43,9 +43,9 @@ when you change hosts. Git is optional.
 
 The prepared native installation includes all seven runtime libraries. Composer
 and build tools are not needed on the destination host. The complete handbook
-and optional CabrOS theme are separate packages; there is no public recovery
-release download yet. Follow the [installation guide](%base_url%?en/install) for
-the actual artifact workflow and PHP/server requirements.
+and optional CabrOS theme are separate packages. Follow the
+[installation guide](%base_url%?en/install) to find prepared artifacts and their
+checksums, and to check PHP/server requirements for your copy.
 
 ## A project with a history
 
@@ -66,8 +66,8 @@ and [issue forms](https://github.com/komete4/Pico/issues/new/choose) explain how
 Report suspected vulnerabilities through the fork's
 [private security channel](https://github.com/komete4/Pico/security/advisories/new).
 
-The [current public Spanish handbook](https://pico.gks.es/) is a working Pico
-installation. This bilingual candidate is prepared for review; a public
+The [demonstration site](https://pico.gks.es/) shows Pico in use. Evaluate each
+package using its own manifest and documented support scope; a public
 installation does not establish a stable release or completed beginner testing.
 
 ## What we are checking
