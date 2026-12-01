@@ -125,24 +125,19 @@ function cabrosNavigation(Pico $pico, DOMXPath $xpath): void
     $mobileTree = $xpath->query('.//ul[contains(concat(" ", normalize-space(@class), " "), " tree ")]', $mobile->item(0));
     cabrosCheck($mobileTree->length === 1, 'The header menu contains one complete directory tree');
 
-    $home = $xpath->query('//body[contains(concat(" ", normalize-space(@class), " "), " home ")]')->length === 1;
-    if ($home) {
-        cabrosCheck($xpath->query('//aside')->length === 0, 'Editorial home has no documentation sidebar');
-    } else {
-        $sidebar = $xpath->query('//aside[@id="page-directory" and contains(concat(" ", normalize-space(@class), " "), " directory ")]');
-        cabrosCheck($sidebar->length === 1, 'Documentation has one separate page directory');
-        $desktopTree = $xpath->query('.//nav[normalize-space(@aria-label)!=""]//ul[contains(concat(" ", normalize-space(@class), " "), " tree ")]', $sidebar->item(0));
-        cabrosCheck($desktopTree->length === 1, 'The documentation sidebar contains one named directory tree');
-        $links = static function (DOMNode $tree) use ($xpath): array {
-            $result = [];
-            foreach ($xpath->query('.//a', $tree) as $link) {
-                $result[] = [$link->getAttribute('href'), trim($link->textContent), $link->getAttribute('aria-current')];
-            }
-            return $result;
-        };
-        cabrosCheck($links($mobileTree->item(0)) === $links($desktopTree->item(0)),
-            'Header and desktop directories preserve the same links, order and current markers');
-    }
+    $sidebar = $xpath->query('//aside[@id="page-directory" and contains(concat(" ", normalize-space(@class), " "), " directory ")]');
+    cabrosCheck($sidebar->length === 1, 'The site has one separate page directory');
+    $desktopTree = $xpath->query('.//nav[normalize-space(@aria-label)!=""]//ul[contains(concat(" ", normalize-space(@class), " "), " tree ")]', $sidebar->item(0));
+    cabrosCheck($desktopTree->length === 1, 'The desktop sidebar contains one named directory tree');
+    $links = static function (DOMNode $tree) use ($xpath): array {
+        $result = [];
+        foreach ($xpath->query('.//a', $tree) as $link) {
+            $result[] = [$link->getAttribute('href'), trim($link->textContent), $link->getAttribute('aria-current')];
+        }
+        return $result;
+    };
+    cabrosCheck($links($mobileTree->item(0)) === $links($desktopTree->item(0)),
+        'Header and desktop directories preserve the same links, order and current markers');
 }
 
 function cabrosCommon(Pico $pico, string $html, DOMXPath $xpath): void

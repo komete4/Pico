@@ -53,14 +53,12 @@
             </details>
         </header>
         <div class="page-grid">
-            {% if not home %}
             <aside class="directory" id="page-directory" tabindex="-1">
                 <nav aria-label="{{ labels.contents_label|default('Contents') }}">
                     <p class="eyebrow directory-label">{{ labels.contents_label|default('Contents') }}</p>
                     {{ directory }}
                 </nav>
             </aside>
-            {% endif %}
             <main id="content" tabindex="-1">
                 {% block page %}
                 <div class="page-heading">

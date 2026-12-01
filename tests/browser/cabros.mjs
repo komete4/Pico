@@ -135,19 +135,16 @@ async function navigation(page, profile, realPage = true) {
     return [...new Set(ids.filter((id, index) => ids.indexOf(id) !== index))];
   });
   assert.deepEqual(duplicateIds, [], 'Header and sidebar have no duplicate IDs');
-  const home = await page.locator('body').evaluate(element => element.classList.contains('home'));
   const sidebar = page.locator('aside.directory#page-directory');
-  assert.equal(await sidebar.count(), home ? 0 : 1, 'Only document pages have a sidebar');
+  assert.equal(await sidebar.count(), 1, 'The site has one desktop sidebar');
   check(await page.locator('.site-footer').count() === 1, 'One footer remains outside the content');
   check(await page.locator('header .site-footer, main .site-footer').count() === 0, 'Footer has its own location');
-  const usesMenu = home || profile.name !== 'desktop';
+  const usesMenu = profile.name !== 'desktop';
   assert.equal(await menu.isVisible(), usesMenu, 'Disclosure visibility follows home/mobile layout');
   check(!await directory.isVisible(), 'Closed disclosure hides its directory');
-  if (!home) {
-    assert.equal(await sidebar.isVisible(), !usesMenu, 'Document sidebar is desktop-only');
-    const links = selector => selector.locator('.tree a[href]').evaluateAll(elements => elements.map(element => element.href));
-    assert.deepEqual(await links(directory), await links(sidebar), 'Both directory presentations contain the same routed links');
-  }
+  assert.equal(await sidebar.isVisible(), !usesMenu, 'The sidebar is desktop-only');
+  const links = selector => selector.locator('.tree a[href]').evaluateAll(elements => elements.map(element => element.href));
+  assert.deepEqual(await links(directory), await links(sidebar), 'Both directory presentations contain the same routed links');
   const activeDirectory = usesMenu ? directory : sidebar;
   let expandedContrast = [];
   if (usesMenu) {

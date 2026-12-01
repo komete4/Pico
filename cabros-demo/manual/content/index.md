@@ -6,12 +6,13 @@ Translations:
     en: index
     es: es
 Template: home
-Kicker: 01 / INDEPENDENT PUBLISHING
+Kicker: INDEPENDENT PUBLISHING
 Deck: Write Markdown. Keep your files. Publish.
 Stats:
-    - {value: '02', label: Languages}
-    - {value: '07', label: Libraries}
-    - {value: '00', label: Databases}
+    - {value: '509 KiB', label: Native ZIP}
+    - {value: '.md', label: Markdown content}
+    - {value: '0', label: Databases}
+    - {value: 'MIT', label: Open-source license}
 Links:
     - {page: en/install, label: Getting started, description: From a folder to your first page.}
     - {page: manual, label: The handbook, description: Learn on the site you are reading.}
@@ -24,10 +25,7 @@ Pico turns a folder of Markdown files into a website. You own the words, the
 structure and the files. No database. No administration panel. No external
 service to render a page.
 
-This is a working theme on the **English and Spanish handbook**. The original
-Spanish chapter routes are retained beside their complete English counterparts.
-Follow the directory below to read about Markdown, YAML, Twig, plugins,
-security and maintenance.
+The handbook is available in English and Spanish. Start with your first Markdown page, then explore templates, plugins and how to maintain your site.
 
 [Read the handbook →](%base_url%?manual)
 

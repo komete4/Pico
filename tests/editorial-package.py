@@ -92,9 +92,9 @@ def check(args):
         assert pages["index.md"]["Template"] == pages["es.md"]["Template"] == "home"
         assert "Template" not in pages["manual.md"] and "Template" not in pages["manual-es.md"]
         assert pages["manual.md"]["Translations"] == {"en": "manual", "es": "manual-es"}
-        assert [row["value"] for row in pages["index.md"]["Stats"]] == ["02", "07", "00"]
-        assert [row["label"] for row in pages["index.md"]["Stats"]] == ["Languages", "Libraries", "Databases"]
-        assert [row["label"] for row in pages["es.md"]["Stats"]] == ["Idiomas", "Bibliotecas", "Bases de datos"]
+        assert [row["value"] for row in pages["index.md"]["Stats"]] == ["509 KiB", ".md", "0", "MIT"]
+        assert [row["label"] for row in pages["index.md"]["Stats"]] == ["Native ZIP", "Markdown content", "Databases", "Open-source license"]
+        assert [row["label"] for row in pages["es.md"]["Stats"]] == ["ZIP nativo", "Contenido Markdown", "Bases de datos", "Licencia de código abierto"]
         original_config = (site / "config/config.yml").read_bytes()
         with socket.socket() as probe:
             probe.bind(("127.0.0.1", 0))
