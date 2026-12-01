@@ -1,12 +1,17 @@
 {# CabrOS for Pico. MIT. Markdown is trusted by Pico; metadata stays escaped. #}
-{% set labels = config.cabros|default({}) %}
+{% set locale = meta.Language|default(config.language)|default('en') %}
+{% set languages = config.cabros.languages|default({}) %}
+{% set multilingual = languages|length > 1 %}
+{% set labels = config.cabros.locales[locale]|default(config.cabros)|default({}) %}
+{% set home_id = languages[locale].home|default('index') %}
+{% import 'i18n.twig' as i18n %}
 {% set current_id = current_page.content is defined ? current_page.id : '' %}
 {% set real_page = current_id is not same as('') %}
 {% set has_author = meta.author is not empty %}
 {% set has_date = meta.date_formatted is not empty %}
 {% set home = meta.template|default('') == 'home' %}
 <!doctype html>
-<html lang="{{ meta.Language|default(config.language)|default('en') }}">
+<html lang="{{ locale }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -16,32 +21,36 @@
     {% if has_author %}<meta name="author" content="{{ meta.author }}">{% endif %}
     {% if not real_page %}<meta name="robots" content="noindex, nofollow">{% elseif meta.robots %}<meta name="robots" content="{{ meta.robots }}">{% endif %}
     {% if real_page %}<link rel="canonical" href="{{ current_page.url }}">{% endif %}
+    {% if real_page and multilingual %}{{ i18n.alternates(pages, meta, current_id, locale, languages, config.language) }}{% endif %}
     <link rel="stylesheet" href="{{ theme_url }}/style.css">
 </head>
 <body{% if home %} class="home"{% endif %}>
     <a class="skip-link" href="#content">{{ labels.skip_label|default('Skip to content') }}</a>
     <div class="site">
         <header class="site-header">
-            <a class="brand" href="{{ base_url }}/"{% if current_id == 'index' %} aria-current="page"{% endif %}>{{ labels.brand|default(site_title) }}<span aria-hidden="true">.</span></a>
+            <a class="brand" href="{{ pages[home_id].url|default(base_url ~ '/') }}"{% if current_id == home_id %} aria-current="page"{% endif %}>{{ labels.brand|default(site_title) }}<span aria-hidden="true">.</span></a>
+            <div class="header-links">
             <nav class="top-nav" aria-label="{{ labels.primary_label|default('Primary') }}">
-                <a href="#site-navigation">{{ labels.contents_label|default('Contents') }}</a>
+                <a href="#site-navigation">{{ labels.menu_label|default(labels.contents_label)|default('Contents') }}</a>
                 {% for link in labels.top_links|default([]) %}{% set target = pages[link.page]|default(null) %}{% if target and not target.hidden %}
                 <a href="{{ target.url }}"{% if current_id == target.id %} aria-current="page"{% endif %}>{{ link.label|default(target.title) }}</a>
                 {% endif %}{% endfor %}
             </nav>
+            {{ i18n.switch(pages, meta, current_id, locale, languages, labels, config.language) }}
+            </div>
         </header>
         <div class="page-grid">
             <aside class="directory" id="site-navigation" tabindex="-1">
                 <nav aria-label="{{ labels.contents_label|default('Contents') }}">
                     <p class="eyebrow directory-label">{{ labels.contents_label|default('Contents') }}</p>
                     <ul class="tree">
-                        {% if pages.index is defined and not pages.index.hidden %}<li><a href="{{ pages.index.url }}"{% if current_id == 'index' %} aria-current="page"{% endif %}>{{ labels.home_label|default('Home') }}</a></li>{% endif %}
+                        {% if pages[home_id] is defined and not pages[home_id].hidden %}<li><a href="{{ pages[home_id].url }}"{% if current_id == home_id %} aria-current="page"{% endif %}>{{ labels.home_label|default('Home') }}</a></li>{% endif %}
                         {% if pages.index.tree_node.children is defined %}
                             {# Tree comes from the engine, never reconstructed by path sorting. #}
                             {% import 'navigation.twig' as navigation %}
-                            {{ navigation.branch(pages.index.tree_node.children, current_id, labels) }}
+                            {{ navigation.branch(pages.index.tree_node.children, current_id, labels, locale, multilingual, config.language, home_id) }}
                         {% else %}
-                            {% for page in pages %}{% if not page.hidden and page.id != 'index' %}<li><a href="{{ page.url }}"{% if current_id == page.id %} aria-current="page"{% endif %}>{{ page.meta.Nav|default(page.title)|default(page.id) }}</a></li>{% endif %}{% endfor %}
+                            {% for page in pages %}{% if not page.hidden and page.id != home_id and (not multilingual or page.meta.Language|default(config.language) == locale) %}<li><a href="{{ page.url }}"{% if current_id == page.id %} aria-current="page"{% endif %}>{{ page.meta.Nav|default(page.title)|default(page.id) }}</a></li>{% endif %}{% endfor %}
                         {% endif %}
                     </ul>
                 </nav>

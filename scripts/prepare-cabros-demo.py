@@ -70,7 +70,7 @@ def prepare(args):
                 path = site / name
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_bytes(data.replace(b"\r\n", b"\n"))
-        if manual:
+        if manual and 'content/manual.md' not in overlay['files']:
             # Retain its title/body; distinguish the handbook hub from the new home.
             original_home = manual["files"]["content/index.md"].replace(b"\r\n", b"\n")
             if not original_home.startswith(b"---\n"):

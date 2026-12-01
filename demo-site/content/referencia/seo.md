@@ -1,6 +1,10 @@
 ---
 Title: SEO en Pico
 Description: Títulos, descripciones, rutas, canonical y robots sin atribuir al núcleo funciones que dependen del tema o del servidor.
+Language: es
+Translations:
+  en: "en/reference/seo"
+  es: "referencia/seo"
 ---
 
 # Hacer comprensible una página.

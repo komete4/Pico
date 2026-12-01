@@ -4,6 +4,10 @@ Description: Una entrada editable para practicar fechas y registrar la experienc
 Author: Página de ejemplo
 Date: '2026-11-30 10:00:00 Europe/Madrid'
 Formatted Date: '30 de noviembre de 2026 · fecha didáctica'
+Language: es
+Translations:
+  en: "en/examples/journal"
+  es: "ejemplos/diario"
 ---
 
 # Mi primera instalación, por escribir.

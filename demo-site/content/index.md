@@ -1,70 +1,81 @@
 ---
-Title: Inicio
-Description: Aprende Pico con una web real de archivos Markdown, desde la instalación manual hasta los temas, el SEO y las copias de seguridad.
+Title: Home
+Description: Publish Markdown with a small open-source CMS. Learn Pico, keep your files and help an independent experimental continuation.
+Language: en
+Translations: {en: index, es: es}
 ---
 
-# Tus palabras. Tus archivos.
+# Your words. Your files.
 
-Esta web está hecha con Pico y archivos Markdown. Sin base de datos, panel de
-administración ni JavaScript. Lo que lees vive en una carpeta.
+Your website is a folder. Pico turns Markdown files into pages on your own PHP
+host, without a database, administration panel or mandatory external service.
+Write with a text editor, save and refresh. People and external agents work with
+the same files; Pico does not call an AI model.
 
-Pico Lab es un manual hecho con el producto que explica. Cada página es un archivo
-que puedes abrir, cambiar y reutilizar. La cabecera YAML guarda sus metadatos;
-un tema Twig decide cómo presentarlos.
+**[Start with Pico](%base_url%?en/what-is-pico)** ·
+**[Install a prepared copy](%base_url%?en/install)** ·
+**[Publish your first page](%base_url%?en/publish)**
 
-Empieza por [qué es Pico](%base_url%?que-es-pico) y la
-[instalación manual](%base_url%?instalar). Si ya tienes tu copia abierta,
-[publica una página de prueba →](%base_url%?publicar)
+## Learn at your own pace
 
-## Aprende a tu ritmo
+This handbook is built with Pico. Its Markdown, YAML, Twig and local images are
+editable examples of the product they explain.
 
-1. **[Aprender](%base_url%?aprender):** primera página, carpetas, direcciones,
-   Markdown, YAML y fechas. Con ejemplos de entrada y resultado.
-2. **[Referencia](%base_url%?referencia):** configuración, Twig, plugins,
-   SEO y medidas de rendimiento. Explicamos qué hace cada pieza.
-3. **[Cuidar el sitio](%base_url%?cuidar):** seguridad, copias, migración,
-   diagnóstico y publicación con personas o agentes externos.
-4. **[Ejemplos editables](%base_url%?ejemplos):** ficha de proyecto, diario
-   y recursos. Son contenido real, no capturas.
+1. **[Learn](%base_url%?en/learn):** files, routes, Markdown, YAML, metadata and
+   a first page, with source and rendered examples.
+2. **[Reference](%base_url%?en/reference):** configuration, themes, optional
+   plugins, SEO and measured performance.
+3. **[Maintain your site](%base_url%?en/maintain):** security, backups, migration,
+   troubleshooting and working with external agents.
+4. **[Editable examples](%base_url%?en/examples):** a project, a journal and
+   local resources. Copy and adapt the files.
 
-Los desplegables del menú funcionan sin JavaScript. El bloque de la página
-actual aparece abierto; las vistas generales proponen un recorrido de lectura.
+Use **EN / ES** to read the same chapter in the other language. Spanish chapters
+keep their existing addresses; [the Spanish home](%base_url%?es) has its own URL.
 
-## Una carpeta, una web
+## One folder, one website
 
-Cada página es un archivo `.md`. El título y la descripción van al principio;
-el texto, después. Al guardar, Pico lo sirve en la siguiente visita.
+Each page is an ordinary `.md` file. YAML at the beginning supplies its metadata;
+a Twig theme presents the content. Keep your files, back them up and move them
+when you change hosts. Git is optional.
 
-![Un archivo Markdown pasa por Pico y Twig y se convierte en HTML](%assets_url%/manual/archivo.svg)
+![A Markdown file passes through Pico and Twig to become HTML](%assets_url%/manual/file.svg)
 
-Este sitio usa el mismo motor y las mismas siete librerías del candidato
-instalable. No necesita servicios de IA. Una persona o un agente pueden escribir
-los archivos; el motor no distingue quién los ha creado.
+The prepared native installation includes all seven runtime libraries. Composer
+and build tools are not needed on the destination host. The complete handbook
+and optional CabrOS theme are separate packages; there is no public recovery
+release download yet. Follow the [installation guide](%base_url%?en/install) for
+the actual artifact workflow and PHP/server requirements.
 
-## Un proyecto con historia
+## A project with a history
 
-Conservamos el trabajo de los autores de Pico, su licencia MIT y su filosofía
-de publicación sencilla. Esta recuperación es experimental e independiente;
-no implica una sucesión oficial.
+Pico was created by **Gilbert Pellegrom** and developed by **Daniel Rudolf and
+the Pico community**. We preserve that authorship, history, MIT license and the
+licenses of the libraries it uses.
 
-[Lee la historia](%base_url%?historia), [conoce el proyecto](%base_url%?proyecto)
-o consulta el [cuaderno de trabajo](%base_url%?cuaderno). M003 se integró como
-`b506788`; ampliar este manual no implica una versión nueva del motor.
+This is an **independent, experimental continuation**. It does not claim an
+official succession or a stable release. Read the [history](%base_url%?en/history),
+[project](%base_url%?en/project) and [work journal](%base_url%?en/journal).
 
-## Qué estamos comprobando
+## Join the community
 
-- Que una persona pueda instalar, editar y publicar sin aprender PHP o Composer.
-- Que el sitio se pueda leer y recorrer con teclado, móvil y ampliación de texto.
-- Que una actualización conserve contenidos y permita volver a la versión anterior.
+Read the [source and roadmap](https://github.com/komete4/Pico/tree/revival), try
+a copy, improve an explanation or report a reproducible problem. The
+[contribution guide](https://github.com/komete4/Pico/blob/revival/CONTRIBUTING.md)
+and [issue forms](https://github.com/komete4/Pico/issues/new/choose) explain how.
+Report suspected vulnerabilities through the fork's
+[private security channel](https://github.com/komete4/Pico/security/advisories/new).
 
-Para instalar esta misma web, prepara el **ZIP independiente del manual**.
-El ZIP nativo mínimo conserva su bienvenida y su tamaño propio. Ambos incluyen
-las siete bibliotecas del motor. La [guía de instalación](%base_url%?instalar)
-explica qué carpeta publicar, cómo fijar su dirección y cómo comprobar las
-protecciones. No hace falta Composer en el alojamiento.
+The [current public Spanish handbook](https://pico.gks.es/) is a working Pico
+installation. This bilingual candidate is prepared for review; a public
+installation does not establish a stable release or completed beginner testing.
 
-La demostración se evalúa primero en local; no declara un servicio publicado.
-La documentación principal del mantenedor está en inglés y este manual en
-español sirve para aprender y evaluar el producto. La
-[hoja de ruta única](https://github.com/komete4/Pico/blob/revival/ROADMAP.md)
-conserva los pendientes humanos, de piloto y de mantenimiento.
+## What we are checking
+
+- Installation, publication and restoration with understandable file workflows.
+- Navigation, mobile reading and keyboard access without product JavaScript.
+- Compatibility, reproducible packages, protected private files and rollback.
+
+Automated checks do not replace observed beginner use, actual browser zoom or
+assistive-technology testing. Use a separate copy when evaluating changes and
+keep private drafts outside the published tree.

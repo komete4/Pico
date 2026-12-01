@@ -46,6 +46,13 @@ def build(args):
         raise SystemExit("Choose a fresh --output directory; existing paths are never removed")
     demo = Path(args.demo).absolute()
     source = inputs.demo_inputs(demo, args.allow_dirty)
+    optional_theme = None
+    theme_builder = None
+    if args.theme == 'cabros':
+        theme_spec = importlib.util.spec_from_file_location('pico_manual_cabros', ROOT / 'scripts/build-cabros.py')
+        theme_builder = importlib.util.module_from_spec(theme_spec)
+        theme_spec.loader.exec_module(theme_builder)
+        optional_theme = theme_builder.theme_inputs(args.allow_dirty)
     php = str(Path(args.php).resolve()) if Path(args.php).exists() else args.php
     with tempfile.TemporaryDirectory(prefix="pico-manual-build-") as temporary:
         stage = Path(temporary)
@@ -92,28 +99,38 @@ def build(args):
             normalized_demo[name] = digest(data)
         # Manual hosting evaluation starts with query routes and a visible URL
         # placeholder. The versioned demo/K4 source is never changed.
+        if optional_theme:
+            for name, data in optional_theme['files'].items():
+                path = site / name
+                if path.exists():
+                    raise SystemExit('Optional theme may not replace an existing package file: ' + name)
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(data)
         config_path = site / "config/config.yml"
         config_text = config_path.read_text(encoding="utf-8")
         config_text, url_count = re.subn(r"(?m)^base_url:.*$", "base_url: https://example.com/", config_text)
         config_text, rewrite_count = re.subn(r"(?m)^rewrite_url:.*$", "rewrite_url: false", config_text)
         if (url_count, rewrite_count) != (1, 1):
             raise SystemExit("Demo config must have exactly one base_url and rewrite_url")
+        config_text, theme_count = re.subn(r'(?m)^theme:.*$', 'theme: ' + args.theme, config_text)
+        if theme_count != 1:
+            raise SystemExit('Demo config must have exactly one theme')
         config_path.write_text(config_text, encoding="utf-8", newline="\n")
-        config_override = {"base_url": "https://example.com/", "rewrite_url": False,
+        config_override = {"base_url": "https://example.com/", "rewrite_url": False, "theme": args.theme,
                            "source_sha256": normalized_demo["config/config.yml"],
                            "installed_sha256": digest(config_path.read_bytes())}
         config_check = r'''
 require $argv[1] . '/vendor/autoload.php';
 $config = Symfony\Component\Yaml\Yaml::parseFile($argv[1] . '/config/config.yml');
-$theme = Symfony\Component\Yaml\Yaml::parseFile($argv[1] . '/themes/lab/pico-theme.yml');
-if (($config['theme'] ?? null) !== 'lab' || ($config['debug'] ?? null) !== false
+$theme = Symfony\Component\Yaml\Yaml::parseFile($argv[1] . '/themes/' . $argv[2] . '/pico-theme.yml');
+if (($config['theme'] ?? null) !== $argv[2] || ($config['debug'] ?? null) !== false
     || ($config['twig_config']['autoescape'] ?? null) !== 'html'
     || ($config['twig_config']['debug'] ?? null) !== false
     || (string) ($theme['api_version'] ?? '') !== '4') {
     throw new RuntimeException('Lab requires API 4, explicit debug:false and HTML escaping');
 }
 '''
-        subprocess.run([php, "-r", config_check, str(site)], check=True)
+        subprocess.run([php, "-r", config_check, str(site), args.theme], check=True)
         final_engine = tree(site)
         if any(final_engine.get(name) != value for name, value in original_engine.items()):
             raise SystemExit("Native engine/default theme bytes changed during overlay")
@@ -123,6 +140,10 @@ if (($config['theme'] ?? null) !== 'lab' || ($config['debug'] ?? null) !== false
         if instructions is None:
             raise SystemExit("Demo needs INSTALAR.md or README.md installation instructions")
         (stage / "LEEME.md").write_bytes(instructions.replace(b"\r\n", b"\n"))
+        if 'INSTALL.md' in source['files']:
+            (stage / 'README.md').write_bytes(source['files']['INSTALL.md'].replace(b'\r\n', b'\n'))
+        if optional_theme and theme_builder.theme_inputs(args.allow_dirty) != optional_theme:
+            raise SystemExit('Optional theme changed during build')
         if source != inputs.demo_inputs(demo, args.allow_dirty):
             raise SystemExit("Demo inputs changed during build; retry once writing has finished")
         if not args.allow_dirty and subprocess.check_output(
@@ -142,6 +163,10 @@ if (($config['theme'] ?? null) !== 'lab' || ($config['debug'] ?? null) !== false
             "demo_tree_sha256": digest(json.dumps(normalized_demo, sort_keys=True, separators=(",", ":")).encode()),
             "manual_profile_config_override": config_override,
             "native_engine_preserved": True,
+            "selected_theme": args.theme,
+            "optional_theme_source": {"commit": optional_theme['commit'], "dirty": optional_theme['dirty'],
+                                      "files_sha256": {n: digest(d) for n, d in optional_theme['files'].items()}}
+                                     if optional_theme else None,
             "files_sha256": tree(stage),
         }
         write_json(stage / "lab-manifest.json", manifest)
@@ -179,6 +204,7 @@ if __name__ == "__main__":
     parser.add_argument("--artifact-sha256", required=True)
     parser.add_argument("--demo", default=str(ROOT / "demo-site"))
     parser.add_argument("--php", default="php")
+    parser.add_argument('--theme', choices=['lab', 'cabros'], default='lab', help='Optional manual presentation; native starter is unaffected')
     parser.add_argument("--output", default=str(ROOT / "artifacts/manual-lab"))
     parser.add_argument("--allow-dirty", action="store_true", help="Development inputs only; never a frozen review candidate")
     build(parser.parse_args())

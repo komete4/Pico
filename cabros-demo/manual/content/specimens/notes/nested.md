@@ -1,6 +1,10 @@
 ---
 Title: Una nota dentro de otra sección
 Description: Una ruta de tres niveles para comprobar la navegación jerárquica.
+Language: es
+Translations:
+    en: en/specimens/notes/nested
+    es: specimens/notes/nested
 ---
 
 # Una nota dentro de otra sección.

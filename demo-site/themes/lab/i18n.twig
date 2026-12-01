@@ -1,0 +1,38 @@
+{# Optional declarative EN/ES pairing. No guessed translations or runtime service. #}
+{% macro alternates(pages, meta, current_id, locale, languages, fallback) %}
+    {% set valid = {} %}
+    {% for code, entry in languages %}
+        {% set id = meta.Translations[code]|default(null) %}
+        {% set target = id is not null ? pages[id]|default(null) : null %}
+        {% if target and not target.hidden and target.meta.Language|default(fallback) == code and target.meta.Translations[locale]|default(null) is same as(current_id) and (code != locale or id is same as(current_id)) %}
+            {% set valid = valid|merge({(code): target.url}) %}
+        {% endif %}
+    {% endfor %}
+    {% if valid|length > 1 and valid[locale] is defined %}
+        {% for code, url in valid %}
+    <link rel="alternate" hreflang="{{ code }}" href="{{ url }}">
+            {% if code == 'en' %}<link rel="alternate" hreflang="x-default" href="{{ url }}">{% endif %}
+        {% endfor %}
+    {% endif %}
+{% endmacro %}
+
+{% macro switch(pages, meta, current_id, locale, languages, labels, fallback) %}
+{% if languages|length > 1 %}
+<nav class="language-switch" aria-label="{{ labels.language_label|default('Language') }}">
+    {% for code, entry in languages %}
+        {% if code == locale %}
+    <span lang="{{ code }}" aria-current="true" aria-label="{{ code|upper }} — {{ entry.name }} — {{ labels.current_language_label|default('current language') }}">{{ code|upper }}</span>
+        {% else %}
+            {% set id = meta.Translations[code]|default(null) %}
+            {% set pair = id is not null ? pages[id]|default(null) : null %}
+            {% set paired = pair and not pair.hidden and pair.meta.Language|default(fallback) == code and pair.meta.Translations[locale]|default(null) is same as(current_id) %}
+            {% set target = paired ? pair : pages[entry.home]|default(null) %}
+            {% if target and not target.hidden %}
+            {% set visible_label = (code|upper) ~ (paired ? '' : ' (' ~ (labels.home_fallback_label|default('home')) ~ ')') %}
+    <a lang="{{ code }}" hreflang="{{ code }}" href="{{ target.url }}" aria-label="{{ visible_label }} — {{ entry.name }}{% if not paired %} — {{ labels.missing_translation_label|default('translation unavailable; go to home') }}{% endif %}">{{ visible_label }}</a>
+            {% endif %}
+        {% endif %}
+    {% endfor %}
+</nav>
+{% endif %}
+{% endmacro %}

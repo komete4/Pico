@@ -1,6 +1,10 @@
 ---
 Title: Ejemplos editables
 Description: Páginas completas que puedes abrir, copiar y adaptar para practicar con una instalación real de Pico.
+Language: es
+Translations:
+  en: "en/examples/index"
+  es: "ejemplos/index"
 ---
 
 # Contenido que puedes abrir y cambiar.

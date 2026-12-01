@@ -1,6 +1,10 @@
 ---
 Title: Metadatos y fechas
 Description: Usa las claves reales del front matter de Pico y migra las fechas a formatos PHP explícitos con php:.
+Language: es
+Translations:
+    en: en/learn/metadata-and-dates
+    es: aprender/metadatos-y-fechas
 ---
 
 # Los datos que acompañan al texto.

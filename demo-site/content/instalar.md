@@ -1,6 +1,10 @@
 ---
 Title: Instalar
 Description: Instala el ZIP nativo o el manual completo en un alojamiento PHP compatible, configura su dirección y comprueba las protecciones.
+Language: es
+Translations:
+    en: en/install
+    es: instalar
 ---
 
 # Instalar, comprobar, escribir.
@@ -102,7 +106,9 @@ usan consulta, como `?publicar`. Los enlaces con el marcador de Pico se adaptan.
 
 La fuente `demo-site/config/config.yml` del repositorio conserva el destino
 propuesto `https://pico.gks.es/` y reescritura activada para el contexto aislado
-M003. No prueba que exista un servicio allí. El constructor del ZIP manual
+M003. Se ha observado una web pública en esa dirección, pero no se han
+verificado su commit, hash ni versión PHP; esta configuración no identifica
+lo que sirve. El constructor del ZIP manual
 cambia **sólo su copia** a `https://example.com/` y reescritura desactivada;
 el manifiesto registra esa diferencia. Cambia siempre la URL a la de tu copia.
 
@@ -177,3 +183,4 @@ La primera experiencia con Pico es valiosa. Registra también la experiencia
 técnica previa: una sesión de alguien acostumbrado a servidores no equivale
 automáticamente a una prueba de principiante no técnico. R11 y R16 siguen
 abiertos hasta evaluar la evidencia correspondiente a cada requisito.
+Una instalación relatada en GKS no cierra por sí sola R16.

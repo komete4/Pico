@@ -81,10 +81,12 @@ async function inspect(page) {
 async function semantics(page, entry, url) {
   assert.equal(await page.locator('h1').count(), 1, 'Exactly one h1');
   assert(await page.locator('main h1').isVisible(), 'Page h1 is visible inside main');
-  for (const role of ['banner', 'main', 'navigation', 'contentinfo']) {
+  for (const role of ['banner', 'main', 'contentinfo']) {
     assert.equal(await page.getByRole(role).count(), 1, `One ${role} landmark`);
   }
-  assert(await page.getByRole('navigation').getAttribute('aria-label'), 'Navigation is named');
+  const navigations = page.getByRole('navigation');
+  assert.equal(await navigations.count(), values.profile === 'lab' ? 2 : 1, 'Content and optional language navigation are distinct');
+  for (const navigation of await navigations.all()) assert(await navigation.getAttribute('aria-label'), 'Navigation is named');
   const current = page.locator('nav [aria-current="page"]');
   assert.equal(await current.count(), entry.current ? 1 : 0, 'Navigation marks only the current real page');
   if (entry.current) assert.equal(new URL(await current.getAttribute('href'), base).href, url.href);
@@ -239,18 +241,22 @@ try {
     assert(await page.locator('.skip-link').evaluate(el => el === document.activeElement));
     await page.keyboard.press('Enter');
     assert(await page.locator('#content').evaluate(el => el === document.activeElement));
-    await page.locator('nav').getByRole('link', {name: values.profile === 'lab' ? 'Publicar' : 'Publish', exact: true}).click();
-    if (values.profile === 'lab') assert.equal(new URL(page.url()).pathname, '/publicar');
+    await page.locator('nav').getByRole('link', {name: 'Publish', exact: true}).click();
+    if (values.profile === 'lab') assert.equal(new URL(page.url()).pathname, '/en/publish');
     else assert.equal(new URL(page.url()).search, '?about');
     assert(await page.locator('h1').isVisible());
     if (values.profile === 'lab') {
-      const section = page.locator('details').filter({has: page.locator('a[href$="aprender/yaml"]')});
+      const section = page.locator('details').filter({has: page.locator('a[href$="en/learn/yaml"]')});
       const summary = section.locator('summary');
       await summary.focus();
       await page.keyboard.press('Enter');
       assert(await section.getAttribute('open') !== null, 'Keyboard opens the documentation section');
-      await section.getByRole('link', {name: 'Entender YAML', exact: true}).click();
+      await section.getByRole('link', {name: 'Understanding YAML', exact: true}).click();
+      assert.equal(new URL(page.url()).pathname, '/en/learn/yaml');
+      assert(await page.locator('nav [aria-current="page"]').isVisible());
+      await page.locator('.language-switch a[hreflang="es"]').click();
       assert.equal(new URL(page.url()).pathname, '/aprender/yaml');
+      assert.equal(await page.locator('html').getAttribute('lang'), 'es');
       assert(await page.locator('nav [aria-current="page"]').isVisible());
     }
     assert.deepEqual(externalRequests, [], 'No external resources with JavaScript disabled');

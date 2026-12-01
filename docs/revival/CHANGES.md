@@ -5,6 +5,18 @@ entries remain unchanged in [CHANGELOG.md](../../CHANGELOG.md). No recovery
 version/tag or stable support promise is assigned here. The [current evidence](STATUS.md)
 and [single roadmap](../../ROADMAP.md) own status and remaining work.
 
+## Optional CabrOS · integrated `bad311bc` · 2026-11-30
+
+[PR #12](https://github.com/komete4/Pico/pull/12) is now integrated. CabrOS remains
+optional; the native starter and its seven-library lock are unchanged. Earlier
+frozen candidates retain their original commits and measurements.
+
+The proposed [bilingual handbook (#17)](https://github.com/komete4/Pico/issues/17)
+and [simpler ZIP/Compose installation (#18)](https://github.com/komete4/Pico/issues/18)
+are M006 review work, not integrated releases. The publicly observed site exists,
+but its exact deployed source/runtime identity has not been verified. This work
+neither deploys it nor completes the recorded beginner-session gate.
+
 ## M005 consolidation · integrated `62a465b` · 2026-11-30
 
 [PR #15](https://github.com/komete4/Pico/pull/15) reconciles integrated work,
@@ -12,8 +24,8 @@ current documentation, verified live intake and remaining governance proposals.
 All three recovery workflows pass on the merge. Source-bound native/manual
 candidates and [their earlier frozen versions](metrics/mission005/candidates.json)
 are preserved. Packaged security-policy wording was corrected; engine, native
-theme and seven-library lock remain unchanged. The optional CabrOS PR #12 is
-reconciled and technically checked, with visual acceptance still pending.
+theme and seven-library lock remain unchanged. The optional CabrOS PR #12 was
+technically checked at this point; its later integration is recorded above.
 
 ## Documentation and manual · accepted `29818df` · 2026-11-30
 
@@ -31,9 +43,9 @@ The manual's [recorded artifact](MANUAL.md#frozen-local-candidate-and-measured-a
 remains bound to `f6c261f`, not the later merge commits. The engine, seven-package
 runtime lock and native starter remain separate from that manual overlay.
 
-[PR #12](https://github.com/komete4/Pico/pull/12) is prepared but **not integrated**:
-the optional CabrOS theme awaits visual acceptance. It does not replace the
-accepted native default or establish a release.
+At that historical point, PR #12 was prepared but not integrated. Its subsequent
+integration is recorded above; it does not replace the native default or establish
+a release.
 
 ## M003 · accepted `b506788` · 2026-11-30
 

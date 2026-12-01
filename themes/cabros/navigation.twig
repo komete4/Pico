@@ -1,9 +1,12 @@
 {# Walk Pico's actual tree once; hidden pages never become navigation links. #}
-{% macro branch(nodes, current_id, labels) %}
+{% macro branch(nodes, current_id, labels, locale = '', multilingual = false, fallback = 'en', home_id = 'index') %}
     {% for node in nodes %}
         {% set page = node.page|default(null) %}
-        {% set children = _self.branch(node.children|default([]), current_id, labels) %}
-        {% set visible = page and not page.hidden %}
+        {% set children = _self.branch(node.children|default([]), current_id, labels, locale, multilingual, fallback, home_id) %}
+        {% set visible = page and not page.hidden and page.id != home_id and (not multilingual or page.meta.Language|default(fallback) == locale) %}
+        {% if multilingual and node.id in ['en', 'es'] and not visible %}
+            {{ children }}
+        {% else %}
         {% if visible or children|trim %}
         <li>
             {% if children|trim %}
@@ -18,6 +21,7 @@
             <a href="{{ page.url }}"{% if current_id == page.id %} aria-current="page"{% endif %}>{{ page.meta.Nav|default(page.title)|default(page.id) }}</a>
             {% endif %}
         </li>
+        {% endif %}
         {% endif %}
     {% endfor %}
 {% endmacro %}

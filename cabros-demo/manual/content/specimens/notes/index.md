@@ -1,6 +1,10 @@
 ---
 Title: Notas
 Description: Segundo nivel del índice de muestras.
+Language: es
+Translations:
+    en: en/specimens/notes/index
+    es: specimens/notes/index
 ---
 
 # Notas.

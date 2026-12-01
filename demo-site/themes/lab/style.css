@@ -12,3 +12,8 @@
 .prose .example-result { border-inline-start: 3px solid var(--line); padding-inline-start: 1rem; }
 @media (max-width: 48rem) { .manual-sections { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 24rem) { .manual-sections { grid-template-columns: minmax(0, 1fr); } }
+
+.locale-controls { display:flex; flex-wrap:wrap; gap:1.5rem; align-items:center; margin-left:auto; }
+.locale-controls .language-switch { flex-basis:auto; display:flex; gap:.75rem; align-items:center; }
+.locale-controls a,.language-switch span { display:inline-flex; min-height:44px; align-items:center; }
+.language-switch [aria-current] { border-bottom:2px solid currentColor; font-weight:700; }

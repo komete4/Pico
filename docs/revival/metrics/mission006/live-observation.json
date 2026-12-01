@@ -1,0 +1,37 @@
+{
+  "client_review_date": "2026-11-30",
+  "source": "Direction read-only audit plus implementation read-back of public home and ?hola",
+  "provided_crawl_time_utc": "2026-11-30T22:02:46.459397+00:00",
+  "public_url": "https://pico.gks.es/",
+  "navigable_pages": 29,
+  "languages_observed": [
+    "es"
+  ],
+  "owner_extra_routes": [
+    "hola"
+  ],
+  "owner_extra_source": "not in repository; not read from server or invented",
+  "private_http_checks": "provided Direction audit: five known private paths403 and unknown404; no private bodies read",
+  "independent_public_readback": {
+    "home": {
+      "status": 200,
+      "language": "es",
+      "title": "Inicio · Pico Lab"
+    },
+    "hola": {
+      "status": 200,
+      "language": "es",
+      "title": "Hola, Pico · Pico Lab"
+    }
+  },
+  "deployed_identity": {
+    "commit": "not verified",
+    "archive_sha256": "not verified",
+    "php": "not verified"
+  },
+  "deployment_actor": "owner-reported manual installation; not performed by this task",
+  "R16": "open; no experience/time/errors/help/backup-restore observation record",
+  "human_zoom_gui_assistive_technology": "not observed",
+  "real_site_upgrade_rollback": "not performed",
+  "remote_server_mutations": "none"
+}

@@ -1,6 +1,10 @@
 ---
 Title: Proyecto
 Description: Historia, licencia, límites y vías de participación de la recuperación independiente de Pico.
+Language: es
+Translations:
+  en: "en/project"
+  es: "proyecto"
 ---
 
 # Pequeño por decisión.
@@ -40,8 +44,9 @@ Consulta [cómo contribuir](https://github.com/komete4/Pico/blob/revival/CONTRIB
 antes de preparar un cambio. Las [incidencias públicas del fork](https://github.com/komete4/Pico/issues)
 están activadas y `revival` es la rama predeterminada, según la comprobación del
 30 de noviembre de 2026. Las PR de recuperación se dirigen a `revival`. No envíes
-los problemas del fork a los autores originales. Queda verificar el formulario
-en GitHub y la protección de la rama.
+los problemas del fork a los autores originales. M005 verificó el selector de
+formularios y el canal privado de seguridad; la protección de la rama sigue
+siendo una propuesta.
 
 Para posibles vulnerabilidades, sigue la
 [política de seguridad de esta rama](https://github.com/komete4/Pico/blob/revival/SECURITY.md)
@@ -66,8 +71,14 @@ Contribuir no requiere adoptar un calendario de soporte ni autoriza despliegues.
 ## Antes de hablar de beta
 
 Necesitamos pruebas verdes, un paquete reproducible, instrucciones claras,
-una instalación observada y una vuelta atrás comprobada. Publicar una beta o
-desplegar en K4 LAB serán decisiones explícitas; esta web no las da por hechas.
+una instalación observada y una vuelta atrás comprobada. El sitio se ha
+observado accesible en `https://pico.gks.es/`; publicar una beta sigue siendo
+una decisión explícita y distinta de esa observación.
+
+El propietario editó `?hola`, pero su Markdown no está en este repositorio.
+No conocemos por esa observación el commit, el hash del paquete ni el PHP
+desplegado. Tampoco equivale a una sesión de principiante documentada ni cierra
+R16; no inventamos el contenido ni su traducción.
 
 La [hoja de ruta única](https://github.com/komete4/Pico/blob/revival/ROADMAP.md)
 ordena el trabajo. El [estado actual](https://github.com/komete4/Pico/blob/revival/docs/revival/STATUS.md)

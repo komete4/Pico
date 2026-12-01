@@ -2,7 +2,7 @@ name: Beta preparation checks
 
 on:
   push:
-    branches: [revival, 'revival-*']
+    branches: [revival, 'revival-*', 'codex/pico-m006-*']
   pull_request:
     branches: [revival]
 
@@ -18,6 +18,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: shivammathur/setup-php@d52fc211a0436f8839a587b3b5b8efddab4744ea # v2
         with:
           php-version: '8.4'
@@ -39,6 +40,36 @@ jobs:
           python3 scripts/build-lab.py --archive dist/pico-revival-candidate.zip \
             --artifact-sha256 "$native_sha" --output artifacts/manual-lab-repeat
           cmp artifacts/manual-lab/pico-lab-manual.zip artifacts/manual-lab-repeat/pico-lab-manual.zip
+
+      - name: Verify the complete bilingual manual and optional CabrOS selection
+        shell: bash
+        run: |
+          python3 scripts/build-cabros.py --output artifacts/bilingual-theme
+          python3 tests/bilingual-site.py --archive artifacts/manual-lab/pico-lab-manual.zip \
+            --theme-archive artifacts/bilingual-theme/pico-theme-cabros.zip \
+            --output artifacts/bilingual-http.json
+          native_sha=$(sha256sum dist/pico-revival-candidate.zip | cut -d' ' -f1)
+          python3 scripts/build-lab.py --archive dist/pico-revival-candidate.zip \
+            --artifact-sha256 "$native_sha" --theme cabros --output artifacts/bilingual-cabros
+          python3 tests/bilingual-site.py --archive artifacts/bilingual-cabros/pico-lab-manual.zip \
+            --output artifacts/bilingual-cabros-http.json
+
+      - name: Rehearse the previous Spanish manual to bilingual copy and back
+        shell: bash
+        run: |
+          previous_dir="$RUNNER_TEMP/pico-bilingual-baseline"
+          git worktree add --detach "$previous_dir" bad311bcf73d342f2733b90733d90fd2253c3e85
+          python3 "$previous_dir/scripts/build-dist.py" --output "$GITHUB_WORKSPACE/artifacts/bilingual-previous-native"
+          previous_sha=$(sha256sum artifacts/bilingual-previous-native/pico-revival-candidate.zip | cut -d' ' -f1)
+          python3 "$previous_dir/scripts/build-lab.py" \
+            --archive "$GITHUB_WORKSPACE/artifacts/bilingual-previous-native/pico-revival-candidate.zip" \
+            --artifact-sha256 "$previous_sha" --output "$GITHUB_WORKSPACE/artifacts/bilingual-previous-manual"
+          python3 "$previous_dir/scripts/build-cabros.py" --output "$GITHUB_WORKSPACE/artifacts/bilingual-previous-theme"
+          python3 tests/bilingual-upgrade.py --previous-archive artifacts/bilingual-previous-manual/pico-lab-manual.zip \
+            --archive artifacts/manual-lab/pico-lab-manual.zip --output artifacts/bilingual-upgrade-lab.json
+          python3 tests/bilingual-upgrade.py --previous-archive artifacts/bilingual-previous-manual/pico-lab-manual.zip \
+            --previous-theme artifacts/bilingual-previous-theme/pico-theme-cabros.zip \
+            --archive artifacts/bilingual-cabros/pico-lab-manual.zip --output artifacts/bilingual-upgrade-cabros.json
 
       - name: Prepare a reviewable context from the clean archive and demo commit
         shell: bash
@@ -82,6 +113,12 @@ jobs:
           npm ci --ignore-scripts
           npm audit --audit-level=high
           npx playwright install --with-deps chromium
+
+      - name: Test every bilingual page with no product JavaScript, query and rewrite routing
+        run: |
+          python3 tests/bilingual-site.py --archive artifacts/manual-lab/pico-lab-manual.zip \
+            --theme-archive artifacts/bilingual-theme/pico-theme-cabros.zip --browser \
+            --output artifacts/bilingual-browser.json
 
       - name: Copy the lab site and change only the preview copy's base URL
         run: |
@@ -161,4 +198,13 @@ jobs:
             artifacts/manual-lab/metrics.json
             artifacts/manual-lab/unpacked/lab-manifest.json
             artifacts/manual-site.json
+            artifacts/bilingual-*.json
+            artifacts/bilingual-theme/*.zip
+            artifacts/bilingual-theme/metrics.json
+            artifacts/bilingual-cabros/*.zip
+            artifacts/bilingual-cabros/metrics.json
+            artifacts/bilingual-browser-*
+            artifacts/bilingual-previous-manual/metrics.json
+            artifacts/bilingual-previous-manual/pico-lab-manual.zip
+            artifacts/bilingual-previous-theme/metrics.json
           if-no-files-found: warn

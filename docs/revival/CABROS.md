@@ -4,8 +4,8 @@
 reconciled with `revival` through M005 consolidation and evidence merge `731bf65`. The [independent review](CABROS-VALIDATION.md#m005-independent-review-and-reconciliation)
 closes four reproduced metadata/reflow cases without changing the engine,
 native default or dependencies. The README now includes authentic optional-theme
-captures and retains the native comparison. Integration awaits the owner's
-visual acceptance. The M004 measurements and frozen paths below are historical
+captures and retains the native comparison. PR #12 is now integrated in
+`bad311bc`; the native default is unchanged. The M004 measurements and frozen paths below are historical
 delivery records; new M005 artifacts carry their own source/hash manifests.
 
 Implemented on WIN11-WORK, 2026-11-30, from `revival` base

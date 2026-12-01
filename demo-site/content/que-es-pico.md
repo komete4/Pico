@@ -2,6 +2,10 @@
 Title: Qué es Pico
 Description: Qué hace un CMS de archivos, cuándo encaja Pico y qué tareas tendrás que resolver por otros medios.
 Nav: Qué es
+Language: es
+Translations:
+    en: en/what-is-pico
+    es: que-es-pico
 ---
 
 # Una carpeta puede ser una web.

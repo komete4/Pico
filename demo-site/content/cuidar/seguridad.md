@@ -1,6 +1,10 @@
 ---
 Title: Seguridad y límites
 Description: Protege los archivos de un Pico plano, separa los borradores privados y comprende la confianza en autores, temas y plugins.
+Language: es
+Translations:
+  en: "en/maintain/security"
+  es: "cuidar/seguridad"
 ---
 
 # El servidor también publica.
@@ -73,8 +77,9 @@ dependencias y extensiones con una prueba y una copia antes de cambiarlas.
 Un ZIP con hashes correctos identifica sus bytes, pero no certifica que sea
 seguro ni sustituye una fuente de confianza.
 
-El fork conserva bloqueos de recepción de errores públicos: no des por activo
-un formulario de Issues sólo porque exista en el código. Para vulnerabilidades,
+Los formularios de errores y pruebas del fork y su canal privado se verificaron
+en M005. Esa recepción no implica una auditoría de todos los sitios ni una
+protección de rama ya aplicada. Para vulnerabilidades,
 consulta primero la [política de seguridad de revival](https://github.com/komete4/Pico/blob/revival/SECURITY.md)
 y la ruta privada del fork. No envíes secretos en una reproducción ni publiques
 detalles sensibles en una PR. Los autores originales no son el soporte de esta

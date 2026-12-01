@@ -1,6 +1,10 @@
 ---
 Title: Aprender Pico
 Description: Un recorrido por archivos, Markdown, YAML, rutas y fechas para publicar tu primera web con Pico.
+Language: es
+Translations:
+    en: en/learn/index
+    es: aprender/index
 ---
 
 # Aprende publicando.

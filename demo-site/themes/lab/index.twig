@@ -1,6 +1,14 @@
 {# Based on the native Pico revival theme; MIT, original notices in LICENSE.md. #}
+{% set locale = meta.Language|default(config.language)|default('es') %}
+{% set languages = config.cabros.languages|default({}) %}
+{% set multilingual = languages|length > 1 %}
+{% set labels = config.cabros.locales[locale]|default({}) %}
+{% set home_id = languages[locale].home|default('index') %}
+{% set prefix = multilingual and locale == 'en' ? 'en/' : '' %}
+{% set current_id = current_page.content is defined ? current_page.id : '' %}
+{% import 'i18n.twig' as i18n %}
 <!doctype html>
-<html lang="{{ config.language|default('es') }}">
+<html lang="{{ locale }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,35 +16,36 @@
     {% if meta.description %}<meta name="description" content="{{ meta.description }}">{% endif %}
     {% if meta.robots %}<meta name="robots" content="{{ meta.robots }}">{% endif %}
     {% if current_page and current_page.content is defined %}<link rel="canonical" href="{{ current_page.url }}">{% endif %}
+    {% if current_page.content is defined and multilingual %}{{ i18n.alternates(pages, meta, current_id, locale, languages, config.language) }}{% endif %}
     <link rel="stylesheet" href="{{ themes_url }}/default/style.css">
     <link rel="stylesheet" href="{{ theme_url }}/style.css">
 </head>
-{% set current_id = current_page.content is defined ? current_page.id : '' %}
 <body{% if current_id == 'index' %} class="home"{% endif %}>
-    <a class="skip-link" href="#content">Saltar al contenido</a>
+    <a class="skip-link" href="#content">{{ labels.skip_label|default('Saltar al contenido') }}</a>
     <div class="site">
         <header class="site-header">
-            <a class="brand" href="{{ base_url }}"><span class="brand-mark" aria-hidden="true">p.</span>{{ site_title }}</a>
-            <nav aria-label="Manual de Pico">
+            <a class="brand" href="{{ pages[home_id].url|default(base_url) }}"><span class="brand-mark" aria-hidden="true">p.</span>{{ site_title }}</a>
+            <div class="locale-controls"><a href="#site-navigation">{{ labels.menu_label|default('Índice') }}</a>{{ i18n.switch(pages, meta, current_id, locale, languages, labels, config.language) }}</div>
+            <nav id="site-navigation" tabindex="-1" aria-label="{{ labels.contents_label|default('Manual de Pico') }}">
                 <ul class="primary-pages">
-                    <li><a href="{{ base_url }}"{% if current_id == 'index' %} aria-current="page"{% endif %}>Inicio</a></li>
-                    {% for page in pages %}{% if not page.hidden and '/' not in page.id and page.id != 'index' %}
+                    <li><a href="{{ pages[home_id].url|default(base_url) }}"{% if current_id == home_id %} aria-current="page"{% endif %}>{{ labels.home_label|default('Inicio') }}</a></li>
+                    {% for page in pages %}{% set relative_id = prefix and page.id starts with prefix ? page.id|slice(prefix|length) : page.id %}{% if not page.hidden and '/' not in relative_id and page.id != home_id and (not multilingual or page.meta.Language|default(config.language) == locale) %}
                     <li><a href="{{ page.url }}"{% if page.id == current_id %} aria-current="page"{% endif %}>{{ page.meta.Nav|default(page.title)|default(page.id) }}</a></li>
                     {% endif %}{% endfor %}
                 </ul>
                 {% set sections = {} %}
-                {% for page in pages %}{% if not page.hidden and '/' in page.id %}
-                    {% set section = page.id|split('/')|first %}
+                {% for page in pages %}{% set relative_id = prefix and page.id starts with prefix ? page.id|slice(prefix|length) : page.id %}{% if not page.hidden and '/' in relative_id and (not multilingual or page.meta.Language|default(config.language) == locale) %}
+                    {% set section = (prefix and page.id starts with prefix ? prefix : '') ~ relative_id|split('/')|first %}
                     {% set sections = sections|merge({(section): true}) %}
                 {% endif %}{% endfor %}
                 <div class="manual-sections">
                 {% for section in sections|keys %}
                     {% set section_index = pages[section ~ '/index']|default(null) %}
                     <details{% if current_id starts with section ~ '/' %} open{% endif %}>
-                        <summary>{{ section_index.title|default(section|capitalize) }}</summary>
+                        <summary>{{ section_index.title|default(section|split('/')|last|capitalize) }}</summary>
                         <ul>
-                            {% if section_index and not section_index.hidden %}<li><a href="{{ section_index.url }}"{% if current_id == section_index.id %} aria-current="page"{% endif %}>Vista general</a></li>{% endif %}
-                            {% for page in pages %}{% if not page.hidden and page.id starts with section ~ '/' and page.id != section ~ '/index' %}
+                            {% if section_index and not section_index.hidden %}<li><a href="{{ section_index.url }}"{% if current_id == section_index.id %} aria-current="page"{% endif %}>{{ labels.overview_label|default('Vista general') }}</a></li>{% endif %}
+                            {% for page in pages %}{% if not page.hidden and page.id starts with section ~ '/' and page.id != section ~ '/index' and (not multilingual or page.meta.Language|default(config.language) == locale) %}
                             <li><a href="{{ page.url }}"{% if current_id == page.id %} aria-current="page"{% endif %}>{{ page.title|default(page.id) }}</a></li>
                             {% endif %}{% endfor %}
                         </ul>
@@ -49,7 +58,7 @@
             {% if meta.date_formatted is not empty %}<p class="page-meta">{% if meta.time is not same as('') %}<time datetime="{{ meta.time|date('c') }}">{{ meta.date_formatted }}</time>{% else %}{{ meta.date_formatted }}{% endif %}{% if meta.author %} · {{ meta.author }}{% endif %}</p>{% endif %}
             {{ content }}
         </article></main>
-        <footer class="site-footer"><span>Tus palabras. Tus archivos.</span><a href="https://github.com/komete4/Pico/tree/revival">Pico · Recuperación independiente</a></footer>
+        <footer class="site-footer"><span>{{ labels.site_tagline|default('Tus palabras. Tus archivos.') }}</span><a href="https://github.com/komete4/Pico/tree/revival">{{ labels.project_label|default('Pico · Recuperación independiente') }}</a></footer>
     </div>
 </body>
 </html>

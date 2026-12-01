@@ -3,6 +3,10 @@ Title: Cuaderno
 Description: Evidencias y decisiones de la recuperación independiente de Pico.
 Author: Equipo de recuperación
 Date: 2026-11-30
+Language: es
+Translations:
+  en: "en/journal"
+  es: "cuaderno"
 ---
 
 # Un cuaderno de decisiones.
@@ -41,16 +45,22 @@ es `b506788`.
 El [registro M003](https://github.com/komete4/Pico/blob/revival/docs/revival/MISSION003.md)
 reúne las pruebas y sus límites. Las medidas de archivos reproducibles y del
 contenedor corresponden a `0393634`; no se atribuyen a todos los commits
-posteriores. Las comprobaciones se ejecutaron en entornos locales o de CI,
-sin desplegar en K4 LAB.
+posteriores. Las comprobaciones de aquel registro se ejecutaron en entornos
+locales o de CI; no identifican por sí solas el sitio observado posteriormente.
 
 La prueba de instalación y publicación con una persona sigue pendiente, igual
 que las observaciones reales de ampliación del navegador, edición gráfica y
 tecnologías de apoyo. Las pruebas automáticas de reflujo no sustituyen esas
 observaciones. El 30 de noviembre se activaron las incidencias del fork y se
-seleccionó `revival` como rama predeterminada. Falta verificar el formulario,
-el canal privado de seguridad y la protección de la rama. No se ha publicado
-una beta, una release ni una etiqueta.
+seleccionó `revival` como rama predeterminada. M005 verificó el selector de
+formularios y el canal privado de seguridad; las protecciones de rama siguen
+siendo una propuesta. No se ha publicado una beta, una release ni una etiqueta.
+
+El sitio se ha observado accesible en `https://pico.gks.es/`. El propietario
+editó `?hola`, cuyo archivo fuente no está en este repositorio. Esa publicación
+no permite deducir el commit, el hash del paquete o el PHP desplegado, ni cierra
+la observación de una persona principiante de R16. No reconstruimos ni
+traducimos un Markdown que no tenemos.
 
 La fecha que aparece sobre este artículo procede de sus metadatos Markdown.
 El formato del sitio es `php:d/m/Y`; no depende de `strftime()` ni de una traducción

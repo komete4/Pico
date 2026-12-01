@@ -1,6 +1,10 @@
 ---
 Title: Configuración
 Description: Configura la URL, el tema, las fechas, el contenido y Twig con opciones reales del núcleo revival.
+Language: es
+Translations:
+  en: "en/reference/configuration"
+  es: "referencia/configuracion"
 ---
 
 # Un archivo para el sitio.

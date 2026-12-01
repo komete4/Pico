@@ -1,6 +1,10 @@
 ---
 Title: Escribir con Markdown
 Description: Aprende Markdown con ejemplos reales de encabezados, listas, enlaces, imágenes, tablas y código en Pico.
+Language: es
+Translations:
+    en: en/learn/markdown
+    es: aprender/markdown
 ---
 
 # Escribir sin pelearte con el formato.

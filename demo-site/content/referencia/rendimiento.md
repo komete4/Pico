@@ -1,6 +1,10 @@
 ---
 Title: Rendimiento y tamaño
 Description: Qué contiene el paquete mínimo, cómo interpretar sus medidas y qué límites tienen las comparaciones con otros CMS.
+Language: es
+Translations:
+  en: "en/reference/performance"
+  es: "referencia/rendimiento"
 ---
 
 # Medir algo concreto.

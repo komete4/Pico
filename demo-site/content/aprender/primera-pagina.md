@@ -1,6 +1,10 @@
 ---
 Title: Tu primera página
 Description: Crea hola.md, publica un cambio, comprueba la ruta y restaura tu copia sin aprender PHP ni Composer.
+Language: es
+Translations:
+    en: en/learn/first-page
+    es: aprender/primera-pagina
 ---
 
 # Tu primera página, de principio a fin.

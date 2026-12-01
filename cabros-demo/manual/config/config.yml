@@ -1,24 +1,61 @@
 site_title: Pico
+# Local manual evaluation profile; preparation changes only its preview copy.
 base_url: https://example.com/
 rewrite_url: true
 debug: false
 timezone: Europe/Madrid
-language: es
+language: es # Fallback for unmarked owner content; shipped pages declare Language.
 date_format: 'php:d/m/Y'
 theme: cabros
 twig_config:
     autoescape: html
     debug: false
     cache: false
+
 cabros:
-    brand: Pico
-    tagline: The little CMS for the AI era.
-    footer: PICO / OPEN SOURCE / MIT
-    home_label: Inicio
-    contents_label: Contenidos
-    skip_label: Saltar al contenido
-    overview_label: Vista general
-    back_label: Volver arriba
-    top_links:
-        - {page: manual, label: Docs}
-        - {page: proyecto, label: Project}
+    languages:
+        en: {name: English, home: index}
+        es: {name: Español, home: es}
+    locales:
+        en:
+            brand: Pico
+            tagline: The little CMS for the AI era.
+            footer: PICO / OPEN SOURCE / MIT
+            home_label: Home
+            menu_label: Menu
+            contents_label: Contents
+            skip_label: Skip to content
+            overview_label: Overview
+            back_label: Back to top
+            featured_label: Featured pages
+            primary_label: Primary navigation
+            language_label: Language
+            current_language_label: current language
+            missing_translation_label: translation unavailable; go to home
+            home_fallback_label: home
+            site_tagline: Your words. Your files.
+            project_label: Pico · Independent revival
+            top_links:
+                - {page: manual, label: Handbook}
+                - {page: en/project, label: Project}
+        es:
+            brand: Pico
+            tagline: El pequeño CMS para la era de la IA.
+            footer: PICO / CÓDIGO ABIERTO / MIT
+            home_label: Inicio
+            menu_label: Índice
+            contents_label: Contenidos
+            skip_label: Saltar al contenido
+            overview_label: Vista general
+            back_label: Volver arriba
+            featured_label: Páginas destacadas
+            primary_label: Navegación principal
+            language_label: Idioma
+            current_language_label: idioma actual
+            missing_translation_label: traducción no disponible; ir al inicio
+            home_fallback_label: inicio
+            site_tagline: Tus palabras. Tus archivos.
+            project_label: Pico · Recuperación independiente
+            top_links:
+                - {page: manual-es, label: Manual}
+                - {page: proyecto, label: Proyecto}

@@ -1,0 +1,191 @@
+{
+  "base_source": "bad311bcf73d342f2733b90733d90fd2253c3e85",
+  "languages": [
+    "en",
+    "es"
+  ],
+  "root_language": "en",
+  "unmarked_owner_content_language": "es",
+  "routes": [
+    {
+      "previous_es": "index",
+      "es": "es",
+      "en": "index",
+      "http_status": 200
+    },
+    {
+      "previous_es": "404",
+      "es": "es/404",
+      "en": "404",
+      "http_status": 404
+    },
+    {
+      "previous_es": "cuaderno",
+      "es": "cuaderno",
+      "en": "en/journal",
+      "http_status": 200
+    },
+    {
+      "previous_es": "historia",
+      "es": "historia",
+      "en": "en/history",
+      "http_status": 200
+    },
+    {
+      "previous_es": "instalar",
+      "es": "instalar",
+      "en": "en/install",
+      "http_status": 200
+    },
+    {
+      "previous_es": "proyecto",
+      "es": "proyecto",
+      "en": "en/project",
+      "http_status": 200
+    },
+    {
+      "previous_es": "publicar",
+      "es": "publicar",
+      "en": "en/publish",
+      "http_status": 200
+    },
+    {
+      "previous_es": "que-es-pico",
+      "es": "que-es-pico",
+      "en": "en/what-is-pico",
+      "http_status": 200
+    },
+    {
+      "previous_es": "aprender/index",
+      "es": "aprender/index",
+      "en": "en/learn/index",
+      "http_status": 200
+    },
+    {
+      "previous_es": "aprender/archivos-y-rutas",
+      "es": "aprender/archivos-y-rutas",
+      "en": "en/learn/files-and-routes",
+      "http_status": 200
+    },
+    {
+      "previous_es": "aprender/markdown",
+      "es": "aprender/markdown",
+      "en": "en/learn/markdown",
+      "http_status": 200
+    },
+    {
+      "previous_es": "aprender/metadatos-y-fechas",
+      "es": "aprender/metadatos-y-fechas",
+      "en": "en/learn/metadata-and-dates",
+      "http_status": 200
+    },
+    {
+      "previous_es": "aprender/primera-pagina",
+      "es": "aprender/primera-pagina",
+      "en": "en/learn/first-page",
+      "http_status": 200
+    },
+    {
+      "previous_es": "aprender/yaml",
+      "es": "aprender/yaml",
+      "en": "en/learn/yaml",
+      "http_status": 200
+    },
+    {
+      "previous_es": "cuidar/index",
+      "es": "cuidar/index",
+      "en": "en/maintain/index",
+      "http_status": 200
+    },
+    {
+      "previous_es": "cuidar/copias-y-migracion",
+      "es": "cuidar/copias-y-migracion",
+      "en": "en/maintain/backups-and-migration",
+      "http_status": 200
+    },
+    {
+      "previous_es": "cuidar/diagnostico",
+      "es": "cuidar/diagnostico",
+      "en": "en/maintain/troubleshooting",
+      "http_status": 200
+    },
+    {
+      "previous_es": "cuidar/publicar-con-agentes",
+      "es": "cuidar/publicar-con-agentes",
+      "en": "en/maintain/publish-with-agents",
+      "http_status": 200
+    },
+    {
+      "previous_es": "cuidar/seguridad",
+      "es": "cuidar/seguridad",
+      "en": "en/maintain/security",
+      "http_status": 200
+    },
+    {
+      "previous_es": "ejemplos/index",
+      "es": "ejemplos/index",
+      "en": "en/examples/index",
+      "http_status": 200
+    },
+    {
+      "previous_es": "ejemplos/diario",
+      "es": "ejemplos/diario",
+      "en": "en/examples/journal",
+      "http_status": 200
+    },
+    {
+      "previous_es": "ejemplos/proyecto",
+      "es": "ejemplos/proyecto",
+      "en": "en/examples/project",
+      "http_status": 200
+    },
+    {
+      "previous_es": "ejemplos/recursos",
+      "es": "ejemplos/recursos",
+      "en": "en/examples/resources",
+      "http_status": 200
+    },
+    {
+      "previous_es": "referencia/index",
+      "es": "referencia/index",
+      "en": "en/reference/index",
+      "http_status": 200
+    },
+    {
+      "previous_es": "referencia/configuracion",
+      "es": "referencia/configuracion",
+      "en": "en/reference/configuration",
+      "http_status": 200
+    },
+    {
+      "previous_es": "referencia/plugins",
+      "es": "referencia/plugins",
+      "en": "en/reference/plugins",
+      "http_status": 200
+    },
+    {
+      "previous_es": "referencia/rendimiento",
+      "es": "referencia/rendimiento",
+      "en": "en/reference/performance",
+      "http_status": 200
+    },
+    {
+      "previous_es": "referencia/seo",
+      "es": "referencia/seo",
+      "en": "en/reference/seo",
+      "http_status": 200
+    },
+    {
+      "previous_es": "referencia/temas-twig",
+      "es": "referencia/temas-twig",
+      "en": "en/reference/themes-twig",
+      "http_status": 200
+    }
+  ],
+  "owner_extra": {
+    "route": "hola",
+    "source": "not available; owner-authored file absent from repository",
+    "policy": "preserve bytes; retain Spanish fallback; English switch goes to home with missing-translation label; no invented translation or hreflang"
+  },
+  "404_policy": "Unprefixed unknown routes and /en/* use English; /es/* use Spanish through existing nearest404 lookup. Errors are noindex and have no canonical/hreflang."
+}
