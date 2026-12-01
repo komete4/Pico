@@ -16,18 +16,6 @@ the same files; Pico does not call an AI model.
 **[Install a prepared copy](%base_url%?en/install)** ·
 **[Publish your first page](%base_url%?en/publish)**
 
-<!-- pico-one-command:start -->
-<h2 id="pico-one-command">Install Pico in one command</h2>
-
-On Linux with Docker and Docker Compose already installed, run this from an empty directory. Pico will be available at `http://127.0.0.1:8132/` on that machine.
-
-```bash
-( pico_installer=$(mktemp) && trap 'rm -f -- "$pico_installer"' EXIT && curl -fsSL 'https://raw.githubusercontent.com/komete4/Pico/0174bdbc90532a99f8f8ef6168cbbd28129179c9/scripts/install-native.sh' -o "$pico_installer" && bash "$pico_installer" )
-```
-
-[Requirements, backup and recovery](%base_url%?en/install#pico-one-command)
-<!-- pico-one-command:end -->
-
 ## Learn at your own pace
 
 This handbook is built with Pico. Its Markdown, YAML, Twig and local images are
