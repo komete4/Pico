@@ -1,0 +1,22 @@
+{
+  "package_sha256": "bfdce552a455f23d09a082de9e1a5a6e27e12d1ff83b13fe5c00f21be664b84e",
+  "entry_point": "Iniciar Pico.cmd",
+  "launch_method": "Windows ShellExecute; same supplied desktop file entry point, not a literal mouse double-click",
+  "environment_path": "C:\\WINDOWS\\System32",
+  "automatic_browser": "Chrome tab 513521906 appeared at http://127.0.0.1:8139/; initial native welcome observed through CUA",
+  "index_sha256_before": "38154d2699b4230a6cfc127e13f98435028d118f02d52e57d1a3d0640a16f0ec",
+  "index_sha256_after": "8de592f608e0716c88409f71a709fd6c5d6b6b3d921092ad357e0858313cbdd0",
+  "edit_method": "UTF-8 Markdown file changed by filesystem automation, not GUI editor",
+  "http_after_edit": 200,
+  "refresh_marker": "PICO_LOCAL_BROWSER_REFRESH_21",
+  "not_measured": [
+    "Literal mouse double-click",
+    "GUI text-editor usability",
+    "Independent beginner time/actions"
+  ],
+  "browser_refresh_observed": true,
+  "browser_reopen_preserved_edit": true,
+  "browser_observation": "Chrome CUA: native home; refresh and reopen both showed heading Mi web sigue en mis archivos and PICO_LOCAL_BROWSER_REFRESH_21",
+  "literal_mouse_double_click": "Not established: Windows UI automation did not provide input geometry. The supplied .cmd was executed successfully through Windows ShellExecute.",
+  "demo_url": "http://127.0.0.1:8139/"
+}
