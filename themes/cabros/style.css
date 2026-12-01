@@ -239,3 +239,6 @@ dd { margin-inline-start: 1.5rem; }
         font-weight: 700;
     }
 }
+
+.home-bridge p { margin: 0; }
+.home-bridge .home-bridge-note { margin-top: .5rem; color: var(--muted); font: var(--small)/1.5 var(--mono); }

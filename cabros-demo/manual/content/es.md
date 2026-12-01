@@ -9,6 +9,9 @@ Template: home
 Kicker: PUBLICACIÓN INDEPENDIENTE
 Deck: Escribe Markdown. Conserva tus archivos. Publica.
 Bridge: Copia la carpeta y llévate tu contenido.
+BridgeNote: 100/100 en las cuatro categorías
+BridgeLinkLabel: PageSpeed en escritorio, 1 dic 2026
+BridgeLink: https://pagespeed.web.dev/analysis/https-pico-gks-es/kp21jhftac8kzpum3iaynh?form_factor=desktop
 Stats:
     - {value: '509 KiB', label: ZIP nativo}
     - {value: '.md', label: Contenido Markdown}
