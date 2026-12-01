@@ -15,7 +15,16 @@
     <a href="{{ target.url }}"><span class="feature-number" aria-hidden="true">{{ loop.index < 10 ? '0' : '' }}{{ loop.index }}</span><span><strong>{{ link.label|default(target.title) }}</strong>{% if link.description %}<small>{{ link.description }}</small>{% endif %}</span><span class="feature-arrow" aria-hidden="true">↗</span></a>
     {% endif %}{% endfor %}
 </nav>{% endif %}
-{% if meta.Bridge %}<p class="home-bridge">{{ meta.Bridge }}</p>{% endif %}
+{% if meta.Bridge %}
+<div class="home-bridge">
+    <div>
+        <p>{{ meta.Bridge }}</p>
+        {% if meta.BridgeNote and meta.BridgeLinkLabel and meta.BridgeLink starts with 'https://pagespeed.web.dev/' %}
+        <p class="home-bridge-note">{{ meta.BridgeNote }} &middot; <a href="{{ meta.BridgeLink }}">{{ meta.BridgeLinkLabel }} <span aria-hidden="true">&#8599;</span></a></p>
+        {% endif %}
+    </div>
+</div>
+{% endif %}
 </div>
 </div>
 <article class="prose home-prose">{% include 'content.twig' %}</article>
