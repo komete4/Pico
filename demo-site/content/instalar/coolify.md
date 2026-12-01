@@ -32,8 +32,7 @@ contexto de repositorio. Consulta la [documentación Compose de Coolify](https:/
 
 | Dato | Valor registrado |
 | --- | --- |
-| Panel | Coolify **4.7.10**, `https://cool.cabral.es/` |
-| Servidor seleccionado | K4LAB, servidor `1`, destino `msoqn6rgqrc2vlwxs2nxupor` |
+| Panel | Coolify **4.7.10** |
 | Host | `komete4.com`, Linux x86_64 |
 | Docker / Compose | **29.10.1 / 5.8.1** |
 | Proyecto / entorno | K4 LAB / production; dos recursos nuevos aislados |
@@ -42,14 +41,12 @@ contexto de repositorio. Consulta la [documentación Compose de Coolify](https:/
 | Motor congelado | `1c9f353265ce14dcf42542e1afa43c612c9d66a1` |
 | Raíz nueva del piloto | `/srv/pico-native-pilot-31` — no existía al inspeccionarla |
 | Raíz nueva de recuperación | `/srv/pico-native-restore-31` — no existía al inspeccionarla |
-| Recurso piloto | `Pico Native Pilot 31`, UUID `daqsrsdarcuozebixioehsyh` |
 | URL pública del piloto | [https://pico-native-31.187-33-149-20.nip.io/](https://pico-native-31.187-33-149-20.nip.io/) — DNS y TLS verificados |
 | Source Compose exactos | [Piloto](https://github.com/komete4/Pico/blob/revival/docs/revival/metrics/coolify-panel-2026-12-01/source-pilot.yaml) / [recuperación](https://github.com/komete4/Pico/blob/revival/docs/revival/metrics/coolify-panel-2026-12-01/source-restore.yaml) |
 | Compose generado | Capturado en el host; digests en [evidence.json](https://github.com/komete4/Pico/blob/revival/docs/revival/metrics/coolify-panel-2026-12-01/evidence.json) |
 | Despliegue desde el panel | Compose original sólo con build aceptado; PHP oficial 8.4.28 fijado; saludable |
 | Ruta de cada recurso | Protocol `HTTPS`, hostname propio, puerto interno `8080`; Force HTTPS y Noindex propios activados |
 | CID piloto inicial / reemplazado / reanudado | `11e4052f3910` → `07b4f73fbd5d` → `aedc1ef00d02` (completos en evidencia) |
-| Recurso de recuperación | `Pico Native Restore 31`, UUID `xwn7rsdcw84x4ypvbjltjiyq` |
 | URL pública de recuperación | [https://pico-restore-31.187-33-149-20.nip.io/](https://pico-restore-31.187-33-149-20.nip.io/) — DNS y TLS verificados |
 | CID / imagen de recuperación | CID `7dc02e033f1a`; imagen `e1fbc5a89548` (completos en evidencia) |
 | Runtime | PHP **8.4.28**, DOM/mbstring nativos, siete librerías, UID/GID `33:33` |
@@ -65,7 +62,7 @@ sus recursos anteriores en el experimento.
 
 ## 1. Preparar archivos en el servidor Docker seleccionado
 
-Usa la terminal de **K4LAB**, no la del servidor que ejecuta el controlador de
+Usa la terminal de **el servidor Docker de destino**, no la del servidor que ejecuta el controlador de
 Coolify. El operador necesita permiso para crear la carpeta elegida, acceso al
 daemon Docker local, `curl`, `sha256sum`, Python 3 y herramientas básicas de
 shell. Este kit no necesita PHP, Composer ni instalar paquetes nuevos en el
@@ -165,7 +162,7 @@ necesaria para el panel debe figurar en el registro final de evidencias.
 ## 2. Crear y desplegar el recurso aislado
 
 1. En K4 LAB elige **New resource → Docker Compose**, sin Git, y selecciona
-   **K4LAB**. En esta versión la URL identifica `docker-compose-empty`.
+   **el servidor Docker de destino**. En esta versión la URL identifica `docker-compose-empty`.
 2. Pega el `coolify-pilot.yaml` completo en el editor Compose y crea el
    servicio. La versión probada acepta el servicio original sólo con `build` y
    contexto absoluto; no añadas un campo image ni cambies su política de pull.
@@ -243,7 +240,7 @@ montajes y red del contenedor propio. Sustituye el UUID por el de tu recurso
 convención de nombres):
 
 ```sh
-resource_uuid=daqsrsdarcuozebixioehsyh
+resource_uuid=YOUR_PILOT_RESOURCE_UUID
 docker inspect --format 'CID={{.Id}} Image={{.Image}} User={{.Config.User}} RootRO={{.HostConfig.ReadonlyRootfs}} Health={{.State.Health.Status}}' "pico-$resource_uuid"
 docker inspect --format '{{json .Mounts}}' "pico-$resource_uuid"
 docker inspect --format '{{json .NetworkSettings.Networks}}' "pico-$resource_uuid"
@@ -383,7 +380,7 @@ PY
 
 Crea **un segundo recurso Docker Compose Empty** con el Source Compose de la
 copia y su hostname/puerto HTTPS propios. La copia probada es `Pico Native
-Restore 31`, UUID `xwn7rsdcw84x4ypvbjltjiyq`, CID
+Restore 31`, UUID `YOUR_RESTORE_RESOURCE_UUID`, CID
 `7dc02e033f1a640c1af68aaf3cc1036dd3e87f3164b5ea58e7b2963579a42198`.
 Superó las diez peticiones HTTPS y la inspección de sólo lectura. Su Markdown
 conservó el hash editado indicado; la configuración pasó a
