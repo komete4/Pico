@@ -19,9 +19,15 @@ complete Spanish, and the order #19 → exact merge CI → #20 → exact merge C
 The conflict-free composition `e855e4a` and older candidate checks remain prior
 evidence, not a substitute for #20's merge checks. Frozen `f54234a` native,
 59-Markdown manual and theme archives keep their source/hash identities.
-The accepted 69-Markdown editorial B is being packaged for independent
-distribution `0.1.0-beta.1`, with a new final source, manifest and hashes still
-to be recorded. The label does not change Pico's inherited core version or API4.
+The accepted 69-Markdown editorial B is packaged for independent distribution
+`0.1.0-beta.1` from frozen package source `179e449f6da62f0446c43cdd50e135f0bf42eb72`.
+[Final asset/evidence identities](metrics/mission006/beta-final.json) record six
+actual assets. Native 379 files/521,039 ZIP bytes and website 458 files/679,471 ZIP
+bytes have their own `179e449` hashes. Core/default theme/lock remain identical to f542;
+native INSTALL/manifest alone account for +83 ZIP/+248 extracted bytes. The label
+does not change inherited core version/API4. PR22 retains final CI, which must
+be green before publication; final owner acceptance/merge/release is not asserted.
+A later documentation-only receipt does not rebuild or relabel those packages.
 No public tag/release, registry image, site update or community post is implied.
 M007/Pico Local and issue #21 remain deferred.
 

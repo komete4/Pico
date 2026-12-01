@@ -30,14 +30,17 @@ is reconstructed, but the edited live snapshot/mounts/full image remain needed.
 
 ## Next decisions, in order
 
-1. **R10/R19 — package and validate the accepted B.** The
-   owner selected editorial B, “Your website is a folder”, English first with
-   complete Spanish, and authorized #19 → CI → #20 → CI. #19 merged as `8a31348`
-   and passed all three workflows; #20 merged as `f04cb61` and passed all four
-   workflows/seven jobs. Stop publication on any final-package failure. Prepare the versioned 69-Markdown
-   B site from its own final source/manifest, with new hashes after validation.
-   The [single beta checklist](docs/revival/BETA.md#owner-acceptance) records the
-   decision. Frozen `f54234a` packages remain unchanged historical evidence.
+1. **R10/R19 — accept the prepared beta and finish its publication checks.**
+   Editorial B, English first with complete Spanish, is packaged as distribution
+   `0.1.0-beta.1` from frozen **package source `179e449f6da62f0446c43cdd50e135f0bf42eb72`**.
+   The [final candidate record](docs/revival/metrics/mission006/beta-final.json)
+   owns its six actual assets, hashes, sizes and evidence. M006 #19/#20 integration
+   is complete and verified. [PR #22](https://github.com/komete4/Pico/pull/22)
+   retains final CI; all required checks must be green before publication and
+   PR #22 will not be merged before final owner acceptance. A later documentation-only
+   receipt records that package source; it must not rebuild or relabel the assets.
+   [BETA.md](docs/revival/BETA.md) is the single acceptance checklist. Historical
+   `f54234a` files remain separate.
 2. **R11 — prepare the actual site switch.** Complete the real owner inventory,
    verified backup and restore-in-copy, then review the concrete Coolify
    image/mount/config diff. Preserve hola and all owner files. The
@@ -46,7 +49,7 @@ is reconstructed, but the edited live snapshot/mounts/full image remain needed.
    update gate, not an automatic prerequisite for a bounded beta publication.
 3. **R18/R19/R20 — approve the bounded public beta.** Use BETA.md as the one final
    acceptance checklist: artifact identities/licenses, applicable security and
-   accessibility results, maintenance scope, `0.1.0-beta.1` preparation and English
+   accessibility results, maintenance scope, prepared `0.1.0-beta.1` assets and English
    draft under `komete4`. Release/tag, registry, server and upstream actions each
    need explicit approval. No invented download URLs or official succession.
 4. **Defer further product work.** Pico Local stays an idea in
@@ -89,12 +92,15 @@ is reconstructed, but the edited live snapshot/mounts/full image remain needed.
 - **R16:** the assisted session and its installation friction are now recorded;
   total installation time/help counts, independent beginner success and real-site
   restoration remain unverified. Actual zoom/assistive technology are separate.
-- The owner has accepted B and the ordered integrations. Public beta
-  `0.1.0-beta.1` is being prepared with a new B69 ZIP and distribution manifest;
-  that label is separate from inherited core/API numbering. Final source,
-  hashes and checks remain to be recorded. Release/tag, registry publication,
-  server changes, sensitive settings and the community post remain separately
-  authorized actions. No frozen `f54234a` file is relabelled as the new beta.
+- The owner accepted B and the ordered integrations. Beta `0.1.0-beta.1` now
+  has six prepared assets bound to package source `179e449`, including the 69-Markdown website. The
+  distribution version is separate from inherited core/API numbering. The native
+  ZIP is 521,039 bytes (+83 from historical f542); only INSTALL and its manifest
+  differ, adding 248 extracted bytes. Core/default theme/lock remain identical.
+  Final owner acceptance, required PR22 CI, maintenance/limits and the concrete
+  release/tag action remain distinct from preparation. Registry, server/settings
+  and community actions require separate authorization. A later documentation-only receipt
+  neither changes those package hashes nor reattributes historical f542 files.
 
 ## Ordered backlog
 

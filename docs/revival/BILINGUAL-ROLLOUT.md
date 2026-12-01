@@ -174,6 +174,15 @@ inside the rewritten path, `/en%2Flearn%2Fmarkdown`, returns 404 under Apache's
 default policy. Keep that distinction; the PHP preview's encoded-path behavior
 is not permission to relax Apache's `AllowEncodedSlashes` policy.
 
+The prepared 69-Markdown target from package source `179e449` also passes the
+synthetic old CabrOS (`bad311bc`) → new website (`179e449`) → old rehearsal.
+Its 46 HTTP checks/four safe stops preserve all owner-fixture bytes, configuration,
+branding and rollback. See [final package evidence](metrics/mission006/beta-final.json).
+This does not replace the required snapshot/restore test of the actual live
+owner data. Final CI is linked in [PR22](https://github.com/komete4/Pico/pull/22)
+and must be green before publication; it will not be merged without final
+owner acceptance. No host action is authorized by those package checks.
+
 ## Existing Coolify resource: required live inputs
 
 The target is the owner's **existing editable installation**, not the original
@@ -193,7 +202,7 @@ network name, resource ID or private file URL is supplied by guesswork here.
 | Actual data locations | Inventory every host source → container destination for content, config, assets and themes, plus custom external paths/plugins. Identify which files exist only in the image or current container. Missing mounts must not be guessed from the new kit's defaults. |
 | Complete backup | Capture engine, dependencies and all owner data/settings while publication is paused. Record backup archive SHA256 and a relative-path/SHA256 inventory, including actual `content/hola.md`; retain a protected copy outside the served tree and another failure domain. |
 | Restore evidence | Restore that exact backup into a fresh disposable copy and match the full inventory, owner-file bytes, parsed config values and critical old HTML. The synthetic CRLF hola fixture does not satisfy this input. |
-| New input | Record the new selected B69 source/archive SHA, versioned distribution manifest and theme. Beta `0.1.0-beta.1` is being prepared with its own final source/hashes, separate from core/API numbering. Frozen `f54234a` candidates keep their identities in [candidates.json](metrics/mission006/candidates.json); their 59-page manual SHA is not the new B69 SHA. |
+| New input | Prepared beta package source `179e449f6da62f0446c43cdd50e135f0bf42eb72` has six actual assets in [beta-final.json](metrics/mission006/beta-final.json); B69 website SHA=`e5d86c1313eaeb9966e4c6a6c22323f902c99c0b009240796b98d4c21edc5d3a`. Record that manifest and the reviewed owner-specific config/theme diff. Distribution 0.1.0-beta.1 is separate from core/API. Historical f542 archives keep [their original identities](metrics/mission006/candidates.json). A later documentation-only receipt neither rebuilds that package source nor changes its hashes. |
 
 ## Conditional update and rollback sequence
 

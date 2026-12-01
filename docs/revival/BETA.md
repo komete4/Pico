@@ -19,7 +19,9 @@ workflows/seven jobs on #20 now pass, completing the ordered integration checks.
 `f54234a` packages keep their original evidence identities.
 
 Measured M003 and frozen manual artifacts retain their original commit/hash
-identities; the selected new beta package needs its own checksums and checks.
+identities. The selected new beta is already packaged from frozen package source
+`179e449f6da62f0446c43cdd50e135f0bf42eb72`, with its own checksums/manifests in
+[beta-final.json](metrics/mission006/beta-final.json).
 Green automation does not replace
 a human beginner session, actual zoom/editor/assistive-technology observations,
 a real-site pilot or owner approval of an artifact/communication.
@@ -30,8 +32,11 @@ those settings. Governance/enforcement proposals below are still unexecuted.
 The optional CabrOS theme is integrated; the native starter remains the default.
 M006 [#17](https://github.com/komete4/Pico/issues/17) and
 [#18](https://github.com/komete4/Pico/issues/18) are integrated through #19/#20.
-The remaining beta work is final verification, packaging and explicit publication
-acceptance; the integration decision does not authorize changing the live server.
+The remaining beta work is final CI/owner acceptance and the concrete publication
+action; packaging is complete. [PR #22](https://github.com/komete4/Pico/pull/22)
+retains the final checks, all of which must be green before publication. It will
+not be merged before final owner acceptance. The integration decision does not
+authorize changing the live server.
 
 The [30 November assisted K4 LAB session](user-test/ASSISTED-2026-11-30.md)
 is now documented: verified packages, reported 15.5-second Docker build,
@@ -74,14 +79,14 @@ site deployment and an upstream post each require their own authorization.
 
 | Existing work | Scope | Already checked | Required before the next action |
 | --- | --- | --- | --- |
-| R11/R15: presentation | M006 integration / public beta | Owner accepted editorial B, English first and complete Spanish; existing 48 captures and automated keyboard/mobile/contrast evidence retained. | Preserve that decision. Record any still-unchecked selected-page keyboard/zoom observations and issues; do not turn homepage acceptance into an accessibility certification. |
-| R03/R10: integration | Complete for the merged inputs | #19 merged `8a31348` and passed all three merge workflows before #20 merged `f04cb61`; all four #20 workflows/seven jobs now pass, including beta 46611680244. | Retain exact-merge evidence. The new final beta package must still carry its own source/manifest and matching validation; integration success is not a release action. |
+| R11/R15: presentation | M006 integration / public beta | Owner accepted editorial B, English first and complete Spanish; historical 48 captures retained, plus 12 current EN/ES home captures at 1440/390/320 CSS px light/dark without a critical defect found in those views. | Preserve that decision. Record any still-unchecked selected-page keyboard/zoom observations and issues; do not turn homepage acceptance into an accessibility certification. |
+| R03/R10: integration | Complete for the merged inputs | #19 merged `8a31348` and passed all three merge workflows before #20 merged `f04cb61`; all four #20 workflows/seven jobs now pass, including beta 46611680244. | Retain exact-merge evidence. Prepared `179e449` assets have their own manifests and measured checks; final CI is linked in PR22 and must be green before publication. Integration success is not a release action. |
 | R04/R09/R14: security and licenses | Public beta | Seven locked libraries, real advisory/platform checks, MIT/third-party notices, private-file denial and read-only server profiles. | Confirm no unresolved blocking finding; use the integration checks for the selected commit and retain the evidence. Recheck advisories only if the release is delayed or inputs change. Do not promise universal security. |
-| R10/R19: downloadable distribution | Public beta | Seven historical frozen native/manual/theme/Compose archives retain hashes and checks. B is selected; durable public wording and a new 69-Markdown editorial ZIP are being prepared. | With merge verification complete, package the selected beta once from its final clean source; record its new versioned manifest, hashes, sizes and matching checks. Approve the actual public asset catalog/download names. Preserve every f54234a original; its 59-page manual hash is not the B69 identity. |
-| R11/R16: human use and accessibility | Public beta | Assisted owner installation/publication is documented separately from automation. | Publish the limits: assistance was needed, total install time is unmeasured, independent beginner validation is pending. Actual selected-page keyboard/zoom review must have a result; no accessibility certification claim. |
+| R10/R19: downloadable distribution | Public beta | Six actual assets are frozen at package source `179e449`, including the 458-file/69-Markdown website; manifests/hashes and local/Linux evidence are in beta-final.json. The seven f542 review archives remain historical. | Owner accepts the exact six-asset manifest/names/hashes and concrete release/tag. Keep that package source unchanged after this documentation receipt; never use the historical 59-page manual SHA as B69 identity. |
+| R11/R16: human use and accessibility | Public beta | Assisted owner installation/publication is documented separately from automation. | Owner accepts the disclosed limits: assistance was needed, total installation time is unmeasured, independent beginner validation remains pending. Retain the partial historical zoom record without attaching it to this package; no accessibility certification claim. |
 | R11: site update | Server update only | Bounded copy/rollback fixtures and the [Coolify preservation procedure](BILINGUAL-ROLLOUT.md). | Capture the actual resource/mount/image definition and live owner snapshot; verify backup and restoration in a copy, preserve hola/config/other owner files, review the exact diff, then obtain explicit deployment authorization. Verify post-update EN root/ES, content/private/404 behavior and rollback triggers. |
 | R18/R20: maintenance | Public beta | Fork-owned issue/security intake works; PHP 8.3–8.5 are the tested range. | Owner confirms `komete4` as the best-effort contact/maintainer and accepts the initial support limits. Decide the concrete enforcement/alerts proposal below without pretending it is already applied. No SLA or untested plugin/architecture promise. |
-| R18/R19: version and communication | Publication | Independent distribution `0.1.0-beta.1`, final asset catalog and [English community draft](COMMUNITY-DRAFT.md) are in preparation. | Owner approves the exact versioned manifest/commit/limits and concrete release action. Keep distribution numbering separate from core/API. Separately approve registry, site or upstream actions; verify real links before announcing downloads. |
+| R18/R19: version and communication | Publication | Independent distribution `0.1.0-beta.1` has a frozen `179e449` asset catalog; the [English community draft](COMMUNITY-DRAFT.md) remains unsent. | Owner approves the exact versioned manifest/commit/limits and concrete release action. Keep distribution numbering separate from core/API. Separately approve registry, site or upstream actions; verify real links before announcing downloads. |
 
 A limited experimental beta can invite independent testing with R16 still open,
 provided that limitation is explicit and the owner accepts the scope. Independent
@@ -92,10 +97,13 @@ trial into an independent one or relax an actual installation/security defect.
 This preparation reconciles phase-specific copy in the native/manual entry
 points without inventing published assets: release links are conditional on
 availability and CI artifacts remain tied to an identified source/manifest.
-The accepted B homepage and that small wording/version change justify **one**
-final packaging/validation now that integration verification is complete. They do not justify
-rebuilding the old frozen artifacts, reattributing their hashes or adding product
-features. M007/Pico Local and #21 remain deferred.
+That final packaging is complete at package source `179e449`. A later
+documentation-only commit is a receipt for the existing assets, not a new
+packaging source: do not rebuild or rehash those assets, or substitute archives
+automatically produced by the documentation checkout for the accepted set.
+Final CI remains linked in PR22 and must be green before publication. No public
+release/tag, registry image or community message is implied. M007/Pico Local and
+#21 remain deferred.
 
 ## Owner acceptance
 
@@ -109,17 +117,21 @@ and three entry points explain Pico before presenting the reference material.
 The complete manual remains one link away. A is useful for documentation-first
 reading but starts with more prose. This is a presentation choice, not a feature
 or performance change. B has 69 Markdown files including translated hubs/specimens;
-the frozen base manual has 59. The new B ZIP needs its own final source/hash;
-it must not borrow a 59-page manual hash.
+the frozen base manual has 59. The prepared website from `179e449` ZIP has its own source/hash
+and is not the historical 59-page manual.
 
 | View on WIN11-WORK | English | Spanish |
 | --- | --- | --- |
-| A: manual homepage | [8110](http://127.0.0.1:8110/) | [8110/es](http://127.0.0.1:8110/es) |
-| B: editorial homepage | [8111](http://127.0.0.1:8111/) | [8111/es](http://127.0.0.1:8111/es) |
+| Current `179e449` website | [8130](http://127.0.0.1:8130/) | [8130/es](http://127.0.0.1:8130/es) |
+| Historical A: manual homepage | [8110](http://127.0.0.1:8110/) | [8110/es](http://127.0.0.1:8110/es) |
+| Historical f542 B: editorial homepage | [8111](http://127.0.0.1:8111/) | [8111/es](http://127.0.0.1:8111/es) |
 
 The local comparison is `artifacts/beta-review-2026-12-01/index.html`; it reuses
 frozen `f54234a` captures in EN/ES at 1440/390 CSS px. These local files/previews
-are not public URLs or evidence of actual zoom.
+are not public URLs or evidence of actual zoom. The new `179e449` preview uses 8130;
+its 12 captures in `artifacts/beta-0.1.0-beta.1/visual-final/` cover EN/ES homes,
+1440/390/320 CSS px and light/dark with no product JavaScript. No critical defect
+was found in those sampled views; this is not a full accessibility certification.
 
 The B selection is recorded above. Retain the owner's pages/device/assistance
 notes and any reported issues. For still-unchecked observations, check the EN/ES switch
@@ -206,23 +218,22 @@ automatic inactivity closure in the recovery process, and no obligation for the
 original authors to support this fork.
 
 Keep historical core/API numbering intact until a separately reviewed version
-decision. A future experimental artifact must identify itself as the
+decision. Each experimental artifact must identify itself as the
 **independent revival**, give its exact source/hash, and distinguish a prerelease
 from stable. Semantic Versioning remains the reference for API/configuration
 compatibility; do not claim the official Pico 3 release or reuse upstream assets
-as evidence of succession. Independent distribution **`0.1.0-beta.1` is being
-prepared**, separate from the inherited core version and API4. Its versioned
-distribution manifest must record the actual final source and asset hashes;
-no public tag/release is established here. Keep the #19/#20 integration commits
-and installer origin distinct from the final package source. Frozen `f54234a`
-archives stay historical inputs, not the new B69 release identity. The
-[earlier asset catalog](metrics/mission006/beta-assets.json) and local
-`artifacts/beta-review-2026-12-01/downloads/` preserve those review copies; final
-beta filenames and hashes will be recorded after packaging, before any upload
-or announcement.
+as evidence of succession. Independent distribution **`0.1.0-beta.1` is prepared
+from package source `179e449`**, separate from inherited core version/API4. The [final candidate record](metrics/mission006/beta-final.json)
+identifies its actual source, six assets, manifests, sizes and hashes. No public
+tag/release is established here. Keep #19/#20 integration commits and installer
+origin distinct from that package source. Frozen `f54234a` archives and the [earlier catalog](metrics/mission006/beta-assets.json)
+stay historical, not new B69 identities. Local delivery is retained in
+`artifacts/beta-0.1.0-beta.1/delivery/`. A later documentation-only receipt does not
+change that package source, its bytes or hashes; publication approval must identify the
+existing `179e449` assets and exact release/tag action.
 
-The intended final catalog has **six** assets: native ZIP and tar, the selected
+The frozen `179e449` catalog has **six actual** assets: native ZIP and tar, the selected
 B69 website ZIP, optional theme ZIP, and native/website Compose ZIPs. The older
 seven-file review catalog remains historical; it does not add an unselected A
-manual to the new beta release. Final filenames and hashes are not assigned by
-that older catalog.
+manual to the new beta. Names and hashes come from the final `179e449` manifest, not
+that older catalog or a later documentation-only checkout.

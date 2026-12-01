@@ -17,7 +17,8 @@ PRs #7–#16, including optional CabrOS [#12](https://github.com/komete4/Pico/pu
 and now #19/#20 are integrated; [CHANGES.md](CHANGES.md) records the history. CabrOS
 remains selectable, with the native starter unchanged as the default.
 Source integration does not establish official succession, a public tag/release
-or a server rollout. Independent beta `0.1.0-beta.1` is being prepared separately.
+or a server rollout. Independent beta `0.1.0-beta.1` is prepared separately at
+package source `179e449f6da62f0446c43cdd50e135f0bf42eb72`; PR22 is open, not merged.
 
 These three runs **completed successfully on #19 merge
 `8a313487af67f65b82af8439424f2836976d211b`**:
@@ -118,13 +119,55 @@ selection. [BETA.md](BETA.md) owns the single final checklist and
 separates integration, beta publication, actual-site changes and future work.
 The ready download copies/manifest are in that local review's `downloads/`;
 unique names resolve the two manual ZIP basenames without changing bytes.
-The selected 69-Markdown B site is now being packaged as a new versioned beta
-input. Independent distribution `0.1.0-beta.1` is separate from inherited
-core/API numbering. The six intended final assets are native ZIP/tar, B69
-website ZIP, optional theme ZIP and native/website Compose kits. Their final
-source, manifest, hashes and validation results will be recorded after the
-build; none borrows a frozen `f54234a` hash. No release, upload or upstream
-message under `komete4` is asserted. M007/Pico Local and #21 remain deferred.
+The selected B69 is now a prepared artifact from package source `179e449`, not just a preview.
+[The final candidate record](metrics/mission006/beta-final.json) owns its six
+actual native ZIP/tar, website ZIP, theme ZIP and native/website Compose assets.
+No prepared `179e449` asset borrows a historical f542 hash. M007/Pico Local and #21 remain deferred.
+
+## Prepared experimental beta 0.1.0-beta.1 · package source `179e449`
+
+The package source is `179e449f6da62f0446c43cdd50e135f0bf42eb72`, proposed in
+[PR #22](https://github.com/komete4/Pico/pull/22), which remains open pending
+final owner acceptance. Distribution versioning is separate from inherited
+core/API numbering. Files are retained in
+`artifacts/beta-0.1.0-beta.1/delivery/`; their manifests/checksums identify package source `179e449`.
+
+| Package | Files | Extracted bytes | ZIP bytes | ZIP SHA256 |
+| --- | ---: | ---: | ---: | --- |
+| Native | 379 | 1,642,717 | 521,039 | `4065c46cd65e721241d93056ee6969ed245787890647c24a33ae50f77a0a7228`|
+| B69 website | 458 | 1,965,241 | 679,471 | `e5d86c1313eaeb9966e4c6a6c22323f902c99c0b009240796b98d4c21edc5d3a`|
+
+Against frozen f542, the native differs only in INSTALL and its build manifest:
++83 ZIP bytes and +248 extracted bytes. Core, default theme and distribution
+lock stay byte-identical; seven runtime libraries remain. These figures belong
+to package source `179e449` and do not rewrite any earlier metric.
+
+Local `179e449` evidence passes editorial-package/repeatability, manual 224 HTTP,
+bilingual 281 HTTP/876 no-JavaScript browser cases and 13 Compose input checks.
+The synthetic `bad311bc` with CabrOS → `179e449` with 69 Markdown → old rehearsal passes 46 HTTP/four safe stops,
+including owner-fixture bytes, config/branding and exact rollback. No actual
+owner hola source or real-site rollback is implied.
+
+Exact-source Linux [functional 46613597088](https://github.com/komete4/Pico/actions/runs/46613597088),
+[servers 46613596843](https://github.com/komete4/Pico/actions/runs/46613596843) and
+[Compose 46613596883](https://github.com/komete4/Pico/actions/runs/46613596883) passed.
+Native/website/theme metrics and ZIP bytes match Windows/Linux; the same e5d8
+website ZIP passed Docker. Final beta/PR checks are linked in PR22, including
+[source beta 46613596916](https://github.com/komete4/Pico/actions/runs/46613596916) and
+[PR beta 46613650820](https://github.com/komete4/Pico/actions/runs/46613650820).
+Their completion is not asserted here: all required checks must be green before
+publication.
+
+The new preview is [8130 EN](http://127.0.0.1:8130/) / [ES](http://127.0.0.1:8130/es).
+Twelve current EN/ES home captures at 1440/390/320 CSS px, light/dark, no product JS,
+found no critical defect in those views. The real 200% observation remains tied
+to historical f542 B; it is not reattributed to the `179e449` package. No independent beginner or
+assistive-technology certification is claimed.
+
+A following documentation-only commit is a receipt for package source
+`179e449`. It neither rebuilds nor rehashes that source; any archives automatically
+built from the receipt checkout are not substituted for this frozen set. No public release/tag, registry upload, server change or
+upstream message under `komete4` is asserted.
 
 ## Integrated documentation and manual
 

@@ -43,6 +43,11 @@ source commit, manifests and checksums. Use the repository's
 or [release assets when available](https://github.com/komete4/Pico/releases);
 GitHub's source ZIP is different from the prepared installation.
 
+The candidate prepared for final review is **0.1.0-beta.1**, an independent
+distribution label that leaves the inherited core/API numbering intact.
+[The beta preparation PR](https://github.com/komete4/Pico/pull/22) identifies the
+chosen bilingual homepage, exact source, artifact checks and remaining limits.
+
 An owner-assisted installation and Markdown publication worked on a real site.
 It also exposed installation friction, which we have recorded rather than
 calling it an easy independent beginner trial. Backup/rollback fixtures,
