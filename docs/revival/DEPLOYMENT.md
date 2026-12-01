@@ -74,7 +74,7 @@ as HTTP 200 HTML. A successful status alone did not establish valid crawl rules.
 
 | Root path | Candidate policy |
 | --- | --- |
-| `/robots.txt` | Ship the 153-byte UTF-8 default-allow policy in the native build and serve it as static `text/plain`. Private-file protection remains a server responsibility. |
+| `/robots.txt` | Ship the UTF-8 default-allow policy in the native build and serve it as static `text/plain`. Private-file protection remains a server responsibility. |
 | `/sitemap.xml`, `/llms.txt` | Serve the exact static file when deliberately published; otherwise return a real 404, never homepage HTML. |
 
 The exact-path exceptions are implemented in Apache `.htaccess`, the preview
@@ -90,10 +90,13 @@ Existing practice was checked against Landing Factory commit `6764b468`:
 `docs/MEASUREMENT_CONTRACT.md` and `docs/OPTIMIZACION_ENTREGA.md`. The retained
 principle is a verified benefit without extra framework, analytics or cache work.
 
-Local native ZIP/tar distribution HTTP and preview checks pass for the development
+Local native ZIP/tar distribution HTTP and preview checks pass for the clean
 candidate. They check the robots MIME/policy, absent optional-file 404s and retained
-private-path denial. The added Apache/Nginx/proxy checks and Linux-only crawler-file
-symlink denial await CI; no new exact-head CI success or production fix is claimed.
+private-path denial. Review the linked PR's exact-head CI for Apache/Nginx/proxy,
+Linux-only crawler-file alias protection and the bounded old/new/old migration.
+That fixture requires identical core/default theme/lock bytes, explicitly checks
+the reviewed server-rule hashes and still rejects owner-modified `.htaccess`.
+No production fix is claimed before deployment.
 The owner's linked PSI report was inspected in Chrome: 100/100/100/92, 323
 robots syntax errors, Lighthouse 13.6.0, emulated Moto G Power/slow 4G, captured
 2026-12-01 at 14:58 CET, without field data. This is the existing report, not a

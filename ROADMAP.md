@@ -33,8 +33,9 @@ is reconstructed, but the edited live snapshot/mounts/full image remain needed.
 The bounded [#23](https://github.com/komete4/Pico/issues/23) candidate corrects
 root crawler-file fallback: native default-allow robots, and real 404s for absent
 optional sitemap/llms files. No sitemap or llms file is published in this scope.
-Local native ZIP/tar and preview checks pass; CI, coordinated two-file deployment
-approval and post-deployment PSI remain pending. Preserve the live owner's newer
+Local native ZIP/tar and preview checks pass; verify exact-head CI in the linked
+PR before coordinated two-file deployment approval and post-deployment PSI.
+Preserve the live owner's newer
 theme/CSS/appearance script, configuration and hola by the reviewed
 [delta/rollback procedure](docs/revival/DEPLOYMENT.md#issue-23-root-crawler-documents).
 Core, themes and configuration are unchanged; frozen `179e449`, `7ef71c2` and
