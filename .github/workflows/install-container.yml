@@ -34,6 +34,10 @@ jobs:
           native_sha=$(sha256sum dist/pico-revival-candidate.zip | cut -d' ' -f1)
           python3 scripts/build-lab.py --archive dist/pico-revival-candidate.zip \
             --artifact-sha256 "$native_sha" --theme cabros --editorial --output artifacts/compose-manual
+          python3 scripts/build-cabros.py --output artifacts/compose-theme
+          python3 scripts/assemble-release.py --source "$GITHUB_WORKSPACE" \
+            --native dist --editorial artifacts/compose-manual --theme artifacts/compose-theme \
+            --output artifacts/compose-release-delivery
 
       - name: Verify preparation, repeatability and rejected inputs
         run: |
@@ -54,12 +58,14 @@ jobs:
           docker version
           docker compose version
           python3 tests/compose.py --archive dist/pico-revival-candidate.zip \
+            --kit artifacts/compose-release-delivery/pico-compose-native-0.1.0-beta.1.zip \
             --previous-archive artifacts/compose-previous/pico-revival-candidate.zip \
             --output artifacts/compose-native-smoke.json
 
       - name: Exercise manual-site Compose install with the same protections
         run: |
           python3 tests/compose.py --archive artifacts/compose-manual/pico-lab-manual.zip \
+            --kit artifacts/compose-release-delivery/pico-compose-website-0.1.0-beta.1.zip \
             --output artifacts/compose-manual-smoke.json
 
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -68,6 +74,7 @@ jobs:
           name: compose-installation-evidence
           path: |
             artifacts/compose-inputs.json
+            artifacts/compose-release-delivery/SHA256SUMS
             artifacts/compose-*-smoke.json
             artifacts/compose-manual/metrics.json
             artifacts/compose-manual/SHA256SUMS

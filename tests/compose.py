@@ -38,9 +38,30 @@ def smoke(args):
             sock.bind(("127.0.0.1", 0))
             port = sock.getsockname()[1]
         installation = stage / "site"
-        subprocess.run([sys.executable, str(ROOT / "deploy/compose/prepare.py"), "--archive", str(archive),
-                        "--artifact-sha256", sha, "--base-url", f"http://127.0.0.1:{port}/",
-                        "--port", str(port), "--output", str(installation)], check=True)
+        kit_sha = None
+        if args.kit:
+            kit = Path(args.kit).resolve()
+            kit_sha = hashlib.sha256(kit.read_bytes()).hexdigest()
+            prepare.safe_zip(kit)
+            extracted = stage / "release-kit"
+            prepare.archive_tools.unpack(kit, extracted)
+            manifests = list(extracted.glob("*/kit-manifest.json"))
+            assert len(manifests) == 1, "Expected one complete release kit"
+            installation = manifests[0].parent
+            manifest = json.loads(manifests[0].read_text(encoding="utf-8"))
+            prepare.inventory(installation, manifest, {"kit-manifest.json"})
+            assert manifest["input_archive_sha256"] == sha and manifest["source_dirty"] is False
+            metadata = json.loads((installation / "installation.json").read_text(encoding="utf-8"))
+            assert metadata["candidate_archive_sha256"] == sha
+            assert metadata["candidate_source_commit"] == manifest["source_commit"]
+            port = metadata["policy"]["host_port"]
+            assert metadata["base_url"] == f"http://127.0.0.1:{port}/"
+            with socket.socket() as probe:
+                probe.bind(("127.0.0.1", port))
+        else:
+            subprocess.run([sys.executable, str(ROOT / "deploy/compose/prepare.py"), "--archive", str(archive),
+                            "--artifact-sha256", sha, "--base-url", f"http://127.0.0.1:{port}/",
+                            "--port", str(port), "--output", str(installation)], check=True)
         compose = ["docker", "compose", "--project-directory", str(installation), "-p", project,
                    "-f", str(installation / "compose.yaml")]
         data = installation / "data"
@@ -289,7 +310,7 @@ echo json_encode(['php' => PHP_VERSION, 'uid' => posix_geteuid(), 'dom' => exten
             upgrade_evidence = artifact_upgrade_rollback() if args.previous_archive else {"status": "not requested"}
             evidence = {"status": "passed on disposable local Docker; no registry push or remote host",
                         "profile": provenance["profile"], "source_commit": provenance["candidate_source_commit"],
-                        "archive_sha256": sha, "base_image": provenance["base_image"],
+                        "archive_sha256": sha, "release_kit_sha256": kit_sha, "base_image": provenance["base_image"],
                         "image_id": image["Id"], "image_platform": image["Os"] + "/" + image["Architecture"],
                         "image_bytes": image["Size"], "runtime": runtime, "requests": requests,
                         "first_start": "docker compose up --build --detach --wait",
@@ -312,6 +333,7 @@ echo json_encode(['php' => PHP_VERSION, 'uid' => posix_geteuid(), 'dom' => exten
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--archive", required=True)
+    parser.add_argument("--kit", help="Test the exact assembled release ZIP instead of regenerating its installation")
     parser.add_argument("--previous-archive", help="Distinct clean native ZIP for the artifact upgrade/rollback fixture")
     parser.add_argument("--output", default="artifacts/compose-smoke.json")
     smoke(parser.parse_args())
