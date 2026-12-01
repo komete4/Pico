@@ -21,8 +21,7 @@ context. See [Coolify's Compose documentation](https://coolify.io/docs/applicati
 
 | Item | Recorded value |
 | --- | --- |
-| Panel | Coolify **4.7.10**, `https://cool.cabral.es/` |
-| Selected server | K4LAB, server `1`, destination `msoqn6rgqrc2vlwxs2nxupor` |
+| Panel | Coolify **4.7.10** |
 | Host | `komete4.com`, Linux x86_64 |
 | Docker / Compose | **29.10.1 / 5.8.1** |
 | Project / environment | K4 LAB / production; two new isolated resources |
@@ -31,14 +30,12 @@ context. See [Coolify's Compose documentation](https://coolify.io/docs/applicati
 | Frozen engine source | `1c9f353265ce14dcf42542e1afa43c612c9d66a1` |
 | New pilot root | `/srv/pico-native-pilot-31` — absent at initial inspection |
 | New restoration root | `/srv/pico-native-restore-31` — absent at initial inspection |
-| Pilot resource | `Pico Native Pilot 31`, UUID `daqsrsdarcuozebixioehsyh` |
 | Pilot public URL | [https://pico-native-31.187-33-149-20.nip.io/](https://pico-native-31.187-33-149-20.nip.io/) — DNS and TLS verified |
 | Exact Source Compose | [Pilot](metrics/coolify-panel-2026-12-01/source-pilot.yaml) / [restoration](metrics/coolify-panel-2026-12-01/source-restore.yaml) |
 | Generated Compose | Captured on the host; digests in [evidence.json](metrics/coolify-panel-2026-12-01/evidence.json) |
 | Panel deployment | Stock build-only Compose accepted; official pinned PHP 8.4.28; healthy |
 | Resource routing | Protocol `HTTPS`, own hostname, internal port `8080`; Force HTTPS and Noindex enabled per resource |
 | Initial / replaced / resumed pilot CID | `11e4052f3910` → `07b4f73fbd5d` → `aedc1ef00d02` (full IDs in evidence) |
-| Restoration resource | `Pico Native Restore 31`, UUID `xwn7rsdcw84x4ypvbjltjiyq` |
 | Restoration public URL | [https://pico-restore-31.187-33-149-20.nip.io/](https://pico-restore-31.187-33-149-20.nip.io/) — DNS and TLS verified |
 | Restoration CID / image | CID `7dc02e033f1a`; image `e1fbc5a89548` (full IDs in evidence) |
 | Runtime | PHP **8.4.28**, DOM/native mbstring, seven runtime libraries, UID/GID `33:33` |
@@ -54,7 +51,7 @@ part of the experiment.
 
 ## 1. Prepare files on the selected Docker host
 
-Use the terminal for **K4LAB**, not the server running the Coolify controller.
+Use the terminal for **the target Docker server**, not the server running the Coolify controller.
 The operator needs permission to create the chosen fresh directory, access to
 the local Docker daemon, `curl`, `sha256sum`, Python 3 and standard shell tools.
 No host PHP, Composer or new host package installation is needed for this kit.
@@ -152,7 +149,7 @@ completed evidence record.
 ## 2. Create and deploy the isolated resource
 
 1. In K4 LAB choose **New resource → Docker Compose**, without Git, and select
-   **K4LAB**. In this version the URL identifies `docker-compose-empty`.
+   **the target Docker server**. In this version the URL identifies `docker-compose-empty`.
 2. Paste the complete `coolify-pilot.yaml` into the Compose editor and create
    the service. This tested version accepts the stock build-only service with
    the absolute context; do not add an image field or change its pull policy.
@@ -227,7 +224,7 @@ container. Substitute your resource UUID (or its exact container name shown in
 the panel if a different naming convention is used):
 
 ```sh
-resource_uuid=daqsrsdarcuozebixioehsyh
+resource_uuid=YOUR_PILOT_RESOURCE_UUID
 docker inspect --format 'CID={{.Id}} Image={{.Image}} User={{.Config.User}} RootRO={{.HostConfig.ReadonlyRootfs}} Health={{.State.Health.Status}}' "pico-$resource_uuid"
 docker inspect --format '{{json .Mounts}}' "pico-$resource_uuid"
 docker inspect --format '{{json .NetworkSettings.Networks}}' "pico-$resource_uuid"
@@ -364,7 +361,7 @@ PY
 
 Create **a second Docker Compose Empty resource** with the restoration Source
 Compose and its own HTTPS hostname/port settings. The tested copy is `Pico
-Native Restore 31`, UUID `xwn7rsdcw84x4ypvbjltjiyq`, CID
+Native Restore 31`, UUID `YOUR_RESTORE_RESOURCE_UUID`, CID
 `7dc02e033f1a640c1af68aaf3cc1036dd3e87f3164b5ea58e7b2963579a42198`.
 It passed all ten HTTPS checks and the read-only runtime inspection. Its
 Markdown hash remained the edited value above; the configuration hash became
