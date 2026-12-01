@@ -153,7 +153,7 @@ candidate CI linked by the metrics; 320/390 px viewports are not actual zoom.
 Installation preparer `1fab3d8` passes [exact-push Compose CI](https://github.com/komete4/Pico/actions/runs/46530112047):
 13 input checks, 45 native/24 manual HTTP requests, read-only UID 33, persistent
 owner edits, recreation, all-data restoration and old/current/old image recovery.
-The Coolify variant passes locally on Docker, not in a Coolify panel. Images are
+This historical run exercised the Coolify variant in local Docker. The subsequent #31 pilot verified the native beta in Coolify 4.7.10. Images are
 about 515 MB uncompressed on the tested `linux/amd64` platform; that is the PHP/
 Apache container footprint, separate from the small Pico ZIP. No OCI bit-for-bit
 reproducibility, arm64 acceptance or registry publication is claimed.
