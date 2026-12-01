@@ -2,7 +2,7 @@
 """Exercise the documented one-line installer on disposable LOCAL Linux Docker. MIT."""
 import argparse
 import hashlib
-import http.client
+import http.client as http_client
 import json
 import os
 from pathlib import Path
@@ -123,7 +123,7 @@ def test(args):
                 assert result.returncode == 0, result.stdout + result.stderr
 
         def http(path, status, marker=None):
-            connection = http.client.HTTPConnection("127.0.0.1", 8132, timeout=15)
+            connection = http_client.HTTPConnection("127.0.0.1", 8132, timeout=15)
             connection.request("GET", path)
             response = connection.getresponse()
             data = response.read()
