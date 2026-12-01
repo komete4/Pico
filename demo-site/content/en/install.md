@@ -182,3 +182,8 @@ too: a session by someone familiar with servers does not automatically equal
 a nontechnical beginner trial. R11 and R16 stay open until the evidence for
 each requirement is evaluated. A reported GKS installation does not by itself
 close R16.
+
+
+## Coolify
+
+[Coolify 4.7.10 deployment, persistence, and recovery guide](https://github.com/komete4/Pico/blob/revival/docs/revival/COOLIFY.md)
