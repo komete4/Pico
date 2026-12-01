@@ -269,3 +269,23 @@ dd { margin-inline-start: 1.5rem; }
     .home-scores { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .home-scores > div:nth-child(odd) { border-inline-start: 0; }
 }
+
+@media (width > 56rem) {
+    .home-bridge:has(.home-scores) { padding-inline: 0; }
+    .home-bridge:has(.home-scores) > div { width: 100%; }
+    .home-scores {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+        column-gap: 0;
+    }
+    .home-scores > div { gap: .5rem; border-inline-start: 0; }
+    .home-scores dd {
+        font-size: clamp(2rem, 3.5vw, 3.25rem);
+        line-height: 1.05;
+        letter-spacing: -.06em;
+    }
+    .home-scores dt {
+        font: var(--small)/1.5 var(--mono);
+        text-transform: uppercase;
+        letter-spacing: .06em;
+    }
+}
