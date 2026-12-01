@@ -38,7 +38,9 @@ def check(args):
         assert set(names) == set(manifest["files_sha256"]) | {"cabros-manifest.json"}, "Theme inventory differs"
         files = {name: source.read(name) for name in manifest["files_sha256"]}
         assert all(hashlib.sha256(data).hexdigest() == manifest["files_sha256"][name] for name, data in files.items())
-        assert not any(Path(name).suffix.lower() in {".js", ".woff", ".woff2", ".php"} for name in files)
+        scripts = {name for name in files if Path(name).suffix.lower() == ".js"}
+        assert scripts == {"themes/cabros/appearance.js"}, scripts
+        assert not any(Path(name).suffix.lower() in {".woff", ".woff2", ".php"} for name in files)
         assert b"Copyright (c) 2012 Dev7studios Ltd" in files["themes/cabros/LICENSE.md"]
     results = []
     with tempfile.TemporaryDirectory(prefix="pico-cabros-package-test-") as temporary:
