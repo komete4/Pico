@@ -186,4 +186,4 @@ close R16.
 
 ## Coolify
 
-[Coolify 4.7.10 deployment, persistence, and recovery guide](%base_url%?en/coolify)
+[Coolify 4.7.10 deployment, persistence, and recovery guide](%base_url%?en/install/coolify)
