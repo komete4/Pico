@@ -181,8 +181,8 @@ async function editorialHomeScores(page, profile, language) {
     'Audit source visibly states its desktop scope and recorded date in this language');
   const scoreBox = await scores.boundingBox();
   const reportBox = await reportLink.boundingBox();
-  assert(scoreBox && reportBox && reportBox.y >= scoreBox.y + scoreBox.height - 1,
-    'The dated report link sits below all four audit scores');
+  assert(scoreBox && reportBox && reportBox.y + reportBox.height <= scoreBox.y + 1,
+    'The dated report link sits above all four audit scores');
   const layout = await page.evaluate(() => {
     const inspect = selector => [...document.querySelectorAll(selector)].map(element => {
       const {x, y, width, height} = element.getBoundingClientRect();
@@ -199,17 +199,16 @@ async function editorialHomeScores(page, profile, language) {
   assert.equal(layout.scores.length, 4, 'Four audit layout cells');
   const near = (left, right, message, tolerance = 1) => assert(Number.isFinite(left) && Number.isFinite(right)
     && Math.abs(left - right) <= tolerance, `${message}: ${left} / ${right}`);
-  if (profile.width <= 390) {
-    const [first, second, third, fourth] = layout.scores;
-    near(first.y, second.y, 'First mobile audit row');
-    near(third.y, fourth.y, 'Second mobile audit row');
-    near(first.x, third.x, 'First mobile audit column');
-    near(second.x, fourth.x, 'Second mobile audit column');
-    assert(second.x >= first.x + first.width - 1 && fourth.x >= third.x + third.width - 1,
-      'Mobile audit columns do not overlap');
-    assert(third.y >= Math.max(first.y + first.height, second.y + second.height) - 1,
-      'Mobile audit summary forms two distinct rows');
-    for (const cell of layout.scores) near(cell.width, first.width, 'Equal-width mobile audit columns');
+  if (profile.width <= 512) {
+    const [first] = layout.scores;
+    for (const [index, cell] of layout.scores.entries()) {
+      near(cell.x, first.x, 'Mobile audit rows share the same left edge');
+      near(cell.width, scoreBox.width, 'Each mobile audit row uses the full width');
+      if (index > 0) {
+        const previous = layout.scores[index - 1];
+        assert(cell.y >= previous.y + previous.height - 1, 'Mobile audit rows do not overlap');
+      }
+    }
   } else {
     assert.equal(layout.stats.length, 4, 'Desktop audit and site statistics each have four columns');
     for (const [index, cell] of layout.scores.entries()) {
