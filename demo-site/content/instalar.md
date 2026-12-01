@@ -16,7 +16,9 @@ contenido de tu sitio.
 <!-- pico-one-command:start -->
 <h2 id="pico-one-command">Instala Pico en un comando</h2>
 
-En Linux con Docker y Docker Compose ya instalados, ejecuta esto desde una carpeta vacía. Pico quedará disponible en `http://127.0.0.1:8132/` en ese equipo.
+Un comando. Tu propio Pico.
+
+Linux con Docker y Docker Compose. Ejecuta el comando desde una carpeta vacía y abre `http://127.0.0.1:8132/`.
 
 ```bash
 ( pico_installer=$(mktemp) && trap 'rm -f -- "$pico_installer"' EXIT && curl -fsSL 'https://raw.githubusercontent.com/komete4/Pico/0174bdbc90532a99f8f8ef6168cbbd28129179c9/scripts/install-native.sh' -o "$pico_installer" && bash "$pico_installer" )
