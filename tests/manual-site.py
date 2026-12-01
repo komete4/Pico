@@ -151,11 +151,12 @@ def assert_public_external(url):
     assert address.is_global, ("Private/reserved address in link", url)
 
 
-def check_mode(site, php, yaml, rewrite, temporary):
+def check_mode(site, php, yaml, rewrite, temporary, theme):
     with socket.socket() as probe:
         probe.bind(("127.0.0.1", 0))
         port = probe.getsockname()[1]
     base = f"http://127.0.0.1:{port}/"
+    expected_scripts = [base + "themes/cabros/appearance.js"] if theme == "cabros" else []
     config = site / "config/config.yml"
     original_config = config.read_bytes()
     config_text = re.sub(r"(?m)^base_url:.*$", "base_url: " + base, original_config.decode())
@@ -219,7 +220,7 @@ def check_mode(site, php, yaml, rewrite, temporary):
                 assert document.meta.get("description") == meta["Description"], (url, "description", document.meta.get("description"), meta["Description"])
                 if meta.get("Robots"):
                     assert document.meta.get("robots") == meta["Robots"], (url, "robots")
-                assert not document.scripts and not document.unsafe, (url, document.scripts, document.unsafe)
+                assert document.scripts == expected_scripts and not document.unsafe, (url, document.scripts, document.unsafe)
                 assert len(document.canonical) == 1, (url, "Expected exactly one lab canonical", document.canonical)
                 assert [unquote(value) for value in document.canonical] == [unquote(url)], (url, document.canonical)
                 pages[url] = document
@@ -237,7 +238,7 @@ def check_mode(site, php, yaml, rewrite, temporary):
                 assert "noindex" in {value.strip().lower() for value in missing_document.meta.get("robots", "").split(",")}, "404 must declare noindex"
                 assert not missing_document.canonical, "404 must not advertise a valid canonical"
                 assert not missing_document.current, "404 must not mark a current page"
-                assert not missing_document.scripts and not missing_document.unsafe
+                assert missing_document.scripts == expected_scripts and not missing_document.unsafe
                 documents[missing_url] = missing_document
 
             internal_links = external_links = resources = fragments = 0
@@ -346,7 +347,7 @@ def check(args):
         assert not any((site / name).exists() for name in (".git", ".tools", "tests", ".github", "deploy"))
         assert not (site / "build-manifest.json").exists(), "Stale native manifest must live outside the altered webroot"
         yaml = read_yaml(site, php)
-        modes = [check_mode(site, php, yaml, rewrite, root) for rewrite in (False, True)]
+        modes = [check_mode(site, php, yaml, rewrite, root, manifest["selected_theme"]) for rewrite in (False, True)]
         assert before == builder.tree(site), "Evaluation changed extracted site bytes after rollback"
         result = {"status": "pass", "lab_archive_sha256": builder.digest(Path(args.archive).read_bytes()),
                   "candidate_source_commit": manifest["candidate_source_commit"],

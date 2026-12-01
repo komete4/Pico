@@ -123,7 +123,7 @@ def check(args):
                         body = response.read().decode("utf-8")
                         assert response.status == 200
                     parsed = manual.Document(body)
-                    assert parsed.h1 == 1 and not parsed.scripts, identifier
+                    assert parsed.h1 == 1 and parsed.scripts == [base + "themes/cabros/appearance.js"] and not parsed.unsafe, identifier
                     assert re.search(r'<html\s+lang="' + language + '"', body), identifier
                     assert ('class="home"' in body) == (identifier in ("index", "es")), identifier
                     assert len(parsed.canonical) == 1 and parsed.canonical[0] == url, identifier

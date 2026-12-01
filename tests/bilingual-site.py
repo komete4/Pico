@@ -164,7 +164,8 @@ def check_mode(site, php, yaml, contract, rewrite, temporary, theme, browser=Fal
                 body, content_type = request(url, expected)
                 assert "text/html" in content_type, (url, content_type)
                 parsed = Document(body.decode("utf-8"))
-                assert parsed.h1 == 1 and not parsed.scripts and not parsed.unsafe, (url, "Invalid content semantics")
+                expected_scripts = [base + "themes/cabros/appearance.js"] if theme == "cabros" else []
+                assert parsed.h1 == 1 and parsed.scripts == expected_scripts and not parsed.unsafe, (url, "Invalid content semantics")
                 documents[url] = parsed
                 return parsed
 
