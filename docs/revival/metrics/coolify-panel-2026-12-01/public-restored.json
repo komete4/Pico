@@ -1,0 +1,86 @@
+{
+  "status": "pass",
+  "tls_verified": true,
+  "checks": [
+    {
+      "url": "https://pico-restore-31.187-33-149-20.nip.io/",
+      "status": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "x_robots_tag": "noindex, nofollow",
+      "bytes": 1607,
+      "sha256": "19036b549895df61ad8f90d39fdf4e6b4e3806b55ea4216525cff0da4a6f70fb"
+    },
+    {
+      "url": "https://pico-restore-31.187-33-149-20.nip.io/missing-pico31-fixture",
+      "status": 404,
+      "content_type": "text/html; charset=UTF-8",
+      "x_robots_tag": "noindex, nofollow",
+      "bytes": 1489,
+      "sha256": "d0390cfa6bb0ccc1cf36af5677369f7e13f0a841e59ba48eb5e8fc86f0672c58"
+    },
+    {
+      "url": "https://pico-restore-31.187-33-149-20.nip.io/robots.txt",
+      "status": 200,
+      "content_type": "text/plain",
+      "x_robots_tag": "noindex, nofollow",
+      "bytes": 160,
+      "sha256": "923cdd5accc1574026b0d39029f848a7fa149396d216b58d65d0c0c9bdf89c6b"
+    },
+    {
+      "url": "https://pico-restore-31.187-33-149-20.nip.io/themes/default/style.css",
+      "status": 200,
+      "content_type": "text/css",
+      "x_robots_tag": "noindex, nofollow",
+      "bytes": 4300,
+      "sha256": "d46a15a3719f53466ff542872b82f382f7fc73cca5edff726411f30a76d4237a"
+    },
+    {
+      "url": "https://pico-restore-31.187-33-149-20.nip.io/content/index.md",
+      "status": 403,
+      "content_type": "text/html; charset=iso-8859-1",
+      "x_robots_tag": "noindex, nofollow",
+      "bytes": 239,
+      "sha256": "ab768623070128ccef048c88def86155dbe776c3d8db423cc8fa89432673d8a8"
+    },
+    {
+      "url": "https://pico-restore-31.187-33-149-20.nip.io/config/config.yml",
+      "status": 403,
+      "content_type": "text/html; charset=iso-8859-1",
+      "x_robots_tag": "noindex, nofollow",
+      "bytes": 239,
+      "sha256": "ab768623070128ccef048c88def86155dbe776c3d8db423cc8fa89432673d8a8"
+    },
+    {
+      "url": "https://pico-restore-31.187-33-149-20.nip.io/vendor/autoload.php",
+      "status": 403,
+      "content_type": "text/html; charset=iso-8859-1",
+      "x_robots_tag": "noindex, nofollow",
+      "bytes": 239,
+      "sha256": "ab768623070128ccef048c88def86155dbe776c3d8db423cc8fa89432673d8a8"
+    },
+    {
+      "url": "https://pico-restore-31.187-33-149-20.nip.io/lib/Pico.php",
+      "status": 403,
+      "content_type": "text/html; charset=iso-8859-1",
+      "x_robots_tag": "noindex, nofollow",
+      "bytes": 239,
+      "sha256": "ab768623070128ccef048c88def86155dbe776c3d8db423cc8fa89432673d8a8"
+    },
+    {
+      "url": "https://pico-restore-31.187-33-149-20.nip.io/themes/default/index.twig",
+      "status": 403,
+      "content_type": "text/html; charset=iso-8859-1",
+      "x_robots_tag": "noindex, nofollow",
+      "bytes": 239,
+      "sha256": "ab768623070128ccef048c88def86155dbe776c3d8db423cc8fa89432673d8a8"
+    },
+    {
+      "url": "https://pico-restore-31.187-33-149-20.nip.io/provenance.json",
+      "status": 404,
+      "content_type": "text/html; charset=UTF-8",
+      "x_robots_tag": "noindex, nofollow",
+      "bytes": 1489,
+      "sha256": "d0390cfa6bb0ccc1cf36af5677369f7e13f0a841e59ba48eb5e8fc86f0672c58"
+    }
+  ]
+}

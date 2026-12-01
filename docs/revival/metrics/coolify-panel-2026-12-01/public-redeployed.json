@@ -1,0 +1,86 @@
+{
+  "status": "pass",
+  "tls_verified": true,
+  "checks": [
+    {
+      "url": "https://pico-native-31.187-33-149-20.nip.io/",
+      "status": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "x_robots_tag": "noindex, nofollow",
+      "bytes": 1602,
+      "sha256": "4a95c270844fe8e13e40a8814c730b1e31e8035412888aadeb12d499610b0343"
+    },
+    {
+      "url": "https://pico-native-31.187-33-149-20.nip.io/missing-pico31-fixture",
+      "status": 404,
+      "content_type": "text/html; charset=UTF-8",
+      "x_robots_tag": "noindex, nofollow",
+      "bytes": 1483,
+      "sha256": "2b090f7f5bdf02e6a7e0391deac961c99b1363764b2bd1b344d3c446cc6a5113"
+    },
+    {
+      "url": "https://pico-native-31.187-33-149-20.nip.io/robots.txt",
+      "status": 200,
+      "content_type": "text/plain",
+      "x_robots_tag": "noindex, nofollow",
+      "bytes": 160,
+      "sha256": "923cdd5accc1574026b0d39029f848a7fa149396d216b58d65d0c0c9bdf89c6b"
+    },
+    {
+      "url": "https://pico-native-31.187-33-149-20.nip.io/themes/default/style.css",
+      "status": 200,
+      "content_type": "text/css",
+      "x_robots_tag": "noindex, nofollow",
+      "bytes": 4300,
+      "sha256": "d46a15a3719f53466ff542872b82f382f7fc73cca5edff726411f30a76d4237a"
+    },
+    {
+      "url": "https://pico-native-31.187-33-149-20.nip.io/content/index.md",
+      "status": 403,
+      "content_type": "text/html; charset=iso-8859-1",
+      "x_robots_tag": "noindex, nofollow",
+      "bytes": 239,
+      "sha256": "ab768623070128ccef048c88def86155dbe776c3d8db423cc8fa89432673d8a8"
+    },
+    {
+      "url": "https://pico-native-31.187-33-149-20.nip.io/config/config.yml",
+      "status": 403,
+      "content_type": "text/html; charset=iso-8859-1",
+      "x_robots_tag": "noindex, nofollow",
+      "bytes": 239,
+      "sha256": "ab768623070128ccef048c88def86155dbe776c3d8db423cc8fa89432673d8a8"
+    },
+    {
+      "url": "https://pico-native-31.187-33-149-20.nip.io/vendor/autoload.php",
+      "status": 403,
+      "content_type": "text/html; charset=iso-8859-1",
+      "x_robots_tag": "noindex, nofollow",
+      "bytes": 239,
+      "sha256": "ab768623070128ccef048c88def86155dbe776c3d8db423cc8fa89432673d8a8"
+    },
+    {
+      "url": "https://pico-native-31.187-33-149-20.nip.io/lib/Pico.php",
+      "status": 403,
+      "content_type": "text/html; charset=iso-8859-1",
+      "x_robots_tag": "noindex, nofollow",
+      "bytes": 239,
+      "sha256": "ab768623070128ccef048c88def86155dbe776c3d8db423cc8fa89432673d8a8"
+    },
+    {
+      "url": "https://pico-native-31.187-33-149-20.nip.io/themes/default/index.twig",
+      "status": 403,
+      "content_type": "text/html; charset=iso-8859-1",
+      "x_robots_tag": "noindex, nofollow",
+      "bytes": 239,
+      "sha256": "ab768623070128ccef048c88def86155dbe776c3d8db423cc8fa89432673d8a8"
+    },
+    {
+      "url": "https://pico-native-31.187-33-149-20.nip.io/provenance.json",
+      "status": 404,
+      "content_type": "text/html; charset=UTF-8",
+      "x_robots_tag": "noindex, nofollow",
+      "bytes": 1483,
+      "sha256": "2b090f7f5bdf02e6a7e0391deac961c99b1363764b2bd1b344d3c446cc6a5113"
+    }
+  ]
+}

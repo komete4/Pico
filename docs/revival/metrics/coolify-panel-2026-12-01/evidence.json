@@ -1,0 +1,159 @@
+{
+  "date": "2026-12-01",
+  "issue": "https://github.com/komete4/Pico/issues/31",
+  "status": "pass: actual panel deployments, replacement persistence and isolated restoration",
+  "evidence_method": "Observed Coolify UI and scoped K4LAB terminal output; compact runtime receipts transcribed below. Full snapshots and generated Compose remain under each root/evidence on the host. Public HTTP receipts were captured directly over certificate-verified HTTPS.",
+  "documentation_base": "bcf8a63",
+  "environment": {
+    "coolify": "4.7.10",
+    "docker": "29.10.1",
+    "compose": "5.8.1",
+    "host_platform": "Linux x86_64",
+    "server": "K4LAB",
+    "project": "K4 LAB",
+    "environment": "production",
+    "resource_type": "docker-compose-empty",
+    "adaptation": "Five installation-path substitutions only; no image/pull_policy or runtime policy changes.",
+    "dns_observation": "The panel-generated *.komete4.com hostname did not resolve. Only the new resource hostname and its base_url were changed to the shown resolving nip.io host. No DNS/global proxy settings were changed."
+  },
+  "input": {
+    "release": "revival-v0.1.0-beta.1",
+    "url": "https://github.com/komete4/Pico/releases/download/revival-v0.1.0-beta.1/pico-compose-native-0.1.0-beta.1.zip",
+    "sha256": "a361144a1f2f08efd085c9f8add39ac8c5e4ef085c2c93176389264edc18d78a",
+    "verification": "Embedded SHA-256 and exact published SHA256SUMS row matched before extraction; full kit-manifest inventory matched before configuration overlays.",
+    "source_commit": "1c9f353265ce14dcf42542e1afa43c612c9d66a1",
+    "native_zip_sha256": "d7b859648a19dc108c164652e0559ae23f7468f5bb223bb1d54b7a75d726f811",
+    "php_base": "php:8.4.28-apache-bookworm@sha256:4920870fe522bc33b79781364545992d5a2c7f2a80ae06ff3ac657c486f2b8fb",
+    "context_tree_sha256": "ecf5c30016b999c0cfa8d97a506fe3ca84840a7eeddd4b1f5f0f78453cf0f1d4",
+    "tree_digest_algorithm": "sha256(json.dumps(relative_path_to_sha256_map, sort_keys=True, separators=(',', ':')).encode())",
+    "engine_context_unchanged_in_all_phases": true
+  },
+  "policy_verified_on_both_resources": {
+    "health": "healthy",
+    "php": "8.4.28",
+    "extensions": [
+      "dom",
+      "mbstring"
+    ],
+    "runtime_libraries": 7,
+    "user": "33:33",
+    "root_read_only": true,
+    "binds_read_only": [
+      "content",
+      "config",
+      "assets",
+      "themes"
+    ],
+    "new_file_write_attempts_as_uid_33_denied": [
+      "content",
+      "config",
+      "assets",
+      "themes",
+      "web root"
+    ],
+    "probe_changed_owner_files": false,
+    "cap_drop": [
+      "ALL"
+    ],
+    "no_new_privileges": true,
+    "memory_bytes": 268435456,
+    "pids_limit": 64,
+    "tmpfs": [
+      "/tmp",
+      "/var/run/apache2",
+      "/var/lock/apache2"
+    ],
+    "host_ports": [],
+    "network_membership": "Own resource UUID network only; Coolify routes the own hostname to internal port 8080.",
+    "routing": "HTTPS, force HTTPS, Noindex; no change to shared proxy settings"
+  },
+  "pilot": {
+    "name": "Pico Native Pilot 31",
+    "resource_uuid": "daqsrsdarcuozebixioehsyh",
+    "url": "https://pico-native-31.187-33-149-20.nip.io/",
+    "root": "/srv/pico-native-pilot-31",
+    "installation_directory": "/srv/pico-native-pilot-31/pico-compose-native",
+    "source_compose": "source-pilot.yaml",
+    "source_compose_sha256": "1d335db45c5faff8a2d7f7aecfb750853705bc62d81df4caaac0d86668083697",
+    "generated_compose_sha256": "d95be443ae7e4d75a389806cfbb3ac96630fb00f4a213c791d7eb40ad9471e19",
+    "generated_compose_on_host": "/srv/pico-native-pilot-31/evidence/redeployed-deployable-docker-compose.yml",
+    "initial": {
+      "container_id": "11e4052f3910fa4fecb269ecd8eaa2d64004e1954a8badc8b62c62996c30b588",
+      "image_id": "sha256:d2dfab50724aa569051ffb29de36eee8cf1492fcbc93e46e591614e99d0e0865",
+      "index_sha256": "38154d2699b4230a6cfc127e13f98435028d118f02d52e57d1a3d0640a16f0ec",
+      "config_sha256": "ac41d545b92d85e7eed62cee10f35c8cd7f72d1444a7e0370300f94aa859d3ee",
+      "data_tree_sha256": "878fe46dc6866779760ebcb9a10b8a59a5cd8eddd01f768a8c7c71aa5f0dd34d",
+      "http_receipt": "public-first.json"
+    },
+    "edited": {
+      "page_title": "Coolify persistence proof",
+      "markdown_heading": "Pico survives a panel redeployment",
+      "site_title": "Pico Native Persistent 31",
+      "index_sha256": "5b5e2e5098db8fa6ea895129f579749af0784e921672eabc520b949de5bbd689",
+      "config_sha256": "bee5d7ce1f3ae7640b30b1835dcbf8b03d9fc6a9c8af7675526f0ae273472864",
+      "data_tree_sha256": "429c87a757b48c2925372c523e9098a1423c97ba62ebcb75282ac52fef9112d2"
+    },
+    "redeployed": {
+      "panel_action": "Restart -> Confirm; startup log showed stop/remove, cached build and container creation/start",
+      "container_id": "07b4f73fbd5dd914cd4a6012eda2ce29bea2797f2ecb06b3270c88b6081c6e7d",
+      "image_id": "sha256:9cb84f302e1541c77aef12963fdb752cfc2154500fa42a27ee4e613b06273360",
+      "different_container_from_initial": true,
+      "all_edited_data_file_hashes_identical": true,
+      "http_receipt": "public-redeployed.json",
+      "host_snapshot_sha256": "86520e7878233b7084d3c5a5b2d04e711b9b2bb33cf4451569dc22132f11cb78"
+    },
+    "resumed_after_backup": {
+      "panel_action": "Deploy after own resource Stop, with Docker Cleanup explicitly unchecked",
+      "container_id": "aedc1ef00d02d6417337e0f4184bd1a2dbd2a6cf25208d8230ff87ce840e792b",
+      "image_id": "sha256:fe3f69a6a0582143d9c6c0d8542a220dc3a83dcdb6e9e736a7432f713af1c4bd",
+      "all_edited_data_file_hashes_identical": true,
+      "host_snapshot": "/srv/pico-native-pilot-31/evidence/final.json",
+      "host_snapshot_sha256": "ff4702ebd110ad99f585983a583ca9aec37ec2a40215c5b739ffcb28b21497b8"
+    }
+  },
+  "backup_and_restore": {
+    "backup": "/srv/pico-native-pilot-31-backup-20261201-224027Z.tar.gz",
+    "sha256": "0d20a51b8206e1658958fdbc154ee82f4aefa4690cca870dc907b28c377040df",
+    "bytes": 1006792,
+    "checksum_verified_before_restore": true,
+    "all_file_hashes_identical_before_route_overlay": 405,
+    "original_tree_unchanged_by_restore": true,
+    "restore_root": "/srv/pico-native-restore-31",
+    "resource_name": "Pico Native Restore 31",
+    "resource_uuid": "xwn7rsdcw84x4ypvbjltjiyq",
+    "url": "https://pico-restore-31.187-33-149-20.nip.io/",
+    "container_id": "7dc02e033f1a640c1af68aaf3cc1036dd3e87f3164b5ea58e7b2963579a42198",
+    "image_id": "sha256:e1fbc5a89548e10770b0bd9b029769a67cd3e7dc0ed3574d403921bf18a8548c",
+    "source_compose": "source-restore.yaml",
+    "source_compose_sha256": "753dd159289a03e1598e51cdcd44e3104290ea5ebb7bfe98d10575b3def1719b",
+    "generated_compose_sha256": "e3cd79946138eff46c172bc3773df62f596143915c2862c2c393f674e39d8396",
+    "generated_compose_on_host": "/srv/pico-native-restore-31/evidence/restored-deployable-docker-compose.yml",
+    "data_exception": "config/config.yml: base_url changed to the restore resource URL only",
+    "config_sha256": "f7d0f8c98a842aa7f9bdbc8ccd4357f0611ab5cd92466045e265d91aef6fb348",
+    "index_sha256": "5b5e2e5098db8fa6ea895129f579749af0784e921672eabc520b949de5bbd689",
+    "data_tree_sha256": "2b90c62846a905fb769f546ae079f46f69fa9b6e076616fc7f29c67b0ae8af75",
+    "host_snapshot_sha256": "6f76c231acfea135c6cc91157789e6a6380499a74cd29803c1018ba788db3ac4",
+    "http_receipt": "public-restored.json"
+  },
+  "limits": [
+    "Both isolated resources remain running for evaluation; Noindex is not authentication.",
+    "No independent beginner test or support for untested Coolify versions is claimed.",
+    "Native default theme has no canonical link tag; checks establish configured base_url in actual page links, not a canonical SEO assertion.",
+    "The frozen context and package bytes are verified; rebuilt OCI image IDs are not promised byte-identical. Retain the previous local image for exact image rollback.",
+    "No production Pico, existing K4 resource, shared proxy/DNS configuration, registry or released asset was changed.",
+    "Permanent hostname/promotion and official catalogue (#32) are outside this pilot."
+  ],
+  "final_public_receipt": "public-final.json",
+  "checks_summary": {
+    "full_https_requests": 30,
+    "final_home_requests_after_backup_restore": 2,
+    "write_attempts_per_phase": 5,
+    "verified_runtime_phases": [
+      "first",
+      "edited",
+      "redeployed",
+      "restored"
+    ],
+    "backup_files_restored_identically": 405
+  }
+}
