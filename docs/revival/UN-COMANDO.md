@@ -29,7 +29,7 @@ Pega esta única línea en esa carpeta. Descarga el instalador completo a un
 archivo temporal antes de ejecutarlo con Bash:
 
 ```sh
-( pico_installer=$(mktemp) && trap 'rm -f -- "$pico_installer"' EXIT && curl -fsSL 'https://raw.githubusercontent.com/komete4/Pico/fc90e8edfa67efacf0aff716eb3c15a94148ea47/scripts/install-native.sh' -o "$pico_installer" && bash "$pico_installer" )
+( pico_installer=$(mktemp) && trap 'rm -f -- "$pico_installer"' EXIT && curl -fsSL 'https://raw.githubusercontent.com/komete4/Pico/0174bdbc90532a99f8f8ef6168cbbd28129179c9/scripts/install-native.sh' -o "$pico_installer" && bash "$pico_installer" )
 ```
 
 La referencia inmutable anterior debe quedar resuelta y esa misma línea debe
