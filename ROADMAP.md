@@ -1,9 +1,10 @@
 # Pico revival roadmap
 
 Experimental independent continuation in `komete4/Pico`. Reviewed 2026-12-01
-against integrated `revival` `ecfe2449df79c2739340e694423ec838efbe169d`:
-#24/#25/#26 are merged and all seven baseline checks pass. The three final
-homepage adjustments require their own PR and final-merge checks.
+against integrated `revival` `7ef8060` (#29 documentation follow-up).
+[Experimental beta 0.1.0-beta.1](https://github.com/komete4/Pico/releases/tag/revival-v0.1.0-beta.1)
+is published from `1c9f353265ce14dcf42542e1afa43c612c9d66a1` after its seven green
+checks. Its frozen packages retain that source and their published checksums.
 This is the **single ordered backlog**; mission records retain completed evidence,
 not parallel plans. No official succession or stable release is implied.
 
@@ -27,17 +28,18 @@ CabrOS and manual `content/hola.md` publication, including installation friction
 It is not independent beginner acceptance; R16 remains open. Initial build origin
 is reconstructed, but the edited live snapshot/mounts/full image remain needed.
 
-## Authorized beta closure · 0.1.0-beta.1
+## Current installation follow-up · #30
 
-The owner authorizes the three final homepage adjustments, their reviewed PR
-and integration, **new assets built from the final green merge**, and the fork
-prerelease tag `revival-v0.1.0-beta.1`. Publication is pending those technical
-gates; it is not already completed. Final source identity and checksums belong
-in the release notes/manifests produced after merge. Frozen `179e449`, `f54234a`
-and `7ef71c2` artifacts keep their identities and are not promoted as new builds.
-No current deployment or upstream message is included. Sitemap generation,
-llms content and Pico Local remain deferred. [BETA.md](docs/revival/BETA.md)
-owns the bounded publication checklist.
+[#30](https://github.com/komete4/Pico/issues/30) adds a reviewed one-command Linux
+installer for the **existing published native Compose kit**, pinned to
+`revival-v0.1.0-beta.1`. It verifies the package before extraction, starts only a
+local Docker project and retains owner content/configuration on rerun. The
+[English](docs/revival/ONE-COMMAND.md) and [Spanish](docs/revival/UN-COMANDO.md)
+guides describe requirements, stop, backup and recovery. The linked PR owns its
+exact-command disposable-Linux evidence; integration remains pending review.
+The homepage command stays deferred until its final installer URL and the same
+copyable line have been verified end to end. Production and published release
+assets are outside this change. Sitemap, llms content and Pico Local remain deferred.
 
 ## Historical #23 follow-up · before #24–#26 integration
 
