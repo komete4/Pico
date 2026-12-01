@@ -95,6 +95,16 @@ def check(args):
         assert [row["value"] for row in pages["index.md"]["Stats"]] == ["509 KiB", ".md", "0", "MIT"]
         assert [row["label"] for row in pages["index.md"]["Stats"]] == ["Native ZIP", "Markdown content", "Databases", "Open-source license"]
         assert [row["label"] for row in pages["es.md"]["Stats"]] == ["ZIP nativo", "Contenido Markdown", "Bases de datos", "Licencia de código abierto"]
+        report_url = "https://pagespeed.web.dev/analysis/https-pico-gks-es/kp21jhftac8kzpum3iaynh?form_factor=desktop"
+        for name, labels, portable in [
+            ("index.md", ["Performance", "Accessibility", "Best practices", "SEO"], "take your content with you by copying the folder"),
+            ("es.md", ["Rendimiento", "Accesibilidad", "Buenas prácticas", "SEO"], "llévate el contenido copiando la carpeta"),
+        ]:
+            meta = pages[name]
+            assert portable in meta["Deck"]
+            assert [score["label"] for score in meta["BridgeScores"]] == labels
+            assert [score["value"] for score in meta["BridgeScores"]] == [100] * 4
+            assert meta["BridgeLink"] == report_url and "2026" in meta["BridgeLinkLabel"]
         original_config = (site / "config/config.yml").read_bytes()
         with socket.socket() as probe:
             probe.bind(("127.0.0.1", 0))
@@ -126,6 +136,9 @@ def check(args):
                     assert parsed.h1 == 1 and parsed.scripts == [base + "themes/cabros/appearance.js"] and not parsed.unsafe, identifier
                     assert re.search(r'<html\s+lang="' + language + '"', body), identifier
                     assert ('class="home"' in body) == (identifier in ("index", "es")), identifier
+                    if identifier in ("index", "es"):
+                        assert 'class="home-scores"' in body and body.count('class="score-scale"') == 4
+                        assert report_url in body and pages[identifier + ".md"]["BridgeLinkLabel"] in body
                     assert len(parsed.canonical) == 1 and parsed.canonical[0] == url, identifier
             finally:
                 server.terminate()

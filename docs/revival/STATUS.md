@@ -1,6 +1,26 @@
 # Current status and evidence
 
-## Current #23 addendum · deployment pending
+## Authorized beta publication · 0.1.0-beta.1
+
+Reviewed **2026-12-01**. Accepted `revival` baseline:
+[`ecfe2449df79c2739340e694423ec838efbe169d`](https://github.com/komete4/Pico/commit/ecfe2449df79c2739340e694423ec838efbe169d).
+PRs #24/#25/#26 are merged and its seven checks pass. The owner authorizes the
+three final homepage adjustments, their reviewed PR/integration, new assets
+from the **final green merge**, and the fork prerelease
+`revival-v0.1.0-beta.1`. Those final checks, artifacts and publication are pending;
+baseline CI does not stand in for them. The final SHA and asset hashes will be
+recorded in release notes/manifests after merge, not guessed in this source.
+
+Frozen `179e449`, `f54234a` and `7ef71c2` packages below remain historical,
+with every original source/metric/hash intact; they are not the newly authorized
+release inputs. No current deployment or upstream message is authorized here.
+Sitemap generation, llms content and Pico Local remain deferred.
+[BETA.md](BETA.md) owns the publication gates; the [roadmap](../../ROADMAP.md)
+remains the ordered backlog.
+
+## Historical #23 addendum · before #24–#26 integration
+
+This records the earlier candidate/deployment state, superseded by the baseline above.
 
 PR #22 is merged at `f4f222bc55d5fd0e490a497a149f805a8c25ccd8`; this is the
 source baseline for the bounded [#23](https://github.com/komete4/Pico/issues/23)
@@ -16,6 +36,9 @@ Lighthouse 13.6.0/mobile, no field data. This is an existing report, not a new s
 post-deployment measurement is pending. Frozen package identities
 below remain unchanged; the following M006 review snapshot predates #22.
 
+## Historical M006 review snapshot · before #22 integration
+
+The following CI/visual statements describe that earlier snapshot, not current PR status.
 Reviewed **2026-12-01**. Integrated `revival` merge:
 [`f04cb61c62dc2bd95a77894436607ccb671e74ed`](https://github.com/komete4/Pico/commit/f04cb61c62dc2bd95a77894436607ccb671e74ed)
 (#20). All four workflows/seven jobs pass on this exact merge. The preceding
@@ -32,7 +55,7 @@ dependencies are unchanged. Existing `179e449` beta assets below keep their old
 appearance, source and hashes. The preview manifest records its separate theme
 source; this proposal neither replaces those files nor establishes a release.
 
-## Accepted source
+## Historical accepted-source snapshot
 
 GitHub confirms `komete4/Pico` is a **public fork of `picocms/Pico`**.
 The owner selected `revival` as default and enabled Issues on 2026-11-30;
@@ -43,7 +66,7 @@ and now #19/#20 are integrated; [CHANGES.md](CHANGES.md) records the history. Ca
 remains selectable, with the native starter unchanged as the default.
 Source integration does not establish official succession, a public tag/release
 or a server rollout. Independent beta `0.1.0-beta.1` is prepared separately at
-package source `179e449f6da62f0446c43cdd50e135f0bf42eb72`; PR22 is open, not merged.
+package source `179e449f6da62f0446c43cdd50e135f0bf42eb72`; PR22 was open at this snapshot and has since merged.
 
 These three runs **completed successfully on #19 merge
 `8a313487af67f65b82af8439424f2836976d211b`**:
@@ -124,7 +147,7 @@ about 515 MB uncompressed on the tested `linux/amd64` platform; that is the PHP/
 Apache container footprint, separate from the small Pico ZIP. No OCI bit-for-bit
 reproducibility, arm64 acceptance or registry publication is claimed.
 
-## M006 closure and beta review
+## Historical M006 closure and beta review
 
 The owner accepted **B: “Your website is a folder”**, English first with complete
 Spanish, and the order #19 → CI → #20 → CI. #19 merged `8a31348` with its three
@@ -149,11 +172,11 @@ The selected B69 is now a prepared artifact from package source `179e449`, not j
 actual native ZIP/tar, website ZIP, theme ZIP and native/website Compose assets.
 No prepared `179e449` asset borrows a historical f542 hash. M007/Pico Local and #21 remain deferred.
 
-## Prepared experimental beta 0.1.0-beta.1 · package source `179e449`
+## Frozen historical beta candidate · package source `179e449`
 
-The package source is `179e449f6da62f0446c43cdd50e135f0bf42eb72`, proposed in
-[PR #22](https://github.com/komete4/Pico/pull/22), which remains open pending
-final owner acceptance. Distribution versioning is separate from inherited
+The package source is `179e449f6da62f0446c43cdd50e135f0bf42eb72`, prepared for
+[PR #22](https://github.com/komete4/Pico/pull/22) before its integration. This frozen
+candidate is not the new release input authorized above. Distribution versioning is separate from inherited
 core/API numbering. Files are retained in
 `artifacts/beta-0.1.0-beta.1/delivery/`; their manifests/checksums identify package source `179e449`.
 
@@ -286,8 +309,8 @@ this is a footprint comparison, not proof of equivalent third-party support.
 The [single beta checklist](BETA.md) distinguishes completed owner/integration
 decisions, remaining final-package/asset checks and disclosed limits. A bounded
 200% EN/ES observation belongs to historical `f54234a` B (see BETA); it is not
-reattributed to the new ZIP. Unchecked keyboard/zoom actions and the final
-artifact/publication decision are not inferred from B acceptance. Independent beginner observation
+reattributed to a new ZIP. Publication authorization is explicit above; the
+remaining final artifact/CI gates are technical. Independent beginner observation
 (its result record is blank), broader assistive technology and real-site
 upgrade/restore remain separate evidence; a bounded experimental beta may
 disclose those limits, while stable needs broader evidence. Repository
@@ -296,13 +319,13 @@ Supported server acceptance is limited to the documented root-domain profiles;
 TLS termination, IIS, panels, subdirectories and arbitrary plugins need their own
 review. Custom date/locale formats and ambiguous Markdown need migration review.
 
-The current [maintenance snapshot](MAINTENANCE.md#repository-and-inherited-automation)
+The dated [maintenance snapshot](MAINTENANCE.md#repository-and-inherited-automation)
 and [community evidence](metrics/mission005/community.json) confirm default
 `revival`, enabled Issues, both forms in the actual chooser, and enabled private
 reporting with the fork policy/report button. No issue or vulnerability report
 was submitted. Intake verification is complete for that observed profile.
-`revival` is still unprotected; action restrictions, registered legacy-workflow
+That repository snapshot recorded unprotected `revival`; action restrictions, registered legacy-workflow
 disabling and dependency alerts remain [proposals](BETA.md#remaining-repository-proposal).
-Nine workflows are registered active, including six inherited sources; guarded
-publisher/stale jobs are not disabled registrations. No release was published
-and no production server was touched by this review.
+It recorded nine active workflows, including six inherited sources; guarded
+publisher/stale jobs are not disabled registrations. That historical review
+neither published a release nor touched production.

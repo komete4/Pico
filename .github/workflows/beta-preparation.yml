@@ -82,6 +82,12 @@ jobs:
           python3 tests/manual-site.py --archive artifacts/editorial-b/pico-lab-manual.zip \
             --output artifacts/editorial-manual-site.json
 
+      - name: Assemble and extraction-check the six release files from these exact inputs
+        run: |
+          python3 scripts/assemble-release.py --source "$GITHUB_WORKSPACE" \
+            --native dist --editorial artifacts/editorial-b --theme artifacts/bilingual-theme \
+            --output artifacts/release-delivery
+
       - name: Prepare a reviewable context from the clean archive and demo commit
         shell: bash
         run: |
@@ -197,6 +203,7 @@ jobs:
           name: beta-preparation-evidence
           compression-level: 0
           path: |
+            artifacts/release-delivery
             dist/metrics.json
             dist/SHA256SUMS
             artifacts/k4-lab/pico-k4-lab-context.tar.gz
