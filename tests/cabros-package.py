@@ -83,7 +83,9 @@ echo $pico->run();
             result = subprocess.run([args.php, "-d", "display_errors=1", "-r", php, str(site)],
                                     capture_output=True, text=True, check=True)
             assert "themes/cabros/style.css" in result.stdout, result.stdout[:500]
-            assert "<script" not in result.stdout
+            scripts = re.findall(r"<script\b[^>]*>", result.stdout, re.IGNORECASE)
+            assert len(scripts) == 1 and re.fullmatch(
+                r'<script src="[^"]*/themes/cabros/appearance\.js">', scripts[0]), scripts
             assert not re.search(r"(?:Warning|Deprecated|Fatal error|Parse error):", result.stdout + result.stderr)
             assert not result.stderr, result.stderr
             if profile == "existing":
