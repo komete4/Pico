@@ -186,4 +186,4 @@ close R16.
 
 ## Coolify
 
-[Coolify 4.7.10 deployment, persistence, and recovery guide](https://github.com/komete4/Pico/blob/revival/docs/revival/COOLIFY.md)
+[Coolify 4.7.10 deployment, persistence, and recovery guide](%base_url%?en/coolify)
