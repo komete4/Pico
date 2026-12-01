@@ -61,3 +61,66 @@ No production host, TLS termination, Windows IIS, subdirectory installation, hos
 The revival branch's inherited website deployment jobs and stale bot are guarded by `github.repository == 'picocms/Pico'`; the inherited release preparer is likewise restricted to upstream. The new deployment workflow has only `contents: read`, pinned external actions, no publication step and no secrets. The historical `.build/build.sh` still contains an explicit `--publish` option and upstream package assumptions; the revival candidate uses `scripts/build-dist.py` instead. Do not invoke the historical publisher for this line. Original branches and the default branch still carry their original workflow history; repository-wide/default-branch release settings require a separate review before any public release.
 
 The original MIT notice remains in `LICENSE.md`; source headers continue to identify their historical authors. Dependencies retain their own license files in `vendor/`. This deployment work does not establish official succession or ownership of upstream assets.
+
+<a id="issue-23-root-crawler-documents"></a>
+
+## Issue #23: root crawler documents
+
+The bounded [#23](https://github.com/komete4/Pico/issues/23) candidate follows
+PR #22 merge `f4f222bc55d5fd0e490a497a149f805a8c25ccd8`. The observed failure
+chain was an absent `robots.txt`, followed by the front-controller fallback;
+with the live query-routing configuration, that request rendered the homepage
+as HTTP 200 HTML. A successful status alone did not establish valid crawl rules.
+
+| Root path | Candidate policy |
+| --- | --- |
+| `/robots.txt` | Ship the 153-byte UTF-8 default-allow policy in the native build and serve it as static `text/plain`. Private-file protection remains a server responsibility. |
+| `/sitemap.xml`, `/llms.txt` | Serve the exact static file when deliberately published; otherwise return a real 404, never homepage HTML. |
+
+The exact-path exceptions are implemented in Apache `.htaccess`, the preview
+router and the Nginx test profile. Core, theme and configuration are unchanged.
+No sitemap is published now: the bounded inventory found 67 public, indexable,
+internally linked pages and no orphan; a second URL inventory would need upkeep
+after owner edits. The exploratory XML stays local and is not a deployment input.
+No `llms.txt` is published: no reader need was verified, it is not an SEO
+requirement, and the public Markdown manual already explains the project.
+
+Existing practice was checked against Landing Factory commit `6764b468`:
+`starter/robots.template.txt`, `docs/LLMS_TXT.md`,
+`docs/MEASUREMENT_CONTRACT.md` and `docs/OPTIMIZACION_ENTREGA.md`. The retained
+principle is a verified benefit without extra framework, analytics or cache work.
+
+Local native ZIP/tar distribution HTTP and preview checks pass for the development
+candidate. They check the robots MIME/policy, absent optional-file 404s and retained
+private-path denial. The added Apache/Nginx/proxy checks and Linux-only crawler-file
+symlink denial await CI; no new exact-head CI success or production fix is claimed.
+The owner's linked PSI report was inspected in Chrome: 100/100/100/92, 323
+robots syntax errors, Lighthouse 13.6.0, emulated Moto G Power/slow 4G, captured
+2026-12-01 at 14:58 CET, without field data. This is the existing report, not a
+fresh measurement. Recheck PSI after the approved deployment rather
+than predicting a score or ranking improvement.
+
+The production proposal is a **two-file delta**, subject to coordinated approval:
+
+1. Inspect Pico Lab's actual image identity and read-only bind source. Back up the
+   complete current tree, save Compose/image identity, verify the archive hash and
+   restore into a separate private folder. Record `hola.md`, config and theme hashes.
+2. Compare the current `.htaccess` with this patch's parent; resolve owner edits
+   before proceeding. Apply only `.htaccess` and `robots.txt` to the restored copy.
+   Test with the same immutable Apache image, no public port/domain and no proxy labels.
+3. If checks pass and Manu accepts the deployment, atomically replace `robots.txt`
+   first, then `.htaccess`, in the existing bind source. Retain publisher ownership
+   and permissions. The directory bind sees both files without a Compose/image,
+   container, port, domain or shared-proxy change. Do not overlay a complete ZIP:
+   the owner's theme/CSS/appearance script is newer than `revival`.
+4. Verify HTTPS robots 200/explicit `text/plain`/valid rules, optional-file 404s,
+   EN/ES/query routes including `?hola`, appearance controls and private denials.
+   Confirm every other file hash is unchanged, including config, hola and the theme.
+5. On failure atomically restore the original `.htaccess` and the previous robots
+   bytes/presence from the backup; remove only the newly added robots file if it
+   was absent before. Recheck HTTPS home/hola and retain the failed patch evidence.
+6. After successful deployment repeat PSI mobile, save the new report link and
+   compare the lab results and robots audit without claiming field-data gains.
+
+Frozen
+`179e449`, `7ef71c2` and historical `f54234a` artifacts keep their identities.

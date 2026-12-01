@@ -92,6 +92,23 @@ def main(args):
                     request("assets/preview-public/probe.txt", 200, PUBLIC)
                     request("assets/preview-alias/probe.txt", 200, PUBLIC)
                     request("themes/default/style.css", 200, b"color-scheme")
+                    # Publishers may supply these optional static documents without PHP/plugins.
+                    (site / "llms.txt").write_bytes(b"# Local fixture\n\n[Home](./)\n")
+                    (site / "sitemap.xml").write_bytes(b'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"/>')
+                    request("llms.txt", 200, b"# Local fixture")
+                    request("sitemap.xml", 200, b"<urlset")
+                    # The root crawler-file exception must not expose an alias target.
+                    # File symlinks need elevated privileges on Windows; Linux CI covers this.
+                    if os.name != "nt":
+                        robots = site / "robots.txt"
+                        original = robots.read_bytes()
+                        robots.unlink()
+                        try:
+                            robots.symlink_to(site / "content/preview-private.txt")
+                            request("robots.txt", 403)
+                        finally:
+                            robots.unlink()
+                            robots.write_bytes(original)
                 finally:
                     server.terminate()
                     server.wait(timeout=10)
@@ -100,7 +117,7 @@ def main(args):
             # Remove junctions explicitly before TemporaryDirectory's recursive cleanup.
             for alias in reversed(aliases):
                 os.rmdir(alias) if os.name == "nt" else alias.unlink()
-    print("PASS 7 real preview HTTP checks: private/outside aliases denied; public alias preserved")
+    print("PASS preview HTTP: private/outside aliases denied; public alias preserved; root crawler alias denied on Linux")
 
 
 if __name__ == "__main__":

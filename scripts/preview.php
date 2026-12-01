@@ -23,19 +23,28 @@ $file = realpath($root . $path);
 $rootPrefix = str_replace('\\', '/', $root) . '/';
 $normalizedFile = $file !== false ? str_replace('\\', '/', $file) : '';
 $inside = $file !== false && str_starts_with($normalizedFile, $rootPrefix);
+$isCrawlerDocument = in_array($path, ['/robots.txt', '/llms.txt', '/sitemap.xml'], true);
 $isPublicAsset = static function (string $candidate) use ($privatePath): bool {
     return !preg_match($privatePath, $candidate)
         && preg_match('~^/(?:assets|themes|plugins)/~', $candidate)
         && preg_match('~\.(?:css|js|png|jpe?g|gif|svg|webp|avif|ico|woff2?|txt|pdf|mp4|webm|mp3|ogg)$~i', $candidate);
 };
-if ($file !== false && is_file($file) && $isPublicAsset($path)) {
+if ($file !== false && is_file($file) && ($isCrawlerDocument || $isPublicAsset($path))) {
     $canonicalPath = $inside ? '/' . substr($normalizedFile, strlen($rootPrefix)) : '';
-    if (!$inside || !$isPublicAsset($canonicalPath)) {
+    if (!$inside || ($isCrawlerDocument ? $canonicalPath !== $path : !$isPublicAsset($canonicalPath))) {
         http_response_code(403);
         echo 'Private file';
         return true;
     }
     return false;
+}
+
+// Match the hosting contract: optional crawler documents never fall back to HTML.
+if ($isCrawlerDocument) {
+    http_response_code(404);
+    header('Content-Type: text/plain; charset=UTF-8');
+    echo 'Not found';
+    return true;
 }
 
 $_SERVER['SCRIPT_NAME'] = '/index.php';

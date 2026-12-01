@@ -1,5 +1,20 @@
 # Current status and evidence
 
+## Current #23 addendum · deployment pending
+
+PR #22 is merged at `f4f222bc55d5fd0e490a497a149f805a8c25ccd8`; this is the
+source baseline for the bounded [#23](https://github.com/komete4/Pico/issues/23)
+crawler-file follow-up. Local native ZIP/tar and preview checks pass; CI and the
+coordinated production patch remain pending. The candidate adds default-allow
+`robots.txt` and exact static-file routing; absent optional sitemap/llms files
+return HTTP 404 in the candidate. Core/theme/configuration are unchanged. The live owner's
+newer CSS/appearance script, configuration and hola must survive the two-file
+delta described in [DEPLOYMENT.md](DEPLOYMENT.md#issue-23-root-crawler-documents).
+The owner's PSI report was inspected in Chrome: 100/100/100/92, 323 robots errors,
+Lighthouse 13.6.0/mobile, no field data. This is an existing report, not a new scan;
+post-deployment measurement is pending. Frozen package identities
+below remain unchanged; the following M006 review snapshot predates #22.
+
 Reviewed **2026-12-01**. Integrated `revival` merge:
 [`f04cb61c62dc2bd95a77894436607ccb671e74ed`](https://github.com/komete4/Pico/commit/f04cb61c62dc2bd95a77894436607ccb671e74ed)
 (#20). All four workflows/seven jobs pass on this exact merge. The preceding

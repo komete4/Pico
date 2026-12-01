@@ -1,8 +1,8 @@
 # Pico revival roadmap
 
 Experimental independent continuation in `komete4/Pico`. Reviewed 2026-12-01
-against integrated `revival` `f04cb61c62dc2bd95a77894436607ccb671e74ed`.
-Its #20 merge passes all four workflows/seven jobs; preceding #19 merge
+against integrated `revival` `f4f222bc55d5fd0e490a497a149f805a8c25ccd8` (#22).
+The earlier #20 merge passed all four workflows/seven jobs; preceding #19 merge
 `8a31348` passed its three recovery workflows before #20 integration.
 This is the **single ordered backlog**; mission records retain completed evidence,
 not parallel plans. No official succession or stable release is implied.
@@ -28,7 +28,19 @@ CabrOS and manual `content/hola.md` publication, including installation friction
 It is not independent beginner acceptance; R16 remains open. Initial build origin
 is reconstructed, but the edited live snapshot/mounts/full image remain needed.
 
-## Next decisions, in order
+## Current #23 follow-up
+
+The bounded [#23](https://github.com/komete4/Pico/issues/23) candidate corrects
+root crawler-file fallback: native default-allow robots, and real 404s for absent
+optional sitemap/llms files. No sitemap or llms file is published in this scope.
+Local native ZIP/tar and preview checks pass; CI, coordinated two-file deployment
+approval and post-deployment PSI remain pending. Preserve the live owner's newer
+theme/CSS/appearance script, configuration and hola by the reviewed
+[delta/rollback procedure](docs/revival/DEPLOYMENT.md#issue-23-root-crawler-documents).
+Core, themes and configuration are unchanged; frozen `179e449`, `7ef71c2` and
+`f54234a` packages retain their original sources and hashes.
+
+## Earlier beta decision sequence, recorded before #22 integration
 
 1. **R10/R19 — accept the prepared beta and finish its publication checks.**
    The owner retains B's editorial concept and requests smaller headings and
