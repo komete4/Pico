@@ -294,3 +294,31 @@ dd { margin-inline-start: 1.5rem; }
         letter-spacing: .06em;
     }
 }
+
+/* CabrOS PageSpeed score rings */
+.home-scores dd {
+    position: relative;
+    display: grid;
+    place-items: center;
+    inline-size: 4rem;
+    aspect-ratio: 1;
+    box-sizing: border-box;
+    border: 1px solid var(--muted);
+    border-radius: 50%;
+}
+.home-scores dd::before {
+    content: "";
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 50%;
+    transform: translate(-50%, -50%);
+    inline-size: .3rem;
+    block-size: .3rem;
+    border-radius: 50%;
+    background: currentColor;
+    border: 1px solid currentColor;
+    box-sizing: border-box;
+}
+@media (width > 56rem) {
+    .home-scores dd { inline-size: 5rem; }
+}
