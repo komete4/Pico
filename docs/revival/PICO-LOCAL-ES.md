@@ -2,15 +2,68 @@
 
 [English](PICO-LOCAL.md) · [Issue #21](https://github.com/komete4/Pico/issues/21)
 
+## Resultado en VM Windows limpia · 02/12/2026
+
+El **ZIP completo privado exacto** de la receta `37cf249`, SHA-256
+`04d16f84f939aa8918c91e0b77d463239b070e9ece345ad7f3030141f468f457`,
+superó el primer arranque **con la red de la VM desconectada antes de abrirlo**.
+Se instaló Windows 11 Enterprise Evaluation x64 26H2 desde cero, compilación
+**26300.9457**. La [captura de winver](metrics/pico-local-clean-win11-20261202/windows-version.png)
+corrobora edición/versión/build; la evidencia conserva las etiquetas antiguas
+del registro y del build base del escritorio. No se activó la evaluación:
+el escritorio indica «Windows License is expired». No se eludió la activación;
+es una prueba temporal de esa imagen de evaluación, sin cobertura de Windows
+retail ni de uso prolongado de la evaluación.
+La cuenta estándar `pico` no tenía token administrador, PHP en
+PATH ni `vcruntime140.dll` de sistema. Se observaron extracción con el Explorador,
+doble clic, apertura automática de Edge, edición y guardado con Bloc de notas,
+refresco y persistencia después de cerrar y volver a abrir Pico. No apareció
+UAC, instalador de runtime ni aviso del cortafuegos. Sí aparecieron la bienvenida
+inicial de Edge y el aviso de guardado automático del Bloc de notas.
+
+El listener fue `127.0.0.1:8139`; PHP cargó el CRT de la carpeta del kit.
+Contenido/configuración/vendor privados devolvieron 403; páginas inexistentes
+query/directas, 404. El hash del Markdown editado fue idéntico tras reabrir.
+Consulta la [evidencia reproducible](metrics/pico-local-clean-win11-20261202/result.json)
+y las capturas del [guardado en Bloc de notas](metrics/pico-local-clean-win11-20261202/complete-notepad-saved.png)
+y de la [web reabierta sin red](metrics/pico-local-clean-win11-20261202/complete-reopened-offline.png).
+
+Para mantenedores, el [observador opcional exacto](metrics/pico-local-clean-win11-20261202/observe-windows.ps1)
+usa Windows PowerShell/.NET y COM1 virtual a 115200 baudios. Se ejecuta como
+cuenta estándar antes de Pico y registra JSONL en `Desktop/Pico-validation`
+y en la consola serie. Sólo acepta `inventory`, `archives`, `checks` y
+`close-observer`; no puede iniciar Pico ni editar contenido. Esos pasos GUI
+se observaron por separado. Es herramienta de prueba, fuera de ambos ZIP.
+El `SHA256SUMS` adjunto conserva los bytes de evidencia entre checkouts Git.
+
+Tras restaurar la instantánea anterior a Pico, el **ligero publicado**
+`70fa3ebc…cedd` rechazó correctamente el arranque por faltar el CRT de sistema
+documentado. Mostró el enlace al instalador oficial Microsoft; Pico no lo
+instaló ni solicitó elevación. Es un fallo de prerrequisito, no una prueba
+satisfactoria de edición/reinicio offline del ligero. No se instaló CRT manualmente.
+
+Los ZIP se transfirieron sin cambios mediante un medio virtual de sólo lectura,
+se verificaron dentro de Windows y se extrajeron con el Explorador en rutas
+del usuario con espacios. Esto **no** prueba descarga en navegador/Mark-of-the-Web,
+ruta con acentos en esta VM, uso por un principiante ni todas las ediciones o
+políticas Windows. Las pruebas anteriores del equipo preparado siguen separadas.
+Se conservan la VM apagada y las instantáneas limpia y del completo validado.
+
+**Publicación del completo: pendiente.** Queda acreditada la condición offline
+en esta imagen; siguen sin resolverse [la licencia del distribuidor CRT y la
+vía de fuentes/relink LGPL](PICO-LOCAL-RUNTIME.md#complete-format-checked-materials-and-publication-conditions).
+El éxito funcional no acredita derechos de redistribución.
+
 ## Publicación experimental del ligero autorizada
 
 El propietario autorizó publicar **Pico Local 0.1.0-alpha.1 para Windows x64**
 sin VM limpia, indicando expresamente esa limitación. Sólo el perfil ligero:
 misma beta nativa, lanzador MIT y avisos de las librerías, sin binarios PHP ni
 Microsoft dentro del ZIP original. El primer uso sigue necesitando Internet
-y CRT x64 compatible instalado. Windows limpio, avisos interactivos y reinicio
-con Internet realmente desconectado siguen sin comprobarse; no bloquean este
-experimento autorizado expresamente.
+y CRT x64 compatible instalado. Al publicarlo no había prueba en VM limpia;
+el resultado posterior de arriba registra el CRT ausente. Sigue sin comprobarse
+un reinicio satisfactorio del ligero sin red en una imagen limpia que cumpla
+su prerrequisito.
 
 Desde el **commit integrado** limpio, conserva el hash nativo fijado y usa una
 salida nueva:
@@ -26,7 +79,7 @@ la raíz e instrucciones EN/ES experimentales, y rechaza builds sucios.
 Conservamos el modo privado y los candidatos históricos congelados. Completo
 PHP/CRT y WASM siguen privados hasta cumplir sus requisitos independientes.
 
-## Dos candidatos nativos · 02/12/2026
+## Revisión anterior de dos candidatos · 02/12/2026
 
 **PHP nativo es la vía Windows; la publicación queda para revisión del dueño.**
 El [registro de los dos candidatos](metrics/pico-local-native-candidates/decision.json)
@@ -56,8 +109,8 @@ Este seguimiento no publica ninguno de los dos ZIP nativos.
 
 Equipo actual: Windows 11 Pro x64 `10.0.26300`, cuenta `WIN11-WORK\komet`, sin
 elevar y sin SID Administradores en el token. CRT `14.44.35211.0` ya presente;
-no sabemos si venía de fábrica. No hay VM/instantánea limpia ni inventario de
-runtimes de fábrica disponible. Consulta el
+no sabemos si venía de fábrica. Al preparar esos candidatos no había VM limpia
+ni inventario de runtimes de fábrica. Consulta el
 [registro del equipo y aceptación](metrics/pico-local-native-candidates/host.json).
 
 ## Revisión anterior de publicación
@@ -146,11 +199,11 @@ El completo se construye con el comando existente
 con `tests/local-windows.py --profile self-contained`. Conserva fuentes,
 avisos y CRT local; no ejecuta descargador ni instalador y sigue privado.
 
-### Aceptación pendiente sobre Windows limpio
+### Protocolo Windows limpio y cobertura restante
 
-No se identificó una VM limpia de Windows 11 x64 entre las herramientas locales
-ni los entornos cloud disponibles ([inventario](metrics/pico-local-publication/host.json)).
-Sobre una imagen limpia desechable, quien revise debe:
+El [inventario anterior](metrics/pico-local-publication/host.json) no encontró
+VM limpia local/cloud. La prueba posterior autorizada en Proxmox figura arriba.
+Para otras imágenes y la cobertura pendiente, quien revise debe:
 
 1. Registrar edición/build/x64 de Windows, usuario normal y CRT presente.
    Descargar el **candidato exacto** por HTTPS privado autenticado, medir su
@@ -179,8 +232,9 @@ Usar la **misma cuenta estándar e imagen de fábrica**, restaurando la
 instantánea entre pruebas. Registrar edición/build de Windows, cuenta/grupos/
 elevación, ausencia/versión de CRT de fábrica, hash del candidato, acciones
 manuales, bytes descargados/disco, avisos UAC/SmartScreen/políticas, estado del
-adaptador desconectado y cada resultado. Las pruebas actuales acreditan token
-estándar; permisos de imagen limpia y primer arranque sin red siguen pendientes.
+adaptador desconectado y cada resultado. El resultado de arriba ya acredita
+permisos estándar y primer arranque offline del completo en una imagen limpia;
+no debe extrapolarse a la cobertura restante.
 
 Para el perfil autocontenido, este procedimiento no sustituye los requisitos
 Microsoft/LGPL pendientes. Elegir un perfil público con prerrequisitos también
@@ -274,9 +328,10 @@ no el tiempo de instalación de una persona.
 
 La [evidencia del candidato](metrics/pico-local/candidate.json) identifica el ZIP
 interno congelado y lo comprobado realmente. Aislar el PATH en el equipo actual
-**no equivale a probar un Windows x64 limpio**. Quedan pendientes esa imagen
-limpia, ZIP descargado/SmartScreen, políticas corporativas, una sesión
-independiente con un principiante y la autorización de redistribución pública.
+**no equivale a probar un Windows x64 limpio**. El resultado posterior de arriba
+añade una imagen limpia; siguen pendientes ZIP descargado/SmartScreen, políticas
+corporativas, una sesión independiente con un principiante y la autorización de
+redistribución del completo.
 
 Esta PR no modifica la web, el README general, el roadmap, ninguna release ni
 cierra la issue. Primero corresponde revisar el código y las evidencias.

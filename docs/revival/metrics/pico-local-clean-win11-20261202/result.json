@@ -1,0 +1,779 @@
+{
+  "schema": 1,
+  "date": "2026-12-02",
+  "timezone": "Europe/Madrid",
+  "decision": {
+    "completeFunctionalCleanOffline": "passed_on_recorded_image",
+    "completePublication": "pending_CRT_entitlement_and_LGPL_materials",
+    "lightweightCleanWithoutCRT": "documented_prerequisite_failure_online_and_offline",
+    "lightweightCleanWithCRTOfflineEditing": "not_tested"
+  },
+  "provenance": {
+    "repositoryBaseAtTestStart": "8fb022dc4d81b39215b544d0505402c4d0a588e8",
+    "documentationIntegrationBase": "1ad122a407b8b97975e4aa9a57921705dbfce3dc",
+    "nativePicoBetaCommit": "1c9f353265ce14dcf42542e1afa43c612c9d66a1",
+    "complete": {
+      "recipeCommit": "37cf2490bde3e2121ac76ef3f793b9498d24e4f0",
+      "file": "pico-local-internal-0.1.0-beta.1-windows-x64.zip",
+      "bytes": 41002144,
+      "sha256": "04d16f84f939aa8918c91e0b77d463239b070e9ece345ad7f3030141f468f457",
+      "publication": "private_unchanged"
+    },
+    "light": {
+      "recipeCommit": "8fb022dc4d81b39215b544d0505402c4d0a588e8",
+      "url": "https://github.com/komete4/Pico/releases/download/pico-local-v0.1.0-alpha.1/pico-local-0.1.0-alpha.1-windows-x64-light.zip",
+      "bytes": 572696,
+      "sha256": "70fa3ebcd9cd51fc38cfaa98471c241232f07c01c1194cdf6323b626c450cedd"
+    },
+    "windowsISO": {
+      "edition": "Windows 11 Enterprise Evaluation",
+      "architecture": "x64",
+      "displayVersion": "26H2",
+      "build": "26300.9457",
+      "imageIndex": 1,
+      "language": "en-US",
+      "bytes": 8225329152,
+      "sha256": "bc3f24086ebadc94489066b5ad78089e2cf5c3491e90e790bb81a2b199c10e38",
+      "url": "https://software-static.download.prss.microsoft.com/dbazure/26300.9457.260913-1737.26h2_ge_release_svc_refresh_CLIENTENTERPRISEEVAL_OEMRET_x64FRE_en-us.iso",
+      "hashAuthority": "https://support.microsoft.com/en-us/servicing/os/windows/docs/2026/09/verify-the-authenticity-of-a-windows-11-enterprise-evaluation-iso-file"
+    }
+  },
+  "vm": {
+    "hypervisor": "Proxmox VE 9.1.1 / QEMU 10.1.2",
+    "vCPU": 4,
+    "memoryMiB": 8192,
+    "diskGiB": 80,
+    "diskController": "SATA (Windows inbox driver)",
+    "nic": "e1000, user-mode NAT, no bridge/host port forward",
+    "firmware": "OVMF UEFI, pre-enrolled 2023 Microsoft keys",
+    "tpm": "virtual TPM 2.0",
+    "guestAgentInstalled": false,
+    "thirdPartyDriversInstalled": false,
+    "manualPHPOrCRTInstallation": false,
+    "observer": "observe-windows.ps1: standard-user inventory/HTTP checks over COM1, staged by unattended setup; no launch or content-edit command",
+    "snapshotBeforePico": "clean-before-pico",
+    "snapshotCompletePassed": "complete-offline-passed",
+    "snapshotLightMissingCRT": "light-missing-crt",
+    "finalState": "powered_off",
+    "autostart": false,
+    "finalNetwork": "disconnected",
+    "finalRestoredSnapshot": "complete-offline-passed"
+  },
+  "procedure": [
+    "Installed official evaluation ISO from scratch using an answer file for partitions, language and local accounts; network disconnected throughout OS installation and the complete test.",
+    "Recorded standard pico account, initial runtime absence and ZIP hashes inside Windows; shut down and snapshotted before either Pico candidate ran.",
+    "Transferred unchanged ZIPs using read-only virtual CD media; extracted complete with Explorer into Desktop/Pico completo/Pico Local.",
+    "Double-clicked Iniciar Pico.cmd; observed automatic Edge opening, then completed its initial welcome without signing in or importing data.",
+    "Opened web/content/index.md in the Windows Notepad app; appended PICO-CLEAN-OFFLINE-EDIT and explicitly saved with Ctrl+S as UTF-8. Refreshed Edge and saw the marker.",
+    "Closed browser and launcher window; verified no PHP process/listener. Reopened the same launcher by double-click, observed marker in browser and identical edited Markdown SHA-256.",
+    "Saved successful-complete snapshot, restored clean-before-pico, connected only the test VM NAT NIC and extracted the unchanged published light ZIP with Explorer.",
+    "Double-clicked light Iniciar Pico.cmd. It displayed the missing-compatible-CRT message and official Microsoft installer URL, without installing anything, elevating or launching PHP.",
+    "Closed its window, disconnected only that VM NIC and retried: the same missing-CRT message appeared. This was not a prepared-light offline-success test.",
+    "Saved light failure snapshot, restored complete-offline-passed and left VM powered off with NIC disconnected and autostart disabled."
+  ],
+  "guiObservations": {
+    "source": "Proxmox VM graphical console via official qm vncproxy over SSH and local noVNC; Windows UI operated with computer-use tools",
+    "completeOpenedBrowser": true,
+    "notepadEditSaveObserved": true,
+    "browserRefreshShowedEdit": true,
+    "closeReopenShowedEdit": true,
+    "uacPromptsObserved": 0,
+    "phpOrCRTInstallerPromptsObserved": 0,
+    "firewallPromptsObserved": 0,
+    "edgeWelcomeObserved": true,
+    "notepadAutosaveTipObserved": true,
+    "browserDownloadedZipInGuest": false,
+    "markOfTheWebSmartScreenCoverage": "not_tested_read_only_media_transfer",
+    "beginnerHumanSession": false,
+    "typingCorrection": "Initial extraction path entry was corrupted by host/guest keyboard-layout mismatch; corrected via the console virtual keyboard before extraction. No kit change.",
+    "windowsVersionCorroboration": "A later version-only boot opened winver through Start search: Windows 11 Version 26H2 (OS Build 26300.9457), independently corroborating registry/WIM metadata. See windows-version.png. VM then shut down again."
+  },
+  "completePhases": {
+    "baseline": {
+      "time": "2026-12-02T22:31:24.7820346Z",
+      "event": "inventory",
+      "data": {
+        "installedPrograms": [
+          {
+            "DisplayName": "Microsoft Edge",
+            "DisplayVersion": "152.0.4191.66"
+          },
+          {
+            "DisplayName": "Microsoft Edge Update",
+            "DisplayVersion": "1.3.265.7"
+          },
+          {
+            "DisplayName": "Microsoft Edge WebView2 Runtime",
+            "DisplayVersion": "152.0.4191.66"
+          }
+        ],
+        "displayVersion": "26H2",
+        "build": "26300",
+        "ubr": 9457,
+        "edition": "EnterpriseEval",
+        "phpInPath": false,
+        "network": [
+          {
+            "Name": "Ethernet",
+            "Status": "Disconnected",
+            "LinkSpeed": "0 bps"
+          }
+        ],
+        "crt": [
+          {
+            "present": false,
+            "path": "C:\\Windows\\System32\\vcruntime140.dll"
+          },
+          {
+            "present": false,
+            "path": "C:\\Windows\\SysWOW64\\vcruntime140.dll"
+          },
+          {
+            "path": "C:\\Windows\\System32\\ucrtbase.dll",
+            "sha256": "5C52E3A303BAAAC0E0AF8BD9B96134993DA34BC9D834A31EF37E1D2CDC7FE192",
+            "version": "10.0.26100.9444 (WinBuild.160101.0800)"
+          }
+        ],
+        "adminToken": false,
+        "product": "Windows 10 Enterprise Evaluation",
+        "user": "PICO-CLEAN\\pico",
+        "administratorsGroupInToken": false,
+        "usersGroupInToken": true
+      }
+    },
+    "afterSnapshotBoot": {
+      "time": "2026-12-02T22:32:20.2533057Z",
+      "event": "inventory",
+      "data": {
+        "installedPrograms": [
+          {
+            "DisplayName": "Microsoft Edge",
+            "DisplayVersion": "152.0.4191.66"
+          },
+          {
+            "DisplayName": "Microsoft Edge Update",
+            "DisplayVersion": "1.3.265.7"
+          },
+          {
+            "DisplayName": "Microsoft Edge WebView2 Runtime",
+            "DisplayVersion": "152.0.4191.66"
+          }
+        ],
+        "displayVersion": "26H2",
+        "build": "26300",
+        "ubr": 9457,
+        "edition": "EnterpriseEval",
+        "phpInPath": false,
+        "network": [
+          {
+            "Name": "Ethernet",
+            "Status": "Disconnected",
+            "LinkSpeed": "0 bps"
+          }
+        ],
+        "crt": [
+          {
+            "present": false,
+            "path": "C:\\Windows\\System32\\vcruntime140.dll"
+          },
+          {
+            "present": false,
+            "path": "C:\\Windows\\SysWOW64\\vcruntime140.dll"
+          },
+          {
+            "path": "C:\\Windows\\System32\\ucrtbase.dll",
+            "sha256": "5C52E3A303BAAAC0E0AF8BD9B96134993DA34BC9D834A31EF37E1D2CDC7FE192",
+            "version": "10.0.26100.9444 (WinBuild.160101.0800)"
+          }
+        ],
+        "adminToken": false,
+        "product": "Windows 10 Enterprise Evaluation",
+        "user": "PICO-CLEAN\\pico",
+        "administratorsGroupInToken": false,
+        "usersGroupInToken": true
+      }
+    },
+    "guestArchiveHashes": {
+      "time": "2026-12-02T22:32:20.5446735Z",
+      "event": "archives",
+      "data": [
+        {
+          "path": "E:\\pico-local-0.1.0-alpha.1-windows-x64-light.zip",
+          "sha256": "70FA3EBCD9CD51FC38CFAA98471C241232F07C01C1194CDF6323B626C450CEDD",
+          "bytes": 572696
+        },
+        {
+          "path": "E:\\pico-local-internal-0.1.0-beta.1-windows-x64.zip",
+          "sha256": "04D16F84F939AA8918C91E0B77D463239B070E9ECE345AD7F3030141F468F457",
+          "bytes": 41002144
+        }
+      ]
+    },
+    "firstOffline": {
+      "time": "2026-12-02T22:36:00.4716946Z",
+      "event": "checks",
+      "data": {
+        "pages": [
+          {
+            "marker": false,
+            "path": "C:\\Users\\pico\\Desktop\\Pico completo\\Pico Local\\web\\content\\index.md",
+            "sha256": "38154D2699B4230A6CFC127E13F98435028D118F02D52E57D1A3D0640A16F0EC"
+          }
+        ],
+        "php": [
+          {
+            "modules": [
+              {
+                "ModuleName": "VCRUNTIME140.dll",
+                "FileName": "C:\\Users\\pico\\Desktop\\Pico completo\\Pico Local\\runtime\\php\\VCRUNTIME140.dll"
+              }
+            ],
+            "path": "C:\\Users\\pico\\Desktop\\Pico completo\\Pico Local\\runtime\\php\\php.exe",
+            "id": 8632
+          }
+        ],
+        "http": [
+          {
+            "path": "/",
+            "error": null,
+            "status": 200,
+            "containsMarker": false
+          },
+          {
+            "path": "/?sub/page",
+            "error": "The remote server returned an error: (404) Not Found.",
+            "status": 404,
+            "containsMarker": false
+          },
+          {
+            "path": "/config/config.yml",
+            "error": "The remote server returned an error: (403) Forbidden.",
+            "status": 403,
+            "containsMarker": false
+          },
+          {
+            "path": "/content/index.md",
+            "error": "The remote server returned an error: (403) Forbidden.",
+            "status": 403,
+            "containsMarker": false
+          },
+          {
+            "path": "/vendor/autoload.php",
+            "error": "The remote server returned an error: (403) Forbidden.",
+            "status": 403,
+            "containsMarker": false
+          },
+          {
+            "path": "/runtime/php/php.exe",
+            "error": "The remote server returned an error: (404) Not Found.",
+            "status": 404,
+            "containsMarker": false
+          },
+          {
+            "path": "/?not-present-clean-test",
+            "error": "The remote server returned an error: (404) Not Found.",
+            "status": 404,
+            "containsMarker": false
+          },
+          {
+            "path": "/not-present-clean-test",
+            "error": "The remote server returned an error: (404) Not Found.",
+            "status": 404,
+            "containsMarker": false
+          }
+        ],
+        "network": [
+          {
+            "Name": "Ethernet",
+            "Status": "Disconnected",
+            "LinkSpeed": "0 bps"
+          }
+        ],
+        "listener": [
+          {
+            "LocalAddress": "127.0.0.1",
+            "LocalPort": 8139,
+            "OwningProcess": 8632
+          }
+        ]
+      }
+    },
+    "afterNotepadSave": {
+      "time": "2026-12-02T22:37:52.3884829Z",
+      "event": "checks",
+      "data": {
+        "pages": [
+          {
+            "marker": true,
+            "path": "C:\\Users\\pico\\Desktop\\Pico completo\\Pico Local\\web\\content\\index.md",
+            "sha256": "10F16CA6F8CD074AD4274D5A3EDD823A5E0E6FEAC758DA833B5361B5562959F9"
+          }
+        ],
+        "php": [
+          {
+            "modules": [
+              {
+                "ModuleName": "VCRUNTIME140.dll",
+                "FileName": "C:\\Users\\pico\\Desktop\\Pico completo\\Pico Local\\runtime\\php\\VCRUNTIME140.dll"
+              }
+            ],
+            "path": "C:\\Users\\pico\\Desktop\\Pico completo\\Pico Local\\runtime\\php\\php.exe",
+            "id": 8632
+          }
+        ],
+        "http": [
+          {
+            "path": "/",
+            "error": null,
+            "status": 200,
+            "containsMarker": true
+          },
+          {
+            "path": "/?sub/page",
+            "error": "The remote server returned an error: (404) Not Found.",
+            "status": 404,
+            "containsMarker": false
+          },
+          {
+            "path": "/config/config.yml",
+            "error": "The remote server returned an error: (403) Forbidden.",
+            "status": 403,
+            "containsMarker": false
+          },
+          {
+            "path": "/content/index.md",
+            "error": "The remote server returned an error: (403) Forbidden.",
+            "status": 403,
+            "containsMarker": false
+          },
+          {
+            "path": "/vendor/autoload.php",
+            "error": "The remote server returned an error: (403) Forbidden.",
+            "status": 403,
+            "containsMarker": false
+          },
+          {
+            "path": "/runtime/php/php.exe",
+            "error": "The remote server returned an error: (404) Not Found.",
+            "status": 404,
+            "containsMarker": false
+          },
+          {
+            "path": "/?not-present-clean-test",
+            "error": "The remote server returned an error: (404) Not Found.",
+            "status": 404,
+            "containsMarker": false
+          },
+          {
+            "path": "/not-present-clean-test",
+            "error": "The remote server returned an error: (404) Not Found.",
+            "status": 404,
+            "containsMarker": false
+          }
+        ],
+        "network": [
+          {
+            "Name": "Ethernet",
+            "Status": "Disconnected",
+            "LinkSpeed": "0 bps"
+          }
+        ],
+        "listener": [
+          {
+            "LocalAddress": "127.0.0.1",
+            "LocalPort": 8139,
+            "OwningProcess": 8632
+          }
+        ]
+      }
+    },
+    "launcherClosed": {
+      "time": "2026-12-02T22:38:57.0896443Z",
+      "event": "checks",
+      "data": {
+        "pages": [
+          {
+            "marker": true,
+            "path": "C:\\Users\\pico\\Desktop\\Pico completo\\Pico Local\\web\\content\\index.md",
+            "sha256": "10F16CA6F8CD074AD4274D5A3EDD823A5E0E6FEAC758DA833B5361B5562959F9"
+          }
+        ],
+        "php": [],
+        "http": [
+          {
+            "path": "/",
+            "error": "Unable to connect to the remote server",
+            "status": null,
+            "containsMarker": false
+          },
+          {
+            "path": "/?sub/page",
+            "error": "Unable to connect to the remote server",
+            "status": null,
+            "containsMarker": false
+          },
+          {
+            "path": "/config/config.yml",
+            "error": "Unable to connect to the remote server",
+            "status": null,
+            "containsMarker": false
+          },
+          {
+            "path": "/content/index.md",
+            "error": "Unable to connect to the remote server",
+            "status": null,
+            "containsMarker": false
+          },
+          {
+            "path": "/vendor/autoload.php",
+            "error": "Unable to connect to the remote server",
+            "status": null,
+            "containsMarker": false
+          },
+          {
+            "path": "/runtime/php/php.exe",
+            "error": "Unable to connect to the remote server",
+            "status": null,
+            "containsMarker": false
+          },
+          {
+            "path": "/?not-present-clean-test",
+            "error": "Unable to connect to the remote server",
+            "status": null,
+            "containsMarker": false
+          },
+          {
+            "path": "/not-present-clean-test",
+            "error": "Unable to connect to the remote server",
+            "status": null,
+            "containsMarker": false
+          }
+        ],
+        "network": [
+          {
+            "Name": "Ethernet",
+            "Status": "Disconnected",
+            "LinkSpeed": "0 bps"
+          }
+        ],
+        "listener": []
+      }
+    },
+    "reopenedOffline": {
+      "time": "2026-12-02T22:40:28.3103605Z",
+      "event": "checks",
+      "data": {
+        "pages": [
+          {
+            "marker": true,
+            "path": "C:\\Users\\pico\\Desktop\\Pico completo\\Pico Local\\web\\content\\index.md",
+            "sha256": "10F16CA6F8CD074AD4274D5A3EDD823A5E0E6FEAC758DA833B5361B5562959F9"
+          }
+        ],
+        "php": [
+          {
+            "modules": [
+              {
+                "ModuleName": "VCRUNTIME140.dll",
+                "FileName": "C:\\Users\\pico\\Desktop\\Pico completo\\Pico Local\\runtime\\php\\VCRUNTIME140.dll"
+              }
+            ],
+            "path": "C:\\Users\\pico\\Desktop\\Pico completo\\Pico Local\\runtime\\php\\php.exe",
+            "id": 1952
+          }
+        ],
+        "http": [
+          {
+            "path": "/",
+            "error": null,
+            "status": 200,
+            "containsMarker": true
+          },
+          {
+            "path": "/?sub/page",
+            "error": "The remote server returned an error: (404) Not Found.",
+            "status": 404,
+            "containsMarker": false
+          },
+          {
+            "path": "/config/config.yml",
+            "error": "The remote server returned an error: (403) Forbidden.",
+            "status": 403,
+            "containsMarker": false
+          },
+          {
+            "path": "/content/index.md",
+            "error": "The remote server returned an error: (403) Forbidden.",
+            "status": 403,
+            "containsMarker": false
+          },
+          {
+            "path": "/vendor/autoload.php",
+            "error": "The remote server returned an error: (403) Forbidden.",
+            "status": 403,
+            "containsMarker": false
+          },
+          {
+            "path": "/runtime/php/php.exe",
+            "error": "The remote server returned an error: (404) Not Found.",
+            "status": 404,
+            "containsMarker": false
+          },
+          {
+            "path": "/?not-present-clean-test",
+            "error": "The remote server returned an error: (404) Not Found.",
+            "status": 404,
+            "containsMarker": false
+          },
+          {
+            "path": "/not-present-clean-test",
+            "error": "The remote server returned an error: (404) Not Found.",
+            "status": 404,
+            "containsMarker": false
+          }
+        ],
+        "network": [
+          {
+            "Name": "Ethernet",
+            "Status": "Disconnected",
+            "LinkSpeed": "0 bps"
+          }
+        ],
+        "listener": [
+          {
+            "LocalAddress": "127.0.0.1",
+            "LocalPort": 8139,
+            "OwningProcess": 1952
+          }
+        ]
+      }
+    }
+  },
+  "lightPhases": {
+    "afterCleanSnapshotRestoreOnline": {
+      "time": "2026-12-02T22:43:33.8221363Z",
+      "event": "inventory",
+      "data": {
+        "installedPrograms": [
+          {
+            "DisplayName": "Microsoft Edge",
+            "DisplayVersion": "158.0.4370.45"
+          },
+          {
+            "DisplayName": "Microsoft Edge WebView2 Runtime",
+            "DisplayVersion": "152.0.4191.66"
+          }
+        ],
+        "displayVersion": "26H2",
+        "build": "26300",
+        "ubr": 9457,
+        "edition": "EnterpriseEval",
+        "phpInPath": false,
+        "network": [
+          {
+            "Name": "Ethernet",
+            "Status": "Up",
+            "LinkSpeed": "1 Gbps"
+          }
+        ],
+        "crt": [
+          {
+            "present": false,
+            "path": "C:\\Windows\\System32\\vcruntime140.dll"
+          },
+          {
+            "present": false,
+            "path": "C:\\Windows\\SysWOW64\\vcruntime140.dll"
+          },
+          {
+            "path": "C:\\Windows\\System32\\ucrtbase.dll",
+            "sha256": "5C52E3A303BAAAC0E0AF8BD9B96134993DA34BC9D834A31EF37E1D2CDC7FE192",
+            "version": "10.0.26100.9444 (WinBuild.160101.0800)"
+          }
+        ],
+        "adminToken": false,
+        "product": "Windows 10 Enterprise Evaluation",
+        "user": "PICO-CLEAN\\pico",
+        "administratorsGroupInToken": false,
+        "usersGroupInToken": true
+      }
+    },
+    "afterOnlineFailure": {
+      "time": "2026-12-02T22:44:38.1618580Z",
+      "event": "checks",
+      "data": {
+        "pages": [
+          {
+            "marker": false,
+            "path": "C:\\Users\\pico\\Desktop\\Pico ligero\\Pico Local\\web\\content\\index.md",
+            "sha256": "38154D2699B4230A6CFC127E13F98435028D118F02D52E57D1A3D0640A16F0EC"
+          }
+        ],
+        "php": [],
+        "http": [
+          {
+            "path": "/",
+            "error": "Unable to connect to the remote server",
+            "status": null,
+            "containsMarker": false
+          },
+          {
+            "path": "/?sub/page",
+            "error": "Unable to connect to the remote server",
+            "status": null,
+            "containsMarker": false
+          },
+          {
+            "path": "/config/config.yml",
+            "error": "Unable to connect to the remote server",
+            "status": null,
+            "containsMarker": false
+          },
+          {
+            "path": "/content/index.md",
+            "error": "Unable to connect to the remote server",
+            "status": null,
+            "containsMarker": false
+          },
+          {
+            "path": "/vendor/autoload.php",
+            "error": "Unable to connect to the remote server",
+            "status": null,
+            "containsMarker": false
+          },
+          {
+            "path": "/runtime/php/php.exe",
+            "error": "Unable to connect to the remote server",
+            "status": null,
+            "containsMarker": false
+          },
+          {
+            "path": "/?not-present-clean-test",
+            "error": "Unable to connect to the remote server",
+            "status": null,
+            "containsMarker": false
+          },
+          {
+            "path": "/not-present-clean-test",
+            "error": "Unable to connect to the remote server",
+            "status": null,
+            "containsMarker": false
+          }
+        ],
+        "network": [
+          {
+            "Name": "Ethernet",
+            "Status": "Up",
+            "LinkSpeed": "1 Gbps"
+          }
+        ],
+        "listener": []
+      }
+    },
+    "afterNICDisconnected": {
+      "time": "2026-12-02T22:46:03.4686331Z",
+      "event": "inventory",
+      "data": {
+        "installedPrograms": [
+          {
+            "DisplayName": "Microsoft Edge",
+            "DisplayVersion": "158.0.4370.45"
+          },
+          {
+            "DisplayName": "Microsoft Edge WebView2 Runtime",
+            "DisplayVersion": "158.0.4370.45"
+          }
+        ],
+        "displayVersion": "26H2",
+        "build": "26300",
+        "ubr": 9457,
+        "edition": "EnterpriseEval",
+        "phpInPath": false,
+        "network": [
+          {
+            "Name": "Ethernet",
+            "Status": "Disconnected",
+            "LinkSpeed": "0 bps"
+          }
+        ],
+        "crt": [
+          {
+            "present": false,
+            "path": "C:\\Windows\\System32\\vcruntime140.dll"
+          },
+          {
+            "present": false,
+            "path": "C:\\Windows\\SysWOW64\\vcruntime140.dll"
+          },
+          {
+            "path": "C:\\Windows\\System32\\ucrtbase.dll",
+            "sha256": "5C52E3A303BAAAC0E0AF8BD9B96134993DA34BC9D834A31EF37E1D2CDC7FE192",
+            "version": "10.0.26100.9444 (WinBuild.160101.0800)"
+          }
+        ],
+        "adminToken": false,
+        "product": "Windows 10 Enterprise Evaluation",
+        "user": "PICO-CLEAN\\pico",
+        "administratorsGroupInToken": false,
+        "usersGroupInToken": true
+      }
+    },
+    "afterOfflineRetry": {
+      "time": "2026-12-02T22:46:46.2836632Z",
+      "event": "inventory",
+      "data": {
+        "installedPrograms": [
+          {
+            "DisplayName": "Microsoft Edge",
+            "DisplayVersion": "158.0.4370.45"
+          },
+          {
+            "DisplayName": "Microsoft Edge WebView2 Runtime",
+            "DisplayVersion": "158.0.4370.45"
+          }
+        ],
+        "displayVersion": "26H2",
+        "build": "26300",
+        "ubr": 9457,
+        "edition": "EnterpriseEval",
+        "phpInPath": false,
+        "network": [
+          {
+            "Name": "Ethernet",
+            "Status": "Disconnected",
+            "LinkSpeed": "0 bps"
+          }
+        ],
+        "crt": [
+          {
+            "present": false,
+            "path": "C:\\Windows\\System32\\vcruntime140.dll"
+          },
+          {
+            "present": false,
+            "path": "C:\\Windows\\SysWOW64\\vcruntime140.dll"
+          },
+          {
+            "path": "C:\\Windows\\System32\\ucrtbase.dll",
+            "sha256": "5C52E3A303BAAAC0E0AF8BD9B96134993DA34BC9D834A31EF37E1D2CDC7FE192",
+            "version": "10.0.26100.9444 (WinBuild.160101.0800)"
+          }
+        ],
+        "adminToken": false,
+        "product": "Windows 10 Enterprise Evaluation",
+        "user": "PICO-CLEAN\\pico",
+        "administratorsGroupInToken": false,
+        "usersGroupInToken": true
+      }
+    }
+  },
+  "limits": [
+    "Windows registry ProductName reports Windows 10 Enterprise Evaluation and desktop watermark base build is 26100.ge_release.240331-1435. Actual winver independently displays Windows 11 Version 26H2 (OS Build 26300.9457), matching official ISO/WIM and registry CurrentBuild/UBR. These different labels are preserved rather than silently treated as identical.",
+    "Windows evaluation activation was not performed by the test. Desktop watermark says Windows License is expired. No activation bypass or licensing modification was used. This temporary evaluation-image functional result does not establish licensed retail-image or long-running evaluation behaviour.",
+    "Network-enabled light phase showed an automatic Edge version change from 152.0.4191.66 to 158.0.4370.45; system CRT remained absent and OS build unchanged. No manual runtime installer was run.",
+    "No successful light clean-image first download/edit/restart: documented compatible system CRT is absent. Existing prepared-host light tests remain separate.",
+    "No guest browser ZIP download/MOTW/SmartScreen, corporate-policy, independent beginner, or other Windows-image coverage.",
+    "This VM tested space-containing paths, not accented paths, occupied ports, nested-page creation or configuration edits; earlier exact-package prepared-host evidence covers those separately.",
+    "Functional success does not establish Microsoft redistribution entitlement or adequate LGPL rebuilding/relink materials. The complete ZIP remains private."
+  ]
+}

@@ -257,17 +257,58 @@ the complete format are all required:
    or another adequate route. An all-source route is possible; neither object
    files nor a byte-identical rebuild are universally required. No checked
    complete build/relink route has been demonstrated here.
-3. **First start offline on clean Windows 11: pending.** Run the exact complete
-   ZIP as a standard account with the image's initial runtimes inventoried and
-   networking disconnected before first launch. Verify browser startup,
-   Markdown editing, restart/persistence and private routes. The prepared-host
-   tests and owner's second-laptop startup do not establish this condition.
+3. **First start offline on clean Windows 11: passed on 2026-12-02.** The exact
+   complete ZIP above passed on a new Windows 11 Enterprise Evaluation x64
+   26H2 VM, build 26300.9457, using the standard `pico` account. Neither x64 nor
+   x86 system VCRUNTIME140 was present, and the VM's NIC was disconnected
+   before its first launch. Explorer extraction, double-click/browser opening,
+   Notepad save, refresh, close/reopen persistence, app-local CRT, loopback and
+   private/404 routes were verified. [Evidence and limitations](metrics/pico-local-clean-win11-20261202/result.json).
+   This passes that functional condition for one image, not conditions 1 or 2.
 
-The complete format remains private until those conditions are evidenced.
+The complete format remains private until all those conditions are evidenced.
 No compiler, installer or license-acceptance step was run for this materials
 inspection. Removing the app-local CRT would remove that binary from our
 redistribution, but would create a system-CRT prerequisite and would not resolve
 PHP's incorporated LGPL obligations or prove a self-contained first start.
+
+### Concrete LGPL reconstruction materials still missing
+
+The exact DLL's original configuration command has now been recovered:
+
+```text
+cscript /nologo /e:jscript configure.js "--enable-snapshot-build" "--enable-debug-pack" "--disable-zts" "--enable-object-out-dir=../obj/" "--enable-com-dotnet=shared" "--without-analyzer" "--with-pgo"
+```
+
+The frozen package already includes PHP's complete libmbfl/libbcmath sources
+and the matching libiconv fork. Its Windows configurations also need libxml2,
+Oniguruma and zlib static libraries/headers. The following official SDK archives
+were inspected over HTTPS on 2026-12-02; these are measured download hashes,
+not a claim that upstream used these archive bytes for its historical build.
+
+| Official dependency archive | Bytes | SHA-256 |
+| --- | ---: | --- |
+| [libiconv-1.19-vs17-x64.zip](https://downloads.php.net/~windows/php-sdk/deps/vs17/x64/libiconv-1.19-vs17-x64.zip) | 1,881,623 | `4fd0048d0985c6f32ff933187c360571b0380cb20690ae501ce233fb376360d1` |
+| [libxml2-2.11.9-8-vs17-x64.zip](https://downloads.php.net/~windows/php-sdk/deps/vs17/x64/libxml2-2.11.9-8-vs17-x64.zip) | 7,430,777 | `be1f55cb950b19400caa33b95fb8463fde4d5da4602d2eb53c6bae4c4530a1e2` |
+| [libonig-6.9.10-vs17-x64.zip](https://downloads.php.net/~windows/php-sdk/deps/vs17/x64/libonig-6.9.10-vs17-x64.zip) | 661,832 | `a2c85df53bd6977f4ec5ba62094695d2b419c6b9d37db8f43d91e14d7ef968b9` |
+| [zlib-1.4-vs17-x64.zip](https://downloads.php.net/~windows/php-sdk/deps/vs17/x64/zlib-1.4-vs17-x64.zip) | 215,116 | `60020bf729ad6a2a8674d83120ffda3fb82e42aa78f8576b730a829ea215f5cb` |
+
+These are **not added to the frozen ZIP**. The remaining technical work is to
+pin the needed SDK/build scripts, provide these dependency inputs and notices
+(or the corresponding complete sources/recipes), and establish usable steps
+to rebuild PHP/mbstring with a modified LGPL component. No such relink has been
+performed. LGPL 2.1 section 6(a) permits source and/or object form; neither a
+universal object-file requirement nor an identical binary hash is asserted.
+PGO may be disabled for a functional reconstruction. See the upstream Windows
+configurations for [libxml](https://github.com/php/php-src/blob/php-8.4.28/ext/libxml/config.w32),
+[mbstring](https://github.com/php/php-src/blob/php-8.4.28/ext/mbstring/config.w32)
+and [zlib](https://github.com/php/php-src/blob/php-8.4.28/ext/zlib/config.w32).
+
+For the separate CRT gate, the owner must identify the licensed distributor
+and applicable entitlement/recipient terms. Visual Studio Community may be
+free for eligible individual/OSS use; this is **not a requirement to buy**
+Visual Studio. No qualifying accepted license has been evidenced here. A
+successful clean test and an app-local DLL do not supply that license.
 
 ## Review outcome and maintenance
 
