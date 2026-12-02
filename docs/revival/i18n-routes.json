@@ -182,7 +182,7 @@
       "http_status": 200
     },
     {
-      "previous_es": "instalar/coolify",
+      "previous_es": null,
       "es": "instalar/coolify",
       "en": "en/install/coolify",
       "http_status": 200
