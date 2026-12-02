@@ -312,7 +312,8 @@ def check(args):
         old, old_manifest = extract_manual(previous_archive, stage / "previous-archive")
         candidate, new_manifest = extract_manual(archive, stage / "candidate-archive")
         assert old_manifest["demo_source_commit"] == contract["base_source"], "Use the exact reviewed pre-bilingual fixture"
-        assert len(list((old / "content").rglob("*.md"))) == len(contract["routes"]), "Previous fixture is not the 29-page manual"
+        legacy_routes = [entry for entry in contract["routes"] if entry["previous_es"] is not None]
+        assert len(list((old / "content").rglob("*.md"))) == len(legacy_routes), "Previous fixture is not the 29-page manual"
         old_engine, new_engine = engine_files(tree(old)), engine_files(tree(candidate))
         server_rules = {"previous_sha256": old_engine.pop(".htaccess"),
                         "candidate_sha256": new_engine.pop(".htaccess")}
