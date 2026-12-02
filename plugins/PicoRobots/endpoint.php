@@ -32,7 +32,9 @@ ob_start(static function (string $output): string {
     if (($status === 200 && $xml) || $status >= 500) {
         return $output;
     }
-    http_response_code(404);
+    // Pico uses an explicit HTTP status line. Replace it in the same way;
+    // PHP 8.5 warns if a setter call to http_response_code() follows it.
+    header(($_SERVER['SERVER_PROTOCOL'] ?? 'HTTP/1.1') . ' 404 Not Found', true, 404);
     header('Content-Type: text/plain; charset=utf-8');
     header('Cache-Control: no-store');
     return 'Not found';
