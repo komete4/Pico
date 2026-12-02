@@ -1,0 +1,24 @@
+PICO LOCAL WASM - PRIVATE EXPERIMENT / EXPERIMENTO PRIVADO
+
+Windows 11 x64. No instalar nada: extrae todo en una carpeta nueva editable.
+Haz doble clic en Iniciar Pico.cmd. Abre http://127.0.0.1:8151/ cuando responde.
+Edita web/content/index.md con Bloc de notas, guarda UTF-8 y refresca.
+Para otra pagina crea web/content/hola.md y abre /?hola.
+Subcarpetas: web/content/notas/dia.md -> /?notas/dia.
+Imagenes: web/assets, referencia Markdown ![Descripcion](%assets_url%/foto.png).
+Pulsa Intro o Ctrl+C en la consola para detener esta instancia.
+Si el puerto esta ocupado no se detiene ninguna otra aplicacion.
+Conserva y respalda web; runtime es independiente. No expongas este servidor.
+
+Windows 11 x64. Extract everything into a new writable folder.
+Double-click Start Pico.cmd. It opens http://127.0.0.1:8151/ once ready.
+Edit web/content/index.md in Notepad, save UTF-8, then refresh.
+New page: web/content/hello.md -> /?hello; nested notes/day.md -> /?notes/day.
+Images: web/assets, Markdown ![Description](%assets_url%/photo.png).
+Press Enter or Ctrl+C in the console to stop this instance.
+An occupied port stops no other application. Back up web independently.
+
+NOT FOR PUBLICATION OR REDISTRIBUTION. GPL/PHP/third-party notices and source
+obligations need review. Independence from Visual C++ redistributable and a
+clean Windows/SmartScreen workflow have NOT been established.
+No publicar ni redistribuir. Faltan revision de licencias y prueba Windows limpio.
