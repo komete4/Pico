@@ -1,0 +1,185 @@
+{
+  "archive_sha256": "bfdce552a455f23d09a082de9e1a5a6e27e12d1ff83b13fe5c00f21be664b84e",
+  "host": "current Windows x64, not a clean image",
+  "windows_version": [
+    "11",
+    "10.0.26300",
+    "SP0",
+    "Multiprocessor Free"
+  ],
+  "elevated": false,
+  "path": "C:\\WINDOWS\\System32",
+  "php_composer_git_docker_on_path": false,
+  "hostile_ini_and_proxy_environment": true,
+  "http": [
+    {
+      "route": "",
+      "status": 200,
+      "sha256": "29836016203f6310b49a0773bae67c054f11aaa3ff2e1786e79e7186e7457abb"
+    },
+    {
+      "route": "?no-local-page-21",
+      "status": 404,
+      "sha256": "56f23eb7fb529cd1a0eb99e94a78a7f4e39a3cc5aa230c3adf7bb94e2336f78e"
+    },
+    {
+      "route": "no-local-page-21",
+      "status": 404,
+      "sha256": "56f23eb7fb529cd1a0eb99e94a78a7f4e39a3cc5aa230c3adf7bb94e2336f78e"
+    },
+    {
+      "route": "index.php?no-local-page-21",
+      "status": 404,
+      "sha256": "56f23eb7fb529cd1a0eb99e94a78a7f4e39a3cc5aa230c3adf7bb94e2336f78e"
+    },
+    {
+      "route": "content/index.md",
+      "status": 403,
+      "sha256": "5012e65ac2de66bd245e70c387601c9c86eb8b9d0c47c304ac462a1cb5c5d6c6"
+    },
+    {
+      "route": "config/config.yml",
+      "status": 403,
+      "sha256": "5012e65ac2de66bd245e70c387601c9c86eb8b9d0c47c304ac462a1cb5c5d6c6"
+    },
+    {
+      "route": "%63onfig/config.yml",
+      "status": 403,
+      "sha256": "5012e65ac2de66bd245e70c387601c9c86eb8b9d0c47c304ac462a1cb5c5d6c6"
+    },
+    {
+      "route": "vendor/autoload.php",
+      "status": 403,
+      "sha256": "5012e65ac2de66bd245e70c387601c9c86eb8b9d0c47c304ac462a1cb5c5d6c6"
+    },
+    {
+      "route": "lib/Pico.php",
+      "status": 403,
+      "sha256": "5012e65ac2de66bd245e70c387601c9c86eb8b9d0c47c304ac462a1cb5c5d6c6"
+    },
+    {
+      "route": "themes/default/index.twig",
+      "status": 403,
+      "sha256": "5012e65ac2de66bd245e70c387601c9c86eb8b9d0c47c304ac462a1cb5c5d6c6"
+    },
+    {
+      "route": ".htaccess",
+      "status": 403,
+      "sha256": "5012e65ac2de66bd245e70c387601c9c86eb8b9d0c47c304ac462a1cb5c5d6c6"
+    },
+    {
+      "route": "build-manifest.json",
+      "status": 403,
+      "sha256": "5012e65ac2de66bd245e70c387601c9c86eb8b9d0c47c304ac462a1cb5c5d6c6"
+    },
+    {
+      "route": "themes/default/style.css",
+      "status": 200,
+      "sha256": "d46a15a3719f53466ff542872b82f382f7fc73cca5edff726411f30a76d4237a"
+    },
+    {
+      "route": "robots.txt",
+      "status": 200,
+      "sha256": "923cdd5accc1574026b0d39029f848a7fa149396d216b58d65d0c0c9bdf89c6b"
+    },
+    {
+      "route": "",
+      "status": 200,
+      "sha256": "0e9e3ec8b5ee0b279c6af1e15405e67469977dc6700d8d8063673927886a38a4"
+    },
+    {
+      "route": "?notes/day",
+      "status": 200,
+      "sha256": "454bc378a9ff57f6cd8ca09141aaa0f70ca420a9f524458278cf177f50c6308d"
+    },
+    {
+      "route": "notes/day",
+      "status": 200,
+      "sha256": "454bc378a9ff57f6cd8ca09141aaa0f70ca420a9f524458278cf177f50c6308d"
+    },
+    {
+      "route": "?caf%C3%A9%20y%20t%C3%A9",
+      "status": 200,
+      "sha256": "3821dbbf38bd89070b954f19e39535a2948328abcd47cebdda3f35301e19b2d9"
+    },
+    {
+      "route": "caf%C3%A9%20y%20t%C3%A9",
+      "status": 200,
+      "sha256": "3821dbbf38bd89070b954f19e39535a2948328abcd47cebdda3f35301e19b2d9"
+    },
+    {
+      "route": "",
+      "status": 200,
+      "sha256": "0e9e3ec8b5ee0b279c6af1e15405e67469977dc6700d8d8063673927886a38a4"
+    },
+    {
+      "route": "assets/local-21.png",
+      "status": 200,
+      "sha256": "91d67f0e25acc7505f8a6bbab3f917d0092de0158bd733fd024831679e6ab631"
+    },
+    {
+      "route": "?notes/day",
+      "status": 404,
+      "sha256": "7f5bdf54377dace9821372b102a1b88e524a21442771c0d155e411796c091960"
+    },
+    {
+      "route": "notes/day",
+      "status": 404,
+      "sha256": "7f5bdf54377dace9821372b102a1b88e524a21442771c0d155e411796c091960"
+    },
+    {
+      "route": "",
+      "status": 200,
+      "sha256": "550bdbcf27f4a04df74f4298dae3de53f10a8c8380500f85c6a4d0bfa55acc70"
+    },
+    {
+      "route": "",
+      "status": 200,
+      "sha256": "550bdbcf27f4a04df74f4298dae3de53f10a8c8380500f85c6a4d0bfa55acc70"
+    }
+  ],
+  "phases": [
+    {
+      "phase": "initial",
+      "first_http_200_seconds": 1.078,
+      "launcher_ready_seconds": 1.24,
+      "listener": {
+        "address": "127.0.0.1",
+        "pid": 39932,
+        "php": "C:\\Users\\komet\\Documents\\ChatGPT\\Pico-local-review\\artifacts\\local-final-windows\\Pico con espacios á vdfh98yf\\Pico Local\\runtime\\php\\php.exe",
+        "crt": [
+          "C:\\Users\\komet\\Documents\\ChatGPT\\Pico-local-review\\artifacts\\local-final-windows\\Pico con espacios á vdfh98yf\\Pico Local\\runtime\\php\\VCRUNTIME140.dll"
+        ]
+      }
+    },
+    {
+      "phase": "reopened",
+      "first_http_200_seconds": 1.075,
+      "launcher_ready_seconds": 1.219,
+      "listener": {
+        "address": "127.0.0.1",
+        "pid": 14428,
+        "php": "C:\\Users\\komet\\Documents\\ChatGPT\\Pico-local-review\\artifacts\\local-final-windows\\Pico con espacios á vdfh98yf\\Pico Local\\runtime\\php\\php.exe",
+        "crt": [
+          "C:\\Users\\komet\\Documents\\ChatGPT\\Pico-local-review\\artifacts\\local-final-windows\\Pico con espacios á vdfh98yf\\Pico Local\\runtime\\php\\VCRUNTIME140.dll"
+        ]
+      }
+    }
+  ],
+  "extracted_manifest_verified": 410,
+  "path_contains_spaces_and_accents": "C:\\Users\\komet\\Documents\\ChatGPT\\Pico-local-review\\artifacts\\local-final-windows\\Pico con espacios á vdfh98yf\\Pico Local",
+  "occupied_port": "clear error; exit 1; unrelated listener retained",
+  "restart_preserved_all_web_hashes": true,
+  "enter_stop_and_abrupt_parent_termination_release_port": true,
+  "edited_index_sha256": "aa12c8f4e0ec59b76e2307a3d9d9c5fcbfba9203e0ff3a74d627a9f1c2eab56f",
+  "edited_config_sha256": "06770426fb49eb0cd4a1ff754b42c855dccaf6023af854a3010c902cf594e635",
+  "network_limit": "Loopback listeners and proxy trap; no machine network adapter disabled",
+  "not_verified": [
+    "Clean Windows x64 image",
+    "Downloaded-ZIP SmartScreen/MOTW and organisation policies",
+    "Literal console-close button and Ctrl+C (abrupt termination tested)",
+    "Browser opening/GUI double-click: separate observation required",
+    "Independent beginner usability",
+    "Public runtime redistribution rights"
+  ]
+}

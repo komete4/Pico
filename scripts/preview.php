@@ -47,6 +47,16 @@ if ($isCrawlerDocument) {
     return true;
 }
 
+// The built-in server does not apply .htaccess. Translate a direct page path to
+// Pico's query routing as well, so rewrite_url: false cannot turn a missing page
+// into the home page. An explicit first query route keeps its usual precedence.
+$query = $_SERVER['QUERY_STRING'] ?? '';
+$firstQueryComponent = explode('&', $query, 2)[0];
+if ($path !== '/' && $path !== '/index.php'
+    && ($query === '' || strpos($firstQueryComponent, '=') !== false)) {
+    $_SERVER['QUERY_STRING'] = rawurlencode(ltrim($path, '/')) . ($query !== '' ? '&' . $query : '');
+}
+
 $_SERVER['SCRIPT_NAME'] = '/index.php';
 $_SERVER['SCRIPT_FILENAME'] = $root . '/index.php';
 require $root . '/index.php';

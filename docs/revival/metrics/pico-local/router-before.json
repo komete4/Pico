@@ -1,0 +1,27 @@
+{
+  "package_sha256": "d7b859648a19dc108c164652e0559ae23f7468f5bb223bb1d54b7a75d726f811",
+  "php": "8.4.28 NTS x64",
+  "router": "before change, origin/revival accca83",
+  "requests": [
+    {
+      "route": "?pico-local-missing",
+      "status": 404,
+      "marker": false
+    },
+    {
+      "route": "pico-local-missing",
+      "status": 200,
+      "marker": false
+    },
+    {
+      "route": "?router-proof",
+      "status": 200,
+      "marker": true
+    },
+    {
+      "route": "router-proof",
+      "status": 200,
+      "marker": false
+    }
+  ]
+}

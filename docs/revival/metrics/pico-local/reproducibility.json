@@ -1,0 +1,17 @@
+{
+  "manifest.json": {
+    "sha256": "4c103ff37779f0e16a954db3844f43defc3f7ca75a3f2d730dc4232012e62d9d",
+    "bytes": 59423,
+    "identical": true
+  },
+  "pico-local-internal-0.1.0-beta.1-windows-x64.zip": {
+    "sha256": "bfdce552a455f23d09a082de9e1a5a6e27e12d1ff83b13fe5c00f21be664b84e",
+    "bytes": 40997993,
+    "identical": true
+  },
+  "SHA256SUMS": {
+    "sha256": "b8048be8990e6f78f4aba70e06c5423a65904145ef42b35b5b48e53855867f6d",
+    "bytes": 195,
+    "identical": true
+  }
+}
