@@ -1,11 +1,42 @@
 # Pico Local: PHP WebAssembly spike
 
 Internal, time-boxed experiment for [#21](https://github.com/komete4/Pico/issues/21),
-2026-12-02. **Discard WebAssembly for now as a replacement for PR #41.** It runs
+2026-12-02. **Preserved as a frozen experimental option, with no planned
+maintenance.** The spike's conclusion remains: do not replace PR #41 with this
+profile. It runs
 Pico without a core rewrite or a custom PHP build, but this tested profile is
 substantially larger, adds a Node/npm runtime and SAPI maintenance, and has not
 demonstrated a performance or clean-machine prerequisite advantage. Keep the
 assembled ZIP private and issue #21 open.
+
+## Frozen reference and local use
+
+The owner asked to retain this working option for later inspection. No runtime
+updates, ongoing testing or maintenance are scheduled. This documentation update
+does not change the prototype, reopen its development or select it as the normal
+Pico Local distribution.
+
+| Frozen item | Identity |
+| --- | --- |
+| Recipe/code | [`ad46905dcc5413ceb8245039d0ef136df99ad1f9`](https://github.com/komete4/Pico/commit/ad46905dcc5413ceb8245039d0ef136df99ad1f9) |
+| Recorded measurements | [`e483cbca35c084337a08e9a97cbd68145c8bb2e9`](https://github.com/komete4/Pico/commit/e483cbca35c084337a08e9a97cbd68145c8bb2e9) |
+| Private ZIP | `pico-local-wasm-INTERNAL-windows-x64.zip`, 206,203,180 bytes |
+| ZIP SHA-256 | `07dfa3c9af3c05c0ee25471f570174de81d6deadcf61ec1f7d8542230399af84` |
+| `SHA256SUMS` file SHA-256 | `e24023df9401c80ebd92cbf87c86c92be17eea2eb4b5d383a4233afeb98faf35` |
+
+On 2026-12-02, the private ZIP, checksums file and all 1,013 payload hashes were
+rechecked against the frozen manifest. They are unchanged. The source branch
+and evidence can be linked publicly; the assembled ZIP is not uploaded.
+
+For an owner's existing private copy: extract into a new writable folder,
+double-click **Iniciar Pico.cmd** / **Start Pico.cmd**, and open
+**http://127.0.0.1:8151/**. Edit **`web/content/index.md`** with a normal editor,
+save and refresh; press Enter in the console to stop. The frozen
+[recipe](https://github.com/komete4/Pico/blob/ad46905dcc5413ceb8245039d0ef136df99ad1f9/experiments/pico-local-wasm/README.md)
+and [evidence](https://github.com/komete4/Pico/tree/e483cbca35c084337a08e9a97cbd68145c8bb2e9/docs/revival/metrics/pico-local-wasm)
+remain available. Eighteen HTTP checks passed on the prepared Windows machine;
+clean Windows, CRT independence, literal Explorer/GUI and fully disconnected
+operation remain unverified.
 
 ## What was tested
 
@@ -82,15 +113,42 @@ found no external VCRUNTIME/MSVCP import. This does not resolve arbitrary
 dynamic loads or transitive OS dependencies. **No clean Windows VM without the
 Visual C++ redistributable was available; independence remains unverified.**
 
-A distributable ZIP would contain unchanged Pico/vendor/theme/plugin files,
-the adapter and CMD sources, Node executable with its complete license notices,
-the tested locked npm/WASM tree, instructions, manifest and checksums. Before
-publication, review Node's aggregate third-party terms, Playground's GPL-2.0-or-
-later source/build obligations, the exact WASM PHP-3.01 and compiled-library
-notices/source obligations, and npm dependency notices. WASM is not automatic
-clearance of the PHP/LGPL question. One concrete notice gap is that installed
-`@nodable/entities` 3.1.0 declares MIT but omits a LICENSE file. This experiment
-does not give a redistribution approval or change Pico's MIT license.
+A direct inspection of the exact frozen ZIP found the following. This is a
+bounded redistribution review, not a legal approval or a finding that official
+PHP-WASM cannot be redistributed.
+
+| Component | Included evidence and remaining requirement |
+| --- | --- |
+| Pico and seven native libraries | Their original MIT/BSD notices are retained. The wrapper does not change Pico's license or authorship. |
+| Node 24.19.0 | The official aggregate `runtime/LICENSE` is retained; the Node executable matches the official archive. Its notices do not license the separate PHP-WASM components. |
+| Playground 3.1.67 | GPL license texts and package identities are present. A complete corresponding-source/build delivery route for the shipped binary matrix has not been established. A package version or repository URL alone is not that evidence; choose and document a compliant source-delivery route under the applicable GPL terms before distribution. |
+| PHP-WASM and incorporated libraries | The ZIP has eight PHP-version packages, not just the tested 8.4.28. No PHP-3.01 license/required acknowledgement or LGPL license text was found among the ZIP's non-binary files. Corresponding sources, notices and a usable modified-library relink route have not been assembled/checked for the exact shipped builds. |
+| `@nodable/entities` 3.1.0 | Its files say MIT but omit the full notice. The matching upstream commit has an MIT license with copyright; that notice is absent from the frozen ZIP. |
+
+Concrete prerequisites for a future distribution are to map **all shipped
+versions and extension artifacts**, retain the applicable PHP and third-party
+copyright/license notices, and establish the corresponding-source/build and
+LGPL relink route where required. For the tested PHP 8.4.28, libmbfl and
+libbcmath carry LGPL 2.1; the pinned upstream WASM recipe builds libiconv **1.17**
+statically. Do not substitute the Windows PHP distribution's source/SBOM as
+proof for these different WASM binaries. LGPL 2.1 permits an adequate source
+and/or object route; this review does not infer a universal object-file or
+byte-identical rebuild requirement.
+
+The maintainer or license holder must establish that specific source/notices
+route; unresolved scope or combination questions need qualified advice. No
+terms were accepted and no rights were inferred from npm metadata or a
+successful launch. These gaps are sufficient to keep the ZIP **private**.
+Adding missing material would require a separately identified distribution;
+the frozen archive is not silently repaired or republished.
+
+Primary terms checked against the exact upstream identities:
+[Playground GPL, including source delivery](https://github.com/WordPress/wordpress-playground/blob/c9ea18c3a1dc55bff58190cd885e61589fb76fcd/LICENSE),
+[PHP 8.4.28 license](https://github.com/php/php-src/blob/php-8.4.28/LICENSE),
+[libmbfl license](https://github.com/php/php-src/blob/php-8.4.28/ext/mbstring/libmbfl/LICENSE),
+[libbcmath license](https://github.com/php/php-src/blob/php-8.4.28/ext/bcmath/libbcmath/LICENSE),
+[WASM libiconv recipe](https://github.com/WordPress/wordpress-playground/blob/c9ea18c3a1dc55bff58190cd885e61589fb76fcd/packages/php-wasm/compile/libiconv/Dockerfile),
+[matching entities notice](https://github.com/nodable/val-parsers/blob/ac48e7ea591da372be023a481875c747535812b3/LICENSE).
 
 Primary references: [Node loader and host mounts](https://developer.wordpress.org/playground/developers/local-development/php-wasm-node/),
 [package layers and single-version tradeoffs](https://developer.wordpress.org/playground/developers/architecture/php-wasm-packages/),

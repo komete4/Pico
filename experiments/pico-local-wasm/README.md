@@ -1,9 +1,28 @@
-# Pico Local PHP-WASM spike — private, time-boxed
+# Pico Local PHP-WASM spike — frozen experimental reference
 
 For [Pico #21](https://github.com/komete4/Pico/issues/21). This is an experiment,
 not an approved public kit. Keep all generated ZIPs private. The native beta,
 PR #41 artifacts, public site, core, themes, plugins and roadmap are preserved.
 Read the [comparison and decision](../../docs/revival/PICO-LOCAL-WASM.md).
+
+## Frozen experimental option
+
+Preserved at the owner's request, with **no maintenance or runtime updates
+planned**. Recipe/code commit:
+[`ad46905`](https://github.com/komete4/Pico/commit/ad46905dcc5413ceb8245039d0ef136df99ad1f9).
+Measurements/receipts:
+[`e483cbc`](https://github.com/komete4/Pico/commit/e483cbca35c084337a08e9a97cbd68145c8bb2e9).
+Use the recipe commit to reproduce the frozen manifest; running the builder
+from this documentation follow-up would record a different source commit.
+The original ZIP/checksums are unchanged and remain private: missing
+PHP/LGPL/npm notices and an unestablished corresponding-source/build/relink
+route prevent redistribution clearance. See the report for the exact gaps and
+primary terms. Do not treat this frozen option as an actively supported kit.
+
+For the owner's private copy, double-click **Iniciar Pico.cmd** / **Start
+Pico.cmd**, visit **http://127.0.0.1:8151/**, edit **`web/content/index.md`**, save
+and refresh. Press Enter to stop. Eighteen HTTP checks passed on prepared
+Windows; fully offline operation and a clean Windows image remain pending.
 
 ## Reproduce on Windows 11 x64
 
@@ -77,4 +96,6 @@ compiler, Microsoft installer or EULA was installed/accepted for this spike.
 Node/third-party notices, GPL Playground JS/WASM source/build obligations,
 PHP-3.01 and incorporated libraries including LGPL still need review before
 redistribution. The experiment does not remove PR #41's publication gates.
-No release, ZIP upload, production change or issue closure is authorized here.
+The source and evidence are retained publicly. The assembled ZIP remains
+private because its redistribution requirements are not yet established.
+No release, production change or issue closure is part of this preservation.
