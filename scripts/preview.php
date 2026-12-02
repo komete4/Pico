@@ -41,6 +41,10 @@ if ($file !== false && is_file($file) && ($isCrawlerDocument || $isPublicAsset($
 
 // Match the hosting contract: optional crawler documents never fall back to HTML.
 if ($isCrawlerDocument) {
+    if ($path === '/sitemap.xml' && is_file($root . '/plugins/PicoRobots/endpoint.php')) {
+        require $root . '/plugins/PicoRobots/endpoint.php';
+        return true;
+    }
     http_response_code(404);
     header('Content-Type: text/plain; charset=UTF-8');
     echo 'Not found';

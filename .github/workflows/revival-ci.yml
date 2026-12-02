@@ -47,6 +47,14 @@ jobs:
           php tests/cabros-theme.php
       - name: Real HTTP rendering
         run: bash tests/http-smoke.sh
+      - name: Optional sitemap on the published native beta with live Markdown edits
+        run: |
+          curl --fail --location --silent --show-error --retry 2 \
+            https://github.com/komete4/Pico/releases/download/revival-v0.1.0-beta.1/pico-revival-0.1.0-beta.1.zip \
+            --output "$RUNNER_TEMP/pico-43-native-beta.zip"
+          python3 tests/robots-sitemap.py --archive "$RUNNER_TEMP/pico-43-native-beta.zip" \
+            --sha256 d7b859648a19dc108c164652e0559ae23f7468f5bb223bb1d54b7a75d726f811 \
+            --php php --output artifacts/sitemap-preview-${{ matrix.php }}.json
       - name: Reproduce known bugs on pinned upstream baseline
         if: ${{ matrix.php == '8.4' }}
         run: bash tests/baseline-red.sh

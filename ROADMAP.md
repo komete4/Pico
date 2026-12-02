@@ -33,7 +33,15 @@ is reconstructed, but the edited live snapshot/mounts/full image remain needed.
 The [legacy plugin review](docs/revival/PLUGIN-REVIEW.md) records 116 GitHub repositories,
 11 optional Composer packages and 13 observations with sources. [#46](https://github.com/komete4/Pico/issues/46)
 tracks testing Search on the bilingual handbook, Tags with Pagination, and the cookbook
-RSS recipe. [#43](https://github.com/komete4/Pico/issues/43) tracks the automatic sitemap,
+RSS recipe. [#43](https://github.com/komete4/Pico/issues/43) tracks the
+[optional PicoRobots adaptation](plugins/PicoRobots/README.md): API 4/Twig 3,
+disabled by default and outside the minimal native package. Its
+[live-edit regression](tests/robots-sitemap.py) verifies the published beta's
+checksum, then creates, renames, excludes and deletes Markdown without restarting
+the server, in both URL modes. The [Windows PHP 8.4 receipt](docs/revival/metrics/pico-robots-2026-12-03/preview-windows.json)
+records 232 HTTP requests, bilingual/unpaired pages, static-owner precedence
+and disabled/absent-plugin checks. Apache, Nginx/FPM and reverse-proxy results
+are recorded in the issue/PR receipt, separately from any production deployment.
 [#44](https://github.com/komete4/Pico/issues/44) the editorial `llms.txt` guide, and
 [#45](https://github.com/komete4/Pico/issues/45) the migration work on Cutter and TwigGetUrl.
 
