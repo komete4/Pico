@@ -1,0 +1,2 @@
+# Frozen evidence checksums must survive checkout on every platform.
+* -text

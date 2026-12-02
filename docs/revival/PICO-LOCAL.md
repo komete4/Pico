@@ -2,6 +2,57 @@
 
 [Español](PICO-LOCAL-ES.md) · [Issue #21](https://github.com/komete4/Pico/issues/21)
 
+## Clean Windows VM result · 2026-12-02
+
+The exact **private complete ZIP** from recipe `37cf249`, SHA-256
+`04d16f84f939aa8918c91e0b77d463239b070e9ece345ad7f3030141f468f457`,
+passed its first launch **with the VM network disconnected before launch** on
+a new Windows 11 Enterprise Evaluation x64 26H2 VM, build **26300.9457**.
+The [winver capture](metrics/pico-local-clean-win11-20261202/windows-version.png)
+independently confirms the displayed edition/version/build; older registry and
+desktop base-build labels are retained in the evidence. Evaluation activation
+was not performed: the desktop says "Windows License is expired". No activation
+bypass was used; this is a temporary evaluation-image test, not retail-image or
+long-running evaluation coverage.
+The standard `pico` account had no administrator token, no PHP in PATH and no
+system `vcruntime140.dll`. Explorer extraction, double-click, automatic Edge
+opening, Notepad editing/saving, browser refresh and persistence after closing
+and reopening Pico were observed. No UAC, runtime installer or firewall prompt
+appeared. Edge's first-use welcome and Notepad's autosave tip did appear.
+
+The listener was `127.0.0.1:8139`, PHP loaded the kit's app-local CRT, private
+content/config/vendor routes returned 403, and missing query/direct routes
+returned 404. The edited Markdown hash remained identical after reopening.
+See the [machine-readable evidence](metrics/pico-local-clean-win11-20261202/result.json)
+and [saved Notepad edit](metrics/pico-local-clean-win11-20261202/complete-notepad-saved.png)
+/ [reopened offline site](metrics/pico-local-clean-win11-20261202/complete-reopened-offline.png).
+
+For maintainers, the [exact optional observer](metrics/pico-local-clean-win11-20261202/observe-windows.ps1)
+uses Windows PowerShell/.NET and virtual COM1 at 115200 baud. Run it as the
+standard account before Pico; it records JSONL under `Desktop/Pico-validation`
+and the serial console. Its only serial commands are `inventory`, `archives`,
+`checks` and `close-observer`. It cannot launch Pico or edit content; those GUI
+steps were observed separately. It is test tooling, not part of either ZIP.
+The adjacent `SHA256SUMS` freezes the evidence bytes across Git checkouts.
+
+After restoring the pre-Pico snapshot, the **published lightweight ZIP**
+`70fa3ebc…cedd` correctly refused to start because that image lacks its documented
+system-CRT prerequisite. It displayed Microsoft's official installer link;
+Pico did not install it or ask for elevation. This is a prerequisite failure,
+not a successful lightweight offline/editing test. No CRT was manually installed.
+
+Both ZIPs were transferred as unchanged files on read-only virtual media and
+hashed inside Windows. They were extracted with Explorer into user-owned paths
+with spaces. This did **not** test a browser download/Mark-of-the-Web warning,
+an accented path on this VM, a beginner session or every Windows edition/policy.
+The earlier prepared-host tests remain separate. The VM and its clean and
+successful-complete snapshots are retained, powered off, for repetition.
+
+**Publication: still pending for the complete ZIP.** The clean offline condition
+is now evidenced for this image; [CRT entitlement and the LGPL source/relink
+route](PICO-LOCAL-RUNTIME.md#complete-format-checked-materials-and-publication-conditions)
+remain unresolved. Functional success does not establish redistribution rights.
+
 ## Authorized experimental lightweight publication
 
 The owner authorized publishing **Pico Local 0.1.0-alpha.1 for Windows x64**
@@ -9,8 +60,9 @@ without a clean VM, with that limitation explicit. This is the lightweight
 profile only: native Pico from the same beta, MIT launcher and permissive
 library notices, without PHP or Microsoft binaries in the original ZIP.
 Internet and compatible installed x64 CRT remain first-use requirements.
-Clean Windows, interactive Windows warnings and a truly disconnected restart
-are still unverified; they do not block this expressly authorized experiment.
+At publication time there was no clean-VM test; the later result above records
+the missing-CRT outcome. A successful lightweight disconnected restart remains
+unverified on a clean image with its prerequisite satisfied.
 
 Build the public ZIP from the clean **integrated commit**, using the existing
 input hash and a fresh output directory:
@@ -27,7 +79,7 @@ dirty builds. The private builder mode and all frozen candidates remain
 available for historical reproduction. Complete PHP/CRT and WASM downloads
 remain private until their separate redistribution/test conditions are met.
 
-## Two native candidates · 2026-12-02
+## Earlier two-candidate review · 2026-12-02
 
 **Native PHP is the Windows direction; publication is reserved for owner review.**
 The current [two-candidate record](metrics/pico-local-native-candidates/decision.json)
@@ -146,11 +198,11 @@ same `tests/local-windows.py --profile self-contained` checks. It contains the
 matching sources/notices and app-local CRT, has no downloader/installer path,
 and remains explicitly private.
 
-### Remaining clean-Windows acceptance
+### Clean-Windows protocol and remaining coverage
 
-No clean Windows 11 x64 VM was identified among the available local tools or
-cloud environments ([host inventory](metrics/pico-local-publication/host.json)).
-On a disposable clean image, the reviewer should:
+The earlier [host inventory](metrics/pico-local-publication/host.json) found no
+clean local/cloud VM. The later authorized Proxmox test is recorded above.
+For further images and the untested coverage, the reviewer should:
 
 1. Record Windows edition/build/x64, normal-user token and any existing CRT.
    Obtain the **exact candidate** over authenticated private HTTPS, measure its
@@ -180,7 +232,8 @@ snapshot between them. Record OS edition/build, account/group/elevation,
 factory CRT absence/version, candidate hash, manual actions, actual download
 and disk bytes, any UAC/SmartScreen/policy prompt, adapter-disconnected state,
 and every pass/fail. Current-host tests establish standard-token operation;
-clean-image permissions and first offline boot remain pending.
+the result above now establishes standard-account permissions and the complete
+first offline boot on one clean image. The other coverage must not be inferred.
 
 For the self-contained profile, this workflow cannot replace its separate
 Microsoft/LGPL redistribution gates. Choosing a prerequisite-based public
@@ -288,9 +341,10 @@ time to install or publish.
 
 The [candidate evidence](metrics/pico-local/candidate.json) identifies the frozen
 internal ZIP, its checksums and actual observed Windows checks. Current-host
-PATH isolation **is not a clean Windows x64 test**. A clean image, downloaded
-ZIP/SmartScreen, organisation policies, an independent beginner session and
-public redistribution clearance remain separate pending checks.
+PATH isolation **is not a clean Windows x64 test**. The later result above adds
+one clean image. Browser ZIP download/SmartScreen, organisation policies, an
+independent beginner session and complete-format redistribution clearance remain
+separate pending checks.
 
 No website, general README, roadmap, release or issue closure is changed by
 this PR. The owner reviews the source/evidence before any later ZIP publication.
