@@ -1,0 +1,2 @@
+# Keep original upstream notice bytes for the hashes in SOURCES.json.
+*.txt -text

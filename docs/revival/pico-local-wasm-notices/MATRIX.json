@@ -1,0 +1,397 @@
+{
+  "recorded_at_utc": "2026-12-02T21:19:49.218448+00:00",
+  "frozen_archive_sha256": "07dfa3c9af3c05c0ee25471f570174de81d6deadcf61ec1f7d8542230399af84",
+  "status": "publication pending; binary-to-corresponding-source route not established",
+  "inspection": "Read-only inventory of the exact frozen ZIP; hashes checked against its embedded manifest.",
+  "version_scope": "Patch versions other than 8.4.28 are directory declarations, not new runtime executions. Only PHP 8.4.28 was exercised by the original spike.",
+  "package_count": 8,
+  "core_wasm_count": 16,
+  "side_module_count": 42,
+  "source_relationship_limit": "Npm gitHead identifies the package repository. It does not by itself identify all external source checkouts and configured build inputs used for these WASM binaries.",
+  "primary_build_source": "https://github.com/WordPress/wordpress-playground/tree/c9ea18c3a1dc55bff58190cd885e61589fb76fcd/packages/php-wasm/compile",
+  "specific_unresolved_example": {
+    "component": "Xdebug side modules",
+    "source_recipe": "https://github.com/WordPress/wordpress-playground/blob/c9ea18c3a1dc55bff58190cd885e61589fb76fcd/packages/php-wasm/compile/shared/xdebug/Dockerfile",
+    "recipe_selection": "Shallow clone of moving xdebug_3_1, xdebug_3_4 or xdebug_3_5 branch, followed by local patches.",
+    "exact_external_checkout_for_each_shipped_binary": "not established in this review"
+  },
+  "packages": [
+    {
+      "package": "@php-wasm/node-5-2",
+      "npm_version": "3.1.67",
+      "package_git_head": "c9ea18c3a1dc55bff58190cd885e61589fb76fcd",
+      "cores": [
+        {
+          "path": "asyncify/5_2_17/php_5_2.wasm",
+          "bytes": 10271235,
+          "sha256": "6525d6377d477da434c99c7011f53479e7d2f82d297d8d1504f47d09ee487b29",
+          "php_version_declared_by_directory": "5.2.17"
+        },
+        {
+          "path": "jspi/5_2_17/php_5_2.wasm",
+          "bytes": 9917342,
+          "sha256": "1b99eafd0e625bf5be849c47735bff38ca464168bb563c1bdd010f7d13bc18a7",
+          "php_version_declared_by_directory": "5.2.17"
+        }
+      ],
+      "side_modules": []
+    },
+    {
+      "package": "@php-wasm/node-7-4",
+      "npm_version": "3.1.67",
+      "package_git_head": "c9ea18c3a1dc55bff58190cd885e61589fb76fcd",
+      "cores": [
+        {
+          "path": "asyncify/7_4_33/php_7_4.wasm",
+          "bytes": 18765542,
+          "sha256": "8b8105bd7199bdb1ab1034464d8ac9df03c2facf38e4e632ec7c7fe117db8d1a",
+          "php_version_declared_by_directory": "7.4.33"
+        },
+        {
+          "path": "jspi/7_4_33/php_7_4.wasm",
+          "bytes": 18589314,
+          "sha256": "2f99811c9ec7e9b8142df9b4242cd29b9e2ea4894069bd8276b591a031a4f5ec",
+          "php_version_declared_by_directory": "7.4.33"
+        }
+      ],
+      "side_modules": [
+        {
+          "path": "asyncify/extensions/intl/intl.so",
+          "bytes": 7695136,
+          "sha256": "fcfa1d7e837b6bd82c146de64c6d231d4b368eef7ffda2a57ccdb4d26dfe61da"
+        },
+        {
+          "path": "asyncify/extensions/xdebug/xdebug.so",
+          "bytes": 268584,
+          "sha256": "2e7671ab45a834f0b473edd7eb5910972397526ea6dae66ceca2fccbac4674a7"
+        },
+        {
+          "path": "jspi/extensions/intl/intl.so",
+          "bytes": 5404675,
+          "sha256": "1ec1e5cc9058e32b08c3fd5eaa78438dc3cb466f8b6c05750f67afd8637e5461"
+        },
+        {
+          "path": "jspi/extensions/memcached/memcached.so",
+          "bytes": 281534,
+          "sha256": "4148e10a9d5f0a3b28e30c7564587a98387e23d95be7f61df69d983976570fbe"
+        },
+        {
+          "path": "jspi/extensions/redis/redis.so",
+          "bytes": 504158,
+          "sha256": "ea7abb43ac62b7973ff188fdb111050aba9cd20b0e5a527affe07a2d3af7b809"
+        },
+        {
+          "path": "jspi/extensions/xdebug/xdebug.so",
+          "bytes": 225551,
+          "sha256": "fe462c80e4f21117f0df400c3c59fb85cdfa0d84bb57cea475874fe47693f5d3"
+        }
+      ]
+    },
+    {
+      "package": "@php-wasm/node-8-0",
+      "npm_version": "3.1.67",
+      "package_git_head": "c9ea18c3a1dc55bff58190cd885e61589fb76fcd",
+      "cores": [
+        {
+          "path": "asyncify/8_0_30/php_8_0.wasm",
+          "bytes": 19065497,
+          "sha256": "d3418c78187cc860f6b9e416dca3963f84145ef81a4cb1c753e1a0dda48bdb61",
+          "php_version_declared_by_directory": "8.0.30"
+        },
+        {
+          "path": "jspi/8_0_30/php_8_0.wasm",
+          "bytes": 18922593,
+          "sha256": "14369a8c7e9b24ca7104adc7ec1eafc0fc5a1a1d20b47a79c2f8e1445a08da8f",
+          "php_version_declared_by_directory": "8.0.30"
+        }
+      ],
+      "side_modules": [
+        {
+          "path": "asyncify/extensions/intl/intl.so",
+          "bytes": 7695618,
+          "sha256": "3ae498fb3b58a48c69fe655b215c38312b608dcf1f527bbbe010c68d85452262"
+        },
+        {
+          "path": "asyncify/extensions/xdebug/xdebug.so",
+          "bytes": 286648,
+          "sha256": "d01d8327a796c004ee4a1e5c0d85987c3ec1aca31e3769b81c662d5e33fc0c2d"
+        },
+        {
+          "path": "jspi/extensions/intl/intl.so",
+          "bytes": 5405910,
+          "sha256": "82c6cf01a87f1d265f75da54d8ee5bbc5bbc725a765cba2b47efb8971fe65baf"
+        },
+        {
+          "path": "jspi/extensions/memcached/memcached.so",
+          "bytes": 283060,
+          "sha256": "b3c4881943d11d09f71454cbd73b82806e39d9780d875bba63b6c6de9794d639"
+        },
+        {
+          "path": "jspi/extensions/redis/redis.so",
+          "bytes": 524619,
+          "sha256": "ff2cf5cd8870c469c86932f1f7a3819fce28eca6137d95b96e02a59a69c3c929"
+        },
+        {
+          "path": "jspi/extensions/xdebug/xdebug.so",
+          "bytes": 239519,
+          "sha256": "1a06f8eb8d817327bcffcc28cb49fa5de4c326cff653049ed268f66f2074ab07"
+        }
+      ]
+    },
+    {
+      "package": "@php-wasm/node-8-1",
+      "npm_version": "3.1.67",
+      "package_git_head": "c9ea18c3a1dc55bff58190cd885e61589fb76fcd",
+      "cores": [
+        {
+          "path": "asyncify/8_1_34/php_8_1.wasm",
+          "bytes": 22785969,
+          "sha256": "b7f78e1762a269e76be16899c5330cc0818aaaad560bb5ce9781890c3dfe8fd5",
+          "php_version_declared_by_directory": "8.1.34"
+        },
+        {
+          "path": "jspi/8_1_34/php_8_1.wasm",
+          "bytes": 22567612,
+          "sha256": "751c831725be2d342137f0853909cb8684f44678dcac02825f537178c74494f5",
+          "php_version_declared_by_directory": "8.1.34"
+        }
+      ],
+      "side_modules": [
+        {
+          "path": "asyncify/extensions/intl/intl.so",
+          "bytes": 7705154,
+          "sha256": "55d0ba37b1adc760d84a333c77c177bff166015abed9f5235e282380a42660a8"
+        },
+        {
+          "path": "asyncify/extensions/xdebug/xdebug.so",
+          "bytes": 295419,
+          "sha256": "128570f725a8385f2a70501826b0b95f85d0ce29f606d9608a88b4d9ef2b7d9e"
+        },
+        {
+          "path": "jspi/extensions/intl/intl.so",
+          "bytes": 5414052,
+          "sha256": "04991edaf004129a9e47d402eb16ec14289fe329d02980dc7758807f98c99177"
+        },
+        {
+          "path": "jspi/extensions/memcached/memcached.so",
+          "bytes": 283270,
+          "sha256": "bd7d58af56c005e8e4691fb47d889f82e77cf9e0a50c2c722d81edd083d5fe96"
+        },
+        {
+          "path": "jspi/extensions/redis/redis.so",
+          "bytes": 524714,
+          "sha256": "052127b890ade9472d5819e866f59077f422d8aaf30b9e569c204829ab27cdef"
+        },
+        {
+          "path": "jspi/extensions/xdebug/xdebug.so",
+          "bytes": 243001,
+          "sha256": "2e6a812ed6ef11de0001c7ff3f595e89df9b4c19ad118acc84f76ac32a9d4c5a"
+        }
+      ]
+    },
+    {
+      "package": "@php-wasm/node-8-2",
+      "npm_version": "3.1.67",
+      "package_git_head": "c9ea18c3a1dc55bff58190cd885e61589fb76fcd",
+      "cores": [
+        {
+          "path": "asyncify/8_2_36/php_8_2.wasm",
+          "bytes": 23069954,
+          "sha256": "540ef9e0b9405b01c3ba4ddf0741b93f7182842aac2b76d230a28c6891ba452a",
+          "php_version_declared_by_directory": "8.2.36"
+        },
+        {
+          "path": "jspi/8_2_36/php_8_2.wasm",
+          "bytes": 22869945,
+          "sha256": "ebe010ce8d7e887b1ede09d0f5351a9dde806d65deb029258d2e3692a02929ee",
+          "php_version_declared_by_directory": "8.2.36"
+        }
+      ],
+      "side_modules": [
+        {
+          "path": "asyncify/extensions/intl/intl.so",
+          "bytes": 7837244,
+          "sha256": "6a3b5039160981631e7deac723b86d0ab73b7a29c4024c9dfeed72dad0c377fd"
+        },
+        {
+          "path": "asyncify/extensions/xdebug/xdebug.so",
+          "bytes": 295375,
+          "sha256": "2125ae6288743679c3f040872a940542240be6936f6491e64cc731495bcf8a23"
+        },
+        {
+          "path": "jspi/extensions/intl/intl.so",
+          "bytes": 5509164,
+          "sha256": "5242c22392c7a0a3b2fd8281e216e6dda1df9e6f7be83abbd6adfb846bd82cf3"
+        },
+        {
+          "path": "jspi/extensions/memcached/memcached.so",
+          "bytes": 283400,
+          "sha256": "01511c77498f2c53aefe1bd33d78ad7189eddcb8f1f3995986a3bcff71262ff1"
+        },
+        {
+          "path": "jspi/extensions/redis/redis.so",
+          "bytes": 526412,
+          "sha256": "4f9a41a2a53c1177261a9e6be32f3a6ce1b65b877951cd1a004d20d96d506da2"
+        },
+        {
+          "path": "jspi/extensions/xdebug/xdebug.so",
+          "bytes": 242884,
+          "sha256": "608d2575ba3fd3c77fc62e8ca73b4aab9516418617fe394157a478670a043272"
+        }
+      ]
+    },
+    {
+      "package": "@php-wasm/node-8-3",
+      "npm_version": "3.1.67",
+      "package_git_head": "c9ea18c3a1dc55bff58190cd885e61589fb76fcd",
+      "cores": [
+        {
+          "path": "asyncify/8_3_37/php_8_3.wasm",
+          "bytes": 23496673,
+          "sha256": "dbf56ba0a47f9c23556b679b5e342482575f2a5edefbebb54c0359c3f1d7f17b",
+          "php_version_declared_by_directory": "8.3.37"
+        },
+        {
+          "path": "jspi/8_3_37/php_8_3.wasm",
+          "bytes": 23288953,
+          "sha256": "bc3bedabd6776b994d6e8aaa68e580329cb80801642671726e72204157d8e911",
+          "php_version_declared_by_directory": "8.3.37"
+        }
+      ],
+      "side_modules": [
+        {
+          "path": "asyncify/extensions/intl/intl.so",
+          "bytes": 7841348,
+          "sha256": "09f2f9a084a6bec8c47fecf65bad8f0aa06a9c273580b53fe0d8c1a7ddd52d7b"
+        },
+        {
+          "path": "asyncify/extensions/xdebug/xdebug.so",
+          "bytes": 295381,
+          "sha256": "dd56261b8ab09a19f4deaf805b37dc5f95de9ef2c169b594942a7a1c25680cff"
+        },
+        {
+          "path": "jspi/extensions/intl/intl.so",
+          "bytes": 5511013,
+          "sha256": "0d25067f43dfec2508b14a2afa06c0f8233b12464a3538752abb5ddeb2cef976"
+        },
+        {
+          "path": "jspi/extensions/memcached/memcached.so",
+          "bytes": 283452,
+          "sha256": "d9daaf203a414d299e431edd3989ab4ae72bed47131a531860bc176a092599b7"
+        },
+        {
+          "path": "jspi/extensions/redis/redis.so",
+          "bytes": 526360,
+          "sha256": "4afa9db81f3580412bdb35c8e111c0d10f45a7677a07f9075a16735fb3860e90"
+        },
+        {
+          "path": "jspi/extensions/xdebug/xdebug.so",
+          "bytes": 242890,
+          "sha256": "56f8b6224c9ace1f30a2ceec978683608ee96941be2a4429df1e8286b4979f5d"
+        }
+      ]
+    },
+    {
+      "package": "@php-wasm/node-8-4",
+      "npm_version": "3.1.67",
+      "package_git_head": "c9ea18c3a1dc55bff58190cd885e61589fb76fcd",
+      "cores": [
+        {
+          "path": "asyncify/8_4_28/php_8_4.wasm",
+          "bytes": 25458956,
+          "sha256": "ff13bf27247f3fd0917f89aa098a8ea722b9d5328229cf1a377286b048806369",
+          "php_version_declared_by_directory": "8.4.28"
+        },
+        {
+          "path": "jspi/8_4_28/php_8_4.wasm",
+          "bytes": 25530090,
+          "sha256": "71957d12e79f773af116cfa65f2ac5a0bd40bef6cc3845c41e4ad8b14f34ba96",
+          "php_version_declared_by_directory": "8.4.28"
+        }
+      ],
+      "side_modules": [
+        {
+          "path": "asyncify/extensions/intl/intl.so",
+          "bytes": 7915366,
+          "sha256": "15faf0692e6adb432ffa2182711723c3f2f9afc025f96afc0f04c3fd07d12709"
+        },
+        {
+          "path": "asyncify/extensions/xdebug/xdebug.so",
+          "bytes": 296622,
+          "sha256": "9ed94daa2590f4bdf81e56cfed169d82e99075f2b018eb13cc3bcb42bb397ad1"
+        },
+        {
+          "path": "jspi/extensions/intl/intl.so",
+          "bytes": 5583120,
+          "sha256": "29c8d9cad991746f5f5025a15aff6af324013974be7e8d51c4bc621bc548a943"
+        },
+        {
+          "path": "jspi/extensions/memcached/memcached.so",
+          "bytes": 283908,
+          "sha256": "414f242ae397e57983c4720d7417719aa1e686ef4c224b376dab68f2f5d73d66"
+        },
+        {
+          "path": "jspi/extensions/redis/redis.so",
+          "bytes": 531092,
+          "sha256": "85e8a7c98bc1d9b9ee3ee06ba6f2d2a48a333b783c558fd597c23117b963cb45"
+        },
+        {
+          "path": "jspi/extensions/xdebug/xdebug.so",
+          "bytes": 244126,
+          "sha256": "3749c29aacce06d38284657dda351fa1f95a7a4e69be8164cbe841da87d9ccb5"
+        }
+      ]
+    },
+    {
+      "package": "@php-wasm/node-8-5",
+      "npm_version": "3.1.67",
+      "package_git_head": "c9ea18c3a1dc55bff58190cd885e61589fb76fcd",
+      "cores": [
+        {
+          "path": "asyncify/8_5_13/php_8_5.wasm",
+          "bytes": 26744726,
+          "sha256": "b703db352b420348084d2ac8c6c7b5209700c7da00237d248403b046adaac751",
+          "php_version_declared_by_directory": "8.5.13"
+        },
+        {
+          "path": "jspi/8_5_13/php_8_5.wasm",
+          "bytes": 26912235,
+          "sha256": "8af5cbfe3ee492b4d693b4ef976bcaa7b48fa451a71220965f8a803d7fd5f188",
+          "php_version_declared_by_directory": "8.5.13"
+        }
+      ],
+      "side_modules": [
+        {
+          "path": "asyncify/extensions/intl/intl.so",
+          "bytes": 8085194,
+          "sha256": "d928a284787df0cf238b88050f90aa29cba5b3608772e27a624265a3bfde72c5"
+        },
+        {
+          "path": "asyncify/extensions/xdebug/xdebug.so",
+          "bytes": 318331,
+          "sha256": "865f4519b1cfda24ca4f1e6aeb430ea99e0591aa80f114515f1bcc38b5114432"
+        },
+        {
+          "path": "jspi/extensions/intl/intl.so",
+          "bytes": 5744580,
+          "sha256": "70529df4befcd1ca39239f73e81a74a096f19b6dc50e2dd9be5247986fd71aef"
+        },
+        {
+          "path": "jspi/extensions/memcached/memcached.so",
+          "bytes": 283776,
+          "sha256": "db5ec83a46e7eefdcb0d55f215d0f3d8cafad2a3df8c4db690e3ebeca994e3b6"
+        },
+        {
+          "path": "jspi/extensions/redis/redis.so",
+          "bytes": 531092,
+          "sha256": "bfe88995217606279b090d094f46c63606bc73dbcd709203c707fff8e5d1170d"
+        },
+        {
+          "path": "jspi/extensions/xdebug/xdebug.so",
+          "bytes": 262695,
+          "sha256": "e2681d565d9dfc30698415df81d33b8b2b608742ce935b98f694a0bfbdd5874f"
+        }
+      ]
+    }
+  ]
+}

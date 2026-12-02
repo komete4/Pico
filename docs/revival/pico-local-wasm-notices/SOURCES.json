@@ -1,0 +1,82 @@
+{
+  "recorded_at_utc": "2026-12-02T21:18:30.635684+00:00",
+  "frozen_archive_sha256": "07dfa3c9af3c05c0ee25471f570174de81d6deadcf61ec1f7d8542230399af84",
+  "status": "Partial external notice companion; not a redistribution approval or complete corresponding-source bundle.",
+  "retrieval": "Original license files copied byte-for-byte from primary upstream HTTPS sources. No signature verification claimed.",
+  "scope": "PHP core license texts for all eight named versions, missing entities MIT notice, and two PHP 8.4.28 LGPL license texts only. Other incorporated library notices and corresponding source/build/relink material are not complete.",
+  "files": [
+    {
+      "file": "php-5.2.17-LICENSE.txt",
+      "source_url": "https://raw.githubusercontent.com/php/php-src/php-5.2.17/LICENSE",
+      "bytes": 3218,
+      "sha256": "24e8e3a9529204ead9422fa17cf3ddd75d292a8763b87fdb20591964f2e6ebe0"
+    },
+    {
+      "file": "php-7.4.33-LICENSE.txt",
+      "source_url": "https://raw.githubusercontent.com/php/php-src/php-7.4.33/LICENSE",
+      "bytes": 3204,
+      "sha256": "a188db807d711536f71e27b7d36879d63480f7994dc18adc08e624b3c5430fff"
+    },
+    {
+      "file": "php-8.0.30-LICENSE.txt",
+      "source_url": "https://raw.githubusercontent.com/php/php-src/php-8.0.30/LICENSE",
+      "bytes": 3204,
+      "sha256": "a188db807d711536f71e27b7d36879d63480f7994dc18adc08e624b3c5430fff"
+    },
+    {
+      "file": "php-8.1.34-LICENSE.txt",
+      "source_url": "https://raw.githubusercontent.com/php/php-src/php-8.1.34/LICENSE",
+      "bytes": 3204,
+      "sha256": "a188db807d711536f71e27b7d36879d63480f7994dc18adc08e624b3c5430fff"
+    },
+    {
+      "file": "php-8.2.36-LICENSE.txt",
+      "source_url": "https://raw.githubusercontent.com/php/php-src/php-8.2.36/LICENSE",
+      "bytes": 3204,
+      "sha256": "b42e4df5e50e6ecda1047d503d6d91d71032d09ed1027ba1ef29eed26f890c5a"
+    },
+    {
+      "file": "php-8.3.37-LICENSE.txt",
+      "source_url": "https://raw.githubusercontent.com/php/php-src/php-8.3.37/LICENSE",
+      "bytes": 3204,
+      "sha256": "b42e4df5e50e6ecda1047d503d6d91d71032d09ed1027ba1ef29eed26f890c5a"
+    },
+    {
+      "file": "php-8.4.28-LICENSE.txt",
+      "source_url": "https://raw.githubusercontent.com/php/php-src/php-8.4.28/LICENSE",
+      "bytes": 3204,
+      "sha256": "b42e4df5e50e6ecda1047d503d6d91d71032d09ed1027ba1ef29eed26f890c5a"
+    },
+    {
+      "file": "php-8.5.13-LICENSE.txt",
+      "source_url": "https://raw.githubusercontent.com/php/php-src/php-8.5.13/LICENSE",
+      "bytes": 3204,
+      "sha256": "b42e4df5e50e6ecda1047d503d6d91d71032d09ed1027ba1ef29eed26f890c5a"
+    },
+    {
+      "file": "nodable-entities-3.1.0-MIT.txt",
+      "source_url": "https://raw.githubusercontent.com/nodable/val-parsers/ac48e7ea591da372be023a481875c747535812b3/LICENSE",
+      "bytes": 1064,
+      "sha256": "750cb3fb6362804957ef52caaf9b5c824015be44d494637330d7cd8834d31d40"
+    },
+    {
+      "file": "php-8.4.28-libmbfl-LGPL.txt",
+      "source_url": "https://raw.githubusercontent.com/php/php-src/php-8.4.28/ext/mbstring/libmbfl/LICENSE",
+      "bytes": 27776,
+      "sha256": "31d9cadcc63c15b79fc59c70f043956104a34c75f23f0ac0ada53c1edfeb88ca"
+    },
+    {
+      "file": "php-8.4.28-libbcmath-LGPL.txt",
+      "source_url": "https://raw.githubusercontent.com/php/php-src/php-8.4.28/ext/bcmath/libbcmath/LICENSE",
+      "bytes": 26512,
+      "sha256": "7586d794d062a2a4a16513d95358aecaee4450e2062f7e64ce5ce63ac7212fd6"
+    },
+    {
+      "file": "PHP-ACKNOWLEDGMENT.txt",
+      "source_url": "https://github.com/php/php-src/blob/php-8.4.28/LICENSE",
+      "scope": "Required acknowledgment rendered on one line; not an original-byte copy of the full PHP license.",
+      "bytes": 90,
+      "sha256": "2c5b737e3a71348cd259bda802965ad6cd01be7d05d275807627f54992df2246"
+    }
+  ]
+}

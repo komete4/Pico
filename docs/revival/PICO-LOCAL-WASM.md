@@ -106,6 +106,19 @@ were tested; no claim is made for every console-close or crash scenario.
 
 ## Executor, licensing and limits
 
+### Final bounded redistribution follow-up
+
+The [external notice companion](pico-local-wasm-notices/README.md) now preserves
+the eight PHP core license texts, PHP acknowledgement, the missing entities MIT
+notice and two PHP 8.4.28 LGPL license texts, with primary URLs and hashes.
+Its read-only inventory identifies **16 core WASM binaries plus 42 extension
+side modules** in the unchanged ZIP. These additions close some notice-recovery
+work, but do not establish the complete corresponding-source/build/relink and
+notice route for the shipped matrix. One concrete gap is the exact Xdebug
+checkouts: upstream's pinned recipe selects moving branches before patching.
+No SDK or runtime build was added to resolve it. **The frozen ZIP remains
+private; the external companion is partial and is not publication approval.**
+
 The official Node ZIP was checked against its exact release `SHASUMS256.txt`
 over HTTPS **before extraction**. Direct and delayed PE import inspection of
 that `node.exe` and the selected Windows x64 ABI137 `fs-ext-extra-prebuilt` addon
