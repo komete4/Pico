@@ -42,8 +42,9 @@ the server, in both URL modes. The [Windows PHP 8.4 receipt](docs/revival/metric
 records 232 HTTP requests, bilingual/unpaired pages, static-owner precedence
 and disabled/absent-plugin checks. Apache, Nginx/FPM and reverse-proxy results
 are recorded in the issue/PR receipt, separately from any production deployment.
-[#44](https://github.com/komete4/Pico/issues/44) the editorial `llms.txt` guide, and
-[#45](https://github.com/komete4/Pico/issues/45) the migration work on Cutter and TwigGetUrl.
+[#44](https://github.com/komete4/Pico/issues/44) tracks the editorial `llms.txt`
+guide; [#45](https://github.com/komete4/Pico/issues/45) tracks migration work on
+Cutter and TwigGetUrl.
 
 The [lightweight Windows alpha](https://github.com/komete4/Pico/releases/tag/pico-local-v0.1.0-alpha.1)
 is public. The complete private kit passed first launch, browser display, Notepad editing
