@@ -1,0 +1,117 @@
+repository,stars,forks,wiki_section,github_url
+gilbitron/Pico-Editor-Plugin,59,31,Core extension / 0.x,https://github.com/gilbitron/Pico-Editor-Plugin
+blocknotes/pico_edit,31,21,Third-party / 1.0+,https://github.com/blocknotes/pico_edit
+rewdy/Pico-Pagination,26,12,Blog / 0.x,https://github.com/rewdy/Pico-Pagination
+PontusHorn/Pico-Tags,24,9,Third-party / 1.0+,https://github.com/PontusHorn/Pico-Tags
+ahmet2106/pico-navigation,21,13,Navigation / 0.x,https://github.com/ahmet2106/pico-navigation
+PontusHorn/Pico-Search,21,4,Third-party / 1.0+,https://github.com/PontusHorn/Pico-Search
+gilbitron/Pico-RSS-Plugin,20,5,Social-RSS / 0.x,https://github.com/gilbitron/Pico-RSS-Plugin
+szymonkaliski/Pico-Tags-Plugin,19,10,Broken / 0.x,https://github.com/szymonkaliski/Pico-Tags-Plugin
+DaveKin/Pico_Sitemap,19,9,Third-party / 1.0+,https://github.com/DaveKin/Pico_Sitemap
+jbleuzen/Pico-Private,19,3,Authentication / 0.x,https://github.com/jbleuzen/Pico-Private
+nliautaud/pico-users,18,10,Third-party / 1.0+,https://github.com/nliautaud/pico-users
+nliautaud/pico-content-editor,16,2,Third-party / 1.0+,https://github.com/nliautaud/pico-content-editor
+nliautaud/p01contact,15,15,Third-party / 1.0+,https://github.com/nliautaud/p01contact
+ahmet2106/pico-opengraph,15,4,Authentication / 0.x,https://github.com/ahmet2106/pico-opengraph
+codeforest/pico_draft,15,3,Core extension / 0.x,https://github.com/codeforest/pico_draft
+nliautaud/pico-pages-images,14,8,Third-party / 1.0+,https://github.com/nliautaud/pico-pages-images
+james2doyle/pico_get_by_filename,14,4,Images / 0.x,https://github.com/james2doyle/pico_get_by_filename
+james2doyle/pico_slider,14,4,Images / 0.x,https://github.com/james2doyle/pico_slider
+nliautaud/pico-pages-list,13,8,Third-party / 1.0+,https://github.com/nliautaud/pico-pages-list
+tilboerner/pico_multilanguage,12,10,Misc / 0.x,https://github.com/tilboerner/pico_multilanguage
+mcbSolutions/Pico-Plugins,12,7,Third-party / 1.0+,https://github.com/mcbSolutions/Pico-Plugins
+picoauth/picoauth,10,1,Third-party / 1.0+,https://github.com/picoauth/picoauth
+ollierik/Pico-Placing,9,5,Navigation / 0.x,https://github.com/ollierik/Pico-Placing
+AndiLeni/pico_edit,9,0,Third-party / 1.0+,https://github.com/AndiLeni/pico_edit
+PhrozenByte/pico-file-prefixes,9,0,Official / 1.0+,https://github.com/PhrozenByte/pico-file-prefixes
+glumb/pico_cache,8,7,Core extension / 0.x,https://github.com/glumb/pico_cache
+s4ad/PicoEmbed,8,6,Third-party / 1.0+,https://github.com/s4ad/PicoEmbed
+mwgg/Pico-Search,8,4,Navigation / 0.x,https://github.com/mwgg/Pico-Search
+davidboulard/PicoCategorizedPages,8,3,Third-party / 1.0+,https://github.com/davidboulard/PicoCategorizedPages
+gidlov/pico-gallery,8,2,Images / 0.x,https://github.com/gidlov/pico-gallery
+PhrozenByte/pico-robots,8,1,Official / 1.0+,https://github.com/PhrozenByte/pico-robots
+iridescent-dev/pico-toc-plugin,7,4,Third-party / 1.0+,https://github.com/iridescent-dev/pico-toc-plugin
+MattByName/Pico-RssMaker,7,4,Third-party / 1.0+,https://github.com/MattByName/Pico-RssMaker
+nebman/pico-breadcrumbs,7,3,Navigation / 0.x,https://github.com/nebman/pico-breadcrumbs
+james2doyle/pico_download,6,4,Misc / 0.x,https://github.com/james2doyle/pico_download
+nliautaud/pico-output,6,1,Third-party / 1.0+,https://github.com/nliautaud/pico-output
+NiklasTeich/pico-minify,6,0,Third-party / 1.0+,https://github.com/NiklasTeich/pico-minify
+Nepose/pico_cache,5,3,Third-party / 1.0+,https://github.com/Nepose/pico_cache
+astappiev/pico-editor,5,2,Third-party / 1.0+,https://github.com/astappiev/pico-editor
+theshka/Pico-Editor-Plugin,5,1,Broken / 0.x,https://github.com/theshka/Pico-Editor-Plugin
+PhrozenByte/pico-http-params,5,0,Official / 1.0+,https://github.com/PhrozenByte/pico-http-params
+ufgum/Pico-Placing,5,0,Deprecated / 1.0+,https://github.com/ufgum/Pico-Placing
+gidlov/pico-contact,4,5,Misc / 0.x,https://github.com/gidlov/pico-contact
+RichardMN/pico_multilanguage,4,5,Misc / 0.x,https://github.com/RichardMN/pico_multilanguage
+danreeves/picotags,4,3,Blog / 0.x,https://github.com/danreeves/picotags
+theshka/pico_githubactivity,4,2,Third-party / 1.0+,https://github.com/theshka/pico_githubactivity
+ufgum/PicoContactModal,4,2,Third-party / 1.0+,https://github.com/ufgum/PicoContactModal
+benplum/Nano-Resources,4,1,Code helpers / 0.x,https://github.com/benplum/Nano-Resources
+coexec/pico_admin,4,1,Core extension / 0.x,https://github.com/coexec/pico_admin
+fl3pp/PicoMailForms,4,1,Third-party / 1.0+,https://github.com/fl3pp/PicoMailForms
+james2doyle/pico_useragent,4,1,Code helpers / 0.x,https://github.com/james2doyle/pico_useragent
+coofercat/peeked,3,27,Core extension / 0.x,https://github.com/coofercat/peeked
+Janaros/Pico-Analytics,3,3,Analytics / 0.x,https://github.com/Janaros/Pico-Analytics
+benplum/Nano-Navigation,3,2,Navigation / 0.x,https://github.com/benplum/Nano-Navigation
+narcis-radu/pico-share,3,2,Social-RSS / 0.x,https://github.com/narcis-radu/pico-share
+benplum/Nano-Headers,3,1,Navigation / 0.x,https://github.com/benplum/Nano-Headers
+benplum/Nano-Placeholder,3,1,Images / 0.x,https://github.com/benplum/Nano-Placeholder
+bigicoin/PicoUI,3,1,Third-party / 1.0+,https://github.com/bigicoin/PicoUI
+julindra/pico_categories_page,3,1,Navigation / 0.x,https://github.com/julindra/pico_categories_page
+nebman/pico-redirect,3,1,Navigation / 0.x,https://github.com/nebman/pico-redirect
+pschmitt/pico_disqus,3,1,Social-RSS / 0.x,https://github.com/pschmitt/pico_disqus
+ufgum/Pico-Hide,3,1,Third-party / 1.0+,https://github.com/ufgum/Pico-Hide
+alejandroliu/ForceHttpsPlugin,3,0,Third-party / 1.0+,https://github.com/alejandroliu/ForceHttpsPlugin
+CHEWX/pico-rss-to-md,3,0,Social-RSS / 0.x,https://github.com/CHEWX/pico-rss-to-md
+wlabarron/PicoResponsiveImages,3,0,Third-party / 1.0+,https://github.com/wlabarron/PicoResponsiveImages
+coofercat/pico-nestedpages,2,3,Third-party / 1.0+,https://github.com/coofercat/pico-nestedpages
+benplum/Nano-Cache,2,1,Core extension / 0.x,https://github.com/benplum/Nano-Cache
+BrianGon/pico-nestedpages,2,1,Third-party / 1.0+,https://github.com/BrianGon/pico-nestedpages
+HLSiira/PicoPlugins,2,1,Third-party / 1.0+,https://github.com/HLSiira/PicoPlugins
+HuidaeCho/pico_edit,2,1,Third-party / 1.0+,https://github.com/HuidaeCho/pico_edit
+james2doyle/pico_ajax,2,1,Code helpers / 0.x,https://github.com/james2doyle/pico_ajax
+lloydsargent/GrabAssets,2,1,Third-party / 1.0+,https://github.com/lloydsargent/GrabAssets
+PontusHorn/Pico-Random-Page,2,1,Third-party / 1.0+,https://github.com/PontusHorn/Pico-Random-Page
+AngryUbuntuNerd/pico-resize,2,0,Third-party / 1.0+,https://github.com/AngryUbuntuNerd/pico-resize
+bigicoin/PicoAmpia,2,0,Third-party / 1.0+,https://github.com/bigicoin/PicoAmpia
+bigicoin/PicoSuggestedLinks,2,0,Third-party / 1.0+,https://github.com/bigicoin/PicoSuggestedLinks
+blocknotes/pico_debug,2,0,Third-party / 1.0+,https://github.com/blocknotes/pico_debug
+fl3pp/PicoPageFolders,2,0,Third-party / 1.0+,https://github.com/fl3pp/PicoPageFolders
+mswiege/picolock,2,0,Third-party / 1.0+,https://github.com/mswiege/picolock
+PhrozenByte/pico-excerpt,2,0,Deprecated / 1.0+,https://github.com/PhrozenByte/pico-excerpt
+psic/PicoCMS-CSVGraph,2,0,Third-party / 1.0+,https://github.com/psic/PicoCMS-CSVGraph
+tworabbits/Pico-Gzip,2,0,Third-party / 1.0+,https://github.com/tworabbits/Pico-Gzip
+bjmiller121/pico-nav-sort,1,2,Navigation / 0.x,https://github.com/bjmiller121/pico-nav-sort
+besker/pico_share,1,1,Social-RSS / 0.x,https://github.com/besker/pico_share
+bigicoin/PicoMiscPlugins,1,1,Third-party / 1.0+,https://github.com/bigicoin/PicoMiscPlugins
+bigicoin/PicoTooManyPages,1,1,Third-party / 1.0+,https://github.com/bigicoin/PicoTooManyPages
+DBC-Works/pico-date-range-filter,1,1,Misc / 0.x,https://github.com/DBC-Works/pico-date-range-filter
+DBC-Works/pico-tag-counter,1,1,Blog / 0.x,https://github.com/DBC-Works/pico-tag-counter
+drifterz28/pico-section-navigation,1,1,Navigation / 0.x,https://github.com/drifterz28/pico-section-navigation
+Nepose/pico_edit,1,1,Third-party / 1.0+,https://github.com/Nepose/pico_edit
+rbnvrw/pico-load-plugins-composer,1,1,Core extension / 0.x,https://github.com/rbnvrw/pico-load-plugins-composer
+dengiken/picoCharts,1,0,Third-party / 1.0+,https://github.com/dengiken/picoCharts
+fl3pp/PicoFileTime,1,0,Third-party / 1.0+,https://github.com/fl3pp/PicoFileTime
+HuidaeCho/PicoYALinker,1,0,Third-party / 1.0+,https://github.com/HuidaeCho/PicoYALinker
+iamjinme/pico-categories-plugin,1,0,Misc / 0.x,https://github.com/iamjinme/pico-categories-plugin
+julindra/pico_post_share,1,0,Social-RSS / 0.x,https://github.com/julindra/pico_post_share
+lloydsargent/MarkdownMacros,1,0,Third-party / 1.0+,https://github.com/lloydsargent/MarkdownMacros
+mightyplow/pico_QueryParamProvider,1,0,Deprecated / 1.0+,https://github.com/mightyplow/pico_QueryParamProvider
+PhrozenByte/pico-parse-pages-content,1,0,Deprecated / 1.0+,https://github.com/PhrozenByte/pico-parse-pages-content
+pixlmint/PicoImageProcessor,1,0,Third-party / 1.0+,https://github.com/pixlmint/PicoImageProcessor
+psic/PicoCMS-MySQLList,1,0,Third-party / 1.0+,https://github.com/psic/PicoCMS-MySQLList
+RichardMN/Pico-Categorized-Pages,1,0,Third-party / 1.0+,https://github.com/RichardMN/Pico-Categorized-Pages
+trevorskey/picocms_asset_data_plugin,1,0,Third-party / 1.0+,https://github.com/trevorskey/picocms_asset_data_plugin
+wilcoverhoeven/pico-images-plugin,1,0,Third-party / 1.0+,https://github.com/wilcoverhoeven/pico-images-plugin
+xionluhnis/yoctomanager,1,0,Core extension / 0.x,https://github.com/xionluhnis/yoctomanager
+midnightLuke/pico-menu-sort,0,1,Navigation / 0.x,https://github.com/midnightLuke/pico-menu-sort
+netomx/pico-fb,0,1,Social-RSS / 0.x,https://github.com/netomx/pico-fb
+psic/PicoCMS-MySQLGraph,0,1,Third-party / 1.0+,https://github.com/psic/PicoCMS-MySQLGraph
+charmegiddo/Pico-File-Search,0,0,Navigation / 0.x,https://github.com/charmegiddo/Pico-File-Search
+digitalinferno/pico-plugin-assetsmanager,0,0,Third-party / 1.0+,https://github.com/digitalinferno/pico-plugin-assetsmanager
+FilipLundby/Pico-Flickr,0,0,Images / 0.x,https://github.com/FilipLundby/Pico-Flickr
+john-cheesman/pico-rss-content,0,0,Social-RSS / 0.x,https://github.com/john-cheesman/pico-rss-content
+LibreCodeCoop/PicoIndexFallback,0,0,Third-party / 1.0+,https://github.com/LibreCodeCoop/PicoIndexFallback
+lorraul/pico-tumblr-gallery,0,0,Third-party / 1.0+,https://github.com/lorraul/pico-tumblr-gallery
+randomchars42/pico-currentlevel,0,0,Third-party / 1.0+,https://github.com/randomchars42/pico-currentlevel
+sookoll/pico_slider,0,0,Images / 0.x,https://github.com/sookoll/pico_slider
