@@ -1,7 +1,7 @@
 # Pico revival roadmap
 
-Experimental independent continuation in `komete4/Pico`. Reviewed 2026-12-01
-against integrated `revival` `bcf8a63` (through #36), before the #31 recipe PR.
+Experimental independent continuation in `komete4/Pico`. Plugin and Pico Local tracking updated
+2026-12-03. Earlier mission records retain their dated baselines.
 [Experimental beta 0.1.0-beta.1](https://github.com/komete4/Pico/releases/tag/revival-v0.1.0-beta.1)
 is published from `1c9f353265ce14dcf42542e1afa43c612c9d66a1` after its seven green
 checks. Its frozen packages retain that source and their published checksums.
@@ -28,6 +28,23 @@ CabrOS and manual `content/hola.md` publication, including installation friction
 It is not independent beginner acceptance; R16 remains open. Initial build origin
 is reconstructed, but the edited live snapshot/mounts/full image remain needed.
 
+## Plugin review and Pico Local · 2026-12-03
+
+The [legacy plugin review](docs/revival/PLUGIN-REVIEW.md) records 116 GitHub repositories,
+11 optional Composer packages and 13 observations with sources. [#46](https://github.com/komete4/Pico/issues/46)
+tracks testing Search on the bilingual handbook, Tags with Pagination, and the cookbook
+RSS recipe. [#43](https://github.com/komete4/Pico/issues/43) tracks the automatic sitemap,
+[#44](https://github.com/komete4/Pico/issues/44) the editorial `llms.txt` guide, and
+[#45](https://github.com/komete4/Pico/issues/45) the migration work on Cutter and TwigGetUrl.
+
+The [lightweight Windows alpha](https://github.com/komete4/Pico/releases/tag/pico-local-v0.1.0-alpha.1)
+is public. The complete private kit passed first launch, browser display, Notepad editing
+and close/reopen persistence on clean Windows 11 x64 offline with a standard account.
+On that same clean image the lightweight kit stopped with its missing Visual C++ runtime
+message. Publication of the complete kit is pending CRT redistribution evidence and LGPL
+rebuild/relink materials. The [test receipt](https://github.com/komete4/Pico/pull/41#issuecomment-7361439427)
+and [evidence PR](https://github.com/komete4/Pico/pull/42) carry the details.
+
 ## Current installation follow-up · #30
 
 [#30](https://github.com/komete4/Pico/issues/30) adds a reviewed one-command Linux
@@ -37,9 +54,8 @@ local Docker project and retains owner content/configuration on rerun. The
 [English](docs/revival/ONE-COMMAND.md) and [Spanish](docs/revival/UN-COMANDO.md)
 guides describe requirements, stop, backup and recovery. PR #34 is integrated;
 its disposable-Linux evidence and the #35 guide links retain their own scope.
-The homepage command stays deferred until its final installer URL and the same
-copyable line have been verified end to end. Production and published release
-assets are outside this change. Sitemap, llms content and Pico Local remain deferred.
+[PR #35](https://github.com/komete4/Pico/pull/35) placed the command in both installation guides.
+The plugin review and Pico Local follow-ups are tracked above.
 
 ## Native Coolify panel pilot · #31
 
@@ -178,7 +194,7 @@ They do not establish universal compatibility, security or accessibility.
 | R16 | Open | Assisted owner installation/publication is recorded separately. Observe an independent beginner extracting, editing/publishing and backing up/restoring; five minutes remains an unmeasured target. No such claim is required for a bounded experimental beta. |
 | R17 | Done for file contract | Human/external-agent Markdown/YAML examples, preview and restore; no AI runtime, writable HTTP API or MCP in core. |
 | R18 | Open | Decide independent compatibility/governance commitments with community evidence. No official handover is agreed. |
-| R19 | Authorized; technical gates pending | Publish only `0.1.0-beta.1` / `revival-v0.1.0-beta.1` after the final reviewed merge passes CI and new source-bound assets are verified. No deployment/upstream message; stable needs a separate decision and broader evidence. |
+| R19 | Experimental beta published | [Release `revival-v0.1.0-beta.1`](https://github.com/komete4/Pico/releases/tag/revival-v0.1.0-beta.1) was published from `1c9f353`. A stable release needs a separate decision and broader evidence. |
 | R20 | Open | Sustainable report/security/dependency/runtime review and contributor participation; no SLA without capacity. |
 
 ## Product and operating rules
