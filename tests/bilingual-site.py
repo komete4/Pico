@@ -242,7 +242,7 @@ def check_mode(site, php, yaml, contract, rewrite, temporary, theme, browser=Fal
             # aliases and percent-encoded nested routing; root/404 changes are explicit.
             preserved = 0
             for entry in contract["routes"]:
-                if entry["previous_es"] in ("index", "404"):
+                if entry["previous_es"] in (None, "index", "404"):
                     continue
                 old = entry["previous_es"]
                 routes = [base + "?" + quote(route_id(old), safe="/"), base + "?" + quote(old, safe="")]
@@ -266,7 +266,10 @@ def check_mode(site, php, yaml, contract, rewrite, temporary, theme, browser=Fal
 
             original_fragments = 0
             for entry in contract["routes"]:
-                expected = set(legacy_fragments["fragments"][entry["previous_es"]])
+                previous = entry["previous_es"]
+                if previous is None:
+                    continue
+                expected = set(legacy_fragments["fragments"][previous])
                 url = page_url(base, entry["es"], rewrite)
                 assert expected <= documents[url].ids, (url, "Original Spanish fragment removed", sorted(expected - documents[url].ids))
                 original_fragments += len(expected)

@@ -180,6 +180,12 @@
       "es": "referencia/temas-twig",
       "en": "en/reference/themes-twig",
       "http_status": 200
+    },
+    {
+      "previous_es": null,
+      "es": "instalar/coolify",
+      "en": "en/install/coolify",
+      "http_status": 200
     }
   ],
   "owner_extra": {

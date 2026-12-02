@@ -78,7 +78,7 @@ def regression(args):
                 assert (output / "data/themes/default/style.css").is_file()
                 markdown_pages = len(list((output / "data/content").rglob("*.md")))
                 if package.get("selected_profile") == "editorial":
-                    assert selected_theme == "cabros" and markdown_pages == 69
+                    assert selected_theme == "cabros" and markdown_pages == 71
                     assert not (output / "data/themes/lab").exists()
                     assert package["overlay_source_dirty"] is False
                     assert sum(name.startswith("content/") and name.endswith(".md")

@@ -62,7 +62,7 @@ def check(args):
                             if name.startswith("content/")}
         content_files = {"content/" + path.relative_to(site / "content").as_posix(): path.read_bytes()
                          for path in (site / "content").rglob("*.md")}
-        assert len(content_files) == 69 and content_files == expected_content, "Editorial is the exact 69-source union"
+        assert len(content_files) == 71 and content_files == expected_content, "Editorial is the exact 71-source union"
         # Like prepare-cabros-demo, the editorial profile installs CabrOS without
         # copying the unused Lab presentation into the site.
         assert not (site / "themes/lab").exists()
@@ -164,7 +164,7 @@ def check(args):
         assert rejected.returncode and "--editorial requires --theme cabros" in rejected.stderr
         assert not bad_output.exists(), "Wrong-theme rejection created an output"
         report = {"status": "pass", "archive_sha256": builder.digest(archive.read_bytes()),
-                  "native_archive_sha256": native_sha, "markdown_pages": 69, "overlay_markdown_pages": 14,
+                  "native_archive_sha256": native_sha, "markdown_pages": 71, "overlay_markdown_pages": 14,
                   "overlay_translation_pairs": 7, "editorial_http_checks": 4,
                   "native_files_preserved": len(engine_files), "byte_reproducible": True,
                   "wrong_theme_rejected": True, "selected_profile": "editorial",
