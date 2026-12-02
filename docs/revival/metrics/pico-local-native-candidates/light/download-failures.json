@@ -1,0 +1,40 @@
+{
+  "archive_sha256": "bddffd4e3409d6509f84818f1e3defa6dfb550efbde895b557976a942c11cfc9",
+  "source_commit": "37cf2490bde3e2121ac76ef3f793b9498d24e4f0",
+  "host_scope": "Existing Windows 11 standard-account session; no clean VM; system CRT already installed",
+  "network_scope": "Process-local proxy simulation/tunnel; no certificate bypass or global Internet disconnection",
+  "steps": {
+    "occupied_port_before_network": true,
+    "failed_download": {
+      "exit_code": 1,
+      "proxy": {
+        "mode": "deny",
+        "connect_requests": 1,
+        "encrypted_server_bytes_forwarded": 0
+      },
+      "partial_removed": true,
+      "web_unchanged": true
+    },
+    "abrupt_interruption": {
+      "partial_bytes": 64944,
+      "proxy": {
+        "mode": "tunnel",
+        "connect_requests": 1,
+        "encrypted_server_bytes_forwarded": 72274
+      },
+      "web_unchanged": true
+    },
+    "retry_automatic_start": {
+      "home": 200,
+      "seconds": 1.765,
+      "stale_partial_removed": true,
+      "web_unchanged": true
+    },
+    "prepared_restart_without_setup_network": {
+      "home": 200,
+      "edit_visible": true,
+      "proxy_requests": 0
+    }
+  },
+  "status": "pass"
+}
