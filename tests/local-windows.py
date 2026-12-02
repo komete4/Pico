@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exercise the actual internal Windows ZIP as an unelevated, PATH-isolated user. MIT."""
+"""Exercise a private Windows ZIP as an unelevated, PATH-isolated user. MIT."""
 import argparse
 import base64
 import hashlib
@@ -69,6 +69,7 @@ def main(args):
         env=environment, text=True).strip()
     assert is_admin == 'False', 'Do not establish normal-user acceptance from an elevated process'
     result = {'archive_sha256': args.sha256, 'host': 'current Windows x64, not a clean image',
+              'profile': args.profile,
               'windows_version': platform.win32_ver(),
               'elevated': False, 'path': environment['PATH'], 'php_composer_git_docker_on_path': False,
               'hostile_ini_and_proxy_environment': True, 'http': [], 'phases': []}
@@ -92,6 +93,87 @@ def main(args):
         result['extracted_manifest_verified'] = len(expected)
         result['path_contains_spaces_and_accents'] = str(kit)
         processes = []
+
+        def setup(env=environment, timeout=30):
+            return subprocess.run([ps, '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File',
+                str(kit / 'runtime/Get-PHP.ps1'), '-Language', 'en'], env=env,
+                stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=timeout)
+
+        if args.profile == 'official-download':
+            assert manifest['profile'] == 'official-php-system-crt'
+            assert not any(Path(name).suffix.lower() in ('.exe', '.dll', '.msi') for name in expected)
+            pristine_web = inventory(web)
+            runtime = kit / 'runtime'
+            unprepared = subprocess.run([ps, '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File',
+                str(runtime / 'Start-Pico.ps1'), '-Language', 'es', '-NoBrowser'], env=environment,
+                input=b'\n', stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=20)
+            assert unprepared.returncode == 1 and b'Obtener PHP.cmd' in unprepared.stdout
+            # A corrupt cached download must fail before extraction, even though
+            # its filename is the expected official name. No URL/hash overrides.
+            cached = runtime / 'downloads/php-8.4.28-nts-Win32-vs17-x64.zip'
+            cached.parent.mkdir()
+            cached.write_bytes(b'wrong official archive fixture')
+            rejected = setup()
+            assert rejected.returncode == 1 and b'checksum does not match' in rejected.stdout, rejected.stdout.decode('utf-8', 'replace')
+            assert not (runtime / 'php').exists() and inventory(web) == pristine_web
+            cached.unlink()
+            # This first preparation really fetches php.net HTTPS. It deliberately
+            # does not use a developer cache or hostile proxy test environment.
+            download_env = environment.copy()
+            for name in ('HTTP_PROXY', 'HTTPS_PROXY', 'ALL_PROXY', 'NO_PROXY'):
+                download_env.pop(name, None)
+            began = time.perf_counter()
+            prepared = setup(download_env, timeout=240)
+            assert prepared.returncode == 0, prepared.stdout.decode('utf-8', 'replace')
+            assert b'Downloading PHP' in prepared.stdout and cached.is_file()
+            receipt = json.loads((runtime / 'php/install-receipt.json').read_text(encoding='utf-8-sig'))
+            assert receipt['archive_url'] == 'https://downloads.php.net/~windows/releases/php-8.4.28-nts-Win32-vs17-x64.zip'
+            assert receipt['archive_sha256'] == sha(cached) == 'c1f9280588b7b6ad7b518969022f0b0175f106fab9d0639ad0e4ce7cd47ac1ed'
+            assert receipt['microsoft_installer_run'] is False
+            assert inventory(web) == pristine_web
+            for name, expected_hash in receipt['selected_files_sha256'].items():
+                assert sha(runtime / 'php' / name) == expected_hash
+            result['official_setup'] = {'seconds': round(time.perf_counter() - began, 3),
+                'receipt': receipt, 'bad_cached_sha256_rejected_before_extraction': True,
+                'initial_zip_contains_no_php_or_crt_binaries': True,
+                'start_without_php_explains_preparation': True,
+                'download_environment': 'PATH isolated; proxy variables removed for first official HTTPS download; Windows system proxy unchanged'}
+            # Reject a modified destination without replacing its bytes or web.
+            notice = runtime / 'php/license.txt'
+            original = notice.read_bytes()
+            notice.write_bytes(original + b'\nmodified test fixture\n')
+            altered = inventory(runtime / 'php')
+            rejected = setup()
+            assert rejected.returncode == 1 and b'Nothing was replaced' in rejected.stdout, rejected.stdout.decode('utf-8', 'replace')
+            assert inventory(runtime / 'php') == altered and inventory(web) == pristine_web
+            notice.write_bytes(original)
+            # Reuse must need no archive. Keep a proxy trap but do not claim this
+            # is a network-disabled machine or a missing-CRT installation test.
+            cached.unlink()
+            before_runtime = inventory(runtime / 'php')
+            reused = setup()
+            assert reused.returncode == 0 and b'already present and verified' in reused.stdout
+            assert not cached.exists() and inventory(runtime / 'php') == before_runtime
+            marker = runtime / 'system-runtime.json'
+            original_marker = marker.read_bytes()
+            marker.write_bytes(b'{"profile":"invalid"}')
+            rejected = setup()
+            assert rejected.returncode == 1 and not cached.exists()
+            invalid_start = subprocess.run([ps, '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File',
+                str(runtime / 'Start-Pico.ps1'), '-NoBrowser'], env=environment,
+                input=b'\n', stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=20)
+            assert invalid_start.returncode == 1
+            marker.unlink()
+            no_profile = subprocess.run([ps, '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File',
+                str(runtime / 'Start-Pico.ps1'), '-NoBrowser'], env=environment,
+                input=b'\n', stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=20)
+            assert no_profile.returncode == 1 and b'vcruntime140.dll' in no_profile.stdout
+            marker.write_bytes(original_marker)
+            assert inventory(web) == pristine_web
+            result['official_setup'].update({'modified_destination_refused_unchanged': True,
+                'rerun_without_cached_archive_preserved_runtime': True,
+                'invalid_profile_refused_by_setup_and_launcher': True,
+                'absent_profile_requires_bundled_crt_without_path_fallback': True})
 
         def start(phase):
             log = temporary / (phase + '.log')
@@ -126,7 +208,10 @@ def main(args):
                                                        text=True, encoding='utf-8-sig'))
             assert actual['address'] == '127.0.0.1'
             assert Path(actual['php']).resolve() == (kit / 'runtime/php/php.exe').resolve()
-            assert [Path(p).resolve() for p in actual['crt']] == [(kit / 'runtime/php/vcruntime140.dll').resolve()]
+            crt = (Path(os.environ['SystemRoot']) / 'System32/vcruntime140.dll'
+                   if args.profile == 'official-download' else kit / 'runtime/php/vcruntime140.dll')
+            assert [Path(p).resolve() for p in actual['crt']] == [crt.resolve()]
+            actual['crt_sha256'] = sha(crt)
             result['phases'].append({'phase': phase, 'first_http_200_seconds': round(first_http, 3),
                 'launcher_ready_seconds': round(ready_elapsed, 3), 'listener': actual})
             return process
@@ -187,6 +272,11 @@ def main(args):
             before_restart = inventory(web)
             stopped(first)
             assert inventory(web) == before_restart
+            if args.profile == 'official-download':
+                reused = setup()
+                assert reused.returncode == 0 and b'already present and verified' in reused.stdout
+                assert inventory(web) == before_restart
+                result['official_setup']['rerun_after_markdown_and_config_edit_preserved_all_web_hashes'] = True
             second = start('reopened')
             result['http'].append(request('', 200, MARKER))
             result['http'].append(request('', 200, TITLE))
@@ -202,6 +292,10 @@ def main(args):
                                       'Literal console-close button and Ctrl+C (abrupt termination tested)',
                                       'Browser opening/GUI double-click: separate observation required',
                                       'Independent beginner usability', 'Public runtime redistribution rights']
+            if args.profile == 'official-download':
+                result['not_verified'] += ['Absent/old CRT on a real clean machine and official installer/UAC flow',
+                                          'Full machine offline operation (no adapter disabled)',
+                                          'Candidate ZIP HTTPS delivery and Explorer extraction']
         finally:
             for process, stream in processes:
                 if process.poll() is None:
@@ -216,4 +310,5 @@ if __name__ == '__main__':
     parser.add_argument('--archive', required=True)
     parser.add_argument('--sha256', required=True)
     parser.add_argument('--output', required=True)
+    parser.add_argument('--profile', choices=('self-contained', 'official-download'), default='self-contained')
     main(parser.parse_args())

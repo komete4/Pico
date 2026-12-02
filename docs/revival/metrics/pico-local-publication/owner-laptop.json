@@ -1,0 +1,29 @@
+{
+  "recorded_date": "2026-12-02",
+  "evidence_type": "Owner-reported startup on a second Windows laptop; not independently observed",
+  "reporter": "Manu (repository owner)",
+  "artifact_context": "Internal Pico Local prototype, associated in this task with recipe 2923215",
+  "owner_measured_artifact_sha256": null,
+  "reported_workflow": {
+    "unzip": true,
+    "double_click_iniciar_pico": true,
+    "successful_first_start": true,
+    "additional_installation_needed": false,
+    "markdown_edit_tested": false
+  },
+  "original_statements": [
+    "Perfecto instale pico en el portatil y funciona perfectamente!!",
+    "exacto, no he modificado md pero bueno no creo que haya problemas con eso funciono a la primera sin hacer nada"
+  ],
+  "unknown": [
+    "Exact Windows edition/build and hardware architecture",
+    "Prior Microsoft CRT/PHP/runtime installation state",
+    "Elevation/token status",
+    "Security warning details",
+    "Exact archive hash measured on the laptop",
+    "Installation date and elapsed time"
+  ],
+  "scope": "Confirms the owner's reported unzip/double-click/start experience on another computer. Does not establish a clean-machine test, Markdown editing/persistence on that laptop, or redistribution rights.",
+  "related_development_evidence": "../pico-local/windows.json",
+  "related_frozen_candidate": "../pico-local/candidate.json"
+}

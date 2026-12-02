@@ -2,6 +2,97 @@
 
 [Español](PICO-LOCAL-ES.md) · [Issue #21](https://github.com/komete4/Pico/issues/21)
 
+## Publication decision follow-up · 2026-12-02
+
+**Publication pending.** The self-contained ZIP remains private. The revised
+[runtime review](PICO-LOCAL-RUNTIME.md) distinguishes the applicable license
+conditions from evidence not yet established: the publisher's Microsoft CRT
+entitlement/recipient terms and a complete usable LGPL source/relink route.
+LGPL does not invariably require object files or a byte-identical rebuild.
+The license holder/adviser must resolve those precise questions; this is not
+a blanket finding that PHP cannot be redistributed or that Visual Studio must
+be purchased.
+
+Manu also [reported a successful first launch on another Windows laptop](metrics/pico-local-publication/owner-laptop.json):
+unzip and double-click, without installing anything else. He did **not** edit
+Markdown there. Its Windows build, measured ZIP hash and pre-existing runtime
+state are unknown. This is owner-confirmed startup evidence, separate from the
+development machine's 25 checks and from a clean-machine test.
+
+The follow-up prepares a second, **official-download profile** that ships only
+Pico and the launcher/setup sources. It obtains the pinned PHP archive directly
+from PHP's official HTTPS origin onto the user's machine and uses an existing
+compatible x64 Microsoft runtime from Windows' System32. It does not redistribute
+those PHP/CRT binaries, copy a system DLL or run/accept Microsoft's installer.
+If the prerequisite is missing, the user must obtain the official installer,
+review its terms and possibly get administrator approval. It is consequently
+a narrower prepared-computer profile, not the original unconditional
+unzip-and-run/no-administrator promise.
+
+See the alternative's [English](../../distribution/local/ALTERNATIVE-START.md) /
+[Spanish](../../distribution/local/ALTERNATIVE-LEEME.md) instructions and
+[decision/evidence record](metrics/pico-local-publication/decision.json).
+Its ZIP also remains private: prepared-host success is not validation of the
+missing-prerequisite installer or a clean Windows/HTTPS-download/Explorer/
+Notepad workflow. This follow-up does not label the alternative publicable.
+
+### Reproduce the separate official-download candidate
+
+From its clean recipe commit, use Python 3.12+ and Git on the maintainer's
+computer. The only builder input is the published native beta ZIP with SHA-256
+`d7b859648a19dc108c164652e0559ae23f7468f5bb223bb1d54b7a75d726f811`:
+
+```powershell
+python scripts/build-local-alternative.py --internal-prototype `
+  --native C:\pico-inputs\pico-revival-0.1.0-beta.1.zip `
+  --output artifacts\local-official-review
+python tests/local-windows.py --profile official-download `
+  --archive artifacts\local-official-review\pico-local-official-inputs-candidate-0.1.0-beta.1-windows-x64.zip `
+  --sha256 <ZIP-hash-from-SHA256SUMS> `
+  --output artifacts\local-official-review\windows-test.json
+```
+
+Use a fresh output directory for each build/test. The Windows test needs an
+unelevated x64 session, a compatible **already installed** CRT and free port
+8139. First setup performs a real PHP HTTPS download; subsequent setup verifies
+existing files without needing the cached archive. It tests a corrupt download,
+modified destination, invalid/missing profile, 25 HTTP responses, content/config
+edits, restart and safe shutdown. CLI automation does not establish Explorer,
+Notepad, SmartScreen or missing-CRT acceptance. The tracked decision record
+identifies the exact tested ZIP, clean recipe commit, repeated-build result and
+the remaining manual steps; the ZIP is not attached to the PR or CI.
+
+### Remaining clean-Windows acceptance
+
+No clean Windows 11 x64 VM was identified among the available local tools or
+cloud environments ([host inventory](metrics/pico-local-publication/host.json)).
+On a disposable clean image, the reviewer should:
+
+1. Record Windows edition/build/x64, normal-user token and any existing CRT.
+   Obtain the **exact candidate** over authenticated private HTTPS, measure its
+   SHA-256, and record any download/SmartScreen warnings without bypassing them.
+2. Extract with Explorer into a writable path containing spaces and accents.
+   If CRT is missing, verify the documented message and official Microsoft
+   installer/terms/UAC path. Record whether administrator help was required.
+3. Double-click **Get PHP**, then **Start Pico**; observe the browser opening
+   only after readiness, and record all warnings and the runtime receipt.
+4. With Notepad edit `web/content/index.md`, save UTF-8 and refresh. Create
+   `web/content/notes/day.md` (not `.md.txt`) and visit `/?notes/day`.
+5. Press Enter to stop; reopen and verify both edits remain. Run preparation
+   again and verify it preserves content/configuration. After preparation,
+   disconnect the VM from the network and verify startup/edit/refresh again.
+6. Confirm a missing query/direct page is 404, private content/config are 403,
+   and an occupied port reports an error without stopping the unrelated app.
+7. Preserve hashes, screenshots, actual actions/time, help and errors. A pass
+   needs the observed GUI workflow and unchanged edited files, not just HTTP
+   success. Keep issue #21 and the ZIP private until that evidence is reviewed.
+
+For the self-contained profile, this workflow cannot replace its separate
+Microsoft/LGPL redistribution gates. Choosing a prerequisite-based public
+profile would also be an explicit change from the original portable goal.
+
+## Original self-contained internal prototype
+
 This is a working **internal review prototype**, not a published portable
 release. Microsoft CRT redistribution entitlement and LGPL rebuild/relink
 evidence remain unresolved. The builder requires `--internal-prototype` and

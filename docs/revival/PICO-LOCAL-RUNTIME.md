@@ -1,9 +1,10 @@
 # Pico Local: pinned Windows runtime and redistribution status
 
-Reviewed **2026-12-02** for [#21](https://github.com/komete4/Pico/issues/21).
-This is the runtime record for an **internal review prototype**, not permission
-to publish its ZIP. Functional Windows tests, source availability and a
-redistribution entitlement are separate checks.
+Follow-up review **2026-12-02** for [#21](https://github.com/komete4/Pico/issues/21),
+after prototype PR #40. This records the frozen internal recipe `2923215` and
+the proposed official-download alternative separately. It does not clear the
+internal ZIP for publication. Functional Windows tests, source availability,
+redistribution entitlement and clean-machine validation are separate checks.
 
 ## Runtime inputs
 
@@ -91,32 +92,68 @@ proves which static code is absent.
 
 ## LGPL source and relinking gate
 
-The minimal binary set still has LGPL components. The
-[libmbfl license in the pinned PHP source](https://github.com/php/php-src/blob/php-8.4.28/ext/mbstring/libmbfl/LICENSE)
-and the corresponding libbcmath/libiconv license texts describe source and
-linking obligations. Merely putting license text or a generic upstream URL in
-the ZIP is not evidence that these are satisfied.
+The selected files still contain LGPL code. This review uses the actual
+[LGPL 2.1 text shipped with libmbfl](https://github.com/php/php-src/blob/php-8.4.28/ext/mbstring/libmbfl/LICENSE),
+also retained for libbcmath and libiconv. Sections 5/6 concern PHP combined with
+those libraries; they do not automatically relicense the separate Pico files.
+Section 6(a) permits the work using the library in **source and/or object form**,
+with complete corresponding library sources/changes and material enabling a
+modified library to be relinked into the executable. It also requires notices,
+the license and terms permitting own-use modification and reverse engineering
+for debugging it. The source definition includes compilation/installation
+scripts. Section 6(b) is a different route requiring a genuinely replaceable
+shared library. A `.dll` filename alone does not establish that route.
 
-For a future binary distribution, use a documented applicable compliance
-route. The practical candidate is to provide the corresponding sources,
-changes, build inputs/instructions and the material needed to rebuild/relink
-the affected PHP binary/extension with a modified library. Do not forbid the
-modifications/reverse engineering needed for that purpose. A suitable shared
-library mechanism is another route only if it actually permits replacing the
-library and satisfies the applicable license conditions.
+There is **no universal requirement to ship `.obj` files**, nor an explicit
+byte-identical rebuild requirement. An adequate all-source route can satisfy
+6(a). Demonstrating a usable rebuild/relink is our evidence of its adequacy,
+not an extra license condition or a requirement that every user compile PHP.
+The [FSF's static/dynamic linking FAQ](https://www.gnu.org/licenses/gpl-faq.html#LGPLStaticVsDynamic)
+likewise identifies the ability to modify and relink as the relevant purpose.
 
-The downloaded PHP source ZIP includes libbcmath and libmbfl. libiconv needs
-the exact winlibs fork source identified by the SBOM. These inputs are
-available and hash-pinned; **we have not demonstrated a corresponding
-rebuild/relink for this official Windows binary**. Source retention therefore
-does not close the public redistribution gate. Do not substitute a promise to
-host sources indefinitely or a written source offer without accepting and
-maintaining its actual obligations.
+The exact-source check on 2026-12-02 established:
 
-PHP's [official Windows build instructions](https://wiki.php.net/internals/windows/stepbystepbuild_sdk_2)
-describe compiler, SDK and library inputs. A maintainer's source-compliance
-workflow is separate from the end user's unzip-and-launch experience; end
-users must not be required to build PHP to run Pico Local.
+| Component | Evidence for the selected binary/source route |
+| --- | --- |
+| libbcmath 0.2 | PHP `-n` loads bcmath. [Pinned `config.w32`](https://github.com/php/php-src/blob/php-8.4.28/ext/bcmath/config.w32) adds bundled libbcmath C files to the extension; source and build script are in the retained PHP source ZIP. |
+| libmbfl 1.3.2 | [Pinned mbstring `config.w32`](https://github.com/php/php-src/blob/php-8.4.28/ext/mbstring/config.w32) compiles its bundled sources into mbstring. The selected `php_mbstring.dll` has no separate libmbfl import. Complete subtree and Windows configuration are retained. |
+| libiconv 1.19 | PHP `-n` loads iconv; the selected import table has no libiconv DLL. [Pinned iconv configuration](https://github.com/php/php-src/blob/php-8.4.28/ext/iconv/config.w32) searches static libraries first. The SBOM identifies winlibs commit `8f55a0aa6532f30f947261d90e72b200f350a5df`; its retained archive includes `source/COPYING.LIB`, `source/libcharset/COPYING.LIB`, source and [MSVC17 build projects/script](https://github.com/winlibs/libiconv/blob/8f55a0aa6532f30f947261d90e72b200f350a5df/MSVC17/vs17.bat). |
+
+The aggregate SBOM records bundled-source digests for libbcmath
+`606f11cff8cfed448f244feb8e098e935ceee38a61f5a45a75c98d5b0a51d65e`
+and libmbfl `1a78df3219f29715268be763fb60e5042cf1a70c8dbe7a1b7c5838578ec96131`.
+These are upstream's declared subtree digests, not new independent
+recalculations. The source-archive SHA-256 values above were independently
+checked. The SBOM's license labels are an inventory; original per-file notices
+remain authoritative and are preserved.
+
+The frozen ZIP already contains both source archives and the notices. The
+remaining gap is **not merely finding those sources**: no complete, checked
+Windows build/relink procedure and dependency-input set accompanies the
+selected official binaries. PHP's
+[official build guide](https://wiki.php.net/internals/windows/stepbystepbuild_sdk_2)
+requires a compiler/SDK, PHP SDK and third-party headers/libraries. Generic PHP
+build scripts are present, but not a configured `config.nice`/generated
+Makefile, a pinned SDK/dependency snapshot, a link map or application objects.
+The iconv project fixes toolset `v143` and Windows SDK `10.0.20348.0`; those
+project settings alone do not provide the rest of the PHP build environment.
+
+For example, the same SBOM identifies libxml2 `2.11.9-8` at winlibs
+`c8797dc3b7964fabdb94d0b3176afb461afbd40b` and Oniguruma `6.9.10` at
+`fceeeffdb609661ffaea9be4075c6ff4d6696611`; DOM and mbstring depend on those
+respectively. Their build inputs have not been assembled/tested here. These
+examples are not a claim that every optional library in the aggregate SBOM
+belongs to our three-file selection, or that a historical compiler version,
+link map and objects are each independently mandatory.
+
+A maintainer could close this technically by supplying and checking the
+complete source/build-input route, including a modified-library relink, or
+an adequate object/relink route. We did neither in this bounded follow-up and
+did not install a compiler. Before distributing the combined binary, the owner
+must establish the chosen route's completeness and rights; if disputed,
+obtain advice on **whether these precise materials satisfy LGPL 2.1 6(a)**.
+This is a specific evidence gap, not a finding that LGPL forbids redistribution
+of official PHP. Do not replace it with an unreviewed three-year written offer.
 
 ## Microsoft runtime gate
 
@@ -134,10 +171,27 @@ The [2022 REDIST list](https://learn.microsoft.com/en-us/visualstudio/releases/2
 is a file list under applicable license terms, not an independent license grant.
 
 The [standalone C Runtime terms](https://visualstudio.microsoft.com/license-terms/vs2022-cruntime/)
-grant installation/use rights but do not grant the general sharing right this
-public ZIP needs. The owner's Visual Studio redistribution entitlement has
-**not** been established. Visual Studio Code is not such evidence. This review
-does not accept an agreement, install Visual Studio or require it of Pico users.
+grant installation/use rights; they do not establish this project's right to
+redistribute the DLL. The owner's Visual Studio redistribution entitlement has
+**not** been established. Visual Studio Code is not such evidence.
+[Visual Studio Community's terms](https://visualstudio.microsoft.com/license-terms/vs2022-ga-community/)
+include a conditional REDIST grant. Community may provide a no-cost option if
+the owner's use qualifies, but we have not established an applicable license,
+accepted its terms or checked all its distribution conditions. Do not infer a
+need to buy Visual Studio, or require it of people running Pico Local.
+
+The exact unresolved decision for a self-contained ZIP is: identify the
+licensed distributor and applicable Visual Studio edition/license, then confirm
+that the app-local CRT distribution and recipient terms satisfy that license.
+The applicable license holder or adviser must resolve any uncertainty;
+downloading Microsoft's installer or extracting its CAB is not a substitute.
+
+Primary Microsoft license documents retrieved over HTTPS on 2026-12-02:
+
+| Document | Bytes | SHA-256 |
+| --- | ---: | --- |
+| VS 2022 C Runtime terms DOCX | 39,644 | `f1e3d56ceb2ad68aae0711b910375009e651ac5530fa0760f0dea6e81e54fae1` |
+| VS 2022 Community terms DOCX | 62,859 | `41a207b10c8ab91d0d2f10a854715f73dca54509581692d2fe179aa3ffcb8540` |
 
 Earlier internal research retained this exact Microsoft input, without running
 its installer:
@@ -159,12 +213,30 @@ record that host dependency explicitly.
 
 ## Review outcome and maintenance
 
-The source PR and an internal prototype may be reviewed now. Public ZIP
-publication remains deferred until the owner reviews both the Microsoft
-entitlement and LGPL/relink evidence. Any missing clean-Windows validation
-must be recorded separately and must not be inferred from current-host tests.
-If either redistribution requirement remains unresolved, keep the prototype
-internal; do not label it a generally redistributable portable release.
+**Self-contained ZIP: publication pending.** Keep recipe `2923215` and its ZIP
+private: neither the Microsoft redistribution entitlement nor completeness of
+the LGPL source/relink route has been established. The owner-confirmed launch
+on a second laptop is useful functional evidence, not redistribution clearance
+or a clean Windows/prerequisite inventory. Clean-Windows validation is a
+separate remaining check.
+
+**Official-download alternative: a different, narrower profile.** A wrapper
+that contains Pico/launcher files and downloads the pinned PHP ZIP directly
+from PHP's official HTTPS origin onto the user's machine does not itself ship
+those PHP or Microsoft binaries. This avoids our binary-redistribution route;
+it is not a claim that the upstream files have no licenses. Retain the official
+notices, verify the PHP checksum before extraction, and keep subsequent runs
+offline once prepared. Mirroring or repacking that runtime for other users
+would restore distributor obligations.
+
+The alternative requires a compatible **officially installed x64 Visual C++
+runtime**. UCRT supplied by Windows 11 alone does not meet that requirement.
+If the runtime is absent, the user must obtain and accept Microsoft's official
+installer; central installation can require administrator approval. No Visual
+Studio, Composer, Git or Docker is required to run it. Do not advertise this
+profile as an unconditional no-prerequisite/no-administrator portable kit.
+Its download, launcher and clean-machine evidence must be reviewed separately
+before it is labelled publicable; this document does not approve publication.
 
 For each PHP/runtime change, a maintainer must verify the official hashes,
 selected-file manifest, full notice set, SBOM/source revisions, supported
