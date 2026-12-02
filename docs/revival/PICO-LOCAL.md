@@ -2,6 +2,31 @@
 
 [Español](PICO-LOCAL-ES.md) · [Issue #21](https://github.com/komete4/Pico/issues/21)
 
+## Authorized experimental lightweight publication
+
+The owner authorized publishing **Pico Local 0.1.0-alpha.1 for Windows x64**
+without a clean VM, with that limitation explicit. This is the lightweight
+profile only: native Pico from the same beta, MIT launcher and permissive
+library notices, without PHP or Microsoft binaries in the original ZIP.
+Internet and compatible installed x64 CRT remain first-use requirements.
+Clean Windows, interactive Windows warnings and a truly disconnected restart
+are still unverified; they do not block this expressly authorized experiment.
+
+Build the public ZIP from the clean **integrated commit**, using the existing
+input hash and a fresh output directory:
+
+```powershell
+python scripts/build-local-alternative.py --experimental `
+  --native C:\pico-inputs\pico-revival-0.1.0-beta.1.zip `
+  --output artifacts\pico-local-public
+```
+
+This mode names the asset `pico-local-0.1.0-alpha.1-windows-x64-light.zip`,
+includes root licenses/notices and experimental EN/ES instructions, and refuses
+dirty builds. The private builder mode and all frozen candidates remain
+available for historical reproduction. Complete PHP/CRT and WASM downloads
+remain private until their separate redistribution/test conditions are met.
+
 ## Two native candidates · 2026-12-02
 
 **Native PHP is the Windows direction; publication is reserved for owner review.**

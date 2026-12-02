@@ -1,8 +1,8 @@
-# Pico Local — candidato con descarga oficial
+# Pico Local — Windows x64 ligero
 
-**Candidato privado, no aprobado para publicación.** Es un perfil distinto del
-ZIP interno autocontenido. Incluye Pico y el lanzador, **no los binarios de PHP
-ni del runtime de Microsoft**. No copies sus archivos encima de otro kit.
+Incluye Pico y el lanzador, **no los binarios de PHP ni del runtime de
+Microsoft**. Extráelo en una carpeta nueva. `NOTICE.md` identifica las licencias
+de los componentes incluidos y su procedencia.
 
 ## Antes de empezar
 
@@ -78,7 +78,7 @@ Para probar otro kit local, extráelo aparte y mueve una copia de tu carpeta
 `web` existente completa; nunca extraigas contenido de ejemplo sobre tu trabajo.
 
 Este flujo se evalúa por separado del objetivo portátil original. Consulta
-las evidencias del candidato: un equipo de desarrollo preparado no es un
+las evidencias de la versión: un equipo de desarrollo preparado no es un
 Windows limpio. Siguen pendientes, mientras no se observen, el ZIP descargado/
 SmartScreen, la extracción con el Explorador, la edición con Bloc de notas y
 reinicio por un usuario normal en una imagen limpia, y la instalación cuando

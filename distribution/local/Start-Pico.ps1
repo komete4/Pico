@@ -24,7 +24,7 @@ $messages = @{
         stopped = 'Pico stopped. Your content and configuration were kept.'
         profile = 'The official-inputs profile is invalid or unsupported. Extract a fresh complete candidate.'
         systemCrt = 'This profile needs Windows 11 x64 and a compatible Microsoft Visual C++ x64 runtime already installed (tested minimum 14.44.35211.0). Obtain it from https://aka.ms/vs/17/release/vc_redist.x64.exe; its installer may require administrator approval. Pico does not install or copy it.'
-        systemStarting = 'Starting Pico Local (official PHP / installed Microsoft runtime; review candidate)...'
+        systemStarting = 'Starting Pico Local...'
     }
     es = @{
         starting = 'Iniciando Pico Local (prototipo interno para revision)...'
@@ -39,7 +39,7 @@ $messages = @{
         stopped = 'Pico detenido. Tu contenido y configuracion se conservan.'
         profile = 'El perfil de fuentes oficiales no es valido o no esta soportado. Extrae una copia completa nueva del candidato.'
         systemCrt = 'Este perfil necesita Windows 11 x64 y un runtime Microsoft Visual C++ x64 compatible ya instalado (minimo probado 14.44.35211.0). Obtenlo de https://aka.ms/vs/17/release/vc_redist.x64.exe; su instalador puede pedir permiso de administrador. Pico no lo instala ni lo copia.'
-        systemStarting = 'Iniciando Pico Local (PHP oficial / runtime Microsoft instalado; candidato de revision)...'
+        systemStarting = 'Iniciando Pico Local...'
     }
 }
 $text = $messages[$Language]

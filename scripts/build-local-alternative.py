@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Assemble an INTERNAL official-download Windows x64 review candidate. MIT.
+"""Assemble the official-download Windows x64 profile. MIT.
 
 Reuses the published native beta and the original local builder's archive,
 source-normalization and deterministic ZIP helpers. No PHP or Microsoft binary
@@ -21,6 +21,8 @@ _spec = importlib.util.spec_from_file_location("pico_build_local", Path(__file__
 local = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(local)
 ZIP_NAME = "pico-local-official-inputs-candidate-0.1.0-beta.1-windows-x64.zip"
+PUBLIC_VERSION = "0.1.0-alpha.1"
+PUBLIC_ZIP_NAME = "pico-local-" + PUBLIC_VERSION + "-windows-x64-light.zip"
 PROFILE = {
     "profile": "official-php-system-crt",
     "php": {"version": local.PHP_VERSION, "archive_url": local.INPUTS["php_runtime"][1],
@@ -40,12 +42,16 @@ RECIPES = (
     "distribution/local/Start Pico.cmd", "distribution/local/Iniciar Pico.cmd",
     "distribution/local/Get PHP.cmd", "distribution/local/Obtener PHP.cmd",
     "distribution/local/ALTERNATIVE-START.md", "distribution/local/ALTERNATIVE-LEEME.md",
+    "distribution/local/NOTICE.md",
 )
 
 
 def build(args):
-    if not args.internal_prototype:
-        local.fail("--internal-prototype is required; this alternative is still pending publication review")
+    public = args.experimental
+    if public and args.allow_dirty:
+        local.fail("Experimental public packages require a clean committed checkout; --allow-dirty is private-only")
+    zip_name = PUBLIC_ZIP_NAME if public else ZIP_NAME
+    profile = dict(PROFILE, mode_approved_for_publication=public)
     output = Path(args.output).absolute()
     if os.path.lexists(output):
         local.fail("Output already exists; choose a fresh --output directory: " + str(output))
@@ -98,9 +104,18 @@ def build(args):
         for name in ("Start Pico.cmd", "Iniciar Pico.cmd", "Get PHP.cmd", "Obtener PHP.cmd"):
             local.put(stage, name, recipes["distribution/local/" + name].replace(b"\n", b"\r\n"))
         for name in ("START.md", "LEEME.md"):
-            local.put(stage, name, recipes["distribution/local/ALTERNATIVE-" + name])
-        local.put(stage, "runtime/system-runtime.json", local.json_bytes(PROFILE))
-        local.put(stage, "INTERNAL-ONLY.txt", (
+            guide = recipes["distribution/local/ALTERNATIVE-" + name]
+            status = ("Experimental Pico Local " + PUBLIC_VERSION + ". Read the CRT and Internet requirements below.\n\n"
+                      if public else "Private review candidate. Not approved for publication.\n\n")
+            if name == "LEEME.md":
+                status = ("Pico Local experimental " + PUBLIC_VERSION + ". Lee los requisitos CRT e Internet indicados abajo.\n\n"
+                          if public else "Candidato privado. No aprobado para publicacion.\n\n")
+            local.put(stage, name, status.encode("utf-8") + guide)
+        local.put(stage, "runtime/system-runtime.json", local.json_bytes(profile))
+        local.put(stage, "LICENSE.md", original["LICENSE.md"])
+        local.put(stage, "NOTICE.md", recipes["distribution/local/NOTICE.md"])
+        if not public:
+            local.put(stage, "INTERNAL-ONLY.txt", (
             "INTERNAL REVIEW CANDIDATE - DO NOT PUBLISH OR REDISTRIBUTE YET\n"
             "This ZIP contains Pico and MIT launcher code, not PHP or Microsoft binaries.\n"
             "Start Pico.cmd obtains pinned PHP on first use from its official source, after checking\n"
@@ -109,7 +124,7 @@ def build(args):
             "See START.md / LEEME.md for the precise prerequisites and review limits.\n\n"
             "CANDIDATO INTERNO - NO PUBLICAR NI REDISTRIBUIR TODAVIA\n"
             "El ZIP no contiene binarios PHP ni Microsoft. Consulta LEEME.md.\n"
-        ).encode("utf-8"))
+            ).encode("utf-8"))
         web_hashes = {path.relative_to(stage / "web").as_posix(): local.digest(path.read_bytes())
                       for path in (stage / "web").rglob("*") if path.is_file()}
         changed = [name for name in original_hashes if original_hashes[name] != web_hashes.get(name)]
@@ -121,12 +136,14 @@ def build(args):
             local.fail("Native web directory inventory changed")
         files = {path.relative_to(stage).as_posix(): local.digest(path.read_bytes())
                  for path in sorted(stage.rglob("*")) if path.is_file()}
-        if any(name.lower().endswith((".exe", ".dll")) for name in files):
+        if any(name.lower().endswith((".exe", ".dll", ".msi", ".cab")) for name in files):
             local.fail("The official-download candidate must not redistribute runtime binaries")
         manifest = {
-            "status": "internal official-download review candidate; publication pending",
-            "profile": PROFILE["profile"], "runtime_profile": PROFILE,
-            "internal_only": True, "public_redistribution_enabled": False,
+            "status": "experimental public lightweight package" if public else "internal official-download review candidate; publication pending",
+            "profile": profile["profile"], "runtime_profile": profile,
+            "internal_only": not public, "public_redistribution_enabled": public,
+            "pico_local_version": PUBLIC_VERSION if public else None,
+            "publication_scope": "This original unprepared ZIP only; downloaded PHP and system CRT retain their vendor terms.",
             "distribution_version": local.VERSION, "platform": "Windows 11 x64",
             "php_version": local.PHP_VERSION, "php_binaries_bundled": False,
             "microsoft_binaries_bundled": False, "installer_invoked": False,
@@ -146,7 +163,7 @@ def build(args):
         }
         manifest_data = local.json_bytes(manifest)
         local.put(stage, "manifest.json", manifest_data)
-        zip_path = temp / ZIP_NAME
+        zip_path = temp / zip_name
         local.zip_tree(stage, zip_path, epoch)
         with local.safe_zip(zip_path, local.PREFIX) as archive:
             extracted = {PurePosixPath(item.filename).relative_to(local.PREFIX).as_posix(): local.digest(archive.read(item))
@@ -154,22 +171,24 @@ def build(args):
         if extracted != dict(files, **{"manifest.json": local.digest(manifest_data)}):
             local.fail("Final ZIP inventory differs from the staged review candidate")
         archive_sha = local.digest(zip_path.read_bytes())
-        sums = archive_sha + "  " + ZIP_NAME + "\n" + local.digest(manifest_data) + "  manifest.json\n"
+        sums = archive_sha + "  " + zip_name + "\n" + local.digest(manifest_data) + "  manifest.json\n"
         output.mkdir(parents=True, exist_ok=False)
-        shutil.copyfile(zip_path, output / ZIP_NAME)
+        shutil.copyfile(zip_path, output / zip_name)
         (output / "manifest.json").write_bytes(manifest_data)
         (output / "SHA256SUMS").write_text(sums, encoding="ascii", newline="\n")
-        print(json.dumps({"status": manifest["status"], "output": str(output), "archive": ZIP_NAME,
-                          "sha256": archive_sha, "bytes": (output / ZIP_NAME).stat().st_size,
+        print(json.dumps({"status": manifest["status"], "output": str(output), "archive": zip_name,
+                          "sha256": archive_sha, "bytes": (output / zip_name).stat().st_size,
                           "source_commit": commit, "source_dirty": dirty,
-                          "profile": PROFILE["profile"], "public_redistribution_enabled": False}, indent=2))
+                          "profile": profile["profile"], "public_redistribution_enabled": public}, indent=2))
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--native", required=True, help="Exact pinned published native beta ZIP")
     parser.add_argument("--output", required=True, help="Fresh output directory; never overwritten")
-    parser.add_argument("--internal-prototype", action="store_true", required=True,
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--internal-prototype", action="store_true",
                         help="Acknowledge this is a private review candidate, not an approved public ZIP")
+    mode.add_argument("--experimental", action="store_true", help="Build the authorized experimental public lightweight package; no PHP/CRT binaries")
     parser.add_argument("--allow-dirty", action="store_true", help="Internal development preview; record source_dirty=true")
     build(parser.parse_args())

@@ -1,8 +1,8 @@
-# Pico Local — official-download review candidate
+# Pico Local — Windows x64 lightweight
 
-**Private candidate, not approved for publication.** This is a separate profile
-from the self-contained internal ZIP. It contains Pico and the launcher, **not
-PHP or Microsoft runtime binaries**. Do not copy its files over an existing kit.
+This download contains Pico and the launcher, **not PHP or Microsoft runtime
+binaries**. Extract it into a new folder. Read `NOTICE.md` for the included
+component licenses and provenance.
 
 ## Before starting
 
@@ -78,7 +78,7 @@ extract it separately and move a backup of your existing whole `web` folder;
 never unzip starter content over your work.
 
 The preparation flow has to be judged separately from the original portable
-goal. See the candidate's evidence: a prepared development machine is not a
+goal. See the release evidence: a prepared development machine is not a
 clean Windows test. Downloaded-ZIP/SmartScreen, Explorer extraction, a standard
 user's Notepad/edit/restart workflow on a clean image and the missing-CRT
 installation path remain acceptance checks until actually observed.

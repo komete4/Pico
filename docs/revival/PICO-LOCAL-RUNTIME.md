@@ -93,9 +93,9 @@ components identified in the matching PHP source/official SBOM include:
 The builder must keep the **full** upstream `readme-redist-bins.txt`,
 `license.txt`, `README.md` and `snapshot.txt`, not just the short table above.
 That notice index refers to source-tree licenses; include those referenced
-files too, including the files listed in this table and the libmbfl generated
-data notice. Preserve their bytes and record their hashes. Retaining additional
-upstream notices is preferable to incorrectly claiming that the aggregate SBOM
+files too, including the files listed in this table and the notices embedded in
+libmbfl's source/data headers. Preserve their bytes and record their hashes.
+Retaining additional upstream notices is preferable to incorrectly claiming that the aggregate SBOM
 proves which static code is absent.
 
 ## LGPL source and relinking gate
@@ -219,7 +219,67 @@ claim an existing machine's successful run proves that a clean machine has
 the dependency. A prototype that uses the machine's installed runtime must
 record that host dependency explicitly.
 
+## Complete format: checked materials and publication conditions
+
+The frozen complete candidate from recipe `37cf2490bde3e2121ac76ef3f793b9498d24e4f0`
+was inspected without extracting or running its binaries. Its ZIP is
+41,002,144 bytes, SHA-256
+`04d16f84f939aa8918c91e0b77d463239b070e9ece345ad7f3030141f468f457`.
+The [recorded manifest](metrics/pico-local-native-candidates/complete/manifest.json)
+and [checksums](metrics/pico-local-native-candidates/complete/SHA256SUMS)
+identify the exact files. This index is repository-side evidence: it does not
+replace `licenses/RUNTIME.md` inside that frozen ZIP or change its checksum.
+
+Paths below are relative to the extracted `Pico Local` folder. Each listed
+outer file was read from the exact ZIP and checked against its manifest.
+
+| Material already supplied | Where to inspect it |
+| --- | --- |
+| Original PHP notices and acknowledgment | `licenses/php/license.txt`, `readme-redist-bins.txt`, `README.md`, `snapshot.txt`; wrapper acknowledgment in `licenses/README.txt`. The full notice index is retained, including references to optional upstream components. |
+| Nine separately accessible source notices | `licenses/php/source-notices/`: TSRM, Zend, Boost.Context assembly, Lexbor license/NOTICE, libbcmath, libmbfl, timelib and libavifinfo. These are a convenience subset, not the complete source notice set. |
+| Matching complete PHP source | `sources/php-8.4.28-src.zip`, hash `e149005f3799e38e2d736fa2e2a87a66610bcbda5b25a29c0bb54ddf4a700b27`. It contains the complete libbcmath/libmbfl subtrees, their licenses and per-file notices, plus `ext/bcmath/config.w32`, `ext/mbstring/config.w32` and `ext/iconv/config.w32`. |
+| Matching libiconv fork source | `sources/libiconv-8f55a0aa6532f30f947261d90e72b200f350a5df.tar.gz`, hash `3d2aa028550a104ba513aa4b9e23f59994445cf31089de9a43eb2f791fb00230`. Inside its named root are `source/COPYING.LIB`, `source/libcharset/COPYING.LIB` and `MSVC17/vs17.bat`/projects. |
+| Upstream inventory with its original scope | `licenses/php/full-upstream-runtime.spdx.json`, hash `45807f23f6fa5f4f6d60d9f689e3dfee62928fb51f783a3f64593641758936b6`. This inventories the full upstream archive, not just the selected files. |
+| Unchanged Microsoft end-user terms | `licenses/microsoft/Visual-C-Runtime-2015-2022-license.rtf`, 9,235 bytes, hash `8099dc3cf9502c335da829e5c755948a12e3e6de490eb492a99deb673d883d8b`. Retaining this document does not establish a distributor's license. |
+
+This closes the **location and integrity check of these existing materials**.
+It does not establish that the dependency/build inputs are complete or that a
+modified LGPL library can be relinked. The remaining release conditions for
+the complete format are all required:
+
+1. **CRT redistribution: pending.** Identify the licensed distributor and
+   applicable Visual Studio terms; establish the right to supply this
+   unmodified DLL and the required recipient terms. Microsoft still makes
+   redistribution conditional on a valid license; file hashes and the runtime
+   end-user EULA cannot provide that entitlement.
+2. **LGPL route: pending.** Establish that these precise materials, supplemented
+   where necessary, satisfy [LGPL 2.1 section 6(a)](https://www.gnu.org/licenses/old-licenses/lgpl-2.1.en.html)
+   or another adequate route. An all-source route is possible; neither object
+   files nor a byte-identical rebuild are universally required. No checked
+   complete build/relink route has been demonstrated here.
+3. **First start offline on clean Windows 11: pending.** Run the exact complete
+   ZIP as a standard account with the image's initial runtimes inventoried and
+   networking disconnected before first launch. Verify browser startup,
+   Markdown editing, restart/persistence and private routes. The prepared-host
+   tests and owner's second-laptop startup do not establish this condition.
+
+The complete format remains private until those conditions are evidenced.
+No compiler, installer or license-acceptance step was run for this materials
+inspection. Removing the app-local CRT would remove that binary from our
+redistribution, but would create a system-CRT prerequisite and would not resolve
+PHP's incorporated LGPL obligations or prove a self-contained first start.
+
 ## Review outcome and maintenance
+
+**Lightweight publication authorized separately:** the owner has expressly
+accepted an experimental public ZIP containing only Pico/permissive libraries
+and MIT launcher source, with PHP downloaded directly by the user. Absence of a
+clean Windows VM does not block that authorized experiment; the release must
+state it as unverified, together with actual disconnected operation. This
+does not clear distribution of either the complete PHP/CRT ZIP or WASM ZIP.
+The earlier evidence gates below describe those profiles and historical review;
+they do not transfer the CRT/LGPL binary redistribution gate to an unprepared
+lightweight ZIP that contains neither binary set.
 
 **Self-contained ZIP: publication pending.** Keep recipe `2923215` and its ZIP
 private: neither the Microsoft redistribution entitlement nor completeness of
