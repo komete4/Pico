@@ -10,7 +10,7 @@ are created, using the existing source preparer. No Docker/server is invoked.
 Run with Python 3.12+ from the clean release checkout. CHECKOUT must identify
 that committed/tagged source; all three build directories must identify the same
 clean commit and distribution version. The native directory supplies both ZIP
-and tar.gz. The editorial directory supplies the 69-Markdown CabrOS website.
+and tar.gz. The editorial directory supplies the 73-Markdown CabrOS website.
 Each input directory must retain its metrics.json and SHA256SUMS.
 
 The fresh output contains six named assets, delivery-manifest.json,
@@ -273,8 +273,8 @@ def assemble(args):
             fail("Editorial theme source must be clean and match the accepted commit")
         if (editorial.get("selected_profile"), editorial.get("selected_theme")) != ("editorial", "cabros"):
             fail("Website input must be the accepted editorial CabrOS profile")
-        if len(list((esite / "pico/content").rglob("*.md"))) != 69:
-            fail("Website input must contain exactly 69 Markdown sources")
+        if len(list((esite / "pico/content").rglob("*.md"))) != 73:
+            fail("Website input must contain exactly 73 Markdown sources")
         if json.loads((esite / "candidate-build-manifest.json").read_text(encoding="utf-8")) != native:
             fail("Website input was not composed from this exact native manifest")
         if editorial["candidate_archive_sha256"] != input_sha[str(native_zip)]:
@@ -292,7 +292,7 @@ def assemble(args):
             versioned(metrics)
         if any(native_metrics["archives_sha256"].get(path.name) != input_sha[str(path)] for path in (native_zip, native_tar)):
             fail("Native metrics archive hashes differ")
-        if editorial_metrics.get("archive_sha256") != input_sha[str(website_zip)] or editorial_metrics.get("markdown_pages") != 69:
+        if editorial_metrics.get("archive_sha256") != input_sha[str(website_zip)] or editorial_metrics.get("markdown_pages") != 73:
             fail("Editorial metrics hash or Markdown count differs")
         for prefix in ("candidate_", "builder_", "demo_", "overlay_"):
             clean_identity(editorial_metrics, commit, prefix)
