@@ -1,0 +1,221 @@
+{
+  "archive_sha256": "b90293aa97d7f5ba99f05e53b2adf4478d717bd514e800f5612be268842abfc4",
+  "host": "current Windows x64, not a clean image",
+  "profile": "official-download",
+  "windows_version": [
+    "11",
+    "10.0.26300",
+    "SP0",
+    "Multiprocessor Free"
+  ],
+  "elevated": false,
+  "path": "C:\\WINDOWS\\System32",
+  "php_composer_git_docker_on_path": false,
+  "hostile_ini_and_proxy_environment": true,
+  "http": [
+    {
+      "route": "",
+      "status": 200,
+      "sha256": "29836016203f6310b49a0773bae67c054f11aaa3ff2e1786e79e7186e7457abb"
+    },
+    {
+      "route": "?no-local-page-21",
+      "status": 404,
+      "sha256": "56f23eb7fb529cd1a0eb99e94a78a7f4e39a3cc5aa230c3adf7bb94e2336f78e"
+    },
+    {
+      "route": "no-local-page-21",
+      "status": 404,
+      "sha256": "56f23eb7fb529cd1a0eb99e94a78a7f4e39a3cc5aa230c3adf7bb94e2336f78e"
+    },
+    {
+      "route": "index.php?no-local-page-21",
+      "status": 404,
+      "sha256": "56f23eb7fb529cd1a0eb99e94a78a7f4e39a3cc5aa230c3adf7bb94e2336f78e"
+    },
+    {
+      "route": "content/index.md",
+      "status": 403,
+      "sha256": "5012e65ac2de66bd245e70c387601c9c86eb8b9d0c47c304ac462a1cb5c5d6c6"
+    },
+    {
+      "route": "config/config.yml",
+      "status": 403,
+      "sha256": "5012e65ac2de66bd245e70c387601c9c86eb8b9d0c47c304ac462a1cb5c5d6c6"
+    },
+    {
+      "route": "%63onfig/config.yml",
+      "status": 403,
+      "sha256": "5012e65ac2de66bd245e70c387601c9c86eb8b9d0c47c304ac462a1cb5c5d6c6"
+    },
+    {
+      "route": "vendor/autoload.php",
+      "status": 403,
+      "sha256": "5012e65ac2de66bd245e70c387601c9c86eb8b9d0c47c304ac462a1cb5c5d6c6"
+    },
+    {
+      "route": "lib/Pico.php",
+      "status": 403,
+      "sha256": "5012e65ac2de66bd245e70c387601c9c86eb8b9d0c47c304ac462a1cb5c5d6c6"
+    },
+    {
+      "route": "themes/default/index.twig",
+      "status": 403,
+      "sha256": "5012e65ac2de66bd245e70c387601c9c86eb8b9d0c47c304ac462a1cb5c5d6c6"
+    },
+    {
+      "route": ".htaccess",
+      "status": 403,
+      "sha256": "5012e65ac2de66bd245e70c387601c9c86eb8b9d0c47c304ac462a1cb5c5d6c6"
+    },
+    {
+      "route": "build-manifest.json",
+      "status": 403,
+      "sha256": "5012e65ac2de66bd245e70c387601c9c86eb8b9d0c47c304ac462a1cb5c5d6c6"
+    },
+    {
+      "route": "themes/default/style.css",
+      "status": 200,
+      "sha256": "d46a15a3719f53466ff542872b82f382f7fc73cca5edff726411f30a76d4237a"
+    },
+    {
+      "route": "robots.txt",
+      "status": 200,
+      "sha256": "923cdd5accc1574026b0d39029f848a7fa149396d216b58d65d0c0c9bdf89c6b"
+    },
+    {
+      "route": "",
+      "status": 200,
+      "sha256": "0e9e3ec8b5ee0b279c6af1e15405e67469977dc6700d8d8063673927886a38a4"
+    },
+    {
+      "route": "?notes/day",
+      "status": 200,
+      "sha256": "454bc378a9ff57f6cd8ca09141aaa0f70ca420a9f524458278cf177f50c6308d"
+    },
+    {
+      "route": "notes/day",
+      "status": 200,
+      "sha256": "454bc378a9ff57f6cd8ca09141aaa0f70ca420a9f524458278cf177f50c6308d"
+    },
+    {
+      "route": "?caf%C3%A9%20y%20t%C3%A9",
+      "status": 200,
+      "sha256": "3821dbbf38bd89070b954f19e39535a2948328abcd47cebdda3f35301e19b2d9"
+    },
+    {
+      "route": "caf%C3%A9%20y%20t%C3%A9",
+      "status": 200,
+      "sha256": "3821dbbf38bd89070b954f19e39535a2948328abcd47cebdda3f35301e19b2d9"
+    },
+    {
+      "route": "",
+      "status": 200,
+      "sha256": "0e9e3ec8b5ee0b279c6af1e15405e67469977dc6700d8d8063673927886a38a4"
+    },
+    {
+      "route": "assets/local-21.png",
+      "status": 200,
+      "sha256": "91d67f0e25acc7505f8a6bbab3f917d0092de0158bd733fd024831679e6ab631"
+    },
+    {
+      "route": "?notes/day",
+      "status": 404,
+      "sha256": "7f5bdf54377dace9821372b102a1b88e524a21442771c0d155e411796c091960"
+    },
+    {
+      "route": "notes/day",
+      "status": 404,
+      "sha256": "7f5bdf54377dace9821372b102a1b88e524a21442771c0d155e411796c091960"
+    },
+    {
+      "route": "",
+      "status": 200,
+      "sha256": "550bdbcf27f4a04df74f4298dae3de53f10a8c8380500f85c6a4d0bfa55acc70"
+    },
+    {
+      "route": "",
+      "status": 200,
+      "sha256": "550bdbcf27f4a04df74f4298dae3de53f10a8c8380500f85c6a4d0bfa55acc70"
+    }
+  ],
+  "phases": [
+    {
+      "phase": "initial",
+      "first_http_200_seconds": 0.575,
+      "launcher_ready_seconds": 1.144,
+      "listener": {
+        "address": "127.0.0.1",
+        "pid": 50156,
+        "php": "C:\\Users\\komet\\Documents\\ChatGPT\\Pico-local-publication-review\\artifacts\\local-official-0327e6f-a\\Pico con espacios á 9597thqs\\Pico Local\\runtime\\php\\php.exe",
+        "crt": [
+          "C:\\WINDOWS\\SYSTEM32\\VCRUNTIME140.dll"
+        ],
+        "crt_sha256": "d5e4d9a3e835fa679450145d6a7d94e36573a509317111904d9b3712c30d9066"
+      }
+    },
+    {
+      "phase": "reopened",
+      "first_http_200_seconds": 1.068,
+      "launcher_ready_seconds": 1.205,
+      "listener": {
+        "address": "127.0.0.1",
+        "pid": 19308,
+        "php": "C:\\Users\\komet\\Documents\\ChatGPT\\Pico-local-publication-review\\artifacts\\local-official-0327e6f-a\\Pico con espacios á 9597thqs\\Pico Local\\runtime\\php\\php.exe",
+        "crt": [
+          "C:\\WINDOWS\\SYSTEM32\\VCRUNTIME140.dll"
+        ],
+        "crt_sha256": "d5e4d9a3e835fa679450145d6a7d94e36573a509317111904d9b3712c30d9066"
+      }
+    }
+  ],
+  "extracted_manifest_verified": 391,
+  "path_contains_spaces_and_accents": "C:\\Users\\komet\\Documents\\ChatGPT\\Pico-local-publication-review\\artifacts\\local-official-0327e6f-a\\Pico con espacios á 9597thqs\\Pico Local",
+  "official_setup": {
+    "seconds": 1.377,
+    "receipt": {
+      "archive_url": "https://downloads.php.net/~windows/releases/php-8.4.28-nts-Win32-vs17-x64.zip",
+      "archive_sha256": "c1f9280588b7b6ad7b518969022f0b0175f106fab9d0639ad0e4ce7cd47ac1ed",
+      "php_version": "8.4.28",
+      "downloaded_by": "Pico user, directly from official PHP HTTPS source",
+      "selected_files_sha256": {
+        "license.txt": "098bdc5b9808fc16bef4b7154e876ac08ca249549727cde3b3f3f3b431e27cca",
+        "snapshot.txt": "0a40c85fea44b0c0906c957ef99946f93bda23338af822850c401f018d76f553",
+        "ext/php_mbstring.dll": "cc9cc6f41eb9f516d0684157fe3883a1ce8b8a16b959ef543b5b49dfe186113f",
+        "readme-redist-bins.txt": "c24722e9e3c627e3c7e8a5efd50c5c0aa1d9f689c3e03dc28a632f1f6218ca5e",
+        "php.exe": "d6be04fdd19d9c07ae6fbdbb221c78c65dee6e1508cb3bb3572cc48598e2483c",
+        "php8.dll": "55a2383e420109ffb14ba474f0a01d91a1459d749458d2055f630803bcc04cc1",
+        "README.md": "cce8d193f06662986ef167d7a743e6542a8b72c5c3cd3023a2f2710720500dee"
+      },
+      "microsoft_installer_run": false,
+      "system_crt_version": "14.44.35211.0",
+      "prepared_at_utc": "2026-12-02T00:46:11.3956774Z"
+    },
+    "bad_cached_sha256_rejected_before_extraction": true,
+    "initial_zip_contains_no_php_or_crt_binaries": true,
+    "start_without_php_explains_preparation": true,
+    "download_environment": "PATH isolated; proxy variables removed for first official HTTPS download; Windows system proxy unchanged",
+    "modified_destination_refused_unchanged": true,
+    "rerun_without_cached_archive_preserved_runtime": true,
+    "invalid_profile_refused_by_setup_and_launcher": true,
+    "absent_profile_requires_bundled_crt_without_path_fallback": true,
+    "rerun_after_markdown_and_config_edit_preserved_all_web_hashes": true
+  },
+  "occupied_port": "clear error; exit 1; unrelated listener retained",
+  "restart_preserved_all_web_hashes": true,
+  "enter_stop_and_abrupt_parent_termination_release_port": true,
+  "edited_index_sha256": "aa12c8f4e0ec59b76e2307a3d9d9c5fcbfba9203e0ff3a74d627a9f1c2eab56f",
+  "edited_config_sha256": "06770426fb49eb0cd4a1ff754b42c855dccaf6023af854a3010c902cf594e635",
+  "network_limit": "Loopback listeners and proxy trap; no machine network adapter disabled",
+  "not_verified": [
+    "Clean Windows x64 image",
+    "Downloaded-ZIP SmartScreen/MOTW and organisation policies",
+    "Literal console-close button and Ctrl+C (abrupt termination tested)",
+    "Browser opening/GUI double-click: separate observation required",
+    "Independent beginner usability",
+    "Public runtime redistribution rights",
+    "Absent/old CRT on a real clean machine and official installer/UAC flow",
+    "Full machine offline operation (no adapter disabled)",
+    "Candidate ZIP HTTPS delivery and Explorer extraction"
+  ]
+}
