@@ -1,0 +1,39 @@
+{
+  "archive_sha256": "07dfa3c9af3c05c0ee25471f570174de81d6deadcf61ec1f7d8542230399af84",
+  "source_commit": "ad46905dcc5413ceb8245039d0ef136df99ad1f9",
+  "source_dirty": false,
+  "cmd_discards_ambient_node_options_and_node_path": true,
+  "windows_clean": false,
+  "path_without_node_php_git_composer_docker": true,
+  "phases": [
+    {
+      "phase": "initial",
+      "first_http_200_seconds": 0.617,
+      "listener": {
+        "address": "127.0.0.1",
+        "pid": 18700,
+        "parent": 48628,
+        "path": "C:\\Users\\komet\\Documents\\ChatGPT\\Pico-local-wasm-spike\\artifacts\\kit Windows final á\\Pico WASM interno\\runtime\\node.exe"
+      },
+      "browser_launch_after_http_200_requested": true
+    },
+    {
+      "phase": "restart",
+      "first_http_200_seconds": 0.5961,
+      "listener": {
+        "address": "127.0.0.1",
+        "pid": 2216,
+        "parent": 44244,
+        "path": "C:\\Users\\komet\\Documents\\ChatGPT\\Pico-local-wasm-spike\\artifacts\\kit Windows final á\\Pico WASM interno\\runtime\\node.exe"
+      },
+      "browser_launch_after_http_200_requested": true
+    }
+  ],
+  "network_scope": "Proxy variables point to a dead local proxy; machine network adapters were not disabled.",
+  "gui_scope": "Exact .cmd run through Windows cmd.exe with pipes, not a literal Explorer double-click. Default-browser launch is requested after HTTP 200; browser rendering/SmartScreen not observed.",
+  "status": "pass",
+  "external_edit_and_restart_persist": true,
+  "enter_stop_releases_port": true,
+  "occupied_port": "clear error; unrelated listener kept",
+  "edited_markdown_sha256": "0aa3c3f5cf031455a0ab42264cda218d997ef92abb10913ad534f41314152590"
+}

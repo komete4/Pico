@@ -1,0 +1,68 @@
+{
+  "prepared_at_utc": "2026-12-02T16:08:00.824845+00:00",
+  "node_version": "24.19.0",
+  "architecture": "Windows x64",
+  "archive_url": "https://nodejs.org/dist/v24.19.0/node-v24.19.0-win-x64.zip",
+  "sha256_manifest_url": "https://nodejs.org/dist/v24.19.0/SHASUMS256.txt",
+  "archive_sha256": "57f71ab3652e797d84acddc79c81cc9ff1c6ddb2a1974cdb83f00fee9bff4c73",
+  "archive_bytes": 37304352,
+  "sha256_manifest_sha256": "be0629ee2bcd8e40bb856abdd3407f0762101b76bd60a36b8867f637733631c0",
+  "integrity_scope": "Archive SHA-256 checked against the exact release SHASUMS256.txt obtained over official HTTPS before extraction; no OpenPGP signature verification claimed.",
+  "safe_extraction": true,
+  "extracted_files": 1989,
+  "extracted_bytes": 106112876,
+  "node_executable": {
+    "path": "C:\\Users\\komet\\Documents\\ChatGPT\\Pico-local-wasm-spike\\.tools\\node-portable\\node-v24.19.0-win-x64\\node.exe",
+    "bytes": 92825416,
+    "sha256": "3602f2bb1a10f2cbab4c36886218a33c1ab3db87290e73b033c46c77147d0237",
+    "machine": "0x8664",
+    "imports": [
+      "CRYPT32.dll",
+      "WS2_32.dll",
+      "USER32.dll",
+      "dbghelp.dll",
+      "ADVAPI32.dll",
+      "IPHLPAPI.DLL",
+      "USERENV.dll",
+      "SHELL32.dll",
+      "ole32.dll",
+      "WINMM.dll",
+      "KERNEL32.dll"
+    ],
+    "delay_imports": []
+  },
+  "selected_addon": {
+    "path": "C:\\Users\\komet\\Documents\\ChatGPT\\Pico-local-wasm-spike\\experiments\\pico-local-wasm\\node_modules\\fs-ext-extra-prebuilt\\binaries\\fs-ext-win32-x64-node-abi137.node",
+    "bytes": 170496,
+    "sha256": "92e66eec5e01a5771e8d92e2d401d73f85d8946c012841b94872f97e0570ceef",
+    "machine": "0x8664",
+    "imports": [
+      "KERNEL32.dll"
+    ],
+    "delay_imports": [
+      "node.exe"
+    ]
+  },
+  "sources": {
+    "node_config": "https://github.com/nodejs/node/blob/v24.19.0/common.gypi",
+    "node_license": "https://github.com/nodejs/node/blob/v24.19.0/LICENSE",
+    "playground_git_head": "c9ea18c3a1dc55bff58190cd885e61589fb76fcd",
+    "addon_version": "2.2.17",
+    "addon_abi": "137"
+  },
+  "limitations": [
+    "Static imports do not enumerate arbitrary dynamic LoadLibrary calls or resolve transitive Windows DLLs.",
+    "No clean Windows image without Microsoft Visual C++ redistributable was tested; CRT independence remains unverified.",
+    "No runtime installation, Microsoft installer, EULA acceptance, release or production change performed."
+  ],
+  "observed_portable_process": {
+    "version": "v24.19.0",
+    "arch": "x64",
+    "abi": "137",
+    "execPath": "C:\\Users\\komet\\Documents\\ChatGPT\\Pico-local-wasm-spike\\.tools\\node-portable\\node-v24.19.0-win-x64\\node.exe"
+  },
+  "authenticode": {
+    "signer": "CN=OpenJS Foundation, O=OpenJS Foundation, L=San Francisco, S=California, C=US",
+    "status": "Valid"
+  }
+}

@@ -5,7 +5,7 @@ Internal, time-boxed experiment for [#21](https://github.com/komete4/Pico/issues
 Pico without a core rewrite or a custom PHP build, but this tested profile is
 substantially larger, adds a Node/npm runtime and SAPI maintenance, and has not
 demonstrated a performance or clean-machine prerequisite advantage. Keep the
-prototype private and issue #21 open.
+assembled ZIP private and issue #21 open.
 
 ## What was tested
 
@@ -31,7 +31,7 @@ browser keep-alive connections. It is a development preview, not a production
 server or a certified sandbox.
 
 Evidence: [capabilities](metrics/pico-local-wasm/probe.json),
-[controlled comparison](metrics/pico-local-wasm/comparison.json),
+[same-fixture comparison](metrics/pico-local-wasm/comparison.json),
 [exact assembled-kit checks](metrics/pico-local-wasm/kit.json),
 [executor provenance/imports](metrics/pico-local-wasm/executor.json), and
 [final private candidate identity, sizes and hashes](metrics/pico-local-wasm/candidate.json).
@@ -50,9 +50,9 @@ the browser visibly renders and comparable first-download/install time are
 | --- | --- | --- |
 | First use | Proposed: extract, double-click Start Pico. Exact CMD invocation tested with pipes; Explorer/SmartScreen workflow pending. | Extract, Get PHP, then Start Pico. Requires compatible x64 Microsoft CRT already installed; official prerequisite installation may need administrator help. |
 | Subsequent use | Start Pico; edit/save Markdown and refresh. No npm or PHP preparation for the user. | Start Pico; edit/save Markdown and refresh. No repeated PHP download required. |
-| Downloads | Full private ZIP contains Node and the locked npm tree; exact bytes in `candidate.json`. The maintainer downloads official Node and npm inputs before assembly. | Candidate ZIP **569,843 B**, then official PHP **35,384,096 B** on first setup; a missing CRT is a separate official download/installation. |
-| Disk footprint | Unpruned npm tree: **29 packages, 624 files, 488,061,891 B**; Node executable adds **92,825,416 B**, before Pico/launcher. Exact assembled footprint in `candidate.json`. | Reference installation **51,230,338 B** with the PHP download cache; **15,846,242 B** without it. Existing system CRT is outside this count. |
-| Initial / restart HTTP 200 | **1.5798 / 0.6314 s**, one observation each. | **0.5966 / 0.5512 s**, one observation each. |
+| Downloads | Private ZIP **206,203,180 B**, containing Node and the locked npm tree. The maintainer downloads official Node and npm inputs before assembly. | Candidate ZIP **569,843 B**, then official PHP **35,384,096 B** on first setup; a missing CRT is a separate official download/installation. |
+| Disk footprint | Assembled kit: **582,881,391 B / 1,014 files**. Installed npm inputs: **29 packages, 624 files, 488,061,891 B**; Node executable adds **92,825,416 B**. | Reference after the same fixtures: **51,230,387 B** with the PHP download cache; **15,846,291 B** without it. Existing system CRT is outside this count. |
+| Initial / restart HTTP 200 | **0.5579 / 0.5539 s**, one observation each. | **0.5746 / 0.5510 s**, one observation each. |
 | External editing and persistence | Passed: Markdown changes appear on refresh, including creation/nesting, accents and an image; edits survive restart. | Same checks passed against the same web fixture. |
 | Routes and private files | **18 HTTP checks passed**: home/nested content, query/direct 404, private-file protection and loopback. | Same 18 checks passed; response hashes match **18/18**. |
 | No Internet after preparation | No download is needed by the tested start path; proxy-trap run passed. Full network-disconnected-machine test **pending**. | Reuse without the cached download passed previously. Full network-disconnected-machine test **pending**. |
@@ -61,8 +61,17 @@ the browser visibly renders and comparable first-download/install time are
 
 The full npm installation was deliberately retained. An official single-version
 `node-8-4` route exists, but its different integration tradeoffs and a smaller
-assembled kit were **not tested**. Node alone is about 93 MB; the selected native
-PHP binaries are under 14 MB. No size advantage is established by this spike.
+assembled kit were **not tested**. Node alone is **92,825,416 B**; the three
+selected native PHP executable/DLL files total **13,335,040 B**, before notices.
+No size advantage is established by this spike. The kit omits npm's generated
+installation metadata file, while retaining every runtime package and notice.
+
+Two builds from clean recipe `ad46905` produced identical ZIP, manifest and
+checksums. The exact ZIP then passed the CMD/edit/restart/occupied-port checks;
+the following receipt commit changes only this report and measured evidence.
+The kit checks also verify that the launcher discards inherited `NODE_OPTIONS`
+and `NODE_PATH`. Normal Enter shutdown and error exits
+were tested; no claim is made for every console-close or crash scenario.
 
 ## Executor, licensing and limits
 
