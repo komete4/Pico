@@ -1,0 +1,29 @@
+{
+  "recorded_date": "2026-12-02",
+  "account": "WIN11-WORK\\komet",
+  "token_contains_administrators_sid": false,
+  "elevated": false,
+  "windows_caption": "Microsoft Windows 11 Pro",
+  "windows_version": "10.0.26300",
+  "os_architecture": "64 bits",
+  "clean_vm": false,
+  "common_factory_snapshot": null,
+  "factory_runtime_inventory": null,
+  "existing_system_crt": {
+    "sha256": "d5e4d9a3e835fa679450145d6a7d94e36573a509317111904d9b3712c30d9066",
+    "version": "14.44.35211.0",
+    "present_before_tests": true,
+    "known_factory_installed": null
+  },
+  "vm_tool_commands": {
+    "vmrun": false,
+    "qemu-system-x86_64": false,
+    "WindowsSandbox.exe": false,
+    "VBoxManage": false,
+    "Get-VM": false
+  },
+  "cloud_inventory": "Accessible saved environment inventory did not identify a Windows 11 x64 clean image; no VM was created.",
+  "permission_dialog_scope": "No elevation/system installation was requested by code or needed for CLI tests. GUI UAC/SmartScreen and clean-image policies were not observed.",
+  "actual_network_disconnected": false,
+  "network_test": "Process-local proxy denial/interruption only; shared computer adapters were not disabled."
+}

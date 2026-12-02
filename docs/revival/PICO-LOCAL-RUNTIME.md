@@ -54,12 +54,20 @@ Disabling a built-in extension does not remove its compiled code or notices.
 
 ## PHP and third-party notices
 
-PHP's [license 3.01](https://www.php.net/license/3_01.txt) permits binary
+The exact archive's `license.txt` is PHP **3.01**, 3,272 bytes, SHA-256
+`098bdc5b9808fc16bef4b7154e876ac08ca249549727cde3b3f3f3b431e27cca`.
+Its [matching source license](https://github.com/php/php-src/blob/php-8.4.28/LICENSE) permits binary
 redistribution subject to its conditions. Keep the unmodified `license.txt`
 and the required acknowledgment:
 
 > This product includes PHP software, freely available from
 > <http://www.php.net/software/>.
+
+PHP's [current license policy](https://www.php.net/license/) also permits users
+to choose a later PHP license for earlier versions via section 5. This recipe
+retains the exact 3.01 bytes rather than silently relicensing them; a newer PHP
+license does not relicense its incorporated LGPL libraries. The current website
+is not an independent hash of the license member in our frozen runtime ZIP.
 
 Preserve the native Pico package's original MIT license, authorship, seven
 library notices and provenance. The local launcher is a separate wrapper;

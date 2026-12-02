@@ -104,10 +104,7 @@ def main(args):
             assert not any(Path(name).suffix.lower() in ('.exe', '.dll', '.msi') for name in expected)
             pristine_web = inventory(web)
             runtime = kit / 'runtime'
-            unprepared = subprocess.run([ps, '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File',
-                str(runtime / 'Start-Pico.ps1'), '-Language', 'es', '-NoBrowser'], env=environment,
-                input=b'\n', stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=20)
-            assert unprepared.returncode == 1 and b'Obtener PHP.cmd' in unprepared.stdout
+            assert manifest['runtime_profile']['initial_setup'] == 'automatic-on-start'
             # A corrupt cached download must fail before extraction, even though
             # its filename is the expected official name. No URL/hash overrides.
             cached = runtime / 'downloads/php-8.4.28-nts-Win32-vs17-x64.zip'
@@ -136,7 +133,7 @@ def main(args):
             result['official_setup'] = {'seconds': round(time.perf_counter() - began, 3),
                 'receipt': receipt, 'bad_cached_sha256_rejected_before_extraction': True,
                 'initial_zip_contains_no_php_or_crt_binaries': True,
-                'start_without_php_explains_preparation': True,
+                'first_start_preparation_profile': 'automatic-on-start; failure/retry exercised separately by local-download-failures.py',
                 'download_environment': 'PATH isolated; proxy variables removed for first official HTTPS download; Windows system proxy unchanged'}
             # Reject a modified destination without replacing its bytes or web.
             notice = runtime / 'php/license.txt'

@@ -31,6 +31,7 @@ PROFILE = {
                             "architecture": "x64", "official_download_url": "https://aka.ms/vs/17/release/vc_redist.x64.exe",
                             "installed_by_setup": False},
     "first_run_internet": True,
+    "initial_setup": "automatic-on-start",
     "mode_approved_for_publication": False,
 }
 RECIPES = (
@@ -102,7 +103,7 @@ def build(args):
         local.put(stage, "INTERNAL-ONLY.txt", (
             "INTERNAL REVIEW CANDIDATE - DO NOT PUBLISH OR REDISTRIBUTE YET\n"
             "This ZIP contains Pico and MIT launcher code, not PHP or Microsoft binaries.\n"
-            "Get PHP.cmd downloads pinned PHP directly from its official source, after checking\n"
+            "Start Pico.cmd obtains pinned PHP on first use from its official source, after checking\n"
             "the existing Microsoft x64 runtime. No Microsoft installer or EULA is invoked.\n"
             "A clean Windows 11/prerequisite installation has not yet been validated.\n"
             "See START.md / LEEME.md for the precise prerequisites and review limits.\n\n"

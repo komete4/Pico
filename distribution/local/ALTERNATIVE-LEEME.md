@@ -18,20 +18,26 @@ Pico no lo instala, no acepta su licencia ni copia sus DLL. Si hace falta,
 consulta a quien administre tu equipo. Este perfil **no** promete funcionar
 en todo Windows recién instalado sin preparación ni ayuda de administrador.
 
-## Preparar PHP, una vez
+## Iniciar Pico
 
 1. Extrae el ZIP completo en una carpeta nueva donde puedas escribir.
-2. Con Internet, haz doble clic en **Obtener PHP.cmd**. Descarga el archivo
-   oficial fijado de PHP **8.4.28 NTS VS17 x64** desde `downloads.php.net` y
-   comprueba su SHA-256 antes de extraer los archivos seleccionados. No instala
-   PHP en el sistema ni cambia el PATH. Conserva los avisos y el recibo de `runtime/php`.
-3. Después haz doble clic en **Iniciar Pico.cmd**. Mantén su ventana abierta.
+2. Con Internet, haz doble clic en **Iniciar Pico.cmd**. En el primer uso
+   obtiene el archivo oficial fijado de PHP **8.4.28 NTS VS17 x64** desde
+   `downloads.php.net`, comprueba su SHA-256 y prepara su propia carpeta de
+   runtime. No instala PHP en el sistema ni cambia el PATH. Deja la ventana abierta.
+3. Para los siguientes usos, vuelve a hacer doble clic en **Iniciar Pico.cmd**.
+   Reutiliza el PHP verificado sin descargarlo otra vez. **Obtener PHP.cmd**
+   queda como acceso opcional de preparación/diagnóstico, no como paso obligatorio.
 
 El SHA-256 del archivo de PHP es
 `c1f9280588b7b6ad7b518969022f0b0175f106fab9d0639ad0e4ce7cd47ac1ed`.
 PHP se obtiene directamente de su proveedor, no de un espejo de Pico. Si falla
 la descarga o la comprobación, detente y lee el error; no omitas la validación
 del certificado ni sustituyas el hash. Preparar PHP no sobrescribe tu web.
+Si la descarga falla o se interrumpe, cierra el error y vuelve a abrir
+**Iniciar Pico.cmd** con Internet disponible. Nunca ejecuta una descarga
+incompleta. El siguiente intento limpia sólo su descarga parcial marcada y
+conserva `web`. No copies DLL ajenas ni otro runtime dentro del kit.
 
 ## Escribir y ver
 

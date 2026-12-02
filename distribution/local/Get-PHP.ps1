@@ -1,6 +1,16 @@
 # Download a pinned official PHP archive for the separate prerequisite profile.
 # MIT. Does not install Microsoft software, accept an EULA, or modify the web.
 [CmdletBinding()]
+param(
+    [ValidateSet('en', 'es')][string]$Language = 'en',
+    [switch]$AsLibrary
+)
+
+# The launcher loads only this function, avoiding child PowerShell processes and
+# script-level exit/variable side effects. Direct use remains available for tests
+# or optional preparation; it is no longer a required user step.
+function Invoke-PicoPHPSetup {
+[CmdletBinding()]
 param([ValidateSet('en', 'es')][string]$Language = 'en')
 Set-StrictMode -Version 2.0
 $ErrorActionPreference = 'Stop'
@@ -20,25 +30,30 @@ $messages = @{
         profile = 'Use the separate official-inputs Pico candidate. Its runtime profile is missing or invalid.'
         prerequisite = 'Windows 11 x64 and a compatible Microsoft Visual C++ x64 runtime must already be installed (tested minimum 14.44.35211.0). Obtain it from https://aka.ms/vs/17/release/vc_redist.x64.exe; that installer may require administrator approval. This script does not install or copy it.'
         downloading = 'Downloading PHP 8.4.28 x64 directly from php.net. Internet is required for this first setup.'
+        downloadFailed = 'PHP could not be downloaded. Check your Internet connection and start Pico again. Partial setup files are removed automatically.'
+        busy = 'Another Pico window is preparing PHP in this folder. Wait for it to finish, then retry.'
         foreign = 'The PHP destination is incomplete, modified or foreign. Nothing was replaced. Use a fresh candidate folder; keep your web separately.'
         badHash = 'The official PHP archive checksum does not match. Nothing was extracted or run. Use a fresh candidate folder.'
         already = 'The pinned PHP files and notices are already present and verified. Your web was kept.'
-        ready = 'PHP is ready. Close this window and double-click Start Pico.cmd. Your web was not changed.'
+        ready = 'PHP is ready. Pico can now start. Your web was not changed.'
     }
     es = @{
         profile = 'Usa el candidato separado de Pico con fuentes oficiales. Falta su perfil de runtime o no es valido.'
         prerequisite = 'Windows 11 x64 y un runtime Microsoft Visual C++ x64 compatible deben estar ya instalados (minimo probado 14.44.35211.0). Obtenlo de https://aka.ms/vs/17/release/vc_redist.x64.exe; ese instalador puede pedir permiso de administrador. Este script no lo instala ni lo copia.'
         downloading = 'Descargando PHP 8.4.28 x64 directamente de php.net. Esta primera preparacion necesita Internet.'
+        downloadFailed = 'No se ha podido descargar PHP. Comprueba Internet e inicia Pico otra vez. Los archivos parciales se eliminan automaticamente.'
+        busy = 'Otra ventana de Pico esta preparando PHP en esta carpeta. Espera a que termine y reintentalo.'
         foreign = 'La carpeta PHP esta incompleta, modificada o es ajena. No se ha reemplazado nada. Usa una carpeta nueva del candidato y conserva tu web aparte.'
         badHash = 'El hash del ZIP oficial de PHP no coincide. No se ha extraido ni ejecutado nada. Usa una copia nueva del candidato.'
         already = 'Los archivos y avisos PHP fijados ya estan presentes y verificados. Tu web se conserva.'
-        ready = 'PHP preparado. Cierra esta ventana y haz doble clic en Iniciar Pico.cmd. Tu web no se ha modificado.'
+        ready = 'PHP preparado. Pico ya puede iniciarse. Tu web no se ha modificado.'
     }
 }
 $text = $messages[$Language]
-$stage = $null
-$download = $null
-$exitCode = 0
+$cache = Join-Path $PSScriptRoot 'downloads'
+$work = Join-Path $cache '.pico-php-setup'
+$ownerMarker = "Pico official PHP setup v1`n"
+$state = @{ owned = $false; setupLock = $null }
 
 function Get-PicoHash([string]$Path) {
     # Do not depend on PowerShell module discovery or the inherited PSModulePath.
@@ -49,6 +64,27 @@ function Get-PicoHash([string]$Path) {
 }
 function Test-PicoNoLink([string]$Path) {
     return -not (([IO.File]::GetAttributes($Path) -band [IO.FileAttributes]::ReparsePoint) -ne 0)
+}
+function Remove-PicoOwnedWork {
+    # A previous process may have been closed during download. Recover only this
+    # exact owned work tree, under an exclusive setup lock. Never follow links.
+    $resolved = [IO.Path]::GetFullPath($work)
+    $expectedRoot = [IO.Path]::GetFullPath((Join-Path $cache '.pico-php-setup'))
+    if (-not $resolved.Equals($expectedRoot, [StringComparison]::OrdinalIgnoreCase) `
+            -or -not [IO.Directory]::Exists($resolved) -or -not (Test-PicoNoLink $resolved)) { throw $text.foreign }
+    $owner = Join-Path $resolved 'owner.txt'
+    if (-not [IO.File]::Exists($owner) -or -not (Test-PicoNoLink $owner) `
+            -or [IO.File]::ReadAllText($owner) -cne $ownerMarker) { throw $text.foreign }
+    $pending = New-Object 'Collections.Generic.Stack[string]'
+    $pending.Push($resolved)
+    while ($pending.Count -gt 0) {
+        foreach ($entry in [IO.Directory]::GetFileSystemEntries($pending.Pop())) {
+            $attributes = [IO.File]::GetAttributes($entry)
+            if (($attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0) { throw $text.foreign }
+            if (($attributes -band [IO.FileAttributes]::Directory) -ne 0) { $pending.Push($entry) }
+        }
+    }
+    Remove-Item -LiteralPath $resolved -Recurse -Force
 }
 function Install-PicoPHP {
     $marker = Join-Path $PSScriptRoot 'system-runtime.json'
@@ -69,6 +105,16 @@ function Install-PicoPHP {
             -or [BitConverter]::ToUInt16($bytes, $pe + 4) -ne 0x8664) { throw $text.prerequisite }
     $version = [version]([Diagnostics.FileVersionInfo]::GetVersionInfo($systemCrt).FileVersion -replace ' .*$', '')
     if ($version -lt [version]'14.44.35211.0') { throw $text.prerequisite }
+
+    if (Test-Path -LiteralPath $cache) {
+        if (-not [IO.Directory]::Exists($cache) -or -not (Test-PicoNoLink $cache)) { throw $text.foreign }
+    } else { [IO.Directory]::CreateDirectory($cache) | Out-Null }
+    $lockPath = Join-Path $cache '.pico-php-setup.lock'
+    if ((Test-Path -LiteralPath $lockPath) -and (-not [IO.File]::Exists($lockPath) `
+            -or -not (Test-PicoNoLink $lockPath))) { throw $text.foreign }
+    try { $state.setupLock = [IO.File]::Open($lockPath, [IO.FileMode]::OpenOrCreate, [IO.FileAccess]::ReadWrite, [IO.FileShare]::None) }
+    catch [IO.IOException] { throw $text.busy }
+    if (Test-Path -LiteralPath $work) { Remove-PicoOwnedWork }
 
     $destination = Join-Path $PSScriptRoot 'php'
     if (Test-Path -LiteralPath $destination) {
@@ -99,23 +145,34 @@ function Install-PicoPHP {
         return
     }
 
-    $cache = Join-Path $PSScriptRoot 'downloads'
-    if (Test-Path -LiteralPath $cache) {
-        if (-not [IO.Directory]::Exists($cache) -or -not (Test-PicoNoLink $cache)) { throw $text.foreign }
-    } else { [IO.Directory]::CreateDirectory($cache) | Out-Null }
+    [IO.Directory]::CreateDirectory($work) | Out-Null
+    [IO.File]::WriteAllText((Join-Path $work 'owner.txt'), $ownerMarker, (New-Object Text.UTF8Encoding($false)))
+    $state.owned = $true
     $archive = Join-Path $cache 'php-8.4.28-nts-Win32-vs17-x64.zip'
     if ([IO.File]::Exists($archive)) {
         if (-not (Test-PicoNoLink $archive) -or (Get-PicoHash $archive) -ne $archiveSha) { throw $text.badHash }
     } else {
-        $script:download = Join-Path $PSScriptRoot ('.php-download-' + [Guid]::NewGuid().ToString('N') + '.zip')
+        $download = Join-Path $work 'archive.partial'
         Write-Host $text.downloading
         [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
         $client = New-Object Net.WebClient
-        try { $client.DownloadFile($url, $script:download) }
-        finally { $client.Dispose() }
-        if ((Get-PicoHash $script:download) -ne $archiveSha) { throw $text.badHash }
-        [IO.File]::Move($script:download, $archive)
-        $script:download = $null
+        $task = $null
+        try {
+            $task = $client.DownloadFileTaskAsync([Uri]$url, $download)
+            # The async operation plus short pipeline waits makes Ctrl+C
+            # cancellable. Closing the window is recovered on the next start.
+            while (-not $task.IsCompleted) { Start-Sleep -Milliseconds 100 }
+            $task.GetAwaiter().GetResult()
+        } catch { throw ($text.downloadFailed + ' ' + $_.Exception.GetBaseException().Message) }
+        finally {
+            if ($null -ne $task -and -not $task.IsCompleted) {
+                $client.CancelAsync()
+                try { [void]$task.Wait(2000) } catch { }
+            }
+            $client.Dispose()
+        }
+        if ((Get-PicoHash $download) -ne $archiveSha) { throw $text.badHash }
+        [IO.File]::Move($download, $archive)
     }
     # The entire immutable archive hash is verified before ZipArchive is opened.
     Add-Type -AssemblyName System.IO.Compression.FileSystem
@@ -131,12 +188,12 @@ function Install-PicoPHP {
                     -or $kind -notin @(0, 32768, 16384)) { throw 'Unsafe or duplicate official PHP ZIP entry.' }
             $seen[$name.ToLowerInvariant()] = $true
         }
-        $script:stage = Join-Path $PSScriptRoot ('.php-stage-' + [Guid]::NewGuid().ToString('N'))
-        [IO.Directory]::CreateDirectory($script:stage) | Out-Null
+        $stage = Join-Path $work 'php'
+        [IO.Directory]::CreateDirectory($stage) | Out-Null
         foreach ($entry in $expected.GetEnumerator()) {
             $member = $zipped.GetEntry($entry.Key)
             if ($null -eq $member -or $member.FullName.EndsWith('/')) { throw 'Required PHP member is missing.' }
-            $target = Join-Path $script:stage $entry.Key
+            $target = Join-Path $stage $entry.Key
             [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($target)) | Out-Null
             $source = $member.Open()
             $file = [IO.File]::Open($target, [IO.FileMode]::CreateNew)
@@ -147,21 +204,18 @@ function Install-PicoPHP {
     $receipt = [ordered]@{ archive_url = $url; archive_sha256 = $archiveSha; php_version = '8.4.28';
         downloaded_by = 'Pico user, directly from official PHP HTTPS source'; selected_files_sha256 = $expected;
         microsoft_installer_run = $false; system_crt_version = $version.ToString(); prepared_at_utc = [DateTime]::UtcNow.ToString('o') }
-    [IO.File]::WriteAllText((Join-Path $script:stage 'install-receipt.json'), ($receipt | ConvertTo-Json -Depth 4), (New-Object Text.UTF8Encoding($false)))
-    [IO.Directory]::Move($script:stage, $destination)
-    $script:stage = $null
+    [IO.File]::WriteAllText((Join-Path $stage 'install-receipt.json'), ($receipt | ConvertTo-Json -Depth 4), (New-Object Text.UTF8Encoding($false)))
+    [IO.Directory]::Move($stage, $destination)
     Write-Host $text.ready
 }
 try { Install-PicoPHP }
-catch { [Console]::Error.WriteLine('Pico PHP: ' + $_.Exception.Message); $exitCode = 1 }
 finally {
-    if ($null -ne $download -and [IO.File]::Exists($download)) { [IO.File]::Delete($download) }
-    if ($null -ne $stage -and [IO.Directory]::Exists($stage)) {
-        $resolved = [IO.Path]::GetFullPath($stage)
-        $prefix = [IO.Path]::GetFullPath($PSScriptRoot).TrimEnd('\') + '\.php-stage-'
-        if (-not $resolved.StartsWith($prefix, [StringComparison]::OrdinalIgnoreCase) `
-                -or -not (Test-PicoNoLink $resolved)) { throw 'Refusing cleanup outside own runtime stage.' }
-        Remove-Item -LiteralPath $resolved -Recurse -Force
-    }
+    try { if ($state.owned -and (Test-Path -LiteralPath $work)) { Remove-PicoOwnedWork } }
+    finally { if ($null -ne $state.setupLock) { $state.setupLock.Dispose() } }
 }
-exit $exitCode
+}
+
+if (-not $AsLibrary) {
+    try { Invoke-PicoPHPSetup -Language $Language }
+    catch { [Console]::Error.WriteLine('Pico PHP: ' + $_.Exception.Message); exit 1 }
+}
