@@ -1,8 +1,13 @@
 # Pico Local — prototipo interno para revisión
 
-Windows x64. Esta copia es para evaluación interna. **No redistribuyas el ZIP:**
+Objetivo Windows 11 x64. Esta copia completa es para evaluación interna. **No redistribuyas el ZIP:**
 siguen pendientes los derechos de redistribución del runtime de Microsoft y
 los requisitos de reconstrucción/relink LGPL. Consulta `licenses/RUNTIME.md` y `licenses/`.
+
+Incluye PHP y el `vcruntime140.dll` local fijado para probar el primer uso sin
+descargar nada. UCRT sigue siendo un componente del sistema Windows. El primer
+arranque en Windows limpio con Internet desconectado está **pendiente**;
+funcionar en el equipo de desarrollo preparado es una prueba distinta.
 
 1. Extrae el ZIP completo en una carpeta que puedas editar. No lo ejecutes dentro del ZIP.
 2. Haz doble clic en **Iniciar Pico.cmd**. Mantén su ventana abierta.
@@ -12,8 +17,8 @@ los requisitos de reconstrucción/relink LGPL. Consulta `licenses/RUNTIME.md` y 
 5. Para detenerlo, vuelve a la ventana del lanzador y pulsa **Intro**. Ctrl+C o
    cerrar esa ventana también detiene esta instancia. Tus archivos siguen en `web`.
 
-El kit no requiere instalar PHP, Composer, Git, Docker ni usar permisos de
-administrador. Utiliza Windows PowerShell 5.1 y el soporte .NET incluido en
+El lanzador no instala PHP/CRT/Composer/Git/Docker en el sistema ni solicita
+elevación. Utiliza Windows PowerShell 5.1 y el soporte .NET incluido en
 Windows. El servidor escucha sólo en este equipo. Es un servidor de desarrollo,
 no un alojamiento público.
 
@@ -23,6 +28,13 @@ lo ha puesto en cuarentena, extrae una copia completa nueva; no desactives el
 antivirus ni las políticas de seguridad. Los errores de arranque indican un log
 dentro de `runtime/state`. Las políticas de una organización pueden impedir
 ejecutar scripts; ese entorno no está validado.
+
+Si PHP aún indica que falta runtime de Microsoft en un equipo limpio, conserva
+el mensaje y el log exactos. No descargues DLL sueltas de otros sitios. La
+alternativa de sistema es el redistribuible Visual C++ x64 oficial de Microsoft:
+revisa sus términos y ejecuta el instalador, que puede necesitar ayuda de
+administrador. Sería un paso manual adicional, no un resultado aceptado de
+instalación sin preparación. El DLL local probado es 14.44.35211.0.
 
 ## Añadir una página o una imagen
 

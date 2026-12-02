@@ -1,0 +1,316 @@
+{
+  "recorded_date": "2026-12-02",
+  "recipe_commit": "37cf2490bde3e2121ac76ef3f793b9498d24e4f0",
+  "status": "two private native review candidates; publication reserved for owner",
+  "host": "host.json",
+  "decision": "decision.json",
+  "candidates": {
+    "light": {
+      "archive": "pico-local-official-inputs-candidate-0.1.0-beta.1-windows-x64.zip",
+      "archive_sha256": "bddffd4e3409d6509f84818f1e3defa6dfb550efbde895b557976a942c11cfc9",
+      "download_zip_bytes": 571111,
+      "initial_extracted_files": 392,
+      "initial_extracted_bytes": 1742902,
+      "private_local_directory": "artifacts/native-37cf249-light-a",
+      "manifest": "light/manifest.json",
+      "checksums": "light/SHA256SUMS",
+      "windows_evidence": "light/windows.json",
+      "public_upload": false,
+      "native_web": {
+        "source_commit": "1c9f353265ce14dcf42542e1afa43c612c9d66a1",
+        "payload_files": 379,
+        "total_files": 380,
+        "runtime_libraries": 7,
+        "changed_files": [
+          "config/config.yml"
+        ],
+        "unchanged_file_count": 379,
+        "directories": [
+          "assets",
+          "config",
+          "content",
+          "lib",
+          "plugins",
+          "themes",
+          "themes/default",
+          "vendor",
+          "vendor/composer",
+          "vendor/erusev",
+          "vendor/erusev/parsedown",
+          "vendor/erusev/parsedown-extra",
+          "vendor/erusev/parsedown-extra/.github",
+          "vendor/erusev/parsedown-extra/.github/workflows",
+          "vendor/erusev/parsedown/.github",
+          "vendor/erusev/parsedown/.github/workflows",
+          "vendor/symfony",
+          "vendor/symfony/deprecation-contracts",
+          "vendor/symfony/polyfill-ctype",
+          "vendor/symfony/polyfill-mbstring",
+          "vendor/symfony/polyfill-mbstring/Resources",
+          "vendor/symfony/polyfill-mbstring/Resources/unidata",
+          "vendor/symfony/yaml",
+          "vendor/symfony/yaml/Command",
+          "vendor/symfony/yaml/Exception",
+          "vendor/symfony/yaml/Resources",
+          "vendor/symfony/yaml/Resources/bin",
+          "vendor/symfony/yaml/Tag",
+          "vendor/twig",
+          "vendor/twig/twig",
+          "vendor/twig/twig/src",
+          "vendor/twig/twig/src/Attribute",
+          "vendor/twig/twig/src/Cache",
+          "vendor/twig/twig/src/Error",
+          "vendor/twig/twig/src/ExpressionParser",
+          "vendor/twig/twig/src/ExpressionParser/Infix",
+          "vendor/twig/twig/src/ExpressionParser/Prefix",
+          "vendor/twig/twig/src/Extension",
+          "vendor/twig/twig/src/Loader",
+          "vendor/twig/twig/src/Node",
+          "vendor/twig/twig/src/Node/Expression",
+          "vendor/twig/twig/src/Node/Expression/Binary",
+          "vendor/twig/twig/src/Node/Expression/Filter",
+          "vendor/twig/twig/src/Node/Expression/FunctionNode",
+          "vendor/twig/twig/src/Node/Expression/Ternary",
+          "vendor/twig/twig/src/Node/Expression/Test",
+          "vendor/twig/twig/src/Node/Expression/Unary",
+          "vendor/twig/twig/src/Node/Expression/Variable",
+          "vendor/twig/twig/src/NodeVisitor",
+          "vendor/twig/twig/src/Profiler",
+          "vendor/twig/twig/src/Profiler/Dumper",
+          "vendor/twig/twig/src/Profiler/Node",
+          "vendor/twig/twig/src/Profiler/NodeVisitor",
+          "vendor/twig/twig/src/Resources",
+          "vendor/twig/twig/src/Runtime",
+          "vendor/twig/twig/src/RuntimeLoader",
+          "vendor/twig/twig/src/Sandbox",
+          "vendor/twig/twig/src/Test",
+          "vendor/twig/twig/src/TokenParser",
+          "vendor/twig/twig/src/Util"
+        ],
+        "initial_base_url": "http://127.0.0.1:8139/",
+        "config_sha256_before": "e3c1743dfc139a432bceeb0c1ef15be593f68ab0b6fdef0d47e128bbd8428300",
+        "config_sha256_after": "40737a51b0e0b86d2c0b8a1ca7d0c962e4b4a7048075cfa0c8985388477a5538",
+        "original_build_manifest_unchanged": true
+      },
+      "manual_recipe_after_zip_available": [
+        "Extract ZIP into a writable folder",
+        "Double-click Start Pico"
+      ],
+      "manual_gui_action_count_measured": null,
+      "reproducibility": {
+        "builds": 2,
+        "zip_manifest_sums_identical": true,
+        "files_sha256": {
+          "pico-local-official-inputs-candidate-0.1.0-beta.1-windows-x64.zip": "bddffd4e3409d6509f84818f1e3defa6dfb550efbde895b557976a942c11cfc9",
+          "manifest.json": "7c34c787d79b9a56753bf4405393675698cba1bd6c846aba6975514b91d7ebbe",
+          "SHA256SUMS": "cd6eab8bc030bc3db92fbe6843d4e8b17aa382db264bef791745cad45820f067"
+        },
+        "python": "3.12.10",
+        "zlib": "1.3.1"
+      },
+      "test_summary": {
+        "http_checks": 25,
+        "markdown_and_configuration_persist_after_restart": true,
+        "spaces_accents_nested_images_404_private_loopback_occupied_port": true,
+        "crt_loaded_from": "System32"
+      },
+      "first_page_timing": [
+        {
+          "phase": "initial",
+          "first_http_200_seconds": 0.576,
+          "launcher_ready_seconds": 0.995,
+          "listener": {
+            "address": "127.0.0.1",
+            "pid": 32212,
+            "php": "C:\\Users\\komet\\Documents\\ChatGPT\\Pico-local-publication-review\\artifacts\\native-37cf249-light-a\\Pico con espacios á 31dz6xpo\\Pico Local\\runtime\\php\\php.exe",
+            "crt": [
+              "C:\\WINDOWS\\SYSTEM32\\VCRUNTIME140.dll"
+            ],
+            "crt_sha256": "d5e4d9a3e835fa679450145d6a7d94e36573a509317111904d9b3712c30d9066"
+          }
+        },
+        {
+          "phase": "reopened",
+          "first_http_200_seconds": 0.552,
+          "launcher_ready_seconds": 0.854,
+          "listener": {
+            "address": "127.0.0.1",
+            "pid": 30220,
+            "php": "C:\\Users\\komet\\Documents\\ChatGPT\\Pico-local-publication-review\\artifacts\\native-37cf249-light-a\\Pico con espacios á 31dz6xpo\\Pico Local\\runtime\\php\\php.exe",
+            "crt": [
+              "C:\\WINDOWS\\SYSTEM32\\VCRUNTIME140.dll"
+            ],
+            "crt_sha256": "d5e4d9a3e835fa679450145d6a7d94e36573a509317111904d9b3712c30d9066"
+          }
+        }
+      ],
+      "uac_or_installer_in_automated_run": "No elevation/system installation invoked; clean-image interactive warning observation pending.",
+      "additional_official_php_download_bytes": 35384096,
+      "nominal_first_download_total_without_missing_crt_bytes": 35955207,
+      "prepared_disk_after_automatic_retry_and_edit_bytes": 51234751,
+      "cached_php_archive_bytes": 35384096,
+      "prepared_disk_without_download_cache_bytes": 15850655,
+      "disk_scope": "Prepared folder after automatic start/failure/retry tests; includes own runtime/state logs and edited fixture. System CRT is outside this count.",
+      "download_failure_evidence": "light/download-failures.json",
+      "prerequisite": "Existing x64 system CRT >= conservative tested 14.44.35211.0",
+      "offline_result": "Prepared HTTP 200/edit under denying .NET proxy with zero setup requests; actual network-disconnected machine pending."
+    },
+    "complete": {
+      "archive": "pico-local-internal-0.1.0-beta.1-windows-x64.zip",
+      "archive_sha256": "04d16f84f939aa8918c91e0b77d463239b070e9ece345ad7f3030141f468f457",
+      "download_zip_bytes": 41002144,
+      "initial_extracted_files": 411,
+      "initial_extracted_bytes": 55267576,
+      "private_local_directory": "artifacts/native-37cf249-complete-a",
+      "manifest": "complete/manifest.json",
+      "checksums": "complete/SHA256SUMS",
+      "windows_evidence": "complete/windows.json",
+      "public_upload": false,
+      "native_web": {
+        "source_commit": "1c9f353265ce14dcf42542e1afa43c612c9d66a1",
+        "payload_files": 379,
+        "total_files": 380,
+        "runtime_libraries": 7,
+        "changed_files": [
+          "config/config.yml"
+        ],
+        "unchanged_file_count": 379,
+        "directories": [
+          "assets",
+          "config",
+          "content",
+          "lib",
+          "plugins",
+          "themes",
+          "themes/default",
+          "vendor",
+          "vendor/composer",
+          "vendor/erusev",
+          "vendor/erusev/parsedown",
+          "vendor/erusev/parsedown-extra",
+          "vendor/erusev/parsedown-extra/.github",
+          "vendor/erusev/parsedown-extra/.github/workflows",
+          "vendor/erusev/parsedown/.github",
+          "vendor/erusev/parsedown/.github/workflows",
+          "vendor/symfony",
+          "vendor/symfony/deprecation-contracts",
+          "vendor/symfony/polyfill-ctype",
+          "vendor/symfony/polyfill-mbstring",
+          "vendor/symfony/polyfill-mbstring/Resources",
+          "vendor/symfony/polyfill-mbstring/Resources/unidata",
+          "vendor/symfony/yaml",
+          "vendor/symfony/yaml/Command",
+          "vendor/symfony/yaml/Exception",
+          "vendor/symfony/yaml/Resources",
+          "vendor/symfony/yaml/Resources/bin",
+          "vendor/symfony/yaml/Tag",
+          "vendor/twig",
+          "vendor/twig/twig",
+          "vendor/twig/twig/src",
+          "vendor/twig/twig/src/Attribute",
+          "vendor/twig/twig/src/Cache",
+          "vendor/twig/twig/src/Error",
+          "vendor/twig/twig/src/ExpressionParser",
+          "vendor/twig/twig/src/ExpressionParser/Infix",
+          "vendor/twig/twig/src/ExpressionParser/Prefix",
+          "vendor/twig/twig/src/Extension",
+          "vendor/twig/twig/src/Loader",
+          "vendor/twig/twig/src/Node",
+          "vendor/twig/twig/src/Node/Expression",
+          "vendor/twig/twig/src/Node/Expression/Binary",
+          "vendor/twig/twig/src/Node/Expression/Filter",
+          "vendor/twig/twig/src/Node/Expression/FunctionNode",
+          "vendor/twig/twig/src/Node/Expression/Ternary",
+          "vendor/twig/twig/src/Node/Expression/Test",
+          "vendor/twig/twig/src/Node/Expression/Unary",
+          "vendor/twig/twig/src/Node/Expression/Variable",
+          "vendor/twig/twig/src/NodeVisitor",
+          "vendor/twig/twig/src/Profiler",
+          "vendor/twig/twig/src/Profiler/Dumper",
+          "vendor/twig/twig/src/Profiler/Node",
+          "vendor/twig/twig/src/Profiler/NodeVisitor",
+          "vendor/twig/twig/src/Resources",
+          "vendor/twig/twig/src/Runtime",
+          "vendor/twig/twig/src/RuntimeLoader",
+          "vendor/twig/twig/src/Sandbox",
+          "vendor/twig/twig/src/Test",
+          "vendor/twig/twig/src/TokenParser",
+          "vendor/twig/twig/src/Util"
+        ],
+        "config_sha256_before": "e3c1743dfc139a432bceeb0c1ef15be593f68ab0b6fdef0d47e128bbd8428300",
+        "config_sha256_after": "40737a51b0e0b86d2c0b8a1ca7d0c962e4b4a7048075cfa0c8985388477a5538",
+        "initial_base_url": "http://127.0.0.1:8139/",
+        "original_build_manifest_unchanged": true
+      },
+      "manual_recipe_after_zip_available": [
+        "Extract ZIP into a writable folder",
+        "Double-click Start Pico"
+      ],
+      "manual_gui_action_count_measured": null,
+      "reproducibility": {
+        "builds": 2,
+        "zip_manifest_sums_identical": true,
+        "files_sha256": {
+          "pico-local-internal-0.1.0-beta.1-windows-x64.zip": "04d16f84f939aa8918c91e0b77d463239b070e9ece345ad7f3030141f468f457",
+          "manifest.json": "6e0ae3a4143f4a7364047483062932a3e2f78329dd10cded75e740e3c289beb4",
+          "SHA256SUMS": "14c5ac8a68961db1dde0dbd1e64d8e28f06f14cba0bd9f9ecb6efad48fa7b2f2"
+        },
+        "python": "3.12.10",
+        "zlib": "1.3.1"
+      },
+      "test_summary": {
+        "http_checks": 25,
+        "markdown_and_configuration_persist_after_restart": true,
+        "spaces_accents_nested_images_404_private_loopback_occupied_port": true,
+        "crt_loaded_from": "kit runtime/php/vcruntime140.dll"
+      },
+      "first_page_timing": [
+        {
+          "phase": "initial",
+          "first_http_200_seconds": 0.563,
+          "launcher_ready_seconds": 0.838,
+          "listener": {
+            "address": "127.0.0.1",
+            "pid": 18532,
+            "php": "C:\\Users\\komet\\Documents\\ChatGPT\\Pico-local-publication-review\\artifacts\\native-37cf249-complete-a\\Pico con espacios á at29tkc6\\Pico Local\\runtime\\php\\php.exe",
+            "crt": [
+              "C:\\Users\\komet\\Documents\\ChatGPT\\Pico-local-publication-review\\artifacts\\native-37cf249-complete-a\\Pico con espacios á at29tkc6\\Pico Local\\runtime\\php\\VCRUNTIME140.dll"
+            ],
+            "crt_sha256": "d5e4d9a3e835fa679450145d6a7d94e36573a509317111904d9b3712c30d9066"
+          }
+        },
+        {
+          "phase": "reopened",
+          "first_http_200_seconds": 0.545,
+          "launcher_ready_seconds": 0.816,
+          "listener": {
+            "address": "127.0.0.1",
+            "pid": 51416,
+            "php": "C:\\Users\\komet\\Documents\\ChatGPT\\Pico-local-publication-review\\artifacts\\native-37cf249-complete-a\\Pico con espacios á at29tkc6\\Pico Local\\runtime\\php\\php.exe",
+            "crt": [
+              "C:\\Users\\komet\\Documents\\ChatGPT\\Pico-local-publication-review\\artifacts\\native-37cf249-complete-a\\Pico con espacios á at29tkc6\\Pico Local\\runtime\\php\\VCRUNTIME140.dll"
+            ],
+            "crt_sha256": "d5e4d9a3e835fa679450145d6a7d94e36573a509317111904d9b3712c30d9066"
+          }
+        }
+      ],
+      "uac_or_installer_in_automated_run": "No elevation/system installation invoked; clean-image interactive warning observation pending.",
+      "additional_downloads_on_tested_start_path": 0,
+      "included_runtime": "PHP 8.4.28 and app-local CRT14.44.35211.0; Windows UCRT remains OS supplied",
+      "offline_result": "Local startup/no downloader on prepared host passed; first offline boot without factory CRT on clean Windows pending.",
+      "license_publication_gates": [
+        "Microsoft licensed distributor/recipient terms",
+        "Complete adequate LGPL source/build/relink route"
+      ]
+    }
+  },
+  "permissions": "Standard token on the prepared host; no elevation or system installer requested. Clean-image GUI prompts are pending.",
+  "offline_scope": "No machine network adapter disabled; light tested with a process-local denying proxy after preparation; full has no downloader. Actual disconnected Windows acceptance remains pending.",
+  "equal_http_response_hashes": "25/25",
+  "same_edited_markdown_and_configuration_hashes": true,
+  "prior_frozen_archives_rehashed_unchanged": {
+    "old_2923215": "bfdce552a455f23d09a082de9e1a5a6e27e12d1ff83b13fe5c00f21be664b84e",
+    "old_0327e6f": "b90293aa97d7f5ba99f05e53b2adf4478d717bd514e800f5612be268842abfc4",
+    "wasm_ad46905": "07dfa3c9af3c05c0ee25471f570174de81d6deadcf61ec1f7d8542230399af84"
+  }
+}

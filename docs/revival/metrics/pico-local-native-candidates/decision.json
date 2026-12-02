@@ -1,0 +1,41 @@
+{
+  "recorded_date": "2026-12-02",
+  "pull_request": "https://github.com/komete4/Pico/pull/41",
+  "direction": "Official native PHP is the Windows direction; WASM is a separately frozen experiment in issue #21.",
+  "publication": "Reserved for owner review. Both native ZIPs remain private.",
+  "recommendation": "Review the lightweight automatic-download candidate for first experimental publication after validating clean Windows and accepting its installed-CRT prerequisite. Do not promise universal no-prerequisite/no-administrator operation. Keep the complete candidate private until redistribution clearance and first offline clean-machine acceptance.",
+  "lightweight": {
+    "profile": "official-php-system-crt",
+    "first_use_recipe": "Extract ZIP, double-click Start Pico; official pinned PHP is obtained automatically once.",
+    "subsequent_recipe": "Double-click Start Pico, edit/save web/content Markdown and refresh.",
+    "prerequisite": "Windows 11 x64, Windows PowerShell 5.1, writable folder, initial Internet and installed x64 VCRUNTIME140.dll at least conservative tested version 14.44.35211.0.",
+    "microsoft_installation": "Not performed by Pico. If absent/old, use the official Visual C++ x64 installer and review its terms; UAC/administrator help may be required.",
+    "measured_evidence": ["light/windows.json", "light/download-failures.json"],
+    "redistributed_php_or_microsoft_binaries": false,
+    "manual_action_counts": "Recipe descriptions, not timed beginner observations. Missing CRT adds unverified download/installer/terms steps.",
+    "offline_after_preparation": "Prepared start and editing tested under a process-local denying .NET proxy; no setup requests. Actual adapter-disconnected restart on clean Windows is pending."
+  },
+  "complete": {
+    "profile": "bundled PHP and app-local CRT",
+    "first_use_recipe": "Extract ZIP, double-click Start Pico; no downloader or system installer is invoked.",
+    "included_runtime": "Official PHP 8.4.28 NTS VS17 x64 selected binaries, app-local VCRUNTIME140.dll 14.44.35211.0, PHP/libiconv sources and upstream notices.",
+    "operating_system_dependency": "Windows 11 UCRT/OS components remain system supplied.",
+    "measured_evidence": "complete/windows.json",
+    "first_start_offline": "Complete local startup tested on the prepared host; Internet was not globally disconnected. First offline startup on a clean Windows image is pending.",
+    "redistribution_gates": [
+      "Establish the licensed distributor's applicable Microsoft Visual Studio CRT redistribution entitlement and recipient conditions.",
+      "Establish completeness of the exact LGPL 2.1 section 6(a) source/build/relink route or another adequate route for incorporated libmbfl/libbcmath/libiconv. Retained sources/notices and functional tests alone are not clearance."
+    ]
+  },
+  "host_and_image": "host.json",
+  "candidate_identity_sizes_and_checksums": "candidates.json",
+  "clean_image_protocol": "../../PICO-LOCAL-ES.md#aceptación-pendiente-sobre-windows-limpio",
+  "not_verified": [
+    "Both candidates from the same clean Windows factory snapshot with runtimes inventoried before either runs.",
+    "Clean-image UAC/SmartScreen/policy dialogs and literal Explorer double-click/Notepad workflow.",
+    "Lightweight restart after physically disconnecting the VM network and complete first boot offline.",
+    "Complete runtime sufficiency when no Visual C++ runtime is installed in System32."
+  ],
+  "permissions_scope": "Current standard-account token without elevation; no installer, RunAs, EULA acceptance, persistent policy change or system proxy/network-adapter change.",
+  "preservation": "Previous frozen packages and hashes retained; no native ZIP/release publication, merge, issue closure or public-site change."
+}

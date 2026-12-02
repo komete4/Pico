@@ -1,8 +1,13 @@
 # Pico Local — internal review prototype
 
-Windows x64. This copy is for internal evaluation. **Do not redistribute the
+Windows 11 x64 target. This complete copy is for internal evaluation. **Do not redistribute the
 ZIP:** Microsoft runtime redistribution rights and LGPL rebuild/relink
 requirements are not yet cleared. See `licenses/RUNTIME.md` and `licenses/`.
+
+This candidate includes PHP and the pinned app-local `vcruntime140.dll` to test
+first use without a download. Windows' UCRT remains an operating-system
+dependency. First startup on clean Windows with Internet disconnected is
+**pending**; successful use on the prepared development computer is separate.
 
 1. Extract the entire ZIP into a folder you can edit. Do not run it inside the ZIP.
 2. Double-click **Start Pico.cmd**. Keep its window open.
@@ -12,8 +17,8 @@ requirements are not yet cleared. See `licenses/RUNTIME.md` and `licenses/`.
 5. To stop, return to the launcher window and press **Enter**. Ctrl+C or closing
    that window also stops this instance. Your files stay in `web`.
 
-No PHP, Composer, Git, Docker or administrator installation is required by the
-kit. It uses Windows PowerShell 5.1 and Windows' built-in .NET support. The server
+The launcher performs no PHP/CRT/Composer/Git/Docker system installation and
+requests no elevation. It uses Windows PowerShell 5.1 and Windows' built-in .NET support. The server
 listens only on this computer. It is a development server, not public hosting.
 
 If port 8139 is occupied, the launcher reports an error and does not stop the
@@ -22,6 +27,13 @@ or quarantined runtime file requires a fresh complete extraction; do not disable
 antivirus or machine security policies. Startup errors identify a log under
 `runtime/state`. Organisation policies can prevent running scripts; that setup
 has not been validated.
+
+If PHP still reports a missing Microsoft runtime on a clean machine, keep the
+exact error/log. Do not download individual DLLs from other sites. The system
+prerequisite fallback is Microsoft's official Visual C++ x64 redistributable:
+review its terms and run its installer, which can require administrator help.
+That fallback would be an additional manual step, not an accepted zero-setup
+result. The tested app-local DLL version is 14.44.35211.0.
 
 ## Add a page or picture
 

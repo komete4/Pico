@@ -2,6 +2,192 @@
 
 [English](PICO-LOCAL.md) · [Issue #21](https://github.com/komete4/Pico/issues/21)
 
+## Publicación experimental del ligero autorizada
+
+El propietario autorizó publicar **Pico Local 0.1.0-alpha.1 para Windows x64**
+sin VM limpia, indicando expresamente esa limitación. Sólo el perfil ligero:
+misma beta nativa, lanzador MIT y avisos de las librerías, sin binarios PHP ni
+Microsoft dentro del ZIP original. El primer uso sigue necesitando Internet
+y CRT x64 compatible instalado. Windows limpio, avisos interactivos y reinicio
+con Internet realmente desconectado siguen sin comprobarse; no bloquean este
+experimento autorizado expresamente.
+
+Desde el **commit integrado** limpio, conserva el hash nativo fijado y usa una
+salida nueva:
+
+```powershell
+python scripts/build-local-alternative.py --experimental `
+  --native C:\pico-inputs\pico-revival-0.1.0-beta.1.zip `
+  --output artifacts\pico-local-public
+```
+
+Genera `pico-local-0.1.0-alpha.1-windows-x64-light.zip`, con licencias/avisos en
+la raíz e instrucciones EN/ES experimentales, y rechaza builds sucios.
+Conservamos el modo privado y los candidatos históricos congelados. Completo
+PHP/CRT y WASM siguen privados hasta cumplir sus requisitos independientes.
+
+## Dos candidatos nativos · 02/12/2026
+
+**PHP nativo es la vía Windows; la publicación queda para revisión del dueño.**
+El [registro de los dos candidatos](metrics/pico-local-native-candidates/decision.json)
+identifica ZIPs privados, tamaños de descarga/disco y comprobaciones. Los
+paquetes anteriores de `2923215` y `0327e6f` conservan sus nombres, hashes y
+evidencias; los candidatos nuevos no se atribuyen sus resultados.
+
+| Candidato | Primer uso | Requisito/límite |
+| --- | --- | --- |
+| Ligero | Descomprimir, doble clic en Iniciar Pico; descarga y verifica PHP automáticamente una vez. | CRT de sistema compatible ya instalado e Internet inicial. No instala Microsoft automáticamente. |
+| Completo | Descomprimir, doble clic en Iniciar Pico; incluye PHP y CRT local fijado. | Se prepara para probar el primer arranque sin red en Windows 11; siguen pendientes esa prueba limpia y los requisitos de redistribución CRT/LGPL. |
+
+Ambos conservan la misma beta nativa, tema, siete librerías y configuración
+local inicial. No reinician `web`. El ligero comprueba primero el puerto y
+recupera su descarga parcial marcada tras una interrupción; verifica SHA-256
+completo antes de extraer. Rechaza carpetas ajenas o sin marcador en vez de
+borrarlas. Si el proceso termina justo entre crear su carpeta y escribir el
+marcador, conserva esa carpeta por seguridad; hace falta extraer un kit nuevo
+y trasladar la copia de `web`. No se promete recuperar cualquier interrupción.
+
+**Recomendación:** revisar primero el ligero para publicación experimental,
+tras aceptar su requisito CRT y comprobar Windows limpio. Evita redistribuir
+PHP/CRT desde Pico. No presentarlo como universalmente libre de prerrequisitos
+o ayuda administrativa. El completo se acerca al objetivo inicial sin conexión,
+pero debe seguir privado hasta resolver redistribución y validación limpia.
+Este seguimiento no publica ninguno de los dos ZIP nativos.
+
+Equipo actual: Windows 11 Pro x64 `10.0.26300`, cuenta `WIN11-WORK\komet`, sin
+elevar y sin SID Administradores en el token. CRT `14.44.35211.0` ya presente;
+no sabemos si venía de fábrica. No hay VM/instantánea limpia ni inventario de
+runtimes de fábrica disponible. Consulta el
+[registro del equipo y aceptación](metrics/pico-local-native-candidates/host.json).
+
+## Revisión anterior de publicación
+
+**Publicación pendiente.** El ZIP autocontenido sigue privado. La
+[revisión actualizada del runtime](PICO-LOCAL-RUNTIME.md) separa las condiciones
+de las licencias de lo que falta acreditar: la licencia y condiciones de
+redistribución del titular para Microsoft CRT, y una vía completa y utilizable
+de fuentes/relink LGPL. LGPL no exige siempre objetos ni una reconstrucción
+idéntica byte a byte. El titular o su asesor deben resolver esas preguntas
+concretas; no se concluye que PHP no pueda redistribuirse ni que sea obligatorio
+comprar Visual Studio.
+
+Manu [confirmó el arranque a la primera en otro portátil Windows](metrics/pico-local-publication/owner-laptop.json):
+descomprimir y hacer doble clic, sin instalar nada adicional. **No** editó
+Markdown en ese portátil. No conocemos su versión de Windows, un hash medido
+del ZIP ni el runtime que tenía previamente. Es evidencia de arranque
+comunicada por el propietario, distinta de las 25 pruebas del equipo de
+desarrollo y de una validación sobre Windows limpio.
+
+El perfil **con descarga oficial** distribuye
+sólo Pico y las fuentes de lanzador/preparador. Obtiene el PHP fijado directamente
+desde su origen HTTPS oficial en la máquina del usuario y utiliza un runtime
+Microsoft x64 compatible existente en System32. No redistribuye esos binarios,
+no copia DLL del sistema ni ejecuta o acepta el instalador de Microsoft. Si
+falta el requisito, el usuario debe obtener el instalador oficial, revisar sus
+términos y posiblemente pedir aprobación de administrador. Por tanto, es un
+perfil para un equipo preparado, no la promesa universal original de
+descomprimir/arrancar sin prerrequisitos ni administrador.
+
+Consulta sus instrucciones [EN](../../distribution/local/ALTERNATIVE-START.md) /
+[ES](../../distribution/local/ALTERNATIVE-LEEME.md) y el
+[registro anterior de decisión y evidencias](metrics/pico-local-publication/decision.json).
+Ese ZIP también sigue privado: el éxito en un equipo preparado no valida la
+instalación del requisito ausente ni el flujo completo de Windows limpio,
+descarga HTTPS, extracción con Explorador y edición con Bloc de notas. Este
+seguimiento no declara publicable la alternativa.
+
+### Reproducir el candidato separado con descarga oficial
+
+Desde su commit de receta limpio, usa Python 3.12+ y Git en el equipo de
+mantenimiento. El único archivo de entrada es el ZIP nativo publicado de la
+beta, con SHA-256
+`d7b859648a19dc108c164652e0559ae23f7468f5bb223bb1d54b7a75d726f811`:
+
+```powershell
+python scripts/build-local-alternative.py --internal-prototype `
+  --native C:\pico-inputs\pico-revival-0.1.0-beta.1.zip `
+  --output artifacts\local-official-review
+python tests/local-windows.py --profile official-download `
+  --archive artifacts\local-official-review\pico-local-official-inputs-candidate-0.1.0-beta.1-windows-x64.zip `
+  --sha256 <hash-del-ZIP-en-SHA256SUMS> `
+  --output artifacts\local-official-review\windows-test.json
+```
+
+Elige una carpeta de salida nueva para cada build/prueba. La prueba Windows
+necesita una sesión x64 sin elevar, CRT compatible **ya instalado** y el puerto
+8139 libre. La primera preparación descarga realmente PHP por HTTPS; las
+siguientes verifican los archivos existentes sin necesitar el ZIP en caché.
+Comprueba un hash incorrecto, destino modificado, perfil inválido/ausente,
+25 respuestas HTTP, edición de contenido/configuración, persistencia y cierre
+seguro. La automatización por terminal no acredita Explorador, Bloc de notas,
+SmartScreen ni la instalación de un CRT ausente. El registro de decisión fija
+el ZIP probado, commit limpio, reproducibilidad y pasos manuales pendientes;
+el ZIP no se adjunta a la PR ni a CI.
+
+Para el primer arranque automático, fallo e interrupción de descarga y
+reintento del ligero:
+
+```powershell
+python tests/local-download-failures.py `
+  --archive artifacts\local-official-review\pico-local-official-inputs-candidate-0.1.0-beta.1-windows-x64.zip `
+  --sha256 <hash-del-ZIP-en-SHA256SUMS> `
+  --output 'artifacts\fallos descarga á'
+```
+
+Un proxy CONNECT local deniega la preparación o transmite el TLS oficial sin
+modificarlo, despacio para interrumpir una descarga real. No cambia proxy de
+sistema, URL/hash, certificados ni adaptadores. El siguiente **Iniciar Pico**
+recupera el parcial propio y sirve la web; después arranca preparado sin nuevas
+peticiones al proxy denegador. Son pruebas de fallo/reintento, no una prueba
+del equipo completamente desconectado.
+
+El completo se construye con el comando existente
+`scripts/build-local.py --internal-prototype` indicado más abajo y se prueba
+con `tests/local-windows.py --profile self-contained`. Conserva fuentes,
+avisos y CRT local; no ejecuta descargador ni instalador y sigue privado.
+
+### Aceptación pendiente sobre Windows limpio
+
+No se identificó una VM limpia de Windows 11 x64 entre las herramientas locales
+ni los entornos cloud disponibles ([inventario](metrics/pico-local-publication/host.json)).
+Sobre una imagen limpia desechable, quien revise debe:
+
+1. Registrar edición/build/x64 de Windows, usuario normal y CRT presente.
+   Descargar el **candidato exacto** por HTTPS privado autenticado, medir su
+   SHA-256 y registrar los avisos de descarga/SmartScreen sin saltárselos.
+2. Guardar una instantánea **antes de ejecutar ambos candidatos** y registrar
+   el CRT de fábrica de esa imagen. Extraer con Explorador en una ruta editable
+   con espacios y acentos.
+3. Ligero: con Internet, doble clic en **Iniciar Pico**, sin preparación manual
+   de PHP. Registrar descarga, hash, avisos y navegador listo. Si falta CRT,
+   comprobar el mensaje y el flujo oficial Microsoft/términos/UAC y registrar
+   por separado la ayuda de administrador que haga falta.
+4. Editar `web/content/index.md` con Bloc de notas, guardar UTF-8 y refrescar.
+   Crear `web/content/notes/day.md` (sin `.txt`) y abrir `/?notes/day`.
+5. Parar con Intro, **desconectar la red de la VM**, reabrir y comprobar que
+   permite editar/guardar/refrescar, conserva contenido/configuración y no
+   descarga otra vez. Para el completo, restaurar la instantánea original,
+   disponer del ZIP verificado sin instalar runtimes y desconectar Internet
+   **antes del primer arranque**. Repetir edición y comprobaciones de rutas.
+6. Confirmar 404 en página inexistente query/directa, 403 para contenido/
+   configuración privados y error de puerto ocupado sin detener la otra app.
+7. Conservar hashes, capturas, acciones/tiempos reales, ayuda y errores. El
+   aprobado requiere observar el flujo GUI y conservar los archivos editados;
+   HTTP por sí solo no basta. Mantener #21 y el ZIP privados hasta revisar.
+
+Usar la **misma cuenta estándar e imagen de fábrica**, restaurando la
+instantánea entre pruebas. Registrar edición/build de Windows, cuenta/grupos/
+elevación, ausencia/versión de CRT de fábrica, hash del candidato, acciones
+manuales, bytes descargados/disco, avisos UAC/SmartScreen/políticas, estado del
+adaptador desconectado y cada resultado. Las pruebas actuales acreditan token
+estándar; permisos de imagen limpia y primer arranque sin red siguen pendientes.
+
+Para el perfil autocontenido, este procedimiento no sustituye los requisitos
+Microsoft/LGPL pendientes. Elegir un perfil público con prerrequisitos también
+supone aceptar expresamente esa diferencia respecto al objetivo portátil.
+
+## Prototipo interno autocontenido original
+
 El kit funciona como **prototipo interno para revisión**, no como una versión
 portátil publicada. Siguen sin acreditarse los derechos de redistribución de
 Microsoft CRT ni la evidencia de reconstrucción/relink LGPL. El empaquetador

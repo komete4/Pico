@@ -22,6 +22,9 @@ $messages = @{
         refresh = 'Save your Markdown file, then refresh the browser to see the change.'
         stop = 'Press Enter to stop Pico. Ctrl+C or closing this window also stops this Pico instance.'
         stopped = 'Pico stopped. Your content and configuration were kept.'
+        profile = 'The official-inputs profile is invalid or unsupported. Extract a fresh complete candidate.'
+        systemCrt = 'This profile needs Windows 11 x64 and a compatible Microsoft Visual C++ x64 runtime already installed (tested minimum 14.44.35211.0). Obtain it from https://aka.ms/vs/17/release/vc_redist.x64.exe; its installer may require administrator approval. Pico does not install or copy it.'
+        systemStarting = 'Starting Pico Local...'
     }
     es = @{
         starting = 'Iniciando Pico Local (prototipo interno para revision)...'
@@ -34,6 +37,9 @@ $messages = @{
         refresh = 'Guarda el Markdown y actualiza el navegador para ver el cambio.'
         stop = 'Pulsa Intro para detener Pico. Ctrl+C o cerrar esta ventana tambien detiene esta instancia de Pico.'
         stopped = 'Pico detenido. Tu contenido y configuracion se conservan.'
+        profile = 'El perfil de fuentes oficiales no es valido o no esta soportado. Extrae una copia completa nueva del candidato.'
+        systemCrt = 'Este perfil necesita Windows 11 x64 y un runtime Microsoft Visual C++ x64 compatible ya instalado (minimo probado 14.44.35211.0). Obtenlo de https://aka.ms/vs/17/release/vc_redist.x64.exe; su instalador puede pedir permiso de administrador. Pico no lo instala ni lo copia.'
+        systemStarting = 'Iniciando Pico Local...'
     }
 }
 $text = $messages[$Language]
@@ -59,6 +65,14 @@ function Start-PicoProcess([string[]]$Arguments, [string]$LogPrefix) {
         -RedirectStandardError ($LogPrefix + '.err.log')
 }
 
+function Assert-PicoPortFree {
+    $probe = New-Object Net.Sockets.TcpListener([Net.IPAddress]::Parse('127.0.0.1'), $Port)
+    $probe.ExclusiveAddressUse = $true
+    try { $probe.Start() }
+    catch [Net.Sockets.SocketException] { throw ($text.occupied -f $Port) }
+    finally { $probe.Stop() }
+}
+
 try {
     if (-not [Environment]::Is64BitOperatingSystem -or -not [Environment]::Is64BitProcess) {
         throw $text.unsupported
@@ -69,18 +83,51 @@ try {
     $php = Join-Path $phpDirectory 'php.exe'
     $extensions = Join-Path $phpDirectory 'ext'
     $router = Join-Path $PSScriptRoot 'preview.php'
-    foreach ($required in @($php, (Join-Path $phpDirectory 'php8.dll'),
-            (Join-Path $extensions 'php_mbstring.dll'),
-            (Join-Path $phpDirectory 'vcruntime140.dll'), $router,
-            (Join-Path $web 'index.php'), (Join-Path $web 'vendor\autoload.php'))) {
+    # Reject an occupied port before downloading anything on the first start.
+    Assert-PicoPortFree
+    # A separate, explicit profile may use the installed Windows runtime. The
+    # original internal kit remains strict: no marker means app-local CRT.
+    $profilePath = Join-Path $PSScriptRoot 'system-runtime.json'
+    $systemRuntime = [IO.File]::Exists($profilePath)
+    if ($systemRuntime) {
+        try { $profile = [IO.File]::ReadAllText($profilePath) | ConvertFrom-Json }
+        catch { throw $text.profile }
+        if ($profile.profile -ne 'official-php-system-crt' -or $profile.php.version -ne '8.4.28' `
+                -or $profile.php.archive_sha256 -ne 'c1f9280588b7b6ad7b518969022f0b0175f106fab9d0639ad0e4ce7cd47ac1ed' `
+                -or $profile.minimum_windows_build -ne 22000 `
+                -or $profile.required_system_crt.minimum_version -ne '14.44.35211.0') { throw $text.profile }
+        if ([Environment]::OSVersion.Version.Build -lt 22000) { throw $text.systemCrt }
+        $systemCrt = Join-Path ([Environment]::SystemDirectory) 'vcruntime140.dll'
+        if (-not [IO.File]::Exists($systemCrt)) { throw $text.systemCrt }
+        $crtBytes = [IO.File]::ReadAllBytes($systemCrt)
+        $pe = if ($crtBytes.Length -ge 64) { [BitConverter]::ToInt32($crtBytes, 60) } else { -1 }
+        if ($pe -lt 0 -or $pe + 6 -gt $crtBytes.Length `
+                -or [BitConverter]::ToUInt32($crtBytes, $pe) -ne 0x4550 `
+                -or [BitConverter]::ToUInt16($crtBytes, $pe + 4) -ne 0x8664) { throw $text.systemCrt }
+        $crtVersion = [version]([Diagnostics.FileVersionInfo]::GetVersionInfo($systemCrt).FileVersion -replace ' .*$', '')
+        if ($crtVersion -lt [version]'14.44.35211.0') { throw $text.systemCrt }
+        if ([IO.File]::Exists((Join-Path $phpDirectory 'vcruntime140.dll'))) {
+            throw 'The installed-runtime profile must not contain an app-local Microsoft CRT DLL. Use a fresh candidate folder.'
+        }
+    }
+    $requiredFiles = @($router,
+            (Join-Path $web 'index.php'), (Join-Path $web 'vendor\autoload.php'))
+    foreach ($required in $requiredFiles) {
         if (-not [IO.File]::Exists($required)) { throw ($text.missing -f $required) }
     }
-    # Fail before launching anything when another application owns the port.
-    $probe = New-Object Net.Sockets.TcpListener([Net.IPAddress]::Parse('127.0.0.1'), $Port)
-    $probe.ExclusiveAddressUse = $true
-    try { $probe.Start() }
-    catch [Net.Sockets.SocketException] { throw ($text.occupied -f $Port) }
-    finally { $probe.Stop() }
+    if ($systemRuntime) {
+        $setup = Join-Path $PSScriptRoot 'Get-PHP.ps1'
+        if (-not [IO.File]::Exists($setup)) { throw ($text.missing -f $setup) }
+        . $setup -Language $Language -AsLibrary
+        Invoke-PicoPHPSetup -Language $Language
+    }
+    $requiredFiles = @($php, (Join-Path $phpDirectory 'php8.dll'), (Join-Path $extensions 'php_mbstring.dll'))
+    if (-not $systemRuntime) { $requiredFiles += (Join-Path $phpDirectory 'vcruntime140.dll') }
+    foreach ($required in $requiredFiles) {
+        if (-not [IO.File]::Exists($required)) { throw ($text.missing -f $required) }
+    }
+    # Download may take time; recheck before launching our PHP processes.
+    Assert-PicoPortFree
 
     # A non-inheritable Job Object closes with this PowerShell process, including
     # when its console is closed. It contains only the children started below.
@@ -141,7 +188,7 @@ public sealed class PicoLocalJob : IDisposable {
     $job = New-Object PicoLocalJob
     $session = Join-Path (Join-Path $PSScriptRoot 'state') ([Guid]::NewGuid().ToString('N'))
     [IO.Directory]::CreateDirectory($session) | Out-Null
-    Write-Host $text.starting
+    if ($systemRuntime) { Write-Host $text.systemStarting } else { Write-Host $text.starting }
     $commonArguments = @('-n', '-d', ('extension_dir=' + $extensions), '-d', 'extension=php_mbstring.dll',
                          '-d', 'display_errors=0', '-d', 'log_errors=1')
     $preflightLog = Join-Path $session 'runtime-check'

@@ -1,0 +1,47 @@
+{
+  "recorded_date": "2026-12-02",
+  "issue": "https://github.com/komete4/Pico/issues/21",
+  "baseline": "b7455b669b55931394c5a40199bc13c94b94a2dc",
+  "decision": "publication pending",
+  "issue_to_remain_open": true,
+  "zip_private": true,
+  "self_contained": {
+    "recipe_commit": "2923215e9d539a7415026399eaa8067a76d7aa53",
+    "archive_sha256": "bfdce552a455f23d09a082de9e1a5a6e27e12d1ff83b13fe5c00f21be664b84e",
+    "prior_development_http_checks": 25,
+    "prior_frozen_evidence": "../pico-local/candidate.json",
+    "owner_second_laptop_report": "owner-laptop.json",
+    "publication_gates": [
+      "Identify the licensed Microsoft Visual Studio distributor and establish applicable CRT redistribution and recipient terms; buying Visual Studio has not been determined necessary.",
+      "Establish a complete usable LGPL 2.1 section 6(a) source/build/relink route for the exact combined PHP binaries, or another adequate route. Sources alone have been retained; a complete relink route was not assembled or tested.",
+      "Clean Windows 11 x64 acceptance of the exact HTTPS-downloaded ZIP, Explorer extraction, double-click, Notepad editing and restart."
+    ]
+  },
+  "official_download_alternative": {
+    "profile": "official-php-system-crt",
+    "status": "private review candidate; not labelled publicable",
+    "php_binaries_in_zip": false,
+    "microsoft_binaries_in_zip": false,
+    "php_source": "https://downloads.php.net/~windows/releases/php-8.4.28-nts-Win32-vs17-x64.zip",
+    "php_sha256": "c1f9280588b7b6ad7b518969022f0b0175f106fab9d0639ad0e4ce7cd47ac1ed",
+    "requirements": "Windows 11 x64, Windows PowerShell 5.1, writable folder, first-setup Internet, compatible installed x64 Microsoft CRT (conservative tested minimum 14.44.35211.0).",
+    "microsoft_installer_executed": false,
+    "terms_accepted_by_agent": false,
+    "system_files_copied_or_changed": false,
+    "remaining_gates": [
+      "Owner acceptance of the narrower prerequisite-based experience, including possible administrator approval for the official Microsoft installer when CRT is absent.",
+      "Actual missing/old-CRT detection and official installer/terms/UAC workflow on a clean Windows image.",
+      "Exact candidate delivered over private HTTPS, Explorer extraction, GUI browser/Notepad workflow, restart, warnings and full network-disconnected acceptance."
+    ],
+    "host_inventory": "host.json",
+    "candidate_receipt": "candidate.json",
+    "windows_evidence": "windows.json"
+  },
+  "technical_fix_during_review": "Preparation no longer relies on Get-FileHash module discovery; SHA-256 uses .NET streams and is verified before extraction.",
+  "legal_review": "../../PICO-LOCAL-RUNTIME.md",
+  "owner_or_adviser_decisions": [
+    "For self-contained redistribution: identify the qualifying license holder/terms for CRT and establish whether the supplied exact LGPL materials meet section 6(a). No EULA acceptance, paid license or legal clearance was inferred.",
+    "For an alternative: accept that an installed Microsoft runtime is a prerequisite; missing CRT may need administrator help. Then review clean-machine evidence before any publication."
+  ],
+  "scope": "No core, public website, general README, roadmap, published release or issue closure changed. No ZIP uploaded."
+}
