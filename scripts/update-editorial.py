@@ -32,6 +32,18 @@ REPO = "https://github.com/komete4/Pico.git"
 CSS = "themes/cabros/style.css"
 HOME_TEMPLATE = "themes/cabros/home.twig"
 
+# Production stylesheet recovered from the reviewed 5b0df2758c0c3a90 diff.
+REVIEWED_CSS_SHA256 = "95d8eae7dd94d11fd7b2cd3df6d155732720c24f1bf40bc97a0861959a7319a8"
+SITE_STYLE = b"""
+/* Pico Lab editorial layout */
+.home-closing { border-top: var(--rule); padding-top: 1.25rem; margin-block: 1.5rem 0; font-weight: 700; }
+@media (width > 56rem) {
+    .home-bands:has(> .home-bridge) { display: grid; }
+    .home-bands:has(> .home-bridge) > .features { align-content: center; }
+    .home .endnote { margin-top: 0; }
+}
+"""
+
 def require(ok, message):
     if not ok:
         raise RuntimeError(message)
@@ -79,7 +91,7 @@ def shipped_file(git, source):
     require(hashlib.sha256(data).hexdigest() == expected, "No coincide el archivo del ZIP original: " + source)
     return data
 
-def plan(root, repo, integrated=None, review=None):
+def plan(root, repo, integrated=None, review=None, reconcile_home=False):
     def git(*args):
         return run("git", "-C", str(repo), *args)
     plugin = git("ls-tree", "-r", "--name-only", REV, "plugins/PicoRobots").decode().splitlines()
@@ -96,6 +108,13 @@ def plan(root, repo, integrated=None, review=None):
     for name, src in sorted(sources.items(), key=lambda item: item[0] != CSS):
         current = read_path(root, name)
         desired = git("show", REV + ":" + src)
+        if reconcile_home and name == CSS:
+            merged = desired + SITE_STYLE
+            if current != merged:
+                require(current is not None and hashlib.sha256(current).hexdigest() == REVIEWED_CSS_SHA256,
+                        "El CSS actual difiere del que se revisó. Se conserva la versión publicada.")
+                work[name] = (current, merged)
+            continue
         if current == desired:
             continue
         if name == HOME_TEMPLATE and review is not None and CSS in review:
@@ -276,7 +295,7 @@ if(!preg_match('~^HTTP/\\S+ 200 ~',$http_response_header[0]??''))exit(1);echo $t
     finally:
         subprocess.run(["docker", "rm", "-f", cid], check=True, stdout=subprocess.DEVNULL)
 
-def main(site, backups, keep_layout=False):
+def main(site, backups, keep_layout=False, reconcile_home=False):
     require(os.geteuid() == 0, "Ejecutar en el terminal del servidor como root.")
     for tool in ("git", "docker", "cp", "tar"):
         require(shutil.which(tool), "Falta el comando " + tool)
@@ -295,7 +314,9 @@ def main(site, backups, keep_layout=False):
         receipt = backups / ("editorial-" + REV + ".json")
         previous = json.loads(receipt.read_text()) if receipt.is_file() else {}
         review = {}
-        work = plan(site, repo, previous, review if keep_layout else None)
+        work = plan(site, repo, previous, review if keep_layout else None, reconcile_home)
+        if reconcile_home:
+            require(set(work) <= {CSS}, "Hay otros cambios pendientes. Revisarlos antes de conciliar la portada.")
         status = "PICO OK"
         if review:
             save_layout_review(backups, review)
@@ -344,7 +365,10 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("site", type=Path, help="Carpeta editorial montada en /var/www/html")
     parser.add_argument("backups", type=Path, help="Carpeta privada de copias en el host")
-    parser.add_argument("--conservar-diseno-en-conflicto", action="store_true",
+    design = parser.add_mutually_exclusive_group()
+    design.add_argument("--conservar-diseno-en-conflicto", action="store_true",
                         help="Si el CSS tiene un conflicto, conserva el CSS y la plantilla de portada, guarda sus diferencias y aplica el resto.")
+    design.add_argument("--conciliar-portada", action="store_true",
+                        help="Aplica solo la conciliación del CSS revisado y conserva los ajustes de la portada publicada.")
     args = parser.parse_args()
-    main(args.site, args.backups, args.conservar_diseno_en_conflicto)
+    main(args.site, args.backups, args.conservar_diseno_en_conflicto, args.conciliar_portada)
