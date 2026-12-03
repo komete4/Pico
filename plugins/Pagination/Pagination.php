@@ -44,9 +44,8 @@ class Pagination extends AbstractPicoPlugin
         $limit = $this->limit();
         $totalItems = count($pages);
         $totalPages = $totalItems > 0 ? intdiv($totalItems - 1, $limit) + 1 : 0;
-        $parameters = $this->queryParameters();
-        $currentPage = $this->pageNumber($parameters['page'] ?? null, $totalPages);
-        unset($parameters['page']);
+        $query = $this->queryState();
+        $currentPage = $this->pageNumber($query['page'], $totalPages);
         // Clamping before multiplication bounds the offset by the collection size.
         $offset = $totalPages > 0 ? ($currentPage - 1) * $limit : 0;
         $current = $this->getPico()->getCurrentPage();
@@ -59,9 +58,9 @@ class Pagination extends AbstractPicoPlugin
             'total_items' => $totalItems,
             'limit' => $limit,
             'next_url' => $archive !== null && $currentPage < $totalPages
-                ? $this->pageUrl($archive, $currentPage + 1, $parameters) : null,
+                ? $this->pageUrl($archive, $currentPage + 1, $query['context']) : null,
             'previous_url' => $archive !== null && $totalPages > 0 && $currentPage > 1
-                ? $this->pageUrl($archive, $currentPage - 1, $parameters) : null,
+                ? $this->pageUrl($archive, $currentPage - 1, $query['context']) : null,
         ];
     }
 
@@ -75,19 +74,33 @@ class Pagination extends AbstractPicoPlugin
         return $limit !== false ? $limit : 5;
     }
 
-    /** Keep named context, not Pico's first unnamed query-route component. */
-    private function queryParameters(): array
+    /** Preserve raw context; only Pagination's own parameter is interpreted. */
+    private function queryState(): array
     {
         $query = $_SERVER['QUERY_STRING'] ?? '';
         if (!is_string($query) || $query === '') {
-            return [];
+            return ['page' => null, 'context' => ''];
         }
         $parts = explode('&', $query);
         if (!str_contains($parts[0], '=')) {
             array_shift($parts);
         }
-        parse_str(implode('&', $parts), $parameters);
-        return $parameters;
+        $page = null;
+        $context = [];
+        foreach ($parts as $part) {
+            $pair = explode('=', $part, 2);
+            $name = urldecode($pair[0]);
+            if ($name === 'page') {
+                $page = urldecode($pair[1] ?? '');
+            } elseif (str_starts_with($name, 'page[')) {
+                // Array-valued page input is invalid, as before.
+                $page = null;
+            } else {
+                // Do not normalize dotted names, collapse duplicates or re-encode.
+                $context[] = $part;
+            }
+        }
+        return ['page' => $page, 'context' => implode('&', $context)];
     }
 
     /** Decimal-string comparison also safely clamps values beyond PHP_INT_MAX. */
@@ -108,12 +121,12 @@ class Pagination extends AbstractPicoPlugin
         return (int) $digits;
     }
 
-    private function pageUrl(string $archive, int $page, array $parameters): string
+    private function pageUrl(string $archive, int $page, string $context): string
     {
         // The first page has the archive's normal canonical route.
         if ($page > 1) {
-            $parameters['page'] = $page;
+            $context .= ($context !== '' ? '&' : '') . 'page=' . $page;
         }
-        return $this->getPico()->getPageUrl($archive, $parameters);
+        return $this->getPico()->getPageUrl($archive, $context);
     }
 }

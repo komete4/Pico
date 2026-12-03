@@ -148,6 +148,32 @@ try {
       await capture('context-first', await page.goto(contextUrl.href, {waitUntil: 'load'}), alpha.slice(0, 5), 7, 2, 1, 'tags/alpha', fields);
       await capture('context-next', await click('#pagination a[rel="next"]'), alpha.slice(5), 7, 2, 2, 'tags/alpha', fields);
       await capture('context-back', await click('#pagination a[rel="prev"]'), alpha.slice(0, 5), 7, 2, 1, 'tags/alpha', fields);
+
+      // Dotted names, repeated keys, empty values and original encoding must
+      // survive the real rendered links, not a reconstruction from parsed GET.
+      for (const raw of [
+        {name: 'dotted-repeated', query: 'view.mode=cards&tag=alpha&tag=beta',
+          fields: {'view.mode': ['cards'], tag: ['alpha', 'beta']}},
+        {name: 'encoded-empty', query: '%76iew%2Emode=cards&empty=&tag=alpha&tag=beta&q=two%20words&encoded=%26%3D%2f',
+          fields: {'view.mode': ['cards'], empty: [''], tag: ['alpha', 'beta'], q: ['two words'], encoded: ['&=/']}},
+      ]) {
+        const archiveUrl = new URL(values.mode === 'query' ? '?tags%2Falpha' : 'tags/alpha', base).href;
+        const initialUrl = archiveUrl + (values.mode === 'query' ? '&' : '?') + raw.query;
+        const initial = await capture(raw.name + '-first', await page.goto(initialUrl, {waitUntil: 'load'}),
+          alpha.slice(0, 5), 7, 2, 1, 'tags/alpha', raw.fields);
+        assert.equal(initial.url, initialUrl, 'Initial query reaches the exact requested URL');
+        assert.equal(new URL(initial.next_href, initial.url).href, initialUrl + '&page=2',
+          'Next preserves raw query components in order and appends only page=2');
+        const following = await capture(raw.name + '-next', await click('#pagination a[rel="next"]'),
+          alpha.slice(5), 7, 2, 2, 'tags/alpha', raw.fields);
+        assert.equal(following.url, initialUrl + '&page=2');
+        assert.equal(new URL(following.previous_href, following.url).href, initialUrl,
+          'Previous removes only the owned page parameter');
+        const returned = await capture(raw.name + '-back', await click('#pagination a[rel="prev"]'),
+          alpha.slice(0, 5), 7, 2, 1, 'tags/alpha', raw.fields);
+        assert.equal(returned.url, initialUrl, 'Returning restores the exact original URL');
+        assert.deepEqual(returned.post_ids, initial.post_ids, 'Returning restores exactly A1–A5');
+      }
       receipt.contract_passed = true;
     } finally {await context.close();}
   }

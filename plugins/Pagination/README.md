@@ -91,9 +91,11 @@ zeros are accepted. Invalid limits use `5`; legacy top-level
 URLs are built by Pico for the **current archive's actual page ID**. For
 example, `?tags%2Falpha&page=2` returns to `?tags%2Falpha`, while rewrite mode
 uses `/tags/alpha?page=2` and `/tags/alpha`. Directory-index aliases use Pico's
-normal canonical route. Other named query parameters (for example `q`, `tag`
-or `view`) survive; Pico's initial unnamed query-route does not become an
-extra named parameter. The first page omits `page=1`. These links require no
+normal canonical route. Other query components survive verbatim: dotted names
+such as `view.mode`, repeated `tag` values, their order, empty values and percent
+encoding are retained. Only the reserved `page` parameter is replaced; Pico's
+initial unnamed query-route does not become an extra named parameter.
+The first page omits `page=1`. These links require no
 JavaScript and no new server rewrite rules.
 
 ## Disable and migrate
@@ -153,7 +155,9 @@ Se aceptan ceros iniciales. Un límite inválido usa 5; el antiguo
 `pagination_limit` se admite si no hay `Pagination.limit`.
 
 Los enlaces usan la URL canónica de Pico del archivo actual y conservan sus
-parámetros nombrados. Por ejemplo, `?tags%2Falpha&page=2` vuelve a
+parámetros literalmente: nombres como `view.mode`, valores `tag` repetidos,
+su orden, valores vacíos y codificación porcentual. Solo se sustituye el
+parámetro reservado `page`. Por ejemplo, `?tags%2Falpha&page=2` vuelve a
 `?tags%2Falpha`; con reescritura, `/tags/alpha?page=2` vuelve a `/tags/alpha`.
 No se genera `page=1`. Funcionan sin JavaScript y sin reglas nuevas del
 servidor. Escapa siempre títulos y URLs al incorporarlos a HTML.

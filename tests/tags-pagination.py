@@ -341,6 +341,24 @@ def exercise(base, rewrite, profile, observations):
         assert_target(previous_url, base, route, rewrite, 1, context)
         previous, _ = request(previous_url, base, observations, prefix + "context-prev")
         expect(previous, ids[:5], len(ids), (len(ids) + 4) // 5)
+        # Preserve the owner's query spelling/order and repeated keys byte for
+        # byte. parse_str()/http_build_query() would collapse duplicates and
+        # rename dotted keys, although Pico's archive route is otherwise valid.
+        for label, raw_query in (
+            ("dotted-repeated", "view.mode=cards&tag=alpha&tag=beta"),
+            ("encoded-empty", "%76iew%2Emode=cards&empty=&tag=alpha&tag=beta&q=two%20words&encoded=%26%3D%2f"),
+        ):
+            initial_url = with_query(canonical(base, route, rewrite), raw_query)
+            first, first_record = request(initial_url, base, observations, prefix + label + ":first")
+            expect(first, ids[:5], len(ids), (len(ids) + 4) // 5)
+            following_url = urljoin(first_record["final_url"], first.links["next"])
+            assert following_url == initial_url + "&page=2", ("Only append the new page; preserve raw archive context", initial_url, following_url)
+            following, following_record = request(following_url, base, observations, prefix + label + ":next")
+            expect(following, ids[5:10], len(ids), (len(ids) + 4) // 5, 2)
+            returning_url = urljoin(following_record["final_url"], following.links["prev"])
+            assert returning_url == initial_url, ("Previous restores the exact original query", initial_url, returning_url)
+            returned, _ = request(returning_url, base, observations, prefix + label + ":prev")
+            expect(returned, ids[:5], len(ids), (len(ids) + 4) // 5)
 
 
 def run(args):
