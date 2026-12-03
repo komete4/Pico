@@ -26,7 +26,45 @@ these intentional template/link changes. The guarded example also compiles when
 either plugin is absent or disabled, and reports unavailable tag filtering
 instead of substituting unrelated posts.
 
-## Measured result — 2026-12-03
+## Query-preservation correction — 2026-12-04
+
+The initial acceptance below did not cover dotted names or repeated query keys.
+Its `parse_str()` / array-based URL construction normalized `view.mode` to
+`view_mode` and collapsed `tag=alpha&tag=beta` to `tag=beta`. The new regression
+first reproduced that failure against `d4723f1`. The
+[updated receipt](metrics/pico-tags-pagination-2026-12-04/query-preservation.json)
+includes the failing observation and the passing run from clean code/test commit
+`f37dc14b52f8483fc9e3b19912cd30f77522248f`.
+
+Pagination now retains the original query components, in order, and passes a
+literal string to Pico's URL builder. It only interprets/removes the reserved
+`page` parameter and excludes Pico's initial unnamed route. Names, repeated
+values, empty values and percent encoding are not normalized.
+
+**166 HTTP checks and 76 browser states passed**, retaining all earlier archive
+and optional-plugin profiles. In both query and rewrite modes, at desktop and
+mobile sizes with JavaScript disabled, real next/previous links produced:
+
+```text
+?tags%2Falpha&view.mode=cards&tag=alpha&tag=beta
+?tags%2Falpha&view.mode=cards&tag=alpha&tag=beta&page=2
+?tags%2Falpha&view.mode=cards&tag=alpha&tag=beta
+
+/tags/alpha?view.mode=cards&tag=alpha&tag=beta
+/tags/alpha?view.mode=cards&tag=alpha&tag=beta&page=2
+/tags/alpha?view.mode=cards&tag=alpha&tag=beta
+```
+
+The forward link adds only `&page=2`; the return URL is byte-for-byte identical
+to the original, restoring exactly A1–A5 after A6–A7. A second round trip also
+preserves `%76iew%2Emode`, `empty=`, `%20` spaces, lower-case percent escapes and
+encoded `&`/`=`. No request URL is reconstructed in the tests to hide a link bug.
+The same native input, Windows/PHP/browser environment and development-router
+limits apply as below. The source hashes match Git blobs; the following receipt
+commit changes documentation only. CI reruns this expanded contract in all three
+PHP versions and Chromium, with exact execution links recorded in the PR.
+
+## Initial acceptance — 2026-12-03
 
 The [frozen JSON receipt](metrics/pico-tags-pagination-2026-12-03/windows-preview.json)
 records **142 HTTP checks** and **52 browser states** from clean source commit
@@ -113,9 +151,12 @@ antes de pasarla a `paginate`; adapta tu plantilla usando el ejemplo protegido.
 La guía de Pagination explica cómo migrar las variables y rutas del plugin antiguo.
 
 Prueba reproducible: genera el nativo, instala las herramientas de navegador y
-ejecuta el comando anterior con el SHA-256 real. El recibo registra 142 peticiones
-HTTP y 52 estados de navegador en escritorio/móvil, query/reescritura y sin
-JavaScript. Alpha conserva 5+2 y la vuelta exacta; beta tiene 4; el general 5+5+1.
+ejecuta el comando anterior con el SHA-256 real. El recibo actualizado registra
+166 peticiones HTTP y 76 estados de navegador en escritorio/móvil,
+query/reescritura y sin JavaScript. Conserva literalmente `view.mode`, ambos
+valores de `tag`, su orden y codificación: solo añade `page=2` al avanzar y
+recupera la URL original al volver. Alpha conserva 5+2 y la vuelta exacta;
+beta tiene 4; el general 5+5+1. El recibo inicial queda conservado como histórico.
 
 Es una prueba sintética del router local de desarrollo. No acredita Apache,
 Nginx, K4, una sesión humana independiente ni una certificación de accesibilidad.
