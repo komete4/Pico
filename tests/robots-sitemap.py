@@ -275,6 +275,9 @@ class RobotsSitemapProbe extends AbstractPicoPlugin {
 }
 """, must_be_new=True)
         for rewrite in (False, True):
+            # Pico drops /index in canonical URLs: this page aliases the XML
+            # endpoint and must not advertise the sitemap as a content page.
+            fixtures.write("content/sitemap.xml/index.md", page("Reserved endpoint index alias"), must_be_new=True)
             config(rewrite, True)
             sitemap(rewrite, public, "enabled-initial-bilingual")
             sitemap(rewrite, public, "query-endpoint", route="?sitemap.xml")
@@ -304,6 +307,7 @@ class RobotsSitemapProbe extends AbstractPicoPlugin {
             owner_hash = sha(site / "sitemap.xml")
             body, content_type = request("sitemap.xml")
             assert body == owner and content_type in ("text/xml", "application/xml")
+            fixtures.remove("content/sitemap.xml/index.md")
             config(rewrite, False)
             assert request("sitemap.xml")[0] == owner
             assert sha(site / "sitemap.xml") == owner_hash

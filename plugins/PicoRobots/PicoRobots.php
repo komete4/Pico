@@ -140,11 +140,15 @@ class PicoRobots extends AbstractPicoPlugin
         $id = $page['id'] ?? null;
         $url = $page['url'] ?? null;
         $meta = $page['meta'] ?? [];
+        $baseUrl = $this->getPico()->getBaseUrl();
+        // /index aliases and plugin-added records can resolve to either XML
+        // endpoint URL even when their page ID is not literally sitemap.xml.
         if (!is_string($id) || !is_string($url) || !is_array($meta)
             || $id === 'sitemap.xml' || basename($id) === '404'
+            || in_array($url, [$baseUrl . 'sitemap.xml', $baseUrl . '?sitemap.xml'], true)
             || !empty($page['hidden']) || preg_match('~(?:^|/)[_.]~', $id)
             || !empty($meta['YAML_ParseError']) || ($meta['sitemap'] ?? null) === false
-            || !str_starts_with($url, $this->getPico()->getBaseUrl())
+            || !str_starts_with($url, $baseUrl)
             || !in_array(strtolower((string) parse_url($url, PHP_URL_SCHEME)), ['http', 'https'], true)
             || preg_match('/[\x00-\x20\x7f]/', $url) || parse_url($url, PHP_URL_FRAGMENT) !== null) {
             return false;
