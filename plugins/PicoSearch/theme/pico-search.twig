@@ -1,0 +1,29 @@
+{# Pico Search, adapted from Pontus Horn's MIT plugin. CabrOS page-block integration. #}
+{% extends 'index.twig' %}
+{% block page %}
+{% set es = pico_search.language == 'es' %}
+<article class="prose">
+    <h1>{{ es ? 'Buscar en el manual' : 'Search the handbook' }}</h1>
+    <form method="get" action="{{ pico_search.action }}" role="search" data-pico-search>
+        {% if pico_search.bridge %}<input type="hidden" name="pico_search_page" value="{{ pico_search.page }}">{% endif %}
+        <p><label for="pico-search-query">{{ es ? 'Buscar en títulos y contenido' : 'Search titles and content' }}</label></p>
+        <p><input type="search" id="pico-search-query" name="q" value="{{ search_terms }}" maxlength="200">
+        <button type="submit">{{ es ? 'Buscar' : 'Search' }}</button></p>
+    </form>
+    {% set results = pages|apply_search %}
+    {% if search_terms is same as('') %}
+    <p data-pico-search-state="empty">{{ es ? 'Escribe las palabras que quieres buscar.' : 'Enter the words you want to find.' }}</p>
+    {% elseif results %}
+    <section aria-labelledby="pico-search-results-title" data-pico-search-state="results">
+        <h2 id="pico-search-results-title">{{ es ? 'Resultados para' : 'Results for' }} “{{ search_terms }}”</h2>
+        <ol data-pico-search-results>
+            {% for page in results %}
+            <li><a href="{{ page.url }}" data-page-id="{{ page.id }}">{{ page.title|default(page.id) }}</a>{% if page.description %}<p>{{ page.description }}</p>{% endif %}</li>
+            {% endfor %}
+        </ol>
+    </section>
+    {% else %}
+    <p data-pico-search-state="none">{{ es ? 'No hay resultados para' : 'No results for' }} “{{ search_terms }}”.</p>
+    {% endif %}
+</article>
+{% endblock %}
