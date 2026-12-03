@@ -41,8 +41,10 @@ canonical, without adding an external-network dependency to CI.
 
 ## Fresh assistant sessions
 
-Two separate assistant workers were created without inheriting conversation
-history (`fork_turns: none`). Each received only its question, the initial URL
+Two new projectless Codex chats were created outside the Pico workspace, each
+with one initial user turn and no earlier Pico conversation. Both explicitly
+confirmed that they had received no prior Pico context and read no project
+files. Each received only its question, the initial URL
 `http://127.0.0.1:8144/llms.txt`, and the instruction to answer from that index
 and links followed from it, cite its guides and not read workspace files or
 prior context. The initial URL served the exact index from the built ZIP;
@@ -57,13 +59,23 @@ claim that the public site has deployed the file.
 The Spanish answer also cited the
 [release](https://github.com/komete4/Pico/releases/tag/revival-v0.1.0-beta.1),
 the [maintained Spanish Docker installer guide](https://github.com/komete4/Pico/blob/revival/docs/revival/UN-COMANDO.md)
-followed from installation, and
-[Tu primera página](https://pico.gks.es/?aprender%2Fprimera-pagina).
-The English answer also cited the
+followed from installation, and the release's `SHA256SUMS` and
+`delivery-manifest.json`. The English answer also cited the
 [English installation guide](https://pico.gks.es/?en%2Finstall) if Pico was not
-installed yet. Neither answer switched to the wrong-language guide or offered
-GitHub's source archive as the prepared installable. Both succeeded on their
-first attempt; no index correction or repeat was needed.
+installed yet, and [Files and routes](https://pico.gks.es/?en/learn/files-and-routes)
+followed from the first-page guide. Neither answer switched to the wrong-language
+guide or offered GitHub's source archive as the prepared installable. Both
+final clean-chat queries met these discovery/citation criteria without changing
+the index. We did not execute the assistants' generated commands or treat their
+answers as replacement installation instructions.
+
+Earlier worker answers were excluded after the workers disclosed inherited
+M006 context despite the requested non-inherited setup. A read-only ephemeral
+CLI harness also failed to fetch the loopback URL due to its tool policy and
+was excluded as a harness failure. The two fresh chats above replaced those
+attempts; only their observed answers are reported in the table. Web-tool
+attempts to open query URLs also failed, after which the chats fetched the
+exact URLs successfully by HTTP. These are tool limits, not index changes.
 
 ## Reproduce / repetir
 
