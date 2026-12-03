@@ -82,6 +82,13 @@ jobs:
             --artifact-sha256 "$native_sha" --theme cabros --editorial --output artifacts/search-editorial
           python3 tests/search-site.py --archive artifacts/search-editorial/pico-lab-manual.zip \
             --output artifacts/search-php-${{ matrix.php }}.json
+      - name: Optional Tags and Pagination use the filtered archive collection
+        run: |
+          php -l plugins/PicoTags/PicoTags.php
+          php -l plugins/Pagination/Pagination.php
+          native_sha=$(sha256sum dist/pico-revival-candidate.zip | cut -d' ' -f1)
+          python3 tests/tags-pagination.py --archive dist/pico-revival-candidate.zip \
+            --sha256 "$native_sha" --output artifacts/tag-archives-php-${{ matrix.php }}.json
       - name: Representative historical migration and directory rollback
         if: ${{ matrix.php == '8.4' }}
         run: |

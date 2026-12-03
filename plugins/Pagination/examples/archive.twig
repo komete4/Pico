@@ -1,0 +1,37 @@
+{# Copy into your own theme and include it from that theme's layout. #}
+{% autoescape 'html' %}
+{% set spanish = (meta.language|default(meta.Language|default(config.language|default('en')))|lower|split('-')|first) == 'es' %}
+{% set active_filter = meta.filter|default(meta.Filter|default('')) %}
+{% set unavailable = active_filter is not empty and pico_tags is not defined %}
+{# This example selects visible dated posts; Pagination itself does not filter. #}
+{% set posts = pages|filter(post => post.id starts with 'posts/' and post.time is defined and post.time is not same as('') and not post.hidden) %}
+{% set selected = unavailable ? [] : (pico_tags is defined ? pico_tags.applyTagFilter(posts) : posts) %}
+{% set archive = pico_pagination is defined ? pico_pagination.paginate(selected) : {
+    pages: selected,
+    current_page: 1,
+    total_pages: selected is empty ? 0 : 1,
+    total_items: selected|length,
+    limit: selected|length,
+    next_url: null,
+    previous_url: null
+} %}
+<main id="archive" data-current-page="{{ archive.current_page }}" data-total-pages="{{ archive.total_pages }}" data-total-items="{{ archive.total_items }}">
+    <h1>{{ current_page.title|default(meta.title) }}</h1>
+    {% if unavailable %}
+        <p id="archive-unavailable">{{ spanish ? 'Este archivo por etiqueta no está disponible porque Pico Tags está desactivado.' : 'This tag archive is unavailable because Pico Tags is disabled.' }}</p>
+    {% elseif archive.pages is empty %}
+        <p id="archive-empty">{{ spanish ? 'No hay entradas.' : 'There are no posts.' }}</p>
+    {% else %}
+        <ul id="archive-pages">
+            {% for post in archive.pages %}
+                <li data-post-id="{{ post.id }}" data-id="{{ post.id }}"><a href="{{ post.url }}">{{ post.title }}</a></li>
+            {% endfor %}
+        </ul>
+        <nav id="pagination" aria-label="{{ spanish ? 'Paginación' : 'Pagination' }}">
+            {% if archive.previous_url %}<a rel="prev" href="{{ archive.previous_url }}">{{ spanish ? 'Anterior' : 'Previous' }}</a>{% endif %}
+            <span id="page-status">{{ spanish ? 'Página' : 'Page' }} {{ archive.current_page }} {{ spanish ? 'de' : 'of' }} {{ archive.total_pages }}</span>
+            {% if archive.next_url %}<a rel="next" href="{{ archive.next_url }}">{{ spanish ? 'Siguiente' : 'Next' }}</a>{% endif %}
+        </nav>
+    {% endif %}
+</main>
+{% endautoescape %}
