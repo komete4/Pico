@@ -6,7 +6,7 @@ This independent revival uses a flat installation: application code and private 
 
 The publisher controls Markdown, YAML configuration, Twig themes and PHP plugins. Markdown can contain HTML; it is not an untrusted-input sandbox. Twig receives Pico configuration, so never store credentials in theme-visible configuration or publish private drafts inside `content/`. An underscore hides a page from normal routing/navigation; it is not an access-control mechanism for secrets. Keep private material outside the installation.
 
-Only `index.php` is an HTTP PHP entry point. Plugins execute through Pico; their static assets can be public. The supplied protection denies direct configuration, content sources, dependencies, tests, dotfiles, templates, backup files and other PHP paths. Theme/plugin installations that relied on independent PHP endpoints require a separately reviewed server rule; they are outside this minimal profile.
+Only `index.php` is a directly accessible HTTP PHP entry point. Plugins execute through Pico; their static assets can be public. The optional PicoRobots integration below has one internally dispatched, XML-guarded adapter; its PHP path remains forbidden over HTTP. The supplied protection denies direct configuration, content sources, dependencies, tests, dotfiles, templates, backup files and other PHP paths. Other theme/plugin installations that relied on independent PHP endpoints require a separately reviewed server rule.
 
 Set an explicit public URL and disable debug in `config/config.yml`:
 
@@ -33,7 +33,7 @@ Apache's default is to ignore `.htaccess` unless enabled; a shipped file alone i
 
 ## Nginx with PHP-FPM
 
-Nginx does not read `.htaccess`. Install the rules in [`nginx.conf`](../../tests/deployment/nginx.conf) in the server configuration. The tested first server listens only on loopback port 8082 and uses `/run/php/php8.3-fpm.sock`; adapt the root, hostname, HTTPS listener and FPM socket to the host. Its exact `/index.php` location is the only FastCGI handler. Other PHP paths are denied, private-path regex locations precede routing, and missing public paths reach Pico through `try_files`.
+Nginx does not read `.htaccess`. Install the rules in [`nginx.conf`](../../tests/deployment/nginx.conf) in the server configuration. The tested first server listens only on loopback port 8082 and uses `/run/php/php8.3-fpm.sock`; adapt the root, hostname, HTTPS listener and FPM socket to the host. `/index.php` and the internal named sitemap adapter have fixed FastCGI script paths. Other PHP URLs are denied, private-path regex locations precede routing, and missing public paths reach Pico through `try_files`.
 
 Keep the FastCGI `SCRIPT_FILENAME` fixed to the entry point. Do not replace these rules with a broad `location ~ \.php$` handler. The relevant upstream specifications are [Nginx location matching](https://nginx.org/en/docs/http/ngx_http_core_module.html#location) and [FastCGI parameters](https://nginx.org/en/docs/http/ngx_http_fastcgi_module.html#fastcgi_param).
 
@@ -127,3 +127,52 @@ The production proposal is a **two-file delta**, subject to coordinated approval
 
 Frozen
 `179e449`, `7ef71c2` and historical `f54234a` artifacts keep their identities.
+
+## Optional automatic sitemap · #43
+
+The historical #23 receipt above retains its original scope. The current
+[optional PicoRobots port](../../plugins/PicoRobots/README.md) adds automatic
+`/sitemap.xml` generation without changing core or the native package's seven
+libraries. The plugin is not included in the minimal native ZIP and is disabled
+by default. Its EN/ES guide preserves Daniel Rudolf's original MIT attribution,
+records the pinned upstream revision and explains explicit enabling and exclusion.
+
+An owner's static root `sitemap.xml` wins in Apache, Nginx/FPM and the preview
+router, whether the plugin is enabled or not. If no static file exists, these
+profiles may invoke `plugins/PicoRobots/endpoint.php` internally. That small
+adapter runs the existing root `index.php`, fixes the endpoint request in query
+and rewrite modes, and accepts a successful XML response only. A missing or
+disabled plugin remains a real 404; even `content/sitemap.xml.md` cannot spoof
+a successful root HTML response. Direct HTTP access to the adapter's PHP path
+remains forbidden. Genuine server errors remain errors.
+
+The endpoint builds its inventory on each request and sends `Cache-Control:
+no-store`; no writable cache, scheduled builder or deployment is required after
+Markdown edits. It uses Pico's current page URLs, including encoded query IDs,
+rewritten paths and index aliases. Public EN/ES pages and pages without a
+translation are included once; hidden/inaccessible pages, noindex, 404 and
+`Sitemap: false` are excluded. It never writes robots rules. If desired, the
+publisher adds `Sitemap: https://their-real-domain/sitemap.xml` to their existing
+robots file, preserving the indexing policy.
+
+For an existing beta, back up content, configuration, robots, any static sitemap
+and server rules. Copy only the optional plugin folder and reconcile the bounded
+server-rule change with the owner's configuration; do not overlay a complete
+site ZIP. Explicitly enable the plugin, then check XML, canonical URLs and the
+live Markdown lifecycle on a copy. To roll back, disable/remove the optional
+plugin and restore the previous server rules; the plugin has changed no owner
+content or static files. Applying any of this to pico.gks.es requires a separate
+decision; this work does not deploy there.
+
+The repeatable acceptance script is [tests/robots-sitemap.py](../../tests/robots-sitemap.py).
+It verifies the published native beta's SHA-256 and full manifest before adding
+the optional plugin/routing overlay to a new disposable copy. It refuses
+unmarked sites and non-loopback HTTP targets. Both routing modes exercise add,
+rename, noindex, public again and delete while the same server remains running,
+plus static-owner precedence, disabled/absent plugin, XML validity, canonical
+uniqueness, bilingual/unpaired pages, private routes and byte restoration.
+The [server fixture](../../tests/deployment/sitemap.sh) runs on a disposable
+Ubuntu Actions runner only; it tests Apache/mod_php, Nginx/FPM and an Nginx to
+Apache reverse proxy, verifies stable service PIDs and web-worker read-only
+access. These profiles do not establish TLS, IIS, shared-hosting-panel or
+installation-prefix acceptance.

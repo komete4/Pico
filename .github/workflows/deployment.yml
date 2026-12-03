@@ -27,6 +27,8 @@ jobs:
         run: python3 scripts/build-dist.py --php php8.3 --composer composer
       - name: Test deployed read-only package over HTTP
         run: bash tests/deployment/run.sh dist/pico
+      - name: Test optional sitemap on a live copy of the published beta
+        run: bash tests/deployment/sitemap.sh
       - name: Preserve server evidence
         if: always()
         run: |

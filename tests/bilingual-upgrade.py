@@ -317,10 +317,11 @@ def check(args):
         old_engine, new_engine = engine_files(tree(old)), engine_files(tree(candidate))
         server_rules = {"previous_sha256": old_engine.pop(".htaccess"),
                         "candidate_sha256": new_engine.pop(".htaccess")}
-        # Only the reviewed static-crawler routing transition may differ. The
+        # Only the reviewed crawler routing transition (including the optional
+        # XML-only plugin adapter) may differ. The
         # PHP engine, default theme and seven-library lock must stay identical.
         assert server_rules["previous_sha256"] == "af5791f2ecfa39a390deab801f752c7ff8b52f89c7eb07e471e3db240c70e00b"
-        assert server_rules["candidate_sha256"] == "a388bb48a41f836786cf0a19f48c814166f74de7a13fc2a2604d1cc911958c8b" == manual.builder.digest(
+        assert server_rules["candidate_sha256"] == "5a7f57ddb97d3598e18268afc3169e09d875153ac209e15bf4caed7c297cfd62" == manual.builder.digest(
             (ROOT / ".htaccess").read_bytes().replace(b"\r\n", b"\n"))
         assert old_engine == new_engine, "This rehearsal requires the same compatible engine/default theme/seven-library lock"
         previous_theme = install_previous_theme(Path(args.previous_theme), old) if args.previous_theme else None

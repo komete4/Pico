@@ -1,0 +1,1541 @@
+{
+  "status": "pass",
+  "profile": "preview",
+  "client_os": "nt",
+  "base_url": "http://127.0.0.1:60948/",
+  "input": {
+    "archive_sha256": "d7b859648a19dc108c164652e0559ae23f7468f5bb223bb1d54b7a75d726f811",
+    "native_source_commit": "1c9f353265ce14dcf42542e1afa43c612c9d66a1",
+    "published_beta": true,
+    "plugin_files_sha256": {
+      "LICENSE": "c3a7677de980890359a6f42cb8fc5b3e3b06e936bfbf0b6d62cef9bf236c9465",
+      "PicoRobots.php": "2ba02d9528bc4799331508590cb9cfa865efc4205eaf2925db76b855ef96e411",
+      "README.md": "fe3dbe83cc340bdeeea8dbaf6a40afe56ae1f8a83ce1ce1fb25da58ede1e6230",
+      "endpoint.php": "f398e9c36bcf04861a9c34df1ba6af8eb8e5df25b0f815279a11bb4d2c0b8da7",
+      "theme/sitemap.twig": "b376457e06b4c3450c5a79efc6f024009c0b5ca39d58d92a5a135004ce159385"
+    },
+    "htaccess_sha256": "5a7f57ddb97d3598e18268afc3169e09d875153ac209e15bf4caed7c297cfd62",
+    "preview_router_sha256": "62a7b0ae61d8e53ec9a9204275f790bc95e91906f1190cb3918b87abdc9944e3"
+  },
+  "requests": [
+    {
+      "route": "",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "sitemap.xml",
+      "status": 404,
+      "content_type": "text/plain"
+    },
+    {
+      "route": "sitemap.xml",
+      "status": 404,
+      "content_type": "text/plain"
+    },
+    {
+      "route": "?sitemap.xml",
+      "status": 404,
+      "content_type": "text/html"
+    },
+    {
+      "route": "sitemap.xml",
+      "status": 200,
+      "content_type": "application/xml"
+    },
+    {
+      "route": "",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "?about",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "?markdown",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "?robots-acceptance%2Fconflict",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "?robots-acceptance%2Fen",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "?robots-acceptance%2Fen%2Fonly",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "?robots-acceptance%2Fes",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "?robots-acceptance%2Fes%2Fsolo",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "?robots-acceptance%2Fnested%2Fcaf%C3%A9%20%26%20equals%3Dproof",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "?sitemap.xml",
+      "status": 200,
+      "content_type": "application/xml"
+    },
+    {
+      "route": "",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "?about",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "?markdown",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "?robots-acceptance%2Fconflict",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "?robots-acceptance%2Fen",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "?robots-acceptance%2Fen%2Fonly",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "?robots-acceptance%2Fes",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "?robots-acceptance%2Fes%2Fsolo",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "?robots-acceptance%2Fnested%2Fcaf%C3%A9%20%26%20equals%3Dproof",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "sitemap.xml?tracking=acceptance",
+      "status": 200,
+      "content_type": "application/xml"
+    },
+    {
+      "route": "",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "?about",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "?markdown",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "?robots-acceptance%2Fconflict",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "?robots-acceptance%2Fen",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "?robots-acceptance%2Fen%2Fonly",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "?robots-acceptance%2Fes",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "?robots-acceptance%2Fes%2Fsolo",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "?robots-acceptance%2Fnested%2Fcaf%C3%A9%20%26%20equals%3Dproof",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "sitemap.xml",
+      "status": 200,
+      "content_type": "application/xml"
+    },
+    {
+      "route": "",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "?about",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "?markdown",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "?robots-acceptance%2Fconflict",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "?robots-acceptance%2Fen",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "?robots-acceptance%2Fen%2Fonly",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "?robots-acceptance%2Fes",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "?robots-acceptance%2Fes%2Fsolo",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "?robots-acceptance%2Fnested%2Fcaf%C3%A9%20%26%20equals%3Dproof",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "config/config.yml",
+      "status": 403,
+      "content_type": "text/html"
+    },
+    {
+      "route": "content/index.md",
+      "status": 403,
+      "content_type": "text/html"
+    },
+    {
+      "route": "vendor/autoload.php",
+      "status": 403,
+      "content_type": "text/html"
+    },
+    {
+      "route": "plugins/PicoRobots/PicoRobots.php",
+      "status": 403,
+      "content_type": "text/html"
+    },
+    {
+      "route": "plugins/PicoRobots/endpoint.php",
+      "status": 403,
+      "content_type": "text/html"
+    },
+    {
+      "route": "plugins/PicoRobots/endpoint.php/sitemap.xml",
+      "status": 403,
+      "content_type": "text/html"
+    },
+    {
+      "route": "plugins/PicoRobots/theme/sitemap.twig",
+      "status": 403,
+      "content_type": "text/html"
+    },
+    {
+      "route": "?_robots-acceptance-private",
+      "status": 404,
+      "content_type": "text/html"
+    },
+    {
+      "route": "?robots-acceptance%2F404",
+      "status": 404,
+      "content_type": "text/html"
+    },
+    {
+      "route": "sitemap.xml",
+      "status": 200,
+      "content_type": "application/xml"
+    },
+    {
+      "route": "",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "?about",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "?markdown",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "?robots-acceptance%2Fconflict",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "?robots-acceptance%2Fen",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "?robots-acceptance%2Fen%2Fonly",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "?robots-acceptance%2Fes",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "?robots-acceptance%2Fes%2Fsolo",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "?robots-acceptance%2Flive",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "?robots-acceptance%2Fnested%2Fcaf%C3%A9%20%26%20equals%3Dproof",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "sitemap.xml",
+      "status": 200,
+      "content_type": "application/xml"
+    },
+    {
+      "route": "",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "?about",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "?markdown",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "?robots-acceptance%2Fconflict",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "?robots-acceptance%2Fen",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "?robots-acceptance%2Fen%2Fonly",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "?robots-acceptance%2Fes",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "?robots-acceptance%2Fes%2Fsolo",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "?robots-acceptance%2Fnested%2Fcaf%C3%A9%20%26%20equals%3Dproof",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "?robots-acceptance%2Frenamed",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "sitemap.xml",
+      "status": 200,
+      "content_type": "application/xml"
+    },
+    {
+      "route": "",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "?about",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "?markdown",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "?robots-acceptance%2Fconflict",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "?robots-acceptance%2Fen",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "?robots-acceptance%2Fen%2Fonly",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "?robots-acceptance%2Fes",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "?robots-acceptance%2Fes%2Fsolo",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "?robots-acceptance%2Fnested%2Fcaf%C3%A9%20%26%20equals%3Dproof",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "sitemap.xml",
+      "status": 200,
+      "content_type": "application/xml"
+    },
+    {
+      "route": "",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "?about",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "?markdown",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "?robots-acceptance%2Fconflict",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "?robots-acceptance%2Fen",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "?robots-acceptance%2Fen%2Fonly",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "?robots-acceptance%2Fes",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "?robots-acceptance%2Fes%2Fsolo",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "?robots-acceptance%2Fnested%2Fcaf%C3%A9%20%26%20equals%3Dproof",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "?robots-acceptance%2Frenamed",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "sitemap.xml",
+      "status": 200,
+      "content_type": "application/xml"
+    },
+    {
+      "route": "",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "?about",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "?markdown",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "?robots-acceptance%2Fconflict",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "?robots-acceptance%2Fen",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "?robots-acceptance%2Fen%2Fonly",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "?robots-acceptance%2Fes",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "?robots-acceptance%2Fes%2Fsolo",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "?robots-acceptance%2Fnested%2Fcaf%C3%A9%20%26%20equals%3Dproof",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "sitemap.xml",
+      "status": 200,
+      "content_type": "application/xml"
+    },
+    {
+      "route": "sitemap.xml",
+      "status": 200,
+      "content_type": "application/xml"
+    },
+    {
+      "route": "sitemap.xml",
+      "status": 404,
+      "content_type": "text/plain"
+    },
+    {
+      "route": "?sitemap.xml",
+      "status": 404,
+      "content_type": "text/html"
+    },
+    {
+      "route": "robots.txt",
+      "status": 200,
+      "content_type": "text/plain"
+    },
+    {
+      "route": "sitemap.xml",
+      "status": 200,
+      "content_type": "application/xml"
+    },
+    {
+      "route": "",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "about",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "markdown",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "robots-acceptance/conflict",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "robots-acceptance/en",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "robots-acceptance/en/only",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "robots-acceptance/es",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "robots-acceptance/es/solo",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "robots-acceptance/nested/caf%C3%A9%20%26%20equals%3Dproof",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "?sitemap.xml",
+      "status": 200,
+      "content_type": "application/xml"
+    },
+    {
+      "route": "",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "about",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "markdown",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "robots-acceptance/conflict",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "robots-acceptance/en",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "robots-acceptance/en/only",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "robots-acceptance/es",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "robots-acceptance/es/solo",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "robots-acceptance/nested/caf%C3%A9%20%26%20equals%3Dproof",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "sitemap.xml?tracking=acceptance",
+      "status": 200,
+      "content_type": "application/xml"
+    },
+    {
+      "route": "",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "about",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "markdown",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "robots-acceptance/conflict",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "robots-acceptance/en",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "robots-acceptance/en/only",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "robots-acceptance/es",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "robots-acceptance/es/solo",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "robots-acceptance/nested/caf%C3%A9%20%26%20equals%3Dproof",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "sitemap.xml",
+      "status": 200,
+      "content_type": "application/xml"
+    },
+    {
+      "route": "",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "about",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "markdown",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "robots-acceptance/conflict",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "robots-acceptance/en",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "robots-acceptance/en/only",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "robots-acceptance/es",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "robots-acceptance/es/solo",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "robots-acceptance/nested/caf%C3%A9%20%26%20equals%3Dproof",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "config/config.yml",
+      "status": 403,
+      "content_type": "text/html"
+    },
+    {
+      "route": "content/index.md",
+      "status": 403,
+      "content_type": "text/html"
+    },
+    {
+      "route": "vendor/autoload.php",
+      "status": 403,
+      "content_type": "text/html"
+    },
+    {
+      "route": "plugins/PicoRobots/PicoRobots.php",
+      "status": 403,
+      "content_type": "text/html"
+    },
+    {
+      "route": "plugins/PicoRobots/endpoint.php",
+      "status": 403,
+      "content_type": "text/html"
+    },
+    {
+      "route": "plugins/PicoRobots/endpoint.php/sitemap.xml",
+      "status": 403,
+      "content_type": "text/html"
+    },
+    {
+      "route": "plugins/PicoRobots/theme/sitemap.twig",
+      "status": 403,
+      "content_type": "text/html"
+    },
+    {
+      "route": "?_robots-acceptance-private",
+      "status": 404,
+      "content_type": "text/html"
+    },
+    {
+      "route": "?robots-acceptance%2F404",
+      "status": 404,
+      "content_type": "text/html"
+    },
+    {
+      "route": "sitemap.xml",
+      "status": 200,
+      "content_type": "application/xml"
+    },
+    {
+      "route": "",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "about",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "markdown",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "robots-acceptance/conflict",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "robots-acceptance/en",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "robots-acceptance/en/only",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "robots-acceptance/es",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "robots-acceptance/es/solo",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "robots-acceptance/live",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "robots-acceptance/nested/caf%C3%A9%20%26%20equals%3Dproof",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "sitemap.xml",
+      "status": 200,
+      "content_type": "application/xml"
+    },
+    {
+      "route": "",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "about",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "markdown",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "robots-acceptance/conflict",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "robots-acceptance/en",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "robots-acceptance/en/only",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "robots-acceptance/es",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "robots-acceptance/es/solo",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "robots-acceptance/nested/caf%C3%A9%20%26%20equals%3Dproof",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "robots-acceptance/renamed",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "sitemap.xml",
+      "status": 200,
+      "content_type": "application/xml"
+    },
+    {
+      "route": "",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "about",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "markdown",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "robots-acceptance/conflict",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "robots-acceptance/en",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "robots-acceptance/en/only",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "robots-acceptance/es",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "robots-acceptance/es/solo",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "robots-acceptance/nested/caf%C3%A9%20%26%20equals%3Dproof",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "sitemap.xml",
+      "status": 200,
+      "content_type": "application/xml"
+    },
+    {
+      "route": "",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "about",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "markdown",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "robots-acceptance/conflict",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "robots-acceptance/en",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "robots-acceptance/en/only",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "robots-acceptance/es",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "robots-acceptance/es/solo",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "robots-acceptance/nested/caf%C3%A9%20%26%20equals%3Dproof",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "robots-acceptance/renamed",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "sitemap.xml",
+      "status": 200,
+      "content_type": "application/xml"
+    },
+    {
+      "route": "",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "about",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "markdown",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "robots-acceptance/conflict",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "robots-acceptance/en",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "robots-acceptance/en/only",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "robots-acceptance/es",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "robots-acceptance/es/solo",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "robots-acceptance/nested/caf%C3%A9%20%26%20equals%3Dproof",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "sitemap.xml",
+      "status": 200,
+      "content_type": "application/xml"
+    },
+    {
+      "route": "sitemap.xml",
+      "status": 200,
+      "content_type": "application/xml"
+    },
+    {
+      "route": "sitemap.xml",
+      "status": 404,
+      "content_type": "text/plain"
+    },
+    {
+      "route": "?sitemap.xml",
+      "status": 404,
+      "content_type": "text/html"
+    },
+    {
+      "route": "robots.txt",
+      "status": 200,
+      "content_type": "text/plain"
+    },
+    {
+      "route": "",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "sitemap.xml",
+      "status": 200,
+      "content_type": "application/xml"
+    },
+    {
+      "route": "",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "?about",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "?markdown",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "?robots-acceptance%2Fconflict",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "?robots-acceptance%2Fen",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "?robots-acceptance%2Fen%2Fonly",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "?robots-acceptance%2Fes",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "?robots-acceptance%2Fes%2Fsolo",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "?robots-acceptance%2Fnested%2Fcaf%C3%A9%20%26%20equals%3Dproof",
+      "status": 200,
+      "content_type": "text/html"
+    },
+    {
+      "route": "sitemap.xml",
+      "status": 404,
+      "content_type": "text/plain"
+    },
+    {
+      "route": "?sitemap.xml",
+      "status": 404,
+      "content_type": "text/html"
+    },
+    {
+      "route": "",
+      "status": 200,
+      "content_type": "text/html"
+    }
+  ],
+  "phases": [
+    {
+      "mode": "query",
+      "phase": "enabled-initial-bilingual",
+      "urls": [
+        "http://127.0.0.1:60948/",
+        "http://127.0.0.1:60948/?about",
+        "http://127.0.0.1:60948/?markdown",
+        "http://127.0.0.1:60948/?robots-acceptance%2Fconflict",
+        "http://127.0.0.1:60948/?robots-acceptance%2Fen",
+        "http://127.0.0.1:60948/?robots-acceptance%2Fen%2Fonly",
+        "http://127.0.0.1:60948/?robots-acceptance%2Fes",
+        "http://127.0.0.1:60948/?robots-acceptance%2Fes%2Fsolo",
+        "http://127.0.0.1:60948/?robots-acceptance%2Fnested%2Fcaf%C3%A9%20%26%20equals%3Dproof"
+      ],
+      "xml_sha256": "161b494a62a2dd3eeb954c1389bb92e7f7b18358173115bb41a0485e2b50aebe",
+      "server_pid": 19876
+    },
+    {
+      "mode": "query",
+      "phase": "query-endpoint",
+      "urls": [
+        "http://127.0.0.1:60948/",
+        "http://127.0.0.1:60948/?about",
+        "http://127.0.0.1:60948/?markdown",
+        "http://127.0.0.1:60948/?robots-acceptance%2Fconflict",
+        "http://127.0.0.1:60948/?robots-acceptance%2Fen",
+        "http://127.0.0.1:60948/?robots-acceptance%2Fen%2Fonly",
+        "http://127.0.0.1:60948/?robots-acceptance%2Fes",
+        "http://127.0.0.1:60948/?robots-acceptance%2Fes%2Fsolo",
+        "http://127.0.0.1:60948/?robots-acceptance%2Fnested%2Fcaf%C3%A9%20%26%20equals%3Dproof"
+      ],
+      "xml_sha256": "161b494a62a2dd3eeb954c1389bb92e7f7b18358173115bb41a0485e2b50aebe",
+      "server_pid": 19876
+    },
+    {
+      "mode": "query",
+      "phase": "tracking-does-not-change-canonicals",
+      "urls": [
+        "http://127.0.0.1:60948/",
+        "http://127.0.0.1:60948/?about",
+        "http://127.0.0.1:60948/?markdown",
+        "http://127.0.0.1:60948/?robots-acceptance%2Fconflict",
+        "http://127.0.0.1:60948/?robots-acceptance%2Fen",
+        "http://127.0.0.1:60948/?robots-acceptance%2Fen%2Fonly",
+        "http://127.0.0.1:60948/?robots-acceptance%2Fes",
+        "http://127.0.0.1:60948/?robots-acceptance%2Fes%2Fsolo",
+        "http://127.0.0.1:60948/?robots-acceptance%2Fnested%2Fcaf%C3%A9%20%26%20equals%3Dproof"
+      ],
+      "xml_sha256": "161b494a62a2dd3eeb954c1389bb92e7f7b18358173115bb41a0485e2b50aebe",
+      "server_pid": 19876
+    },
+    {
+      "mode": "query",
+      "phase": "configured-base-ignores-spoofed-host",
+      "urls": [
+        "http://127.0.0.1:60948/",
+        "http://127.0.0.1:60948/?about",
+        "http://127.0.0.1:60948/?markdown",
+        "http://127.0.0.1:60948/?robots-acceptance%2Fconflict",
+        "http://127.0.0.1:60948/?robots-acceptance%2Fen",
+        "http://127.0.0.1:60948/?robots-acceptance%2Fen%2Fonly",
+        "http://127.0.0.1:60948/?robots-acceptance%2Fes",
+        "http://127.0.0.1:60948/?robots-acceptance%2Fes%2Fsolo",
+        "http://127.0.0.1:60948/?robots-acceptance%2Fnested%2Fcaf%C3%A9%20%26%20equals%3Dproof"
+      ],
+      "xml_sha256": "161b494a62a2dd3eeb954c1389bb92e7f7b18358173115bb41a0485e2b50aebe",
+      "server_pid": 19876
+    },
+    {
+      "mode": "query",
+      "phase": "live-added-without-restart",
+      "urls": [
+        "http://127.0.0.1:60948/",
+        "http://127.0.0.1:60948/?about",
+        "http://127.0.0.1:60948/?markdown",
+        "http://127.0.0.1:60948/?robots-acceptance%2Fconflict",
+        "http://127.0.0.1:60948/?robots-acceptance%2Fen",
+        "http://127.0.0.1:60948/?robots-acceptance%2Fen%2Fonly",
+        "http://127.0.0.1:60948/?robots-acceptance%2Fes",
+        "http://127.0.0.1:60948/?robots-acceptance%2Fes%2Fsolo",
+        "http://127.0.0.1:60948/?robots-acceptance%2Flive",
+        "http://127.0.0.1:60948/?robots-acceptance%2Fnested%2Fcaf%C3%A9%20%26%20equals%3Dproof"
+      ],
+      "xml_sha256": "ff63ac610d73e1af0a4593978099a0fc723a1100fbe2224e204ab608a3c68db1",
+      "server_pid": 19876
+    },
+    {
+      "mode": "query",
+      "phase": "live-renamed-old-url-removed",
+      "urls": [
+        "http://127.0.0.1:60948/",
+        "http://127.0.0.1:60948/?about",
+        "http://127.0.0.1:60948/?markdown",
+        "http://127.0.0.1:60948/?robots-acceptance%2Fconflict",
+        "http://127.0.0.1:60948/?robots-acceptance%2Fen",
+        "http://127.0.0.1:60948/?robots-acceptance%2Fen%2Fonly",
+        "http://127.0.0.1:60948/?robots-acceptance%2Fes",
+        "http://127.0.0.1:60948/?robots-acceptance%2Fes%2Fsolo",
+        "http://127.0.0.1:60948/?robots-acceptance%2Fnested%2Fcaf%C3%A9%20%26%20equals%3Dproof",
+        "http://127.0.0.1:60948/?robots-acceptance%2Frenamed"
+      ],
+      "xml_sha256": "75233a57dd29acc7d9e93642405a7b918f2e11849843ad453cbfe9e460c3dfe4",
+      "server_pid": 19876
+    },
+    {
+      "mode": "query",
+      "phase": "live-noindex-withdrawn",
+      "urls": [
+        "http://127.0.0.1:60948/",
+        "http://127.0.0.1:60948/?about",
+        "http://127.0.0.1:60948/?markdown",
+        "http://127.0.0.1:60948/?robots-acceptance%2Fconflict",
+        "http://127.0.0.1:60948/?robots-acceptance%2Fen",
+        "http://127.0.0.1:60948/?robots-acceptance%2Fen%2Fonly",
+        "http://127.0.0.1:60948/?robots-acceptance%2Fes",
+        "http://127.0.0.1:60948/?robots-acceptance%2Fes%2Fsolo",
+        "http://127.0.0.1:60948/?robots-acceptance%2Fnested%2Fcaf%C3%A9%20%26%20equals%3Dproof"
+      ],
+      "xml_sha256": "161b494a62a2dd3eeb954c1389bb92e7f7b18358173115bb41a0485e2b50aebe",
+      "server_pid": 19876
+    },
+    {
+      "mode": "query",
+      "phase": "live-public-again",
+      "urls": [
+        "http://127.0.0.1:60948/",
+        "http://127.0.0.1:60948/?about",
+        "http://127.0.0.1:60948/?markdown",
+        "http://127.0.0.1:60948/?robots-acceptance%2Fconflict",
+        "http://127.0.0.1:60948/?robots-acceptance%2Fen",
+        "http://127.0.0.1:60948/?robots-acceptance%2Fen%2Fonly",
+        "http://127.0.0.1:60948/?robots-acceptance%2Fes",
+        "http://127.0.0.1:60948/?robots-acceptance%2Fes%2Fsolo",
+        "http://127.0.0.1:60948/?robots-acceptance%2Fnested%2Fcaf%C3%A9%20%26%20equals%3Dproof",
+        "http://127.0.0.1:60948/?robots-acceptance%2Frenamed"
+      ],
+      "xml_sha256": "79e1bc7a230c2c01f075a75738350ef09e776779a9f4a944488ae7fc6df70c23",
+      "server_pid": 19876
+    },
+    {
+      "mode": "query",
+      "phase": "live-deleted-withdrawn",
+      "urls": [
+        "http://127.0.0.1:60948/",
+        "http://127.0.0.1:60948/?about",
+        "http://127.0.0.1:60948/?markdown",
+        "http://127.0.0.1:60948/?robots-acceptance%2Fconflict",
+        "http://127.0.0.1:60948/?robots-acceptance%2Fen",
+        "http://127.0.0.1:60948/?robots-acceptance%2Fen%2Fonly",
+        "http://127.0.0.1:60948/?robots-acceptance%2Fes",
+        "http://127.0.0.1:60948/?robots-acceptance%2Fes%2Fsolo",
+        "http://127.0.0.1:60948/?robots-acceptance%2Fnested%2Fcaf%C3%A9%20%26%20equals%3Dproof"
+      ],
+      "xml_sha256": "161b494a62a2dd3eeb954c1389bb92e7f7b18358173115bb41a0485e2b50aebe",
+      "server_pid": 19876
+    },
+    {
+      "mode": "query",
+      "phase": "static-owner-preserved-and-plugin-disabled",
+      "static_sha256": "ae3c1bf2b43ec7d6e530c638b4aae1cafd7aaf11ddf6135d2c43902e7ac81399",
+      "robots_sha256": "923cdd5accc1574026b0d39029f848a7fa149396d216b58d65d0c0c9bdf89c6b",
+      "server_pid": 19876
+    },
+    {
+      "mode": "rewrite",
+      "phase": "enabled-initial-bilingual",
+      "urls": [
+        "http://127.0.0.1:60948/",
+        "http://127.0.0.1:60948/about",
+        "http://127.0.0.1:60948/markdown",
+        "http://127.0.0.1:60948/robots-acceptance/conflict",
+        "http://127.0.0.1:60948/robots-acceptance/en",
+        "http://127.0.0.1:60948/robots-acceptance/en/only",
+        "http://127.0.0.1:60948/robots-acceptance/es",
+        "http://127.0.0.1:60948/robots-acceptance/es/solo",
+        "http://127.0.0.1:60948/robots-acceptance/nested/caf%C3%A9%20%26%20equals%3Dproof"
+      ],
+      "xml_sha256": "47a1e651a4287e8c1988b749752d8c7607e848ea15925741af1ca2ff6c133f52",
+      "server_pid": 19876
+    },
+    {
+      "mode": "rewrite",
+      "phase": "query-endpoint",
+      "urls": [
+        "http://127.0.0.1:60948/",
+        "http://127.0.0.1:60948/about",
+        "http://127.0.0.1:60948/markdown",
+        "http://127.0.0.1:60948/robots-acceptance/conflict",
+        "http://127.0.0.1:60948/robots-acceptance/en",
+        "http://127.0.0.1:60948/robots-acceptance/en/only",
+        "http://127.0.0.1:60948/robots-acceptance/es",
+        "http://127.0.0.1:60948/robots-acceptance/es/solo",
+        "http://127.0.0.1:60948/robots-acceptance/nested/caf%C3%A9%20%26%20equals%3Dproof"
+      ],
+      "xml_sha256": "47a1e651a4287e8c1988b749752d8c7607e848ea15925741af1ca2ff6c133f52",
+      "server_pid": 19876
+    },
+    {
+      "mode": "rewrite",
+      "phase": "tracking-does-not-change-canonicals",
+      "urls": [
+        "http://127.0.0.1:60948/",
+        "http://127.0.0.1:60948/about",
+        "http://127.0.0.1:60948/markdown",
+        "http://127.0.0.1:60948/robots-acceptance/conflict",
+        "http://127.0.0.1:60948/robots-acceptance/en",
+        "http://127.0.0.1:60948/robots-acceptance/en/only",
+        "http://127.0.0.1:60948/robots-acceptance/es",
+        "http://127.0.0.1:60948/robots-acceptance/es/solo",
+        "http://127.0.0.1:60948/robots-acceptance/nested/caf%C3%A9%20%26%20equals%3Dproof"
+      ],
+      "xml_sha256": "47a1e651a4287e8c1988b749752d8c7607e848ea15925741af1ca2ff6c133f52",
+      "server_pid": 19876
+    },
+    {
+      "mode": "rewrite",
+      "phase": "configured-base-ignores-spoofed-host",
+      "urls": [
+        "http://127.0.0.1:60948/",
+        "http://127.0.0.1:60948/about",
+        "http://127.0.0.1:60948/markdown",
+        "http://127.0.0.1:60948/robots-acceptance/conflict",
+        "http://127.0.0.1:60948/robots-acceptance/en",
+        "http://127.0.0.1:60948/robots-acceptance/en/only",
+        "http://127.0.0.1:60948/robots-acceptance/es",
+        "http://127.0.0.1:60948/robots-acceptance/es/solo",
+        "http://127.0.0.1:60948/robots-acceptance/nested/caf%C3%A9%20%26%20equals%3Dproof"
+      ],
+      "xml_sha256": "47a1e651a4287e8c1988b749752d8c7607e848ea15925741af1ca2ff6c133f52",
+      "server_pid": 19876
+    },
+    {
+      "mode": "rewrite",
+      "phase": "live-added-without-restart",
+      "urls": [
+        "http://127.0.0.1:60948/",
+        "http://127.0.0.1:60948/about",
+        "http://127.0.0.1:60948/markdown",
+        "http://127.0.0.1:60948/robots-acceptance/conflict",
+        "http://127.0.0.1:60948/robots-acceptance/en",
+        "http://127.0.0.1:60948/robots-acceptance/en/only",
+        "http://127.0.0.1:60948/robots-acceptance/es",
+        "http://127.0.0.1:60948/robots-acceptance/es/solo",
+        "http://127.0.0.1:60948/robots-acceptance/live",
+        "http://127.0.0.1:60948/robots-acceptance/nested/caf%C3%A9%20%26%20equals%3Dproof"
+      ],
+      "xml_sha256": "1fc5b21643b8efd6051fb8bc00394dd57da0a1264911d7c0a6095edd4b8a74c0",
+      "server_pid": 19876
+    },
+    {
+      "mode": "rewrite",
+      "phase": "live-renamed-old-url-removed",
+      "urls": [
+        "http://127.0.0.1:60948/",
+        "http://127.0.0.1:60948/about",
+        "http://127.0.0.1:60948/markdown",
+        "http://127.0.0.1:60948/robots-acceptance/conflict",
+        "http://127.0.0.1:60948/robots-acceptance/en",
+        "http://127.0.0.1:60948/robots-acceptance/en/only",
+        "http://127.0.0.1:60948/robots-acceptance/es",
+        "http://127.0.0.1:60948/robots-acceptance/es/solo",
+        "http://127.0.0.1:60948/robots-acceptance/nested/caf%C3%A9%20%26%20equals%3Dproof",
+        "http://127.0.0.1:60948/robots-acceptance/renamed"
+      ],
+      "xml_sha256": "4bb3557c1710e842688bf2fe8f9adcafdfb928becc10538082de849d60ee940c",
+      "server_pid": 19876
+    },
+    {
+      "mode": "rewrite",
+      "phase": "live-noindex-withdrawn",
+      "urls": [
+        "http://127.0.0.1:60948/",
+        "http://127.0.0.1:60948/about",
+        "http://127.0.0.1:60948/markdown",
+        "http://127.0.0.1:60948/robots-acceptance/conflict",
+        "http://127.0.0.1:60948/robots-acceptance/en",
+        "http://127.0.0.1:60948/robots-acceptance/en/only",
+        "http://127.0.0.1:60948/robots-acceptance/es",
+        "http://127.0.0.1:60948/robots-acceptance/es/solo",
+        "http://127.0.0.1:60948/robots-acceptance/nested/caf%C3%A9%20%26%20equals%3Dproof"
+      ],
+      "xml_sha256": "47a1e651a4287e8c1988b749752d8c7607e848ea15925741af1ca2ff6c133f52",
+      "server_pid": 19876
+    },
+    {
+      "mode": "rewrite",
+      "phase": "live-public-again",
+      "urls": [
+        "http://127.0.0.1:60948/",
+        "http://127.0.0.1:60948/about",
+        "http://127.0.0.1:60948/markdown",
+        "http://127.0.0.1:60948/robots-acceptance/conflict",
+        "http://127.0.0.1:60948/robots-acceptance/en",
+        "http://127.0.0.1:60948/robots-acceptance/en/only",
+        "http://127.0.0.1:60948/robots-acceptance/es",
+        "http://127.0.0.1:60948/robots-acceptance/es/solo",
+        "http://127.0.0.1:60948/robots-acceptance/nested/caf%C3%A9%20%26%20equals%3Dproof",
+        "http://127.0.0.1:60948/robots-acceptance/renamed"
+      ],
+      "xml_sha256": "0973095809df9a7cdb2afdfc202e319de15a4741b48b784085c1da25f6fba4e9",
+      "server_pid": 19876
+    },
+    {
+      "mode": "rewrite",
+      "phase": "live-deleted-withdrawn",
+      "urls": [
+        "http://127.0.0.1:60948/",
+        "http://127.0.0.1:60948/about",
+        "http://127.0.0.1:60948/markdown",
+        "http://127.0.0.1:60948/robots-acceptance/conflict",
+        "http://127.0.0.1:60948/robots-acceptance/en",
+        "http://127.0.0.1:60948/robots-acceptance/en/only",
+        "http://127.0.0.1:60948/robots-acceptance/es",
+        "http://127.0.0.1:60948/robots-acceptance/es/solo",
+        "http://127.0.0.1:60948/robots-acceptance/nested/caf%C3%A9%20%26%20equals%3Dproof"
+      ],
+      "xml_sha256": "47a1e651a4287e8c1988b749752d8c7607e848ea15925741af1ca2ff6c133f52",
+      "server_pid": 19876
+    },
+    {
+      "mode": "rewrite",
+      "phase": "static-owner-preserved-and-plugin-disabled",
+      "static_sha256": "ae3c1bf2b43ec7d6e530c638b4aae1cafd7aaf11ddf6135d2c43902e7ac81399",
+      "robots_sha256": "923cdd5accc1574026b0d39029f848a7fa149396d216b58d65d0c0c9bdf89c6b",
+      "server_pid": 19876
+    },
+    {
+      "mode": "query",
+      "phase": "automatic-mode-matches-native-navigation",
+      "urls": [
+        "http://127.0.0.1:60948/",
+        "http://127.0.0.1:60948/?about",
+        "http://127.0.0.1:60948/?markdown",
+        "http://127.0.0.1:60948/?robots-acceptance%2Fconflict",
+        "http://127.0.0.1:60948/?robots-acceptance%2Fen",
+        "http://127.0.0.1:60948/?robots-acceptance%2Fen%2Fonly",
+        "http://127.0.0.1:60948/?robots-acceptance%2Fes",
+        "http://127.0.0.1:60948/?robots-acceptance%2Fes%2Fsolo",
+        "http://127.0.0.1:60948/?robots-acceptance%2Fnested%2Fcaf%C3%A9%20%26%20equals%3Dproof"
+      ],
+      "xml_sha256": "161b494a62a2dd3eeb954c1389bb92e7f7b18358173115bb41a0485e2b50aebe",
+      "server_pid": 19876
+    },
+    {
+      "phase": "plugin-physically-absent",
+      "server_pid": 19876
+    }
+  ],
+  "http_requests": 232,
+  "one_server_process_for_all_mutations": true,
+  "external_server_restarts_performed_by_test": 0,
+  "all_fixture_config_and_owner_file_bytes_restored": true,
+  "limits": [
+    "Synthetic owner/bilingual/access-control fixtures on a disposable copy; not production or a human session",
+    "Root mount only; no subdirectory-hosting claim",
+    "External profile process/container identity must be recorded by the server runner"
+  ],
+  "php_version": "8.4.28"
+}

@@ -19,8 +19,14 @@
     # Plugins still execute through Pico; their static assets remain public.
     RewriteRule ^(?!index\.php$).*\.(php[0-9]?|phtml|phar)(/|$) - [F,L,NC]
 
-    # Crawler documents are static files, never rendered Markdown pages.
-    # An absent optional sitemap or llms file must return a real 404.
+    # Optional PicoRobots endpoint; an owner's static sitemap always wins.
+    # The plugin-local adapter accepts XML only, including in query URL mode.
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} ^(.*/)sitemap\.xml$
+    RewriteCond %1plugins/PicoRobots/endpoint.php -f
+    RewriteRule ^sitemap\.xml$ plugins/PicoRobots/endpoint.php [END,QSA]
+
+    # Otherwise crawler documents are static files; absence is a real 404.
     RewriteRule ^(robots\.txt|sitemap\.xml|llms\.txt)$ - [L]
 
     # Enable URL rewriting
