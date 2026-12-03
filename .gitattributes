@@ -22,3 +22,4 @@
 *.json text eol=lf
 /robots.txt text eol=lf
 /cabros-demo/manual/llms.txt text eol=lf
+/plugins/PicoSearch/LICENSE text eol=lf

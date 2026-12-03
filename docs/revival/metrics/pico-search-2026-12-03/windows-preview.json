@@ -1,0 +1,295 @@
+{
+  "status": "pass",
+  "tested_implementation_commit": "a2a66844581bbd9ac53d6664e111fa055695e586",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "php_version": "8.4.28",
+  "input": {
+    "archive_sha256": "719d25b2de2b3a1f132ff2d8406db99be516d44c9a141c8e3a2e4baa49a1d235",
+    "candidate_source_commit": "1c9f353265ce14dcf42542e1afa43c612c9d66a1",
+    "builder_source_commit": "58d86d0f86925492ba967d3c7dcfc3907027d1f2",
+    "builder_source_dirty": false,
+    "plugin_files_sha256": {
+      "LICENSE": "a756e2ed49d99f1ed7c3de05ff846100fa49bfc33e67be0822a7d8fb8c27c2bf",
+      "PicoSearch.php": "0b392c8dd4b102fa229a6cbbd8b55a7280f0a84bbe6ac3c8cd79ba7f8b0d5d5c",
+      "README.md": "c034a46f86e19eee335769e7732590fcab2914fad5af03579351aaa98a073544",
+      "examples/content/en/search.md": "986771e3748fbe2612810408050032af3cc0130c046a787e16298dea9bf00fb8",
+      "examples/content/search.md": "a9925483514328b6d6a5351caa6c7b9abd035d66cccc27a0895a3a20c2906f84",
+      "theme/pico-search.twig": "cd7c01a973968fab37327a41d0bcd2969f0ccf13c0143d399054319dc658ddc9"
+    }
+  },
+  "http_requests": 116,
+  "http_phases": 48,
+  "browser_journeys": 24,
+  "browser_runs": [
+    {
+      "mode": "query",
+      "phase": "regular",
+      "disabled": false,
+      "javascriptEnabled": false,
+      "versions": {
+        "node": "v24.19.0",
+        "playwright": "1.65.1",
+        "chromium": "159.0.8154.6"
+      },
+      "journeys": 4,
+      "passed": 4,
+      "failures": []
+    },
+    {
+      "mode": "query",
+      "phase": "directory-index",
+      "disabled": false,
+      "javascriptEnabled": false,
+      "versions": {
+        "node": "v24.19.0",
+        "playwright": "1.65.1",
+        "chromium": "159.0.8154.6"
+      },
+      "journeys": 4,
+      "passed": 4,
+      "failures": []
+    },
+    {
+      "mode": "query",
+      "phase": "disabled",
+      "disabled": true,
+      "javascriptEnabled": false,
+      "versions": {
+        "node": "v24.19.0",
+        "playwright": "1.65.1",
+        "chromium": "159.0.8154.6"
+      },
+      "journeys": 4,
+      "passed": 4,
+      "failures": []
+    },
+    {
+      "mode": "rewrite",
+      "phase": "regular",
+      "disabled": false,
+      "javascriptEnabled": false,
+      "versions": {
+        "node": "v24.19.0",
+        "playwright": "1.65.1",
+        "chromium": "159.0.8154.6"
+      },
+      "journeys": 4,
+      "passed": 4,
+      "failures": []
+    },
+    {
+      "mode": "rewrite",
+      "phase": "directory-index",
+      "disabled": false,
+      "javascriptEnabled": false,
+      "versions": {
+        "node": "v24.19.0",
+        "playwright": "1.65.1",
+        "chromium": "159.0.8154.6"
+      },
+      "journeys": 4,
+      "passed": 4,
+      "failures": []
+    },
+    {
+      "mode": "rewrite",
+      "phase": "disabled",
+      "disabled": true,
+      "javascriptEnabled": false,
+      "versions": {
+        "node": "v24.19.0",
+        "playwright": "1.65.1",
+        "chromium": "159.0.8154.6"
+      },
+      "journeys": 4,
+      "passed": 4,
+      "failures": []
+    }
+  ],
+  "representative_results": [
+    {
+      "mode": "query",
+      "language": "en",
+      "query": "Your first page",
+      "first_result": "en/learn/first-page",
+      "result_ids": null
+    },
+    {
+      "mode": "query",
+      "language": "es",
+      "query": "Tu primera página",
+      "first_result": "aprender/primera-pagina",
+      "result_ids": null
+    },
+    {
+      "mode": "query",
+      "language": "en",
+      "query": "processor",
+      "first_result": "en/learn/first-page",
+      "result_ids": [
+        "en/learn/first-page"
+      ]
+    },
+    {
+      "mode": "query",
+      "language": "es",
+      "query": "procesador",
+      "first_result": "aprender/primera-pagina",
+      "result_ids": [
+        "aprender/primera-pagina"
+      ]
+    },
+    {
+      "mode": "query",
+      "language": "en",
+      "query": "sharedlanguageneedle",
+      "first_result": "index",
+      "result_ids": [
+        "index",
+        "search-acceptance/english-outside"
+      ]
+    },
+    {
+      "mode": "query",
+      "language": "es",
+      "query": "sharedlanguageneedle",
+      "first_result": "search-acceptance/spanish",
+      "result_ids": [
+        "search-acceptance/spanish"
+      ]
+    },
+    {
+      "mode": "query",
+      "language": "es",
+      "query": "unmarkedownerneedle",
+      "first_result": "search-acceptance/unmarked",
+      "result_ids": [
+        "search-acceptance/unmarked"
+      ]
+    },
+    {
+      "mode": "query",
+      "language": "en",
+      "query": "unmarkedownerneedle",
+      "first_result": null,
+      "result_ids": []
+    },
+    {
+      "mode": "query",
+      "language": "en",
+      "query": "Your first page",
+      "first_result": "en/learn/first-page",
+      "result_ids": null
+    },
+    {
+      "mode": "query",
+      "language": "en",
+      "query": "Your first page",
+      "first_result": "en/learn/first-page",
+      "result_ids": null
+    },
+    {
+      "mode": "rewrite",
+      "language": "en",
+      "query": "Your first page",
+      "first_result": "en/learn/first-page",
+      "result_ids": null
+    },
+    {
+      "mode": "rewrite",
+      "language": "es",
+      "query": "Tu primera página",
+      "first_result": "aprender/primera-pagina",
+      "result_ids": null
+    },
+    {
+      "mode": "rewrite",
+      "language": "en",
+      "query": "processor",
+      "first_result": "en/learn/first-page",
+      "result_ids": [
+        "en/learn/first-page"
+      ]
+    },
+    {
+      "mode": "rewrite",
+      "language": "es",
+      "query": "procesador",
+      "first_result": "aprender/primera-pagina",
+      "result_ids": [
+        "aprender/primera-pagina"
+      ]
+    },
+    {
+      "mode": "rewrite",
+      "language": "en",
+      "query": "sharedlanguageneedle",
+      "first_result": "index",
+      "result_ids": [
+        "index",
+        "search-acceptance/english-outside"
+      ]
+    },
+    {
+      "mode": "rewrite",
+      "language": "es",
+      "query": "sharedlanguageneedle",
+      "first_result": "search-acceptance/spanish",
+      "result_ids": [
+        "search-acceptance/spanish"
+      ]
+    },
+    {
+      "mode": "rewrite",
+      "language": "es",
+      "query": "unmarkedownerneedle",
+      "first_result": "search-acceptance/unmarked",
+      "result_ids": [
+        "search-acceptance/unmarked"
+      ]
+    },
+    {
+      "mode": "rewrite",
+      "language": "en",
+      "query": "unmarkedownerneedle",
+      "first_result": null,
+      "result_ids": []
+    },
+    {
+      "mode": "rewrite",
+      "language": "en",
+      "query": "Your first page",
+      "first_result": "en/learn/first-page",
+      "result_ids": null
+    },
+    {
+      "mode": "rewrite",
+      "language": "en",
+      "query": "Your first page",
+      "first_result": "en/learn/first-page",
+      "result_ids": null
+    }
+  ],
+  "asserted_coverage": [
+    "title/body ranking",
+    "declared language including English root and outside en/",
+    "unmarked Spanish fallback",
+    "hidden/underscore/dot/404/YAML-error/noindex/none/Sitemap:false/Search:false/config exclusions",
+    "final inventory pruning",
+    "YAML and placeholder values not searched",
+    "actual shipped Markdown examples",
+    "no-JS GET submit and result click in EN/ES and both URL modes",
+    "directory-index aliases with default and explicit configuration",
+    "empty/zero results and literal 0",
+    "disabled retained-page fallback",
+    "array/invalid UTF-8/control input",
+    "XSS escaping with global autoescape enabled and disabled"
+  ],
+  "one_server_process": true,
+  "source_archive_unchanged": true,
+  "native_engine_unchanged": true,
+  "limits": [
+    "Disposable editorial copy and synthetic fixtures; no production or human-session claim",
+    "Loopback development router at a root mount; no production server-profile claim"
+  ]
+}

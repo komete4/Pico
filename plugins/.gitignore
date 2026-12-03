@@ -1,5 +1,7 @@
-# Third-party installations stay local; PicoRobots is an optional tracked port.
+# Third-party installations stay local; these are optional tracked ports.
 *
 !DummyPlugin.php
 !PicoRobots/
 !PicoRobots/**
+!PicoSearch/
+!PicoSearch/**

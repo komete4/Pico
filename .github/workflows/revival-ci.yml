@@ -74,6 +74,14 @@ jobs:
           python3 scripts/build-cabros.py --output artifacts/cabros-theme-repeat
           cmp artifacts/cabros-theme/pico-theme-cabros.zip artifacts/cabros-theme-repeat/pico-theme-cabros.zip
           python3 tests/cabros-package.py --archive artifacts/cabros-theme/pico-theme-cabros.zip --native-archive dist/pico-revival-candidate.zip --output artifacts/cabros-package.json
+      - name: Optional bilingual search on a real editorial package
+        run: |
+          php -l plugins/PicoSearch/PicoSearch.php
+          native_sha=$(sha256sum dist/pico-revival-candidate.zip | cut -d' ' -f1)
+          python3 scripts/build-lab.py --archive dist/pico-revival-candidate.zip \
+            --artifact-sha256 "$native_sha" --theme cabros --editorial --output artifacts/search-editorial
+          python3 tests/search-site.py --archive artifacts/search-editorial/pico-lab-manual.zip \
+            --output artifacts/search-php-${{ matrix.php }}.json
       - name: Representative historical migration and directory rollback
         if: ${{ matrix.php == '8.4' }}
         run: |
