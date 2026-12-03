@@ -6,6 +6,7 @@ operator. A temporary Apache instance tests the candidate before applying the
 changes to the active read-only bind mount from its host side.
 """
 import argparse
+import difflib
 import fcntl
 import hashlib
 from html.parser import HTMLParser
@@ -28,6 +29,8 @@ THEME_SYNC = "e790f36e8574df6629ef2a629903c7be855356ff"
 REV = "ceac40f3781c1c69b926f9e36d1875166de5aefc"
 HOST = "https://pico.gks.es"
 REPO = "https://github.com/komete4/Pico.git"
+CSS = "themes/cabros/style.css"
+HOME_TEMPLATE = "themes/cabros/home.twig"
 
 def require(ok, message):
     if not ok:
@@ -76,7 +79,7 @@ def shipped_file(git, source):
     require(hashlib.sha256(data).hexdigest() == expected, "No coincide el archivo del ZIP original: " + source)
     return data
 
-def plan(root, repo, integrated=None):
+def plan(root, repo, integrated=None, review=None):
     def git(*args):
         return run("git", "-C", str(repo), *args)
     plugin = git("ls-tree", "-r", "--name-only", REV, "plugins/PicoRobots").decode().splitlines()
@@ -89,10 +92,15 @@ def plan(root, repo, integrated=None):
         sources[target] = path
     require(read_path(root, "sitemap.xml") is None, "Ya hay un sitemap.xml estático. Revisarlo antes de activar el dinámico.")
     work = {}
-    for name, src in sources.items():
+    # Check the CSS before its home template so a deferred layout stays paired.
+    for name, src in sorted(sources.items(), key=lambda item: item[0] != CSS):
         current = read_path(root, name)
         desired = git("show", REV + ":" + src)
         if current == desired:
+            continue
+        if name == HOME_TEMPLATE and review is not None and CSS in review:
+            require(current is not None, "Falta la plantilla de portada publicada.")
+            review[name] = (current, desired)
             continue
         if current is not None and (integrated or {}).get(name) == hashlib.sha256(current).hexdigest():
             continue
@@ -108,16 +116,35 @@ def plan(root, repo, integrated=None):
             if current.replace(b"\r\n", b"\n") not in known:
                 message = "Edición local que necesita revisión: " + name
                 require(at_base and name.startswith(("themes/cabros/", "content/")), message)
-                if name == "themes/cabros/style.css" and hashlib.sha256(current).hexdigest() == "8df8caf0bbbf721bdb778efe6d0e840915bb63e10bac9607b8b8ca685007db2f":
-                    # The 1 December public snapshot already carried the PageSpeed layout.
-                    original = git("show", "5d974dbf7ed11fedde8aaae3fef84ee7925f3963:" + src)
+                local = current
+                crlf = False
+                if name == CSS:
+                    require(b"\0" not in current, "La hoja de estilo contiene datos binarios.")
+                    local = current.replace(b"\r\n", b"\n")
+                    crlf = b"\r\n" in current
+                    if (crlf and b"\n" in current.replace(b"\r\n", b"")) or b"\r" in local:
+                        if review is None:
+                            raise RuntimeError(message + " (finales de línea mezclados)")
+                        review[name] = (current, desired)
+                        continue
+                    if desired.endswith(b"\n") and local.startswith(desired):
+                        # The complete target stylesheet already precedes local overrides.
+                        continue
+                    prefixes = [v for v in known if v.endswith(b"\n") and local.startswith(v)]
+                    if prefixes:
+                        original = max(prefixes, key=len)
+                    elif hashlib.sha256(local).hexdigest() == "8df8caf0bbbf721bdb778efe6d0e840915bb63e10bac9607b8b8ca685007db2f":
+                        original = git("show", "5d974dbf7ed11fedde8aaae3fef84ee7925f3963:" + src)
                 with tempfile.TemporaryDirectory() as directory:
                     files = [Path(directory) / n for n in ("local", "base", "revival")]
-                    for file, data in zip(files, (current, original, desired)):
+                    for file, data in zip(files, (local, original, desired)):
                         file.write_bytes(data)
                     merge = subprocess.run(["git", "merge-file", "-p", *files], stdout=subprocess.PIPE)
+                    if name == CSS and review is not None and 1 <= merge.returncode <= 127:
+                        review[name] = (current, desired)
+                        continue
                     require(merge.returncode == 0, message)
-                    desired = merge.stdout
+                    desired = merge.stdout.replace(b"\n", b"\r\n") if crlf else merge.stdout
                 if desired == current:
                     continue
         work[name] = (current, desired)
@@ -138,6 +165,19 @@ def plan(root, repo, integrated=None):
     if not re.search(rb"(?im)^sitemap:[ \t]*https://pico\.gks\.es/sitemap\.xml[ \t\r]*$", robots):
         work["robots.txt"] = (robots, robots + (b"" if robots.endswith(b"\n") else b"\n") + directive + b"\n")
     return work
+
+def save_layout_review(backups, review):
+    patch = b"".join(line for name, (live, target) in sorted(review.items())
+                     for line in difflib.diff_bytes(difflib.unified_diff,
+                         live.splitlines(keepends=True), target.splitlines(keepends=True),
+                         ("publicado/" + name).encode(), ("revival/" + name).encode()))
+    digest = hashlib.sha256(patch).hexdigest()[:16]
+    path = backups / ("diseno-ceac40f-" + digest + ".diff")
+    if not path.exists():
+        with tempfile.NamedTemporaryFile(dir=backups, delete=False) as out:
+            out.write(patch)
+        os.replace(out.name, path)
+    print("Diseño local conservado. Diferencia para revisar:", path, flush=True)
 
 def mkdirs(directory):
     if directory.exists():
@@ -236,7 +276,7 @@ if(!preg_match('~^HTTP/\\S+ 200 ~',$http_response_header[0]??''))exit(1);echo $t
     finally:
         subprocess.run(["docker", "rm", "-f", cid], check=True, stdout=subprocess.DEVNULL)
 
-def main(site, backups):
+def main(site, backups, keep_layout=False):
     require(os.geteuid() == 0, "Ejecutar en el terminal del servidor como root.")
     for tool in ("git", "docker", "cp", "tar"):
         require(shutil.which(tool), "Falta el comando " + tool)
@@ -254,10 +294,15 @@ def main(site, backups):
             run("git", "-C", str(repo), "merge-base", "--is-ancestor", baseline, REV)
         receipt = backups / ("editorial-" + REV + ".json")
         previous = json.loads(receipt.read_text()) if receipt.is_file() else {}
-        work = plan(site, repo, previous)
+        review = {}
+        work = plan(site, repo, previous, review if keep_layout else None)
+        status = "PICO OK"
+        if review:
+            save_layout_review(backups, review)
+            status = "PICO PARCIAL (diseño local conservado)"
         if not work:
             count = verify(public, site)
-            print(f"PICO OK · ya actualizado · {count} URL en el sitemap.")
+            print(f"{status} · sin cambios nuevos · {count} URL en el sitemap · llms.txt verificado.")
             return
         hold = Path(tempfile.mkdtemp(prefix="revival-ceac40f-", dir=backups))
         archive = hold / "site.tar.gz"
@@ -270,6 +315,8 @@ def main(site, backups):
             replace(stage, name, old, new)
         rehearse(stage, info)
         require(container(site)["Id"] == info["Id"], "El contenedor de producción cambió durante el ensayo.")
+        for name, (live, _) in review.items():
+            require(read_path(stage, name) == live and read_path(site, name) == live, "El diseño cambió durante el ensayo: " + name)
         changed = []
         dirs = {d for n in work for d in (site / n).parents if site in d.parents and not d.exists()}
         try:
@@ -291,11 +338,13 @@ def main(site, backups):
                     directory.rmdir()
             print("Cambios de esta ejecución revertidos. Copia:", archive, flush=True)
             raise
-        print(f"PICO OK · ceac40f · {len(changed)} archivos actualizados · {count} URL en el sitemap.")
+        print(f"{status} · ceac40f · {len(changed)} archivos actualizados · {count} URL en el sitemap · llms.txt verificado.")
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("site", type=Path, help="Carpeta editorial montada en /var/www/html")
     parser.add_argument("backups", type=Path, help="Carpeta privada de copias en el host")
+    parser.add_argument("--conservar-diseno-en-conflicto", action="store_true",
+                        help="Si el CSS tiene un conflicto, conserva el CSS y la plantilla de portada, guarda sus diferencias y aplica el resto.")
     args = parser.parse_args()
-    main(args.site, args.backups)
+    main(args.site, args.backups, args.conservar_diseno_en_conflicto)
