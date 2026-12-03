@@ -1,0 +1,1508 @@
+{
+  "experiment_completed": true,
+  "input_archive_sha256": "5de2495c8433ea669f61dbb5fff679db31aa8681859e6267feb5836bf3ead7c7",
+  "native_source_commit": "47356b562b1efcf1bc63eee04beb5ff61c496f51",
+  "sources": {
+    "tags": {
+      "repository": "PontusHorn/Pico-Tags",
+      "revision": "197b50dd3cea5fe2174381f377afcf7774f4ec32",
+      "path": "PicoTags.php",
+      "blob": "1d7edf33fcc05317d84ff7554bca33eeab5bce01",
+      "sha256": "0759de0b0e6373bff4d2e26bd5d8d77c255d84c1e70b128eb893f9d82ae560b6",
+      "author": "Pontus Horn af Rantzien",
+      "license": "MIT; separate original LICENSE"
+    },
+    "tags_license": {
+      "repository": "PontusHorn/Pico-Tags",
+      "revision": "197b50dd3cea5fe2174381f377afcf7774f4ec32",
+      "path": "LICENSE",
+      "blob": "3b997fc04faea0ef3821d6f93e0598c18bee9ed3",
+      "sha256": "587581f2e95b80aa8e40320c1ad4288ce7f1e0a0c74b3ddf3e6f1f16b1ae3f47",
+      "copyright": "Copyright (c) 2015 Pontus Horn af Rantzien"
+    },
+    "pagination": {
+      "repository": "rewdy/Pico-Pagination",
+      "revision": "1d15849f4946c62490f25c3b33a3069ddc0d5649",
+      "path": "10-Pagination.php",
+      "blob": "94b81947871da698068c6f733981da3913c2480f",
+      "sha256": "bb7eec6b901e186df67f0110fe797ec68d6b2e7f329cb1a885715bd40b7a58b0",
+      "author": "Andrew Meyer",
+      "version": "1.7",
+      "license": "MIT declared by @license URL in PHP header; no standalone LICENSE in pinned repository tree"
+    }
+  },
+  "profiles": [
+    {
+      "profile": "baseline",
+      "installed_sha256": {},
+      "observations": [
+        {
+          "label": "query:home",
+          "url": "http://127.0.0.1:55981/",
+          "final_url": "http://127.0.0.1:55981/",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "filter": "",
+          "page_number": 1,
+          "total_pages": 1,
+          "post_ids": [
+            "posts/alpha-1",
+            "posts/beta-1",
+            "posts/alpha-2",
+            "posts/beta-2",
+            "posts/alpha-3",
+            "posts/alpha-4",
+            "posts/beta-3",
+            "posts/alpha-5",
+            "posts/beta-4",
+            "posts/alpha-6",
+            "posts/alpha-7"
+          ],
+          "links": {
+            "open-alpha": "http://127.0.0.1:55981/?tags%2Falpha",
+            "open-beta": "http://127.0.0.1:55981/?tags%2Fbeta"
+          }
+        },
+        {
+          "label": "query:alpha",
+          "url": "http://127.0.0.1:55981/?tags%2Falpha",
+          "final_url": "http://127.0.0.1:55981/?tags%2Falpha",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "filter": "alpha",
+          "page_number": 1,
+          "total_pages": 1,
+          "post_ids": [
+            "posts/alpha-1",
+            "posts/beta-1",
+            "posts/alpha-2",
+            "posts/beta-2",
+            "posts/alpha-3",
+            "posts/alpha-4",
+            "posts/beta-3",
+            "posts/alpha-5",
+            "posts/beta-4",
+            "posts/alpha-6",
+            "posts/alpha-7"
+          ],
+          "links": {
+            "open-alpha": "http://127.0.0.1:55981/?tags%2Falpha",
+            "open-beta": "http://127.0.0.1:55981/?tags%2Fbeta"
+          }
+        },
+        {
+          "label": "query:beta",
+          "url": "http://127.0.0.1:55981/?tags%2Fbeta",
+          "final_url": "http://127.0.0.1:55981/?tags%2Fbeta",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "filter": "beta",
+          "page_number": 1,
+          "total_pages": 1,
+          "post_ids": [
+            "posts/alpha-1",
+            "posts/beta-1",
+            "posts/alpha-2",
+            "posts/beta-2",
+            "posts/alpha-3",
+            "posts/alpha-4",
+            "posts/beta-3",
+            "posts/alpha-5",
+            "posts/beta-4",
+            "posts/alpha-6",
+            "posts/alpha-7"
+          ],
+          "links": {
+            "open-alpha": "http://127.0.0.1:55981/?tags%2Falpha",
+            "open-beta": "http://127.0.0.1:55981/?tags%2Fbeta"
+          }
+        },
+        {
+          "label": "rewrite:home",
+          "url": "http://127.0.0.1:55981/",
+          "final_url": "http://127.0.0.1:55981/",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "filter": "",
+          "page_number": 1,
+          "total_pages": 1,
+          "post_ids": [
+            "posts/alpha-1",
+            "posts/beta-1",
+            "posts/alpha-2",
+            "posts/beta-2",
+            "posts/alpha-3",
+            "posts/alpha-4",
+            "posts/beta-3",
+            "posts/alpha-5",
+            "posts/beta-4",
+            "posts/alpha-6",
+            "posts/alpha-7"
+          ],
+          "links": {
+            "open-alpha": "http://127.0.0.1:55981/tags/alpha",
+            "open-beta": "http://127.0.0.1:55981/tags/beta"
+          }
+        },
+        {
+          "label": "rewrite:alpha",
+          "url": "http://127.0.0.1:55981/tags/alpha",
+          "final_url": "http://127.0.0.1:55981/tags/alpha",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "filter": "alpha",
+          "page_number": 1,
+          "total_pages": 1,
+          "post_ids": [
+            "posts/alpha-1",
+            "posts/beta-1",
+            "posts/alpha-2",
+            "posts/beta-2",
+            "posts/alpha-3",
+            "posts/alpha-4",
+            "posts/beta-3",
+            "posts/alpha-5",
+            "posts/beta-4",
+            "posts/alpha-6",
+            "posts/alpha-7"
+          ],
+          "links": {
+            "open-alpha": "http://127.0.0.1:55981/tags/alpha",
+            "open-beta": "http://127.0.0.1:55981/tags/beta"
+          }
+        },
+        {
+          "label": "rewrite:beta",
+          "url": "http://127.0.0.1:55981/tags/beta",
+          "final_url": "http://127.0.0.1:55981/tags/beta",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "filter": "beta",
+          "page_number": 1,
+          "total_pages": 1,
+          "post_ids": [
+            "posts/alpha-1",
+            "posts/beta-1",
+            "posts/alpha-2",
+            "posts/beta-2",
+            "posts/alpha-3",
+            "posts/alpha-4",
+            "posts/beta-3",
+            "posts/alpha-5",
+            "posts/beta-4",
+            "posts/alpha-6",
+            "posts/alpha-7"
+          ],
+          "links": {
+            "open-alpha": "http://127.0.0.1:55981/tags/alpha",
+            "open-beta": "http://127.0.0.1:55981/tags/beta"
+          }
+        }
+      ],
+      "modes": [],
+      "server_pid": 24824,
+      "diagnostic_log_lines": [],
+      "native_engine_and_default_theme_unchanged": true
+    },
+    {
+      "profile": "original-tags",
+      "installed_sha256": {
+        "PicoTags.php": "0759de0b0e6373bff4d2e26bd5d8d77c255d84c1e70b128eb893f9d82ae560b6"
+      },
+      "observations": [
+        {
+          "label": "query:home",
+          "url": "http://127.0.0.1:55992/",
+          "final_url": "http://127.0.0.1:55992/",
+          "http_status": 500,
+          "content_type": "text/html; charset=UTF-8",
+          "filter": null,
+          "page_number": null,
+          "total_pages": null,
+          "post_ids": [],
+          "links": {},
+          "body_excerpt": ""
+        },
+        {
+          "label": "rewrite:home",
+          "url": "http://127.0.0.1:55992/",
+          "final_url": "http://127.0.0.1:55992/",
+          "http_status": 500,
+          "content_type": "text/html; charset=UTF-8",
+          "filter": null,
+          "page_number": null,
+          "total_pages": null,
+          "post_ids": [],
+          "links": {},
+          "body_excerpt": ""
+        }
+      ],
+      "modes": [],
+      "server_pid": 17400,
+      "diagnostic_log_lines": [
+        "[Thu Dec  3 16:23:03 2026] PHP Fatal error:  Uncaught RuntimeException: Plugins using an older API than version 4 found, but PicoDeprecated isn't loaded in <disposable-site>\\original-tags\\pico\\lib\\Pico.php:593",
+        "[Thu Dec  3 16:23:03 2026] PHP Fatal error:  Uncaught RuntimeException: Plugins using an older API than version 4 found, but PicoDeprecated isn't loaded in <disposable-site>\\original-tags\\pico\\lib\\Pico.php:593"
+      ],
+      "native_engine_and_default_theme_unchanged": true
+    },
+    {
+      "profile": "original-pagination",
+      "installed_sha256": {
+        "10-Pagination.php": "bb7eec6b901e186df67f0110fe797ec68d6b2e7f329cb1a885715bd40b7a58b0"
+      },
+      "observations": [
+        {
+          "label": "query:home",
+          "url": "http://127.0.0.1:56001/",
+          "final_url": "http://127.0.0.1:56001/",
+          "http_status": 500,
+          "content_type": "text/html; charset=UTF-8",
+          "filter": null,
+          "page_number": null,
+          "total_pages": null,
+          "post_ids": [],
+          "links": {},
+          "body_excerpt": ""
+        },
+        {
+          "label": "rewrite:home",
+          "url": "http://127.0.0.1:56001/",
+          "final_url": "http://127.0.0.1:56001/",
+          "http_status": 500,
+          "content_type": "text/html; charset=UTF-8",
+          "filter": null,
+          "page_number": null,
+          "total_pages": null,
+          "post_ids": [],
+          "links": {},
+          "body_excerpt": ""
+        }
+      ],
+      "modes": [],
+      "server_pid": 11504,
+      "diagnostic_log_lines": [
+        "[Thu Dec  3 16:23:05 2026] PHP Fatal error:  Uncaught RuntimeException: Plugins using an older API than version 4 found, but PicoDeprecated isn't loaded in <disposable-site>\\original-pagination\\pico\\lib\\Pico.php:593",
+        "[Thu Dec  3 16:23:05 2026] PHP Fatal error:  Uncaught RuntimeException: Plugins using an older API than version 4 found, but PicoDeprecated isn't loaded in <disposable-site>\\original-pagination\\pico\\lib\\Pico.php:593"
+      ],
+      "native_engine_and_default_theme_unchanged": true
+    },
+    {
+      "profile": "original-combined",
+      "installed_sha256": {
+        "PicoTags.php": "0759de0b0e6373bff4d2e26bd5d8d77c255d84c1e70b128eb893f9d82ae560b6",
+        "10-Pagination.php": "bb7eec6b901e186df67f0110fe797ec68d6b2e7f329cb1a885715bd40b7a58b0"
+      },
+      "observations": [
+        {
+          "label": "query:home",
+          "url": "http://127.0.0.1:56009/",
+          "final_url": "http://127.0.0.1:56009/",
+          "http_status": 500,
+          "content_type": "text/html; charset=UTF-8",
+          "filter": null,
+          "page_number": null,
+          "total_pages": null,
+          "post_ids": [],
+          "links": {},
+          "body_excerpt": ""
+        },
+        {
+          "label": "rewrite:home",
+          "url": "http://127.0.0.1:56009/",
+          "final_url": "http://127.0.0.1:56009/",
+          "http_status": 500,
+          "content_type": "text/html; charset=UTF-8",
+          "filter": null,
+          "page_number": null,
+          "total_pages": null,
+          "post_ids": [],
+          "links": {},
+          "body_excerpt": ""
+        }
+      ],
+      "modes": [],
+      "server_pid": 45640,
+      "diagnostic_log_lines": [
+        "[Thu Dec  3 16:23:07 2026] PHP Fatal error:  Uncaught RuntimeException: Plugins using an older API than version 4 found, but PicoDeprecated isn't loaded in <disposable-site>\\original-combined\\pico\\lib\\Pico.php:593",
+        "[Thu Dec  3 16:23:07 2026] PHP Fatal error:  Uncaught RuntimeException: Plugins using an older API than version 4 found, but PicoDeprecated isn't loaded in <disposable-site>\\original-combined\\pico\\lib\\Pico.php:593"
+      ],
+      "native_engine_and_default_theme_unchanged": true
+    },
+    {
+      "profile": "tags-control",
+      "installed_sha256": {
+        "PicoTags.php": "00bc4d868b618b268cf48d41b1c27f172013b498b838672376b39dcb6760ed0c"
+      },
+      "observations": [
+        {
+          "label": "query:home",
+          "url": "http://127.0.0.1:56019/",
+          "final_url": "http://127.0.0.1:56019/",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "filter": "",
+          "page_number": 1,
+          "total_pages": 1,
+          "post_ids": [
+            "posts/alpha-1",
+            "posts/beta-1",
+            "posts/alpha-2",
+            "posts/beta-2",
+            "posts/alpha-3",
+            "posts/alpha-4",
+            "posts/beta-3",
+            "posts/alpha-5",
+            "posts/beta-4",
+            "posts/alpha-6",
+            "posts/alpha-7"
+          ],
+          "links": {
+            "open-alpha": "http://127.0.0.1:56019/?tags%2Falpha",
+            "open-beta": "http://127.0.0.1:56019/?tags%2Fbeta"
+          }
+        },
+        {
+          "label": "query:alpha",
+          "url": "http://127.0.0.1:56019/?tags%2Falpha",
+          "final_url": "http://127.0.0.1:56019/?tags%2Falpha",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "filter": "alpha",
+          "page_number": 1,
+          "total_pages": 1,
+          "post_ids": [
+            "posts/alpha-1",
+            "posts/alpha-2",
+            "posts/alpha-3",
+            "posts/alpha-4",
+            "posts/alpha-5",
+            "posts/alpha-6",
+            "posts/alpha-7"
+          ],
+          "links": {
+            "open-alpha": "http://127.0.0.1:56019/?tags%2Falpha",
+            "open-beta": "http://127.0.0.1:56019/?tags%2Fbeta"
+          }
+        },
+        {
+          "label": "query:beta",
+          "url": "http://127.0.0.1:56019/?tags%2Fbeta",
+          "final_url": "http://127.0.0.1:56019/?tags%2Fbeta",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "filter": "beta",
+          "page_number": 1,
+          "total_pages": 1,
+          "post_ids": [
+            "posts/beta-1",
+            "posts/beta-2",
+            "posts/beta-3",
+            "posts/beta-4"
+          ],
+          "links": {
+            "open-alpha": "http://127.0.0.1:56019/?tags%2Falpha",
+            "open-beta": "http://127.0.0.1:56019/?tags%2Fbeta"
+          }
+        },
+        {
+          "label": "rewrite:home",
+          "url": "http://127.0.0.1:56019/",
+          "final_url": "http://127.0.0.1:56019/",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "filter": "",
+          "page_number": 1,
+          "total_pages": 1,
+          "post_ids": [
+            "posts/alpha-1",
+            "posts/beta-1",
+            "posts/alpha-2",
+            "posts/beta-2",
+            "posts/alpha-3",
+            "posts/alpha-4",
+            "posts/beta-3",
+            "posts/alpha-5",
+            "posts/beta-4",
+            "posts/alpha-6",
+            "posts/alpha-7"
+          ],
+          "links": {
+            "open-alpha": "http://127.0.0.1:56019/tags/alpha",
+            "open-beta": "http://127.0.0.1:56019/tags/beta"
+          }
+        },
+        {
+          "label": "rewrite:alpha",
+          "url": "http://127.0.0.1:56019/tags/alpha",
+          "final_url": "http://127.0.0.1:56019/tags/alpha",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "filter": "alpha",
+          "page_number": 1,
+          "total_pages": 1,
+          "post_ids": [
+            "posts/alpha-1",
+            "posts/alpha-2",
+            "posts/alpha-3",
+            "posts/alpha-4",
+            "posts/alpha-5",
+            "posts/alpha-6",
+            "posts/alpha-7"
+          ],
+          "links": {
+            "open-alpha": "http://127.0.0.1:56019/tags/alpha",
+            "open-beta": "http://127.0.0.1:56019/tags/beta"
+          }
+        },
+        {
+          "label": "rewrite:beta",
+          "url": "http://127.0.0.1:56019/tags/beta",
+          "final_url": "http://127.0.0.1:56019/tags/beta",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "filter": "beta",
+          "page_number": 1,
+          "total_pages": 1,
+          "post_ids": [
+            "posts/beta-1",
+            "posts/beta-2",
+            "posts/beta-3",
+            "posts/beta-4"
+          ],
+          "links": {
+            "open-alpha": "http://127.0.0.1:56019/tags/alpha",
+            "open-beta": "http://127.0.0.1:56019/tags/beta"
+          }
+        }
+      ],
+      "modes": [],
+      "server_pid": 4144,
+      "diagnostic_log_lines": [],
+      "native_engine_and_default_theme_unchanged": true
+    },
+    {
+      "profile": "pagination-control",
+      "installed_sha256": {
+        "10-Pagination.php": "cd6a4cf94de67da923425837aacd6259660eae097f67954a7ab8bd8984e02f9e"
+      },
+      "observations": [
+        {
+          "label": "query:home",
+          "url": "http://127.0.0.1:56039/",
+          "final_url": "http://127.0.0.1:56039/",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "filter": "",
+          "page_number": 1,
+          "total_pages": 3,
+          "post_ids": [
+            "posts/alpha-1",
+            "posts/beta-1",
+            "posts/alpha-2",
+            "posts/beta-2",
+            "posts/alpha-3"
+          ],
+          "links": {
+            "open-alpha": "http://127.0.0.1:56039/?tags%2Falpha",
+            "open-beta": "http://127.0.0.1:56039/?tags%2Fbeta",
+            "next_page_link": "http://127.0.0.1:56039/page/2"
+          }
+        },
+        {
+          "label": "query:alpha",
+          "url": "http://127.0.0.1:56039/?tags%2Falpha",
+          "final_url": "http://127.0.0.1:56039/?tags%2Falpha",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "filter": "alpha",
+          "page_number": 1,
+          "total_pages": 3,
+          "post_ids": [
+            "posts/alpha-1",
+            "posts/beta-1",
+            "posts/alpha-2",
+            "posts/beta-2",
+            "posts/alpha-3"
+          ],
+          "links": {
+            "open-alpha": "http://127.0.0.1:56039/?tags%2Falpha",
+            "open-beta": "http://127.0.0.1:56039/?tags%2Fbeta",
+            "next_page_link": "http://127.0.0.1:56039/page/2"
+          }
+        },
+        {
+          "label": "query:beta",
+          "url": "http://127.0.0.1:56039/?tags%2Fbeta",
+          "final_url": "http://127.0.0.1:56039/?tags%2Fbeta",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "filter": "beta",
+          "page_number": 1,
+          "total_pages": 3,
+          "post_ids": [
+            "posts/alpha-1",
+            "posts/beta-1",
+            "posts/alpha-2",
+            "posts/beta-2",
+            "posts/alpha-3"
+          ],
+          "links": {
+            "open-alpha": "http://127.0.0.1:56039/?tags%2Falpha",
+            "open-beta": "http://127.0.0.1:56039/?tags%2Fbeta",
+            "next_page_link": "http://127.0.0.1:56039/page/2"
+          }
+        },
+        {
+          "label": "query:global-next",
+          "url": "http://127.0.0.1:56039/page/2",
+          "final_url": "http://127.0.0.1:56039/page/2",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "filter": "",
+          "page_number": 2,
+          "total_pages": 3,
+          "post_ids": [
+            "posts/alpha-4",
+            "posts/beta-3",
+            "posts/alpha-5",
+            "posts/beta-4",
+            "posts/alpha-6"
+          ],
+          "links": {
+            "open-alpha": "http://127.0.0.1:56039/?tags%2Falpha",
+            "open-beta": "http://127.0.0.1:56039/?tags%2Fbeta",
+            "prev_page_link": "http://127.0.0.1:56039/page/1",
+            "next_page_link": "http://127.0.0.1:56039/page/3"
+          }
+        },
+        {
+          "label": "query:global-next",
+          "url": "http://127.0.0.1:56039/page/3",
+          "final_url": "http://127.0.0.1:56039/page/3",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "filter": "",
+          "page_number": 3,
+          "total_pages": 3,
+          "post_ids": [
+            "posts/alpha-7"
+          ],
+          "links": {
+            "open-alpha": "http://127.0.0.1:56039/?tags%2Falpha",
+            "open-beta": "http://127.0.0.1:56039/?tags%2Fbeta",
+            "prev_page_link": "http://127.0.0.1:56039/page/2"
+          }
+        },
+        {
+          "label": "rewrite:home",
+          "url": "http://127.0.0.1:56039/",
+          "final_url": "http://127.0.0.1:56039/",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "filter": "",
+          "page_number": 1,
+          "total_pages": 3,
+          "post_ids": [
+            "posts/alpha-1",
+            "posts/beta-1",
+            "posts/alpha-2",
+            "posts/beta-2",
+            "posts/alpha-3"
+          ],
+          "links": {
+            "open-alpha": "http://127.0.0.1:56039/tags/alpha",
+            "open-beta": "http://127.0.0.1:56039/tags/beta",
+            "next_page_link": "http://127.0.0.1:56039/page/2"
+          }
+        },
+        {
+          "label": "rewrite:alpha",
+          "url": "http://127.0.0.1:56039/tags/alpha",
+          "final_url": "http://127.0.0.1:56039/tags/alpha",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "filter": "alpha",
+          "page_number": 1,
+          "total_pages": 3,
+          "post_ids": [
+            "posts/alpha-1",
+            "posts/beta-1",
+            "posts/alpha-2",
+            "posts/beta-2",
+            "posts/alpha-3"
+          ],
+          "links": {
+            "open-alpha": "http://127.0.0.1:56039/tags/alpha",
+            "open-beta": "http://127.0.0.1:56039/tags/beta",
+            "next_page_link": "http://127.0.0.1:56039/page/2"
+          }
+        },
+        {
+          "label": "rewrite:beta",
+          "url": "http://127.0.0.1:56039/tags/beta",
+          "final_url": "http://127.0.0.1:56039/tags/beta",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "filter": "beta",
+          "page_number": 1,
+          "total_pages": 3,
+          "post_ids": [
+            "posts/alpha-1",
+            "posts/beta-1",
+            "posts/alpha-2",
+            "posts/beta-2",
+            "posts/alpha-3"
+          ],
+          "links": {
+            "open-alpha": "http://127.0.0.1:56039/tags/alpha",
+            "open-beta": "http://127.0.0.1:56039/tags/beta",
+            "next_page_link": "http://127.0.0.1:56039/page/2"
+          }
+        },
+        {
+          "label": "rewrite:global-next",
+          "url": "http://127.0.0.1:56039/page/2",
+          "final_url": "http://127.0.0.1:56039/page/2",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "filter": "",
+          "page_number": 2,
+          "total_pages": 3,
+          "post_ids": [
+            "posts/alpha-4",
+            "posts/beta-3",
+            "posts/alpha-5",
+            "posts/beta-4",
+            "posts/alpha-6"
+          ],
+          "links": {
+            "open-alpha": "http://127.0.0.1:56039/tags/alpha",
+            "open-beta": "http://127.0.0.1:56039/tags/beta",
+            "prev_page_link": "http://127.0.0.1:56039/page/1",
+            "next_page_link": "http://127.0.0.1:56039/page/3"
+          }
+        },
+        {
+          "label": "rewrite:global-next",
+          "url": "http://127.0.0.1:56039/page/3",
+          "final_url": "http://127.0.0.1:56039/page/3",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "filter": "",
+          "page_number": 3,
+          "total_pages": 3,
+          "post_ids": [
+            "posts/alpha-7"
+          ],
+          "links": {
+            "open-alpha": "http://127.0.0.1:56039/tags/alpha",
+            "open-beta": "http://127.0.0.1:56039/tags/beta",
+            "prev_page_link": "http://127.0.0.1:56039/page/2"
+          }
+        }
+      ],
+      "modes": [],
+      "server_pid": 35044,
+      "diagnostic_log_lines": [],
+      "native_engine_and_default_theme_unchanged": true
+    },
+    {
+      "profile": "combined",
+      "installed_sha256": {
+        "PicoTags.php": "00bc4d868b618b268cf48d41b1c27f172013b498b838672376b39dcb6760ed0c",
+        "10-Pagination.php": "cd6a4cf94de67da923425837aacd6259660eae097f67954a7ab8bd8984e02f9e"
+      },
+      "observations": [
+        {
+          "label": "query:home",
+          "url": "http://127.0.0.1:56054/",
+          "final_url": "http://127.0.0.1:56054/",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "filter": "",
+          "page_number": 1,
+          "total_pages": 3,
+          "post_ids": [
+            "posts/alpha-1",
+            "posts/beta-1",
+            "posts/alpha-2",
+            "posts/beta-2",
+            "posts/alpha-3"
+          ],
+          "links": {
+            "open-alpha": "http://127.0.0.1:56054/?tags%2Falpha",
+            "open-beta": "http://127.0.0.1:56054/?tags%2Fbeta",
+            "next_page_link": "http://127.0.0.1:56054/page/2"
+          }
+        },
+        {
+          "label": "query:alpha",
+          "url": "http://127.0.0.1:56054/?tags%2Falpha",
+          "final_url": "http://127.0.0.1:56054/?tags%2Falpha",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "filter": "alpha",
+          "page_number": 1,
+          "total_pages": 3,
+          "post_ids": [
+            "posts/alpha-1",
+            "posts/alpha-2",
+            "posts/alpha-3"
+          ],
+          "links": {
+            "open-alpha": "http://127.0.0.1:56054/?tags%2Falpha",
+            "open-beta": "http://127.0.0.1:56054/?tags%2Fbeta",
+            "next_page_link": "http://127.0.0.1:56054/page/2"
+          }
+        },
+        {
+          "label": "query:beta",
+          "url": "http://127.0.0.1:56054/?tags%2Fbeta",
+          "final_url": "http://127.0.0.1:56054/?tags%2Fbeta",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "filter": "beta",
+          "page_number": 1,
+          "total_pages": 3,
+          "post_ids": [
+            "posts/beta-1",
+            "posts/beta-2"
+          ],
+          "links": {
+            "open-alpha": "http://127.0.0.1:56054/?tags%2Falpha",
+            "open-beta": "http://127.0.0.1:56054/?tags%2Fbeta",
+            "next_page_link": "http://127.0.0.1:56054/page/2"
+          }
+        },
+        {
+          "label": "query:generated-next",
+          "url": "http://127.0.0.1:56054/page/2",
+          "final_url": "http://127.0.0.1:56054/page/2",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "filter": "",
+          "page_number": 2,
+          "total_pages": 3,
+          "post_ids": [
+            "posts/alpha-4",
+            "posts/beta-3",
+            "posts/alpha-5",
+            "posts/beta-4",
+            "posts/alpha-6"
+          ],
+          "links": {
+            "open-alpha": "http://127.0.0.1:56054/?tags%2Falpha",
+            "open-beta": "http://127.0.0.1:56054/?tags%2Fbeta",
+            "prev_page_link": "http://127.0.0.1:56054/page/1",
+            "next_page_link": "http://127.0.0.1:56054/page/3"
+          }
+        },
+        {
+          "label": "query:generated-prev",
+          "url": "http://127.0.0.1:56054/page/1",
+          "final_url": "http://127.0.0.1:56054/page/1",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "filter": "",
+          "page_number": 1,
+          "total_pages": 3,
+          "post_ids": [
+            "posts/alpha-1",
+            "posts/beta-1",
+            "posts/alpha-2",
+            "posts/beta-2",
+            "posts/alpha-3"
+          ],
+          "links": {
+            "open-alpha": "http://127.0.0.1:56054/?tags%2Falpha",
+            "open-beta": "http://127.0.0.1:56054/?tags%2Fbeta",
+            "next_page_link": "http://127.0.0.1:56054/page/2"
+          }
+        },
+        {
+          "label": "query:correct-tagged-page-2-control",
+          "url": "http://127.0.0.1:56054/?tags%2Falpha%2Fpage%2F2",
+          "final_url": "http://127.0.0.1:56054/?tags%2Falpha%2Fpage%2F2",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "filter": "alpha",
+          "page_number": 2,
+          "total_pages": 3,
+          "post_ids": [
+            "posts/alpha-4",
+            "posts/alpha-5",
+            "posts/alpha-6"
+          ],
+          "links": {
+            "open-alpha": "http://127.0.0.1:56054/?tags%2Falpha",
+            "open-beta": "http://127.0.0.1:56054/?tags%2Fbeta",
+            "prev_page_link": "http://127.0.0.1:56054/page/1",
+            "next_page_link": "http://127.0.0.1:56054/page/3"
+          }
+        },
+        {
+          "label": "rewrite:home",
+          "url": "http://127.0.0.1:56054/",
+          "final_url": "http://127.0.0.1:56054/",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "filter": "",
+          "page_number": 1,
+          "total_pages": 3,
+          "post_ids": [
+            "posts/alpha-1",
+            "posts/beta-1",
+            "posts/alpha-2",
+            "posts/beta-2",
+            "posts/alpha-3"
+          ],
+          "links": {
+            "open-alpha": "http://127.0.0.1:56054/tags/alpha",
+            "open-beta": "http://127.0.0.1:56054/tags/beta",
+            "next_page_link": "http://127.0.0.1:56054/page/2"
+          }
+        },
+        {
+          "label": "rewrite:alpha",
+          "url": "http://127.0.0.1:56054/tags/alpha",
+          "final_url": "http://127.0.0.1:56054/tags/alpha",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "filter": "alpha",
+          "page_number": 1,
+          "total_pages": 3,
+          "post_ids": [
+            "posts/alpha-1",
+            "posts/alpha-2",
+            "posts/alpha-3"
+          ],
+          "links": {
+            "open-alpha": "http://127.0.0.1:56054/tags/alpha",
+            "open-beta": "http://127.0.0.1:56054/tags/beta",
+            "next_page_link": "http://127.0.0.1:56054/page/2"
+          }
+        },
+        {
+          "label": "rewrite:beta",
+          "url": "http://127.0.0.1:56054/tags/beta",
+          "final_url": "http://127.0.0.1:56054/tags/beta",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "filter": "beta",
+          "page_number": 1,
+          "total_pages": 3,
+          "post_ids": [
+            "posts/beta-1",
+            "posts/beta-2"
+          ],
+          "links": {
+            "open-alpha": "http://127.0.0.1:56054/tags/alpha",
+            "open-beta": "http://127.0.0.1:56054/tags/beta",
+            "next_page_link": "http://127.0.0.1:56054/page/2"
+          }
+        },
+        {
+          "label": "rewrite:generated-next",
+          "url": "http://127.0.0.1:56054/page/2",
+          "final_url": "http://127.0.0.1:56054/page/2",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "filter": "",
+          "page_number": 2,
+          "total_pages": 3,
+          "post_ids": [
+            "posts/alpha-4",
+            "posts/beta-3",
+            "posts/alpha-5",
+            "posts/beta-4",
+            "posts/alpha-6"
+          ],
+          "links": {
+            "open-alpha": "http://127.0.0.1:56054/tags/alpha",
+            "open-beta": "http://127.0.0.1:56054/tags/beta",
+            "prev_page_link": "http://127.0.0.1:56054/page/1",
+            "next_page_link": "http://127.0.0.1:56054/page/3"
+          }
+        },
+        {
+          "label": "rewrite:generated-prev",
+          "url": "http://127.0.0.1:56054/page/1",
+          "final_url": "http://127.0.0.1:56054/page/1",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "filter": "",
+          "page_number": 1,
+          "total_pages": 3,
+          "post_ids": [
+            "posts/alpha-1",
+            "posts/beta-1",
+            "posts/alpha-2",
+            "posts/beta-2",
+            "posts/alpha-3"
+          ],
+          "links": {
+            "open-alpha": "http://127.0.0.1:56054/tags/alpha",
+            "open-beta": "http://127.0.0.1:56054/tags/beta",
+            "next_page_link": "http://127.0.0.1:56054/page/2"
+          }
+        },
+        {
+          "label": "rewrite:correct-tagged-page-2-control",
+          "url": "http://127.0.0.1:56054/tags/alpha/page/2",
+          "final_url": "http://127.0.0.1:56054/tags/alpha/page/2",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "filter": "alpha",
+          "page_number": 2,
+          "total_pages": 3,
+          "post_ids": [
+            "posts/alpha-4",
+            "posts/alpha-5",
+            "posts/alpha-6"
+          ],
+          "links": {
+            "open-alpha": "http://127.0.0.1:56054/tags/alpha",
+            "open-beta": "http://127.0.0.1:56054/tags/beta",
+            "prev_page_link": "http://127.0.0.1:56054/page/1",
+            "next_page_link": "http://127.0.0.1:56054/page/3"
+          }
+        }
+      ],
+      "modes": [
+        {
+          "mode": "query",
+          "tag_survives_generated_next": false,
+          "tag_survives_generated_prev": false,
+          "first_page_matches_expected": false,
+          "next_page_matches_expected": false,
+          "previous_matches_first_page": false,
+          "page_numbers_correct": true,
+          "reached_posts_keep_date_order": true,
+          "total_pages_correct": false,
+          "missing_alpha": [
+            "posts/alpha-7"
+          ],
+          "repeated_entries": [],
+          "other_tag_entries": [
+            "posts/beta-3",
+            "posts/beta-4"
+          ],
+          "other_tag_entries_on_return": [
+            "posts/beta-1",
+            "posts/beta-2"
+          ],
+          "manual_tagged_page_2": {
+            "filter": "alpha",
+            "post_ids": [
+              "posts/alpha-4",
+              "posts/alpha-5",
+              "posts/alpha-6"
+            ],
+            "total_pages": 3,
+            "missing_alpha_across_two_tagged_pages": [
+              "posts/alpha-7"
+            ]
+          },
+          "contract_passed": false
+        },
+        {
+          "mode": "rewrite",
+          "tag_survives_generated_next": false,
+          "tag_survives_generated_prev": false,
+          "first_page_matches_expected": false,
+          "next_page_matches_expected": false,
+          "previous_matches_first_page": false,
+          "page_numbers_correct": true,
+          "reached_posts_keep_date_order": true,
+          "total_pages_correct": false,
+          "missing_alpha": [
+            "posts/alpha-7"
+          ],
+          "repeated_entries": [],
+          "other_tag_entries": [
+            "posts/beta-3",
+            "posts/beta-4"
+          ],
+          "other_tag_entries_on_return": [
+            "posts/beta-1",
+            "posts/beta-2"
+          ],
+          "manual_tagged_page_2": {
+            "filter": "alpha",
+            "post_ids": [
+              "posts/alpha-4",
+              "posts/alpha-5",
+              "posts/alpha-6"
+            ],
+            "total_pages": 3,
+            "missing_alpha_across_two_tagged_pages": [
+              "posts/alpha-7"
+            ]
+          },
+          "contract_passed": false
+        }
+      ],
+      "server_pid": 22772,
+      "diagnostic_log_lines": [],
+      "native_engine_and_default_theme_unchanged": true
+    },
+    {
+      "profile": "unknown-filter",
+      "installed_sha256": {
+        "PicoTags.php": "00bc4d868b618b268cf48d41b1c27f172013b498b838672376b39dcb6760ed0c",
+        "10-Pagination.php": "cd6a4cf94de67da923425837aacd6259660eae097f67954a7ab8bd8984e02f9e"
+      },
+      "observations": [
+        {
+          "label": "query:home",
+          "url": "http://127.0.0.1:56094/",
+          "final_url": "http://127.0.0.1:56094/",
+          "http_status": 500,
+          "content_type": "text/html; charset=UTF-8",
+          "filter": null,
+          "page_number": null,
+          "total_pages": null,
+          "post_ids": [],
+          "links": {},
+          "body_excerpt": ""
+        },
+        {
+          "label": "rewrite:home",
+          "url": "http://127.0.0.1:56094/",
+          "final_url": "http://127.0.0.1:56094/",
+          "http_status": 500,
+          "content_type": "text/html; charset=UTF-8",
+          "filter": null,
+          "page_number": null,
+          "total_pages": null,
+          "post_ids": [],
+          "links": {},
+          "body_excerpt": ""
+        }
+      ],
+      "modes": [],
+      "server_pid": 12192,
+      "diagnostic_log_lines": [
+        "[Thu Dec  3 16:23:17 2026] PHP Fatal error:  Uncaught Twig\\Error\\SyntaxError: Unknown \"paginate\" filter in \"index.twig\" at line 11. in <disposable-site>\\unknown-filter\\pico\\themes\\pilot\\index.twig:11",
+        "[Thu Dec  3 16:23:17 2026] PHP Fatal error:  Uncaught Twig\\Error\\SyntaxError: Unknown \"paginate\" filter in \"index.twig\" at line 11. in <disposable-site>\\unknown-filter\\pico\\themes\\pilot\\index.twig:11"
+      ],
+      "native_engine_and_default_theme_unchanged": true
+    }
+  ],
+  "browser": [
+    {
+      "status": "completed",
+      "experiment_completed": true,
+      "flow_completed": true,
+      "mode": "query",
+      "javascriptEnabled": false,
+      "url": "http://127.0.0.1:56054/",
+      "versions": {
+        "node": "v24.19.0",
+        "playwright": "1.65.1",
+        "chromium": "159.0.8154.6"
+      },
+      "oracle": {
+        "tag": "alpha",
+        "post_ids": [
+          "posts/alpha-1",
+          "posts/alpha-2",
+          "posts/alpha-3",
+          "posts/alpha-4",
+          "posts/alpha-5",
+          "posts/alpha-6",
+          "posts/alpha-7"
+        ],
+        "limit": 5,
+        "total_pages": 2,
+        "first_page": [
+          "posts/alpha-1",
+          "posts/alpha-2",
+          "posts/alpha-3",
+          "posts/alpha-4",
+          "posts/alpha-5"
+        ],
+        "second_page": [
+          "posts/alpha-6",
+          "posts/alpha-7"
+        ]
+      },
+      "trace": [
+        {
+          "step": "home",
+          "url": "http://127.0.0.1:56054/",
+          "http_status": 200,
+          "filter": "",
+          "page_number": 1,
+          "total_pages": 3,
+          "post_ids": [
+            "posts/alpha-1",
+            "posts/beta-1",
+            "posts/alpha-2",
+            "posts/beta-2",
+            "posts/alpha-3"
+          ],
+          "next_href": "http://127.0.0.1:56054/page/2",
+          "next_url": "http://127.0.0.1:56054/page/2",
+          "prev_href": null,
+          "prev_url": null,
+          "screenshot": "home.png"
+        },
+        {
+          "step": "alpha",
+          "url": "http://127.0.0.1:56054/?tags%2Falpha",
+          "http_status": 200,
+          "filter": "alpha",
+          "page_number": 1,
+          "total_pages": 3,
+          "post_ids": [
+            "posts/alpha-1",
+            "posts/alpha-2",
+            "posts/alpha-3"
+          ],
+          "next_href": "http://127.0.0.1:56054/page/2",
+          "next_url": "http://127.0.0.1:56054/page/2",
+          "prev_href": null,
+          "prev_url": null,
+          "screenshot": "alpha.png"
+        },
+        {
+          "step": "next",
+          "url": "http://127.0.0.1:56054/page/2",
+          "http_status": 200,
+          "filter": "",
+          "page_number": 2,
+          "total_pages": 3,
+          "post_ids": [
+            "posts/alpha-4",
+            "posts/beta-3",
+            "posts/alpha-5",
+            "posts/beta-4",
+            "posts/alpha-6"
+          ],
+          "next_href": "http://127.0.0.1:56054/page/3",
+          "next_url": "http://127.0.0.1:56054/page/3",
+          "prev_href": "http://127.0.0.1:56054/page/1",
+          "prev_url": "http://127.0.0.1:56054/page/1",
+          "screenshot": "next.png"
+        },
+        {
+          "step": "prev",
+          "url": "http://127.0.0.1:56054/page/1",
+          "http_status": 200,
+          "filter": "",
+          "page_number": 1,
+          "total_pages": 3,
+          "post_ids": [
+            "posts/alpha-1",
+            "posts/beta-1",
+            "posts/alpha-2",
+            "posts/beta-2",
+            "posts/alpha-3"
+          ],
+          "next_href": "http://127.0.0.1:56054/page/2",
+          "next_url": "http://127.0.0.1:56054/page/2",
+          "prev_href": null,
+          "prev_url": null,
+          "screenshot": "prev.png"
+        }
+      ],
+      "blocked_actions": [],
+      "external_requests": [],
+      "harness_errors": [],
+      "limits": [
+        "Diagnostic legacy-plugin pilot on an isolated loopback copy, not a production port",
+        "Original links are clicked unchanged; incorrect tag/pagination behavior is recorded, not repaired",
+        "One desktop CSS viewport; no human usability or assistive-technology claim"
+      ],
+      "contract": {
+        "reached_posts_keep_date_order": true,
+        "tag_retained": false,
+        "no_other_tag": false,
+        "first_page_matches_expected": false,
+        "second_page_matches_expected": false,
+        "two_pages_for_tag": false,
+        "page_numbers": true,
+        "return_same_first_page": false,
+        "return_expected_first_page": false,
+        "no_forward_repeats": true,
+        "all_alpha_posts_reached": false
+      },
+      "coverage": {
+        "forward_post_ids": [
+          "posts/alpha-1",
+          "posts/alpha-2",
+          "posts/alpha-3",
+          "posts/alpha-4",
+          "posts/beta-3",
+          "posts/alpha-5",
+          "posts/beta-4",
+          "posts/alpha-6"
+        ],
+        "missing": [
+          "posts/alpha-7"
+        ],
+        "repeats": [],
+        "unexpected": [
+          "posts/beta-3",
+          "posts/beta-4"
+        ],
+        "note": "Coverage/repeats apply only to alpha + next; prev intentionally revisits the first page."
+      },
+      "contract_ok": false,
+      "diagnosis": "tag_pagination_contract_failed"
+    },
+    {
+      "status": "completed",
+      "experiment_completed": true,
+      "flow_completed": true,
+      "mode": "rewrite",
+      "javascriptEnabled": false,
+      "url": "http://127.0.0.1:56054/",
+      "versions": {
+        "node": "v24.19.0",
+        "playwright": "1.65.1",
+        "chromium": "159.0.8154.6"
+      },
+      "oracle": {
+        "tag": "alpha",
+        "post_ids": [
+          "posts/alpha-1",
+          "posts/alpha-2",
+          "posts/alpha-3",
+          "posts/alpha-4",
+          "posts/alpha-5",
+          "posts/alpha-6",
+          "posts/alpha-7"
+        ],
+        "limit": 5,
+        "total_pages": 2,
+        "first_page": [
+          "posts/alpha-1",
+          "posts/alpha-2",
+          "posts/alpha-3",
+          "posts/alpha-4",
+          "posts/alpha-5"
+        ],
+        "second_page": [
+          "posts/alpha-6",
+          "posts/alpha-7"
+        ]
+      },
+      "trace": [
+        {
+          "step": "home",
+          "url": "http://127.0.0.1:56054/",
+          "http_status": 200,
+          "filter": "",
+          "page_number": 1,
+          "total_pages": 3,
+          "post_ids": [
+            "posts/alpha-1",
+            "posts/beta-1",
+            "posts/alpha-2",
+            "posts/beta-2",
+            "posts/alpha-3"
+          ],
+          "next_href": "http://127.0.0.1:56054/page/2",
+          "next_url": "http://127.0.0.1:56054/page/2",
+          "prev_href": null,
+          "prev_url": null,
+          "screenshot": "home.png"
+        },
+        {
+          "step": "alpha",
+          "url": "http://127.0.0.1:56054/tags/alpha",
+          "http_status": 200,
+          "filter": "alpha",
+          "page_number": 1,
+          "total_pages": 3,
+          "post_ids": [
+            "posts/alpha-1",
+            "posts/alpha-2",
+            "posts/alpha-3"
+          ],
+          "next_href": "http://127.0.0.1:56054/page/2",
+          "next_url": "http://127.0.0.1:56054/page/2",
+          "prev_href": null,
+          "prev_url": null,
+          "screenshot": "alpha.png"
+        },
+        {
+          "step": "next",
+          "url": "http://127.0.0.1:56054/page/2",
+          "http_status": 200,
+          "filter": "",
+          "page_number": 2,
+          "total_pages": 3,
+          "post_ids": [
+            "posts/alpha-4",
+            "posts/beta-3",
+            "posts/alpha-5",
+            "posts/beta-4",
+            "posts/alpha-6"
+          ],
+          "next_href": "http://127.0.0.1:56054/page/3",
+          "next_url": "http://127.0.0.1:56054/page/3",
+          "prev_href": "http://127.0.0.1:56054/page/1",
+          "prev_url": "http://127.0.0.1:56054/page/1",
+          "screenshot": "next.png"
+        },
+        {
+          "step": "prev",
+          "url": "http://127.0.0.1:56054/page/1",
+          "http_status": 200,
+          "filter": "",
+          "page_number": 1,
+          "total_pages": 3,
+          "post_ids": [
+            "posts/alpha-1",
+            "posts/beta-1",
+            "posts/alpha-2",
+            "posts/beta-2",
+            "posts/alpha-3"
+          ],
+          "next_href": "http://127.0.0.1:56054/page/2",
+          "next_url": "http://127.0.0.1:56054/page/2",
+          "prev_href": null,
+          "prev_url": null,
+          "screenshot": "prev.png"
+        }
+      ],
+      "blocked_actions": [],
+      "external_requests": [],
+      "harness_errors": [],
+      "limits": [
+        "Diagnostic legacy-plugin pilot on an isolated loopback copy, not a production port",
+        "Original links are clicked unchanged; incorrect tag/pagination behavior is recorded, not repaired",
+        "One desktop CSS viewport; no human usability or assistive-technology claim"
+      ],
+      "contract": {
+        "reached_posts_keep_date_order": true,
+        "tag_retained": false,
+        "no_other_tag": false,
+        "first_page_matches_expected": false,
+        "second_page_matches_expected": false,
+        "two_pages_for_tag": false,
+        "page_numbers": true,
+        "return_same_first_page": false,
+        "return_expected_first_page": false,
+        "no_forward_repeats": true,
+        "all_alpha_posts_reached": false
+      },
+      "coverage": {
+        "forward_post_ids": [
+          "posts/alpha-1",
+          "posts/alpha-2",
+          "posts/alpha-3",
+          "posts/alpha-4",
+          "posts/beta-3",
+          "posts/alpha-5",
+          "posts/beta-4",
+          "posts/alpha-6"
+        ],
+        "missing": [
+          "posts/alpha-7"
+        ],
+        "repeats": [],
+        "unexpected": [
+          "posts/beta-3",
+          "posts/beta-4"
+        ],
+        "note": "Coverage/repeats apply only to alpha + next; prev intentionally revisits the first page."
+      },
+      "contract_ok": false,
+      "diagnosis": "tag_pagination_contract_failed"
+    }
+  ],
+  "fixture": {
+    "global_order": [
+      "posts/alpha-1",
+      "posts/beta-1",
+      "posts/alpha-2",
+      "posts/beta-2",
+      "posts/alpha-3",
+      "posts/alpha-4",
+      "posts/beta-3",
+      "posts/alpha-5",
+      "posts/beta-4",
+      "posts/alpha-6",
+      "posts/alpha-7"
+    ],
+    "alpha": [
+      "posts/alpha-1",
+      "posts/alpha-2",
+      "posts/alpha-3",
+      "posts/alpha-4",
+      "posts/alpha-5",
+      "posts/alpha-6",
+      "posts/alpha-7"
+    ],
+    "beta": [
+      "posts/beta-1",
+      "posts/beta-2",
+      "posts/beta-3",
+      "posts/beta-4"
+    ],
+    "limit": 5,
+    "expected_alpha_pages": [
+      [
+        "posts/alpha-1",
+        "posts/alpha-2",
+        "posts/alpha-3",
+        "posts/alpha-4",
+        "posts/alpha-5"
+      ],
+      [
+        "posts/alpha-6",
+        "posts/alpha-7"
+      ]
+    ],
+    "expected_alpha_total_pages": 2
+  },
+  "diagnostic_changes": {
+    "tags": [
+      "API_VERSION=4",
+      "onPagesLoaded signature",
+      "onTwigRegistered passed environment",
+      "Twig\\TwigFunction",
+      "Tags/Filter meta-header mapping direction"
+    ],
+    "pagination": [
+      "API_VERSION=4",
+      "onPagesLoaded signature",
+      "onPageRendering API4 signature"
+    ]
+  },
+  "pagination_logic_changed": false,
+  "limits": [
+    "Synthetic dated blog on a verified native copy; no production or human-session claim",
+    "Loopback development router only; no Apache/Nginx/K4 acceptance",
+    "Temporary compatibility shims are diagnostics, not production plugin ports",
+    "Original upstream source is downloaded and checksum-verified, not vendored in this repository"
+  ],
+  "php_version": "8.4.28",
+  "input_archive_unchanged": true,
+  "http_combined_contract_passed": false,
+  "browser_combined_contract_passed": false,
+  "combined_contract_passed": false,
+  "decision": {
+    "tags": "adapt API4/Twig3 compatibility",
+    "pagination": "adapt API4 compatibility and tagged filtering/count/link semantics"
+  },
+  "receipt": {
+    "recorded_date": "2026-12-03",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "raw_harness_report_sha256": "6c5c0f28bc26d8de572d37db413883924ecb0b5dce54f2c84ce0a831be574e8f",
+    "recipe_files_sha256": {
+      "tests/pilots/tags-pagination.py": "3dafe99b931045c4b940ed2d4116e1d94a00893194dc439aaccf90de38bca67f",
+      "tests/browser/tags-pagination.mjs": "7f8b37aec4792228cfca4eb9739239ba5245fd620271814474d43bfd068887a1"
+    },
+    "query_mode_screenshots_sha256": {
+      "browser-query/alpha.png": "bcbd9c7d0981d724d05ace7dded0f320d77a8ed971c4f5f3e37446d58bd931be",
+      "browser-query/next.png": "c86ea6d39b948e2330476b1a545c3e8c9e72655a7da044254660a74e5a2f1ece",
+      "browser-query/prev.png": "7a7eb40b88310d2b060ec37bda92b3128b7629533f056659f84a207041fa61e4"
+    },
+    "note": "Measured final run plus receipt metadata. Earlier harness setup failures are excluded; temporary compatibility shims are not production ports."
+  }
+}
