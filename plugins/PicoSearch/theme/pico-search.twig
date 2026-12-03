@@ -1,6 +1,7 @@
 {# Pico Search, adapted from Pontus Horn's MIT plugin. CabrOS page-block integration. #}
 {% extends 'index.twig' %}
 {% block page %}
+{% autoescape 'html' %}
 {% set es = pico_search.language == 'es' %}
 <article class="prose">
     <h1>{{ es ? 'Buscar en el manual' : 'Search the handbook' }}</h1>
@@ -26,4 +27,5 @@
     <p data-pico-search-state="none">{{ es ? 'No hay resultados para' : 'No results for' }} “{{ search_terms }}”.</p>
     {% endif %}
 </article>
+{% endautoescape %}
 {% endblock %}

@@ -99,12 +99,12 @@ def install_fixtures(site):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(page(title, language, body, extra), encoding="utf-8", newline="\n")
 
-    for language, identifier, title, unavailable in [
-        ("es", "search", "Buscar", "La búsqueda no está disponible en este sitio."),
-        ("en", "en/search", "Search", "Search is unavailable on this site."),
-    ]:
-        add(identifier, title, language, unavailable + "\n\nexcludedsearchneedle",
-            "Translations: {es: search, en: en/search}\nRobots: noindex\n")
+    for identifier in ("search", "en/search"):
+        source = site / "plugins/PicoSearch/examples/content" / (identifier + ".md")
+        destination = site / "content" / (identifier + ".md")
+        assert source.is_file() and not destination.exists(), "Install the actual optional example without replacing owner content"
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        destination.write_bytes(source.read_bytes() + b"\n\nexcludedsearchneedle\n")
     home = site / "content/index.md"
     text = home.read_text(encoding="utf-8")
     assert re.search(r"(?m)^Language: en$", text), "Use the actual English editorial root"
@@ -166,9 +166,11 @@ def run(args):
                 port = probe.getsockname()[1]
             base = f"http://127.0.0.1:{port}/"
 
-            def configure(rewrite, enabled, english_route=None):
+            def configure(rewrite, enabled, english_route=None, autoescape=None):
                 text = re.sub(r"(?m)^base_url:.*$", "base_url: " + base, original_config)
                 text = re.sub(r"(?m)^rewrite_url:.*$", "rewrite_url: " + str(rewrite).lower(), text)
+                if autoescape is not None:
+                    text = re.sub(r"(?m)^(\s*)autoescape:.*$", r"\g<1>autoescape: " + str(autoescape).lower(), text)
                 if (site / "content/en/search/index.md").is_file():
                     text = text.replace("page: en/search, label: Search", "page: en/search/index, label: Search")
                 if enabled is not None:
@@ -276,6 +278,11 @@ def run(args):
                         attack = '\"><script>picoSearchInjected=1</script>'
                         _, body = expect("en", attack, rewrite, ids=[], state="none")
                         assert "<script>picoSearchInjected" not in body, "Search query must stay escaped"
+                        configure(rewrite, True, autoescape=False)
+                        _, body = expect("en", attack, rewrite, ids=[], state="none")
+                        report["phases"][-1]["global_autoescape"] = False
+                        assert "<script>picoSearchInjected" not in body, "Search query remains escaped with global autoescape disabled"
+                        configure(rewrite, True)
                         doc, _, _ = request(canonical(base, "en/search", rewrite) + ("?" if rewrite else "&") + "q%5B%5D=array")
                         assert "empty" in doc.states and not doc.results, "Array query must not warn or search arbitrary metadata"
                         for malformed in ("q=%FF", "q=line%0Abreak"):
