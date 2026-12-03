@@ -21,7 +21,10 @@ import time
 import urllib.request
 import xml.etree.ElementTree as ET
 
-BASE = "7ef71c23e230e7a668f7097a312d7e8ba70df32e"
+# Published parent of the 1 December editorial ZIP. Its two shipped theme
+# overrides can be recovered byte for byte from the subsequent public sync.
+BASE = "902cd36287b41fdb431b6804151a192ec41d0a7c"
+THEME_SYNC = "e790f36e8574df6629ef2a629903c7be855356ff"
 REV = "ceac40f3781c1c69b926f9e36d1875166de5aefc"
 HOST = "https://pico.gks.es"
 REPO = "https://github.com/komete4/Pico.git"
@@ -59,6 +62,20 @@ def read_path(root, name):
     require(path.is_file() and path.stat().st_nlink == 1, "Revisar archivo especial: " + name)
     return path.read_bytes()
 
+def shipped_file(git, source):
+    if source not in ("themes/cabros/index.twig", "themes/cabros/style.css"):
+        return git("show", BASE + ":" + source)
+    data = git("show", THEME_SYNC + ":" + source)
+    if source.endswith(".css"):
+        # The public sync appended its documentation width rules to the ZIP CSS.
+        data, marker, _ = data.partition(b"\n/* Pico Lab: ancho de documentacion */")
+        require(bool(marker), "No se reconoce la hoja de estilo editorial de origen.")
+        expected = "28dc47c3ad7a6600611e22b76af6686fd4777398b9d4cf8f47f2ce887d2e42ef"
+    else:
+        expected = "2b9bff6883cd135ad7a67e22457ce9e5c879255fb160ad59baf88e484c0be4ba"
+    require(hashlib.sha256(data).hexdigest() == expected, "No coincide el archivo del ZIP original: " + source)
+    return data
+
 def plan(root, repo, integrated=None):
     def git(*args):
         return run("git", "-C", str(repo), *args)
@@ -84,17 +101,19 @@ def plan(root, repo, integrated=None):
             require(not at_base, "Falta un archivo editorial que ya existía: " + name)
         else:
             history = git("log", "--format=%H", BASE + ".." + REV, "--", src).decode().splitlines()
-            known = {git("show", rev + ":" + src) for rev in [BASE] + history if git("ls-tree", rev, "--", src)}
+            original = shipped_file(git, src) if at_base else None
+            known = {git("show", rev + ":" + src) for rev in history if git("ls-tree", rev, "--", src)}
+            if at_base:
+                known.add(original)
             if current.replace(b"\r\n", b"\n") not in known:
                 message = "Edición local que necesita revisión: " + name
                 require(at_base and name.startswith(("themes/cabros/", "content/")), message)
-                base = BASE
                 if name == "themes/cabros/style.css" and hashlib.sha256(current).hexdigest() == "8df8caf0bbbf721bdb778efe6d0e840915bb63e10bac9607b8b8ca685007db2f":
                     # The 1 December public snapshot already carried the PageSpeed layout.
-                    base = "5d974dbf7ed11fedde8aaae3fef84ee7925f3963"
+                    original = git("show", "5d974dbf7ed11fedde8aaae3fef84ee7925f3963:" + src)
                 with tempfile.TemporaryDirectory() as directory:
                     files = [Path(directory) / n for n in ("local", "base", "revival")]
-                    for file, data in zip(files, (current, git("show", base + ":" + src), desired)):
+                    for file, data in zip(files, (current, original, desired)):
                         file.write_bytes(data)
                     merge = subprocess.run(["git", "merge-file", "-p", *files], stdout=subprocess.PIPE)
                     require(merge.returncode == 0, message)
@@ -231,6 +250,8 @@ def main(site, backups):
         run("git", "init", "--bare", "-q", str(repo))
         run("git", "-C", str(repo), "fetch", "--quiet", "--no-tags", REPO, "refs/heads/revival")
         run("git", "-C", str(repo), "merge-base", "--is-ancestor", REV, "FETCH_HEAD")
+        for baseline in (BASE, THEME_SYNC):
+            run("git", "-C", str(repo), "merge-base", "--is-ancestor", baseline, REV)
         receipt = backups / ("editorial-" + REV + ".json")
         previous = json.loads(receipt.read_text()) if receipt.is_file() else {}
         work = plan(site, repo, previous)
