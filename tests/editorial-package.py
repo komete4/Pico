@@ -20,6 +20,37 @@ spec.loader.exec_module(manual)
 builder = manual.builder
 
 
+def native_llms_404(archive, temporary, php):
+    destination = temporary / "native"
+    builder.inputs.unpack(archive, destination)
+    site = destination / "pico"
+    assert not (site / "llms.txt").exists(), "Native Pico must not ship Pico Lab's index"
+    with socket.socket() as probe:
+        probe.bind(("127.0.0.1", 0))
+        port = probe.getsockname()[1]
+    with (temporary / "native-php.log").open("w+", encoding="utf-8") as log:
+        server = subprocess.Popen([php, "-S", f"127.0.0.1:{port}", "-t", str(site),
+                                   str(ROOT / "scripts/preview.php")], stdout=log, stderr=log)
+        try:
+            for attempt in range(80):
+                try:
+                    with urllib.request.urlopen(f"http://127.0.0.1:{port}/llms.txt", timeout=2):
+                        raise AssertionError("Missing native llms.txt returned success")
+                except urllib.error.HTTPError as response:
+                    with response:
+                        assert response.code == 404
+                        assert response.headers.get_content_type() == "text/plain"
+                        assert response.read() == b"Not found"
+                    return True
+                except (OSError, urllib.error.URLError):
+                    assert server.poll() is None, "Native preview exited before responding"
+                    time.sleep(.1)
+            raise AssertionError("Native preview did not start")
+        finally:
+            server.terminate()
+            server.wait(timeout=15)
+
+
 def check(args):
     archive = Path(args.archive).resolve()
     native_archive = Path(args.native_archive).resolve()
@@ -43,12 +74,28 @@ def check(args):
         assert manifest["overlay_source_dirty"] == overlay["dirty"]
         published_overlay = {name: builder.digest(data.replace(b"\r\n", b"\n"))
                              for name, data in overlay["files"].items()
-                             if name.startswith(("content/", "config/", "assets/"))}
+                             if name.startswith(("content/", "config/", "assets/")) or name == "llms.txt"}
         assert manifest["overlay_files_sha256"] == published_overlay
         assert manifest["overlay_tree_sha256"] == builder.digest(
             json.dumps(published_overlay, sort_keys=True, separators=(",", ":")).encode())
         assert manifest["native_engine_preserved"]
         site = unpacked / "pico"
+        llms_bytes = (site / "llms.txt").read_bytes()
+        llms_text = llms_bytes.decode("utf-8")
+        assert llms_bytes == overlay["files"]["llms.txt"].replace(b"\r\n", b"\n")
+        assert len(llms_bytes) < 2048 and llms_text.startswith("# Pico Revival")
+        assert len(re.findall(r"(?m)^# ", llms_text)) == 1 and "```" not in llms_text
+        llms_links = re.findall(r"(?m)^- \[[^\]]+\]\((https://[^\s)]+)\)", llms_text)
+        guide_links = {
+            "https://pico.gks.es/?en%2Finstall": "en",
+            "https://pico.gks.es/?en%2Flearn%2Ffirst-page": "en",
+            "https://pico.gks.es/?instalar": "es",
+            "https://pico.gks.es/?aprender%2Fprimera-pagina": "es",
+        }
+        assert set(llms_links) == set(guide_links) | {
+            "https://github.com/komete4/Pico/releases/tag/revival-v0.1.0-beta.1"}
+        assert len(llms_links) == 5
+        native_missing_index = native_llms_404(native_archive, stage, php)
         with zipfile.ZipFile(native_archive) as native:
             original = json.loads(native.read("pico/build-manifest.json"))
             assert original == json.loads((unpacked / "candidate-build-manifest.json").read_text(encoding="utf-8"))
@@ -127,6 +174,16 @@ def check(args):
                         time.sleep(.1)
                 else:
                     raise RuntimeError("Editorial preview did not start")
+                with urllib.request.urlopen(base + "llms.txt", timeout=10) as response:
+                    assert response.status == 200 and response.headers.get_content_type() == "text/plain"
+                    assert response.read() == llms_bytes, "Serve the exact packaged Markdown, not HTML"
+                for public_url, language in guide_links.items():
+                    local_url = base + public_url.removeprefix("https://pico.gks.es/")
+                    with urllib.request.urlopen(local_url, timeout=10) as response:
+                        assert response.status == 200
+                        body = response.read().decode("utf-8")
+                    assert re.search(r'<html\s+lang="' + language + '"', body), public_url
+                    assert manual.Document(body).canonical == [local_url], public_url
                 for identifier, language in [("index", "en"), ("es", "es"), ("manual", "en"), ("manual-es", "es")]:
                     url = base + ("" if identifier == "index" else "?" + identifier)
                     with urllib.request.urlopen(url, timeout=10) as response:
@@ -166,6 +223,9 @@ def check(args):
         report = {"status": "pass", "archive_sha256": builder.digest(archive.read_bytes()),
                   "native_archive_sha256": native_sha, "markdown_pages": 71, "overlay_markdown_pages": 14,
                   "overlay_translation_pairs": 7, "editorial_http_checks": 4,
+                  "llms_sha256": builder.digest(llms_bytes), "llms_bytes": len(llms_bytes),
+                  "llms_http_status": 200, "llms_content_type": "text/plain",
+                  "llms_guide_links": guide_links, "native_llms_404": native_missing_index,
                   "native_files_preserved": len(engine_files), "byte_reproducible": True,
                   "wrong_theme_rejected": True, "selected_profile": "editorial",
                   "builder_source_dirty": manifest["builder_source_dirty"],

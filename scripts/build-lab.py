@@ -94,9 +94,10 @@ def build(args):
         for content_source, normalized in content_sources:
             for name, data in sorted(content_source["files"].items()):
                 relative = PurePosixPath(name)
-                if relative.parts[0] not in extensions:
+                editorial_index = content_source is overlay and name == "llms.txt"
+                if relative.parts[0] not in extensions and not editorial_index:
                     continue
-                if relative.suffix.lower() not in extensions[relative.parts[0]]:
+                if not editorial_index and relative.suffix.lower() not in extensions[relative.parts[0]]:
                     raise SystemExit("Unsupported demo file type: " + name)
                 if relative.parts[:2] == ("themes", "default") or name in original_engine:
                     raise SystemExit("Demo may not replace native engine or default theme: " + name)

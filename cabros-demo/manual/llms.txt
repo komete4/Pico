@@ -1,0 +1,19 @@
+# Pico Revival — Pico Lab
+
+> An independent, experimental fork of Pico CMS: your website is a folder of Markdown files. Original authorship and the MIT license are preserved.
+
+The public beta is **0.1.0-beta.1**. Use the maintained guide in the reader's language. Installation instructions live in those guides, not in this index. The prepared release ZIPs include Pico's libraries; GitHub's source-code ZIP is not the installable distribution.
+
+## English
+
+- [Install the public beta](https://pico.gks.es/?en%2Finstall): Choose a prepared package, verify it and install on compatible PHP hosting.
+- [Publish your first Markdown page](https://pico.gks.es/?en%2Flearn%2Ffirst-page): The first-page exercise, including editing, checking its URL and restoring a copy.
+
+## Español
+
+- [Instalar la beta pública](https://pico.gks.es/?instalar): Elegir el paquete preparado, verificarlo e instalarlo en un alojamiento PHP compatible.
+- [Publicar tu primera página Markdown](https://pico.gks.es/?aprender%2Fprimera-pagina): El ejercicio de primera página, edición, comprobación de su URL y restauración de una copia.
+
+## Public release
+
+- [Pico Revival 0.1.0-beta.1](https://github.com/komete4/Pico/releases/tag/revival-v0.1.0-beta.1): Experimental prerelease, prepared downloads, SHA256SUMS, requirements and issue reporting.
