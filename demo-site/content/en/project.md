@@ -68,11 +68,9 @@ code, prepare a branch from `revival`, a bounded change and its verification.
 Historical `master` is preserved without this revival's corrections.
 Contributing does not create a support schedule or authorize deployment.
 
-## Before calling it a beta
+## Trying the public beta
 
-Each beta must identify its source, package, hashes, checks and limits. Check
-your copy's manifest and instructions before installing; experimental does not
-promise stability or universal compatibility.
+[0.1.0-beta.1](https://github.com/komete4/Pico/releases/tag/revival-v0.1.0-beta.1) includes the native starter, the bilingual website and checksums for both downloads. Follow the [installation guide](%base_url%?en/install) to choose a package and verify its SHA-256. The [journal](%base_url%?en/journal) records subsequent work on the development branch.
 
 The owner edited `?hola`, but its Markdown is absent from this repository.
 The assisted session recovered the initial image's origin, but later live-site

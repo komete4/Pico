@@ -1,6 +1,7 @@
 # Optional tag archives: acceptance receipt
 
-Follow-up to [#52](https://github.com/komete4/Pico/issues/52), using the
+Integrated on December 4, 2026 in [PR #53](https://github.com/komete4/Pico/pull/53).
+This receipt covers [#52](https://github.com/komete4/Pico/issues/52), using the
 [#46 pilot](https://github.com/komete4/Pico/issues/46#issuecomment-7383315914).
 The pilot established two distinct failures: Pagination sliced the global
 inventory before Tags filtered it, and its next/previous links lost the archive.
@@ -204,5 +205,5 @@ Es una prueba sintética del router local de desarrollo. No acredita Apache,
 Nginx, K4, una sesión humana independiente ni una certificación de accesibilidad.
 Los autores y términos originales se conservan por separado: LICENSE de Pontus
 Horn af Rantzien en Tags, cabecera MIT de Andrew Meyer y NOTICE en Pagination.
-No se ha desplegado nada ni modificado ningún ZIP publicado. La PR queda para
-revisión y la issue permanece abierta.
+La [PR #53](https://github.com/komete4/Pico/pull/53) se integró en `revival`
+el 4 de diciembre de 2026 y quedó cerrada la [issue #52](https://github.com/komete4/Pico/issues/52).

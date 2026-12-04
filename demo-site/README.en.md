@@ -5,9 +5,13 @@ another product or a static-site generator. The API 4 Lab theme uses the native
 stylesheet, page metadata and ordinary HTML navigation. It needs no product
 JavaScript, remote font or external visual service.
 
+[Español](README.md) · [Read in English](https://pico.gks.es/) · [Leer en español](https://pico.gks.es/?es)
+
 ## Read or install it
 
-- [English installation guide](INSTALL.md) · [Spanish installation guide](INSTALAR.md).
+- [Download 0.1.0-beta.1](https://github.com/komete4/Pico/releases/tag/revival-v0.1.0-beta.1). Choose the bilingual website ZIP for this handbook or the native ZIP for the starter. Check the download against the release’s `SHA256SUMS`.
+- [Install the beta in English](https://pico.gks.es/?en%2Finstall) · [Instalar la beta en español](https://pico.gks.es/?instalar).
+- Build the manual from source with the [English](INSTALL.md) or [Spanish instructions](INSTALAR.md).
 - English home: `/`; Spanish home: `?es`.
 - English manual sections: `?en/learn`, `?en/reference`, `?en/maintain` and
   `?en/examples`; the original Spanish chapter routes are retained.
@@ -46,16 +50,10 @@ then adds the versioned demo and records hashes. The native starter remains
 a separate minimal option. The installed manual copy starts with
 `https://example.com/` and query routes; set its real URL before use.
 
-`config/config.yml` retains the proposed M003 address `https://pico.gks.es/`
-with rewriting enabled. A public website has been observed there, but its
-source commit, artifact hash and PHP version are unknown. Neither that address
-nor the source configuration identifies a frozen local package, proves who
-deployed it or authorizes a live change. Local copies need their own loopback URL.
-
-Earlier package/browser/container measurements keep their recorded source
-identities; they do not automatically apply to translated files or a later
-commit. No beta, stable release, public tag or deployment is declared by this
-translation. Preserve the archive's actual manifests and `SHA256SUMS`.
+Use a loopback URL to preview a local copy. The downloadable beta stays pinned
+to its release manifest. On the `revival` branch, the [plugin reference](content/en/reference/plugins.md)
+covers optional bilingual search, tags and pagination. The [SEO reference](content/en/reference/seo.md)
+covers the optional sitemap and the editorial `llms.txt` index.
 
 ## Editing and maintenance
 

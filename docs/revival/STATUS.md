@@ -1,5 +1,14 @@
 # Current status and evidence
 
+## Maintenance on demand · 2026-12-04
+
+The [demo](https://pico.gks.es/) and [experimental beta](https://github.com/komete4/Pico/releases/tag/revival-v0.1.0-beta.1)
+remain available. The beta packages and checksums are frozen at `1c9f353`.
+The [#53 merge](https://github.com/komete4/Pico/commit/eae32c44f57deeaddee66a47aa25da8fbd268291)
+adds Tags and Pagination to `revival`. The [acceptance receipt](TAGS-PAGINATION.md)
+records 200 HTTP checks per PHP version and 112 browser states with JavaScript disabled.
+The [roadmap](../../ROADMAP.md#current-position) records when work may resume.
+
 ## Native Coolify panel pilot · #31 · 2026-12-01
 
 The [EN](COOLIFY.md) / [ES](COOLIFY-ES.md) recipe records a completed, isolated

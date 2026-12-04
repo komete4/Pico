@@ -53,7 +53,7 @@ observations of browser zoom, GUI editing and assistive technologies. Automated
 reflow tests do not replace those observations. On 30 November, Issues were
 enabled in the fork and `revival` became its default branch. M005 verified the
 form chooser and private security channel; branch protections remain a proposal.
-No recovery beta, release or new tag has been published.
+At the close of that November entry, the first public beta was still in preparation.
 
 The site has been observed accessible at `https://pico.gks.es/`. The owner
 edited `?hola`, whose source file is absent from this repository. That
@@ -72,9 +72,13 @@ from the native installer. This website's navigation, metadata and images use
 the same public interfaces we explain. No engine feature is added merely to
 write the handbook.
 
-The [handbook record](https://github.com/komete4/Pico/blob/codex/pico-demo-manual/docs/revival/MANUAL.md)
+The [handbook record](https://github.com/komete4/Pico/blob/revival/docs/revival/MANUAL.md)
 describes the construction and validation of that work. M003 figures remain
 bound to their own commit; they do not measure the expanded ZIP. Your manual
 installation and observations will be recorded when they happen.
+
+## 1–4 December 2026
+
+On 1 December the fork published [0.1.0-beta.1](https://github.com/komete4/Pico/releases/tag/revival-v0.1.0-beta.1) with prepared native and bilingual website packages. The [installation guide](%base_url%?en/install) explains which ZIP to choose and how to verify it. Later changes on `revival` added [optional search, tags and pagination](%base_url%?en/reference/plugins), an [optional sitemap and an editorial guide index](%base_url%?en/reference/seo). The downloads on the release page keep their original contents.
 
 [Exact status and figures](https://github.com/komete4/Pico/blob/revival/docs/revival/STATUS.md) · [M003 evidence](https://github.com/komete4/Pico/blob/revival/docs/revival/MISSION003.md) · [Single roadmap](https://github.com/komete4/Pico/blob/revival/ROADMAP.md) · [Read about the project](%base_url%?en/project)

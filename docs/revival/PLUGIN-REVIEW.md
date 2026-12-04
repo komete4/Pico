@@ -1,6 +1,6 @@
 # Legacy Pico plugins: popularity, adoption and Revival candidates
 
-Research snapshot, 3 December 2026. [Issue #46](https://github.com/komete4/Pico/issues/46) tracks the compatibility review. The first proposed trial is **Pico Search** on the bilingual handbook, followed by **Pico Tags and Pico Pagination** on a blog index. For RSS, compare the original cookbook's template with Pico RssMaker before choosing an implementation.
+Research snapshot, 3 December 2026. [Issue #46](https://github.com/komete4/Pico/issues/46) tracks the compatibility review. The review led to [bilingual handbook search](https://github.com/komete4/Pico/pull/51) and [paginated tag archives](https://github.com/komete4/Pico/pull/53), both integrated on `revival`. The RSS cookbook comparison remains an option if a site needs a feed.
 
 [Browse the 116-repository CSV](metrics/plugins-2026-12-03/github.csv) · [Download the original workbook in Spanish](metrics/plugins-2026-12-03/Pico_plugins_2026-12-03.xlsx)
 
@@ -9,7 +9,7 @@ Research snapshot, 3 December 2026. [Issue #46](https://github.com/komete4/Pico/
 - **GitHub.** We followed the [original plugin catalogue](https://picocms.org/plugins/) and the [community wiki](https://github.com/picocms/Pico/wiki/Pico-Plugins). The CSV records 116 distinct GitHub repositories with readable star and fork counts. Links to the same repository were deduplicated. Separate implementations retain their own counts. Gists, other forges and unavailable repositories fall outside this sample. Wiki sections describe historical listings. Repositories such as P01contact also serve other CMSs, and collections such as HLSiira/PicoPlugins combine several plugins.
 - **Packagist.** We recorded lifetime and rolling 30-day downloads for 11 optional packages with public statistics. Composer can download the same package repeatedly or as a dependency. Pico also supports [manual installation](https://picocms.org/docs/#plugins-for-users). The number of active sites per plugin is unknown.
 - **Adoption.** The 13 observations below distinguish a published site report, code in a site repository, a theme or distribution dependency, a user report and an official recipe. Several observations can describe a single site.
-- **Compatibility.** This investigation examined sources and usage. Runtime compatibility with Revival API 4 and Twig 3 is still to be tested. The workbook retains the source links, scope notes and original research tables.
+- **Compatibility.** This survey measured historical usage. The linked search and tag archive PRs provide the later API 4 and Twig 3 test results for those adaptations. The workbook retains the source links, scope notes and original research tables.
 
 ## GitHub interest
 

@@ -6,6 +6,24 @@ tag or stable support promise is assigned here. Distribution-version preparation
 is separate from inherited core/API numbering. The [current evidence](STATUS.md)
 and [single roadmap](../../ROADMAP.md) own status and remaining work.
 
+## December 4, 2026 milestone
+
+The [December 1 beta](https://github.com/komete4/Pico/releases/tag/revival-v0.1.0-beta.1)
+is the downloadable web release. The Linux [one-command installer](ONE-COMMAND.md)
+and [Coolify guide](COOLIFY.md) use that release.
+
+Four additions subsequently landed on `revival`:
+
+| Addition | Where to use it |
+| --- | --- |
+| [Optional PicoRobots sitemap (#48)](https://github.com/komete4/Pico/pull/48) | [Install and configure PicoRobots](../../plugins/PicoRobots/README.md) |
+| [Editorial llms.txt (#49)](https://github.com/komete4/Pico/pull/49) | [Read the curated handbook index](../../cabros-demo/manual/llms.txt) |
+| [Bilingual handbook search (#51)](https://github.com/komete4/Pico/pull/51) | [Install PicoSearch](../../plugins/PicoSearch/README.md) |
+| [Tags and Pagination (#53)](https://github.com/komete4/Pico/pull/53) | [Configure tag archives and check the worked example](TAGS-PAGINATION.md) |
+
+The [Windows lightweight alpha](https://github.com/komete4/Pico/releases/tag/pico-local-v0.1.0-alpha.1)
+has its own download and [runtime requirements](PICO-LOCAL.md).
+
 ## M006 · integrated #19 and #20 · 2026-12-01
 
 The owner accepted editorial B, “Your website is a folder”, English first with

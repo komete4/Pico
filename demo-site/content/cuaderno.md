@@ -54,7 +54,7 @@ tecnologías de apoyo. Las pruebas automáticas de reflujo no sustituyen esas
 observaciones. El 30 de noviembre se activaron las incidencias del fork y se
 seleccionó `revival` como rama predeterminada. M005 verificó el selector de
 formularios y el canal privado de seguridad; las protecciones de rama siguen
-siendo una propuesta. No se ha publicado una beta, una release ni una etiqueta.
+siendo una propuesta. Al cierre de aquel registro de noviembre, la primera beta pública seguía en preparación.
 
 El sitio se ha observado accesible en `https://pico.gks.es/`. El propietario
 editó `?hola`, cuyo archivo fuente no está en este repositorio. Esa publicación
@@ -73,9 +73,13 @@ del instalable nativo. La navegación, los metadatos y las imágenes de esta web
 usan las mismas interfaces públicas que explicamos. No se añade una función al
 motor para poder escribir el manual.
 
-El [registro del manual](https://github.com/komete4/Pico/blob/codex/pico-demo-manual/docs/revival/MANUAL.md)
+El [registro del manual](https://github.com/komete4/Pico/blob/revival/docs/revival/MANUAL.md)
 describe construcción y validación de este trabajo. Las cifras de M003
 permanecen vinculadas a su propio commit; no son medidas del ZIP ampliado.
 Tu instalación manual y tus observaciones se registrarán cuando ocurran.
+
+## Del 1 al 4 de diciembre de 2026
+
+El 1 de diciembre el fork publicó [0.1.0-beta.1](https://github.com/komete4/Pico/releases/tag/revival-v0.1.0-beta.1) con el paquete nativo y el de la web bilingüe. La [guía de instalación](%base_url%?instalar) explica qué ZIP elegir y cómo comprobarlo. Después llegaron a `revival` el [buscador, las etiquetas y la paginación opcionales](%base_url%?referencia/plugins), el [sitemap opcional y el índice editorial de guías](%base_url%?referencia/seo). Las descargas de la beta conservan su contenido original.
 
 [Estado y cifras exactas](https://github.com/komete4/Pico/blob/revival/docs/revival/STATUS.md) · [Evidencias M003](https://github.com/komete4/Pico/blob/revival/docs/revival/MISSION003.md) · [Hoja de ruta única](https://github.com/komete4/Pico/blob/revival/ROADMAP.md) · [Leer sobre el proyecto](%base_url%?proyecto)

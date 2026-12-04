@@ -20,6 +20,19 @@ licencia, mantenimiento y dependencias antes de copiarlo. Un artículo Markdown
 no necesita esa capacidad. La ausencia de panel no reduce el poder de un
 complemento que hayas instalado tú.
 
+## Extensiones disponibles en `revival`
+
+Estas extensiones opcionales de API 4 se incorporaron después de la [versión 0.1.0-beta.1](https://github.com/komete4/Pico/releases/tag/revival-v0.1.0-beta.1). Elige la que resuelva tu caso y sigue su guía de instalación en una copia de tu web.
+
+| Qué quieres publicar | Plugin y primer paso |
+| --- | --- |
+| Una página de búsqueda en cada idioma del manual | [Pico Search](https://github.com/komete4/Pico/blob/revival/plugins/PicoSearch/README.md#español) incluye páginas de ejemplo en español e inglés y un formulario que funciona sin JavaScript. |
+| Una lista de entradas sobre un tema | [Pico Tags](https://github.com/komete4/Pico/blob/revival/plugins/PicoTags/README.md#español) compara el campo `Filter` de la página de archivo con las `Tags` de cada entrada. |
+| Enlaces «Siguiente» y «Anterior» en un listado largo | [Pagination](https://github.com/komete4/Pico/blob/revival/plugins/Pagination/README.md#español) divide la lista ordenada que recibe. En un archivo por etiqueta, [filtra antes de paginar](https://github.com/komete4/Pico/blob/revival/plugins/Pagination/examples/archive.twig) para mantener al lector dentro del mismo tema. |
+| Un sitemap que refleje los cambios en Markdown | [PicoRobots](https://github.com/komete4/Pico/blob/revival/plugins/PicoRobots/README.md#español) genera XML con las páginas públicas. Revisa las reglas del servidor y la [guía de SEO](%base_url%?referencia/seo). |
+
+Tags y Pagination también funcionan por separado. Usa solo Tags para un listado temático corto o solo Pagination para el índice completo de un blog.
+
 ## Cómo los encuentra Pico
 
 La carga local reconoce un archivo `plugins/Nombre.php` o

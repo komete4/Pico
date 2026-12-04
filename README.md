@@ -5,9 +5,9 @@
 <p align="center">Your website is a folder.<br>Write Markdown. Keep your files. Publish on your own host.</p>
 
 <p align="center">
-  <a href="distribution/site/INSTALL.md"><strong>Get started</strong></a> &nbsp;·&nbsp;
-  <a href="docs/revival/README.md#handbook--use-pico">Handbook</a> &nbsp;·&nbsp;
-  <a href="demo-site/README.md">Explore Pico Lab</a>
+  <a href="https://github.com/komete4/Pico/releases/tag/revival-v0.1.0-beta.1"><strong>Download 0.1.0-beta.1</strong></a> &nbsp;·&nbsp;
+  <a href="https://pico.gks.es/">Read the handbook</a> &nbsp;·&nbsp;
+  <a href="https://pico.gks.es/?es" lang="es">Leer el manual</a>
 </p>
 
 <p align="center"><sub>Open source · MIT · Independent & experimental</sub></p>
@@ -103,9 +103,7 @@ For Coolify 4.7.10, see the verified [English](docs/revival/COOLIFY.md) and [Spa
 Requires **PHP 8.3–8.5 with DOM and native mbstring**. Git, Python and Composer
 are build tools, not requirements of the installed site.
 
-[Read the handbook](docs/revival/README.md#handbook--use-pico) ·
-[Explore the Spanish demo sources](demo-site/README.md) ·
-[Build the separate manual](demo-site/INSTALAR.md)
+[Installation guide in English](https://pico.gks.es/?en%2Finstall) · [Guía de instalación en español](https://pico.gks.es/?instalar) · [Editable handbook sources](demo-site/README.en.md)
 
 > **Experimental.** The public beta is available for evaluation.
 > Evaluate on a copy; production use is not recommended. Human usability,
@@ -116,7 +114,19 @@ Keep private drafts outside the published tree. Existing sites should follow
 [migration and rollback](docs/revival/MIGRATION.md), including the
 [date-format migration](docs/revival/DATES.md) and historical theme/plugin profile.
 
+## Optional extensions on `revival`
+
+The published beta ZIPs predate these additions. Install each plugin from the
+development branch in a copy of your site.
+
+- [Pico Search](plugins/PicoSearch/README.md) searches handbook pages in the reader’s language.
+- [Pico Tags](plugins/PicoTags/README.md) selects posts by tag. [Pagination](plugins/Pagination/README.md) splits an ordered collection into pages. Use them together to browse a tag archive or install either one on its own.
+- [PicoRobots](plugins/PicoRobots/README.md) generates a sitemap from public pages. The [editorial `llms.txt`](cabros-demo/manual/llms.txt) is a separate, hand-edited index of installation and publishing guides.
+
 ## Project & origins
+
+The December 2026 milestone is complete. Maintenance follows reported issues and
+concrete needs from sites using Revival. [Current status and roadmap](ROADMAP.md#current-position).
 
 [Status & evidence](docs/revival/STATUS.md) · [Roadmap](ROADMAP.md) ·
 [Changes](docs/revival/CHANGES.md) · [Contribute](CONTRIBUTING.md) · [Security](SECURITY.md)
