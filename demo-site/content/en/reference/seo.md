@@ -75,13 +75,15 @@ private. Use server access control for a laboratory that must not be public.
 A `robots.txt` is a separate public file maintained manually; do not put secret
 paths in it expecting them to become inaccessible.
 
+## Sitemap and editorial index
+
+To publish a sitemap that follows Markdown edits, install [PicoRobots](https://github.com/komete4/Pico/blob/revival/plugins/PicoRobots/README.md) from the `revival` branch and configure its routing. A static `sitemap.xml` at the site root takes precedence. The plugin excludes hidden pages and pages marked `Robots: noindex` or `Sitemap: false`.
+
+The [editorial `llms.txt`](https://github.com/komete4/Pico/blob/revival/cabros-demo/manual/llms.txt) is a short, hand-edited list of English and Spanish installation and first-page guides. New editorial builds on `revival` include it at the site root. Both additions came after the published beta. See [optional plugins](%base_url%?en/reference/plugins) for the other extensions.
+
 ## What is not included
 
-The minimal package does not generate an XML sitemap, RSS/Atom feeds, Open Graph
-cards, social metadata or structured data. You can implement them in a
-template, an external process or a reviewed plugin. Inventing `Sitemap: true`
-or `og_image` in YAML is not enough: something must read that key and produce
-the correct output. The same applies to analytics and forms.
+RSS/Atom feeds, Open Graph cards and structured data require a template, an external process or an extension that generates them. If you add `og_image` in YAML, your theme must read it and emit the corresponding HTML.
 
 Images need useful alternative text in Markdown and reasonable dimensions;
 check that their URLs work. Before publishing, follow internal links, review

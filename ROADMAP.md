@@ -1,7 +1,7 @@
 # Pico revival roadmap
 
-Experimental independent continuation in `komete4/Pico`. Plugin and Pico Local tracking updated
-2026-12-03. Earlier mission records retain their dated baselines.
+Experimental independent continuation in `komete4/Pico`. Maintenance decision recorded
+2026-12-04. Earlier mission records retain their dated baselines.
 [Experimental beta 0.1.0-beta.1](https://github.com/komete4/Pico/releases/tag/revival-v0.1.0-beta.1)
 is published from `1c9f353265ce14dcf42542e1afa43c612c9d66a1` after its seven green
 checks. Its frozen packages retain that source and their published checksums.
@@ -9,6 +9,12 @@ This is the **single ordered backlog**; mission records retain completed evidenc
 not parallel plans. No official succession or stable release is implied.
 
 ## Current position
+
+The current development milestone closed on 4 December 2026. The [demo](https://pico.gks.es/)
+and published beta remain available. Maintenance is on demand. A reproducible
+user issue, a specific need on a site using Revival, or a contributor ready to
+maintain a change can reopen the relevant item. There is no support SLA or
+target date for a stable release.
 
 M001 established the tested core and installable package. M002 stabilized dates,
 paths, sorting and the native theme. M003 fixed the reproduced date-metadata
@@ -28,23 +34,21 @@ CabrOS and manual `content/hola.md` publication, including installation friction
 It is not independent beginner acceptance; R16 remains open. Initial build origin
 is reconstructed, but the edited live snapshot/mounts/full image remain needed.
 
-## Plugin review and Pico Local · 2026-12-03
+## Plugin review and Pico Local · 2026-12-04
 
 The [legacy plugin review](docs/revival/PLUGIN-REVIEW.md) records 116 GitHub repositories,
-11 optional Composer packages and 13 observations with sources. [#46](https://github.com/komete4/Pico/issues/46)
-tracks testing Search on the bilingual handbook, Tags with Pagination, and the cookbook
-RSS recipe. [#43](https://github.com/komete4/Pico/issues/43) tracks the
-[optional PicoRobots adaptation](plugins/PicoRobots/README.md): API 4/Twig 3,
-disabled by default and outside the minimal native package. Its
-[live-edit regression](tests/robots-sitemap.py) verifies the published beta's
-checksum, then creates, renames, excludes and deletes Markdown without restarting
-the server, in both URL modes. The [Windows PHP 8.4 receipt](docs/revival/metrics/pico-robots-2026-12-03/preview-windows.json)
-records 232 HTTP requests, bilingual/unpaired pages, static-owner precedence
-and disabled/absent-plugin checks. Apache, Nginx/FPM and reverse-proxy results
-are recorded in the issue/PR receipt, separately from any production deployment.
-[#44](https://github.com/komete4/Pico/issues/44) tracks the editorial `llms.txt`
-guide; [#45](https://github.com/komete4/Pico/issues/45) tracks migration work on
-Cutter and TwigGetUrl.
+11 optional Composer packages and 13 observations with sources.
+Four follow-ups are integrated in `revival` after the published beta:
+
+- [#48](https://github.com/komete4/Pico/pull/48) adds the optional PicoRobots sitemap.
+- [#49](https://github.com/komete4/Pico/pull/49) adds a curated `llms.txt` to the editorial site.
+- [#51](https://github.com/komete4/Pico/pull/51) adapts optional Search for the bilingual handbook.
+- [#53](https://github.com/komete4/Pico/pull/53) adapts optional Tags and Pagination for filtered archives.
+
+The [existing-site report](https://github.com/komete4/Pico/issues/37) and
+[compatibility issue](https://github.com/komete4/Pico/issues/45) await the installed
+Cutter and TwigGetUrl sources and revisions. The [remaining plugin survey](https://github.com/komete4/Pico/issues/46),
+including the RSS cookbook trial, is parked pending a site that needs it.
 
 The [lightweight Windows alpha](https://github.com/komete4/Pico/releases/tag/pico-local-v0.1.0-alpha.1)
 is public. The complete private kit passed first launch, browser display, Notepad editing
@@ -79,7 +83,8 @@ checks. [EN](docs/revival/COOLIFY.md) / [ES](docs/revival/COOLIFY-ES.md) contain
 recipe, exact Compose and [dated evidence](docs/revival/metrics/coolify-panel-2026-12-01/evidence.json).
 The pilot does not modify `pico.gks.es`, other services or released assets.
 R11 gains this hosting profile; R16 independent beginner acceptance remains open.
-Permanent-domain promotion and the official catalogue (#32) remain separate work.
+The [official catalogue](https://github.com/komete4/Pico/issues/32) and
+[other hosting panels](https://github.com/komete4/Pico/issues/33) were deferred.
 
 ## Historical #23 follow-up · before #24–#26 integration
 

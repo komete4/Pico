@@ -20,6 +20,19 @@ license, maintenance and dependencies before copying it. A Markdown article
 does not need that capability. Having no administration panel does not reduce
 the power of an extension you install yourself.
 
+## Extensions available on `revival`
+
+These optional API 4 extensions were added after the [0.1.0-beta.1 release](https://github.com/komete4/Pico/releases/tag/revival-v0.1.0-beta.1). Choose a plugin for the job and follow its installation guide in a copy of your site.
+
+| What you want to publish | Plugin and first step |
+| --- | --- |
+| A search page in each handbook language | [Pico Search](https://github.com/komete4/Pico/blob/revival/plugins/PicoSearch/README.md) includes English and Spanish example pages and a form that works without JavaScript. |
+| A list of posts on one topic | [Pico Tags](https://github.com/komete4/Pico/blob/revival/plugins/PicoTags/README.md) matches the archive’s `Filter` against each post’s `Tags`. |
+| Next and previous links in a long list | [Pagination](https://github.com/komete4/Pico/blob/revival/plugins/Pagination/README.md) divides the ordered list you give it. For a tag archive, [filter first, then paginate](https://github.com/komete4/Pico/blob/revival/plugins/Pagination/examples/archive.twig) so the reader stays on the same topic. |
+| A sitemap that follows your Markdown edits | [PicoRobots](https://github.com/komete4/Pico/blob/revival/plugins/PicoRobots/README.md) generates XML from public pages. Check its server routing and the [SEO guide](%base_url%?en/reference/seo). |
+
+Tags and Pagination also work independently. Use Tags alone for a short topic list or Pagination alone for a complete blog index.
+
 ## How Pico finds them
 
 Local loading recognizes `plugins/Name.php` or `plugins/Name/Name.php`. The class

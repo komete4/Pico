@@ -67,11 +67,9 @@ prepara una rama desde `revival`, un cambio acotado y su comprobación. La rama
 histórica `master` se conserva sin las correcciones de esta recuperación.
 Contribuir no requiere adoptar un calendario de soporte ni autoriza despliegues.
 
-## Antes de hablar de beta
+## Probar la beta pública
 
-Cada beta debe identificar su fuente, paquete, hashes, pruebas y límites.
-Comprueba el manifiesto de tu copia y las instrucciones antes de instalarla;
-experimental no significa una promesa de estabilidad o compatibilidad universal.
+[0.1.0-beta.1](https://github.com/komete4/Pico/releases/tag/revival-v0.1.0-beta.1) incluye el paquete nativo, el de la web bilingüe y las sumas de comprobación de ambas descargas. La [guía de instalación](%base_url%?instalar) explica qué paquete elegir y cómo verificar su SHA-256. El [cuaderno](%base_url%?cuaderno) recoge las incorporaciones posteriores a la rama de desarrollo.
 
 El propietario editó `?hola`, pero su Markdown no está en este repositorio.
 La sesión asistida ha permitido reconstruir el origen de la primera imagen,

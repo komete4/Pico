@@ -1,4 +1,8 @@
-# Independent revival: authorized 0.1.0-beta.1 publication
+# Pico Revival 0.1.0-beta.1 publication record
+
+The [experimental beta](https://github.com/komete4/Pico/releases/tag/revival-v0.1.0-beta.1)
+was published on December 1, 2026 from `1c9f353`. Its six packages and checksums
+are available on the release page. The following entries record the decisions taken before publication.
 
 Reviewed **2026-12-01** against accepted `revival` baseline
 `ecfe2449df79c2739340e694423ec838efbe169d`: #24/#25/#26 are merged and seven checks
@@ -9,7 +13,7 @@ not a completed publication or an official Pico succession/stable-support claim.
 
 <a id="minimum-evidence-before-an-external-beta-invitation"></a>
 
-## Current publication gates
+## Publication gates recorded on December 1
 
 1. Review/integrate the final adjustment PR and verify CI on the exact final merge.
 2. Build and verify new source-bound assets; put the final SHA, manifests,

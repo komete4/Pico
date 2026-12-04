@@ -11,21 +11,21 @@ want to build, test or maintain Pico itself.
 | I want to… | Start here |
 | --- | --- |
 | Install Pico | [Quick installation](../../distribution/site/INSTALL.md) |
-| Install the separate Spanish manual | [Manual installation](../../demo-site/INSTALAR.md) · [Package scope and evidence](MANUAL.md) |
+| Install the bilingual handbook | [English instructions](../../demo-site/INSTALL.md) · [Instrucciones en español](../../demo-site/INSTALAR.md) · [Package history](MANUAL.md) |
 | Create my first page | [Publishing with files](PUBLISHING.md) |
 | Organize pages, links and images | [Paths and metadata](PUBLISHING.md#paths-and-metadata) |
 | Publish with an external AI agent | [A bounded agent request](PUBLISHING.md#a-bounded-agent-request) |
 | Configure a webserver | [Deployment protection](DEPLOYMENT.md) |
 | Update or restore an existing site | [Migration and rollback](MIGRATION.md) |
 | Convert old date formats | [Date policy](DATES.md) · [Practice](DATE-MIGRATION-EXERCISE.md) |
-| Explore a site made with Pico | [Pico Lab — Spanish demo sources](../../demo-site/README.md) |
+| Explore a site made with Pico | [Public handbook](https://pico.gks.es/) · [Fuentes del manual](../../demo-site/README.md) |
 
-The prepared native package uses PHP 8.3–8.5 with native DOM/mbstring.
-It needs no Composer, database or administration panel to publish. This is
-an experimental independent continuation; the first public beta is still
-pending. The demo is a repository-owned evaluation site, not a live hosting
-claim. English is the primary public language; Spanish discussion and local
-evaluation material are welcome.
+The [experimental beta](https://github.com/komete4/Pico/releases/tag/revival-v0.1.0-beta.1)
+includes native and bilingual website packages for PHP 8.3–8.5 with DOM and mbstring.
+The native package includes its runtime dependencies. The [English](https://pico.gks.es/)
+and [Spanish](https://pico.gks.es/?es) handbook editions cover installation and publishing.
+Since the beta, `revival` has gained [bilingual search](../../plugins/PicoSearch/README.md),
+[tag archives and pagination](TAGS-PAGINATION.md) and an [optional sitemap](../../plugins/PicoRobots/README.md).
 
 ## Development · Maintain Pico
 
@@ -37,7 +37,7 @@ evaluation material are welcome.
 | Contribute a fix or improvement | [Contribution guide](../../CONTRIBUTING.md) |
 | Report a vulnerability privately | [Security policy](../../SECURITY.md) |
 | Review ownership and maintenance | [Governance and workflow boundaries](MAINTENANCE.md) |
-| Prepare the beta | [Beta gates and settings proposal](BETA.md) |
+| Review the published beta | [Downloads](https://github.com/komete4/Pico/releases/tag/revival-v0.1.0-beta.1) · [Publication record](BETA.md) |
 | Observe a first publication session | [Observer protocol](user-test/OBSERVER.md) · [Participant kit](user-test/PARTICIPANT.txt) · [Example](user-test/hola.md) |
 | Prepare an isolated lab deployment | [K4 LAB plan](K4-LAB.md) (not deployed) |
 
@@ -55,10 +55,9 @@ not public releases.
 - M004/M005 optional theme: [CabrOS delivery](CABROS.md),
   [independent corrections](CABROS-VALIDATION.md#m005-independent-review-and-reconciliation),
   [design system](CABROS-DESIGN.md) and [reference provenance](cabros-references.md).
-- Later integrated documentation/manual work: [change record](CHANGES.md) and
-  [frozen manual acceptance](MANUAL.md). The current baseline is `29818df`;
-  [STATUS](STATUS.md) binds its checks. Optional CabrOS [PR #12](https://github.com/komete4/Pico/pull/12)
-  is prepared but awaits visual acceptance and is not part of that baseline.
+- The [change record](CHANGES.md) lists the December integrations and the
+  [current status](STATUS.md) links to the evidence. The [manual acceptance record](MANUAL.md)
+  preserves the measurements for the earlier Spanish handbook.
 - [All committed metrics](metrics), [historical changelog](../../CHANGELOG.md),
   [archived upstream README and end-of-life notice](history/UPSTREAM-README.md).
 

@@ -76,13 +76,15 @@ ser público, usa control de acceso del servidor. Un `robots.txt` es un archivo
 público separado, gestionado manualmente; no escribas en él rutas secretas
 esperando que deje de poder accederse a ellas.
 
+## Sitemap e índice editorial
+
+Para publicar un sitemap que recoja los cambios en Markdown, instala [PicoRobots](https://github.com/komete4/Pico/blob/revival/plugins/PicoRobots/README.md#español) desde la rama `revival` y configura sus rutas. Si ya hay un `sitemap.xml` estático en la raíz, el servidor da prioridad a ese archivo. El plugin excluye las páginas ocultas y las marcadas con `Robots: noindex` o `Sitemap: false`.
+
+El [`llms.txt` editorial](https://github.com/komete4/Pico/blob/revival/cabros-demo/manual/llms.txt) es una selección manual de guías para instalar Pico y publicar la primera página en español e inglés. Las nuevas compilaciones editoriales de `revival` lo incluyen en la raíz. Ambas incorporaciones son posteriores a la beta publicada. Consulta las demás [extensiones opcionales](%base_url%?referencia/plugins).
+
 ## Qué no viene incluido
 
-El paquete mínimo no genera sitemap XML, feeds RSS/Atom, tarjetas Open Graph,
-metadatos sociales ni datos estructurados. Puedes implementarlos en una
-plantilla, un proceso externo o un plugin revisado. No basta con inventar
-`Sitemap: true` u `og_image` en YAML: alguien debe leer esa clave y producir
-la salida correcta. Lo mismo ocurre con analítica y formularios.
+Los feeds RSS/Atom, las tarjetas Open Graph y los datos estructurados necesitan una plantilla, un proceso externo o una extensión que los genere. Si añades `og_image` en YAML, el tema debe leerlo y emitir el HTML correspondiente.
 
 Las imágenes necesitan texto alternativo útil en Markdown y dimensiones
 razonables; comprueba que sus URLs funcionen. Antes de publicar sigue los
