@@ -136,6 +136,12 @@ jobs:
           python3 tests/search-site.py --archive artifacts/editorial-b/pico-lab-manual.zip --browser \
             --output artifacts/search-browser.json
 
+      - name: Browse optional tag archives and return without JavaScript in both URL modes
+        run: |
+          native_sha=$(sha256sum dist/pico-revival-candidate.zip | cut -d' ' -f1)
+          python3 tests/tags-pagination.py --archive dist/pico-revival-candidate.zip \
+            --sha256 "$native_sha" --browser --output artifacts/tag-archives-browser.json
+
       - name: Test every bilingual page with JavaScript disabled, query and rewrite routing
         run: |
           python3 tests/bilingual-site.py --archive artifacts/manual-lab/pico-lab-manual.zip \
@@ -242,4 +248,5 @@ jobs:
             artifacts/editorial-*.json
             artifacts/editorial-browser-*
             artifacts/search-browser*
+            artifacts/tag-archives-browser*
           if-no-files-found: warn

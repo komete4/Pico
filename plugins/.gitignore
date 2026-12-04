@@ -5,3 +5,7 @@
 !PicoRobots/**
 !PicoSearch/
 !PicoSearch/**
+!PicoTags/
+!PicoTags/**
+!Pagination/
+!Pagination/**
