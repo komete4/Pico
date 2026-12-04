@@ -26,7 +26,45 @@ these intentional template/link changes. The guarded example also compiles when
 either plugin is absent or disabled, and reports unavailable tag filtering
 instead of substituting unrelated posts.
 
-## Query-preservation correction — 2026-12-04
+## Leading bare flag correction — 2026-12-04
+
+The [bare-flag receipt](metrics/pico-tags-pagination-2026-12-04/bare-leading-flag.json)
+records the remaining failure in `a84daa8`: Alpha page 2 returned HTTP 200 with
+A6–A7, but following its rendered `/tags/alpha?preview` link returned **404**.
+Pico gives an initial bare query component precedence as a page route, even
+when URL rewriting is enabled. The previous parameter-fidelity tests did not
+exercise this removal of the preceding `page=2` component.
+
+Clean code/test commit `45dd4eb40137056b8965d0538eb0e840bba4edec` passed
+**200 HTTP checks and 112 browser states**. Real rendered links were followed
+without JavaScript, in desktop/mobile viewports and both URL modes:
+
+```text
+/tags/alpha?page=2&preview          → 200, Alpha 2/2, A6–A7
+/tags/alpha?preview=               → 200, Alpha 1/2, A1–A5
+/tags/alpha?preview=&page=2        → 200, Alpha 2/2, A6–A7
+
+/?tags%2Falpha&page=2&preview      → 200, Alpha 2/2, A6–A7
+/?tags%2Falpha&preview             → 200, Alpha 1/2, A1–A5
+/?tags%2Falpha&preview&page=2      → 200, Alpha 2/2, A6–A7
+```
+
+Only a first bare component without an explicit query route gains `=`. Later
+bare flags and their encoded spelling are untouched, including when a named
+parameter already occupies first position. Explicit query routes retain bare
+`preview` exactly. The same guard covers canonical-root URLs; checks also cover
+a first empty component and the literal flag `0`, without changing Pico's core.
+The existing dotted names, duplicate `tag` values, their order, percent encoding,
+archive totals and optional-plugin profiles remain green.
+
+The versioned receipt selects detailed observations/traces for the new cases,
+with counts and profile verdicts for the full run. The recipe and CI artifacts
+retain the complete JSON/captures. Source hashes match Git blobs; the following
+receipt commit changes documentation only. The native input, seven libraries,
+Windows/PHP/browser environment and development-router limits are unchanged.
+The PR records the final SHA and all seven CI check results and execution links.
+
+## Earlier query-preservation correction — 2026-12-04
 
 The initial acceptance below did not cover dotted names or repeated query keys.
 Its `parse_str()` / array-based URL construction normalized `view.mode` to
@@ -152,10 +190,14 @@ La guía de Pagination explica cómo migrar las variables y rutas del plugin ant
 
 Prueba reproducible: genera el nativo, instala las herramientas de navegador y
 ejecuta el comando anterior con el SHA-256 real. El recibo actualizado registra
-166 peticiones HTTP y 76 estados de navegador en escritorio/móvil,
+200 peticiones HTTP y 112 estados de navegador en escritorio/móvil,
 query/reescritura y sin JavaScript. Conserva literalmente `view.mode`, ambos
 valores de `tag`, su orden y codificación: solo añade `page=2` al avanzar y
-recupera la URL original al volver. Alpha conserva 5+2 y la vuelta exacta;
+recupera la URL original al volver. Si al retirar `page=2` queda una bandera
+inicial sin ruta query explícita, solo esa bandera gana `=` para evitar el 404;
+con ruta explícita, `?tags%2Falpha&preview` permanece intacta. El recorrido
+2→1→2 verifica Alpha con A6–A7, A1–A5 y A6–A7 respectivamente.
+Alpha conserva 5+2 y la vuelta exacta;
 beta tiene 4; el general 5+5+1. El recibo inicial queda conservado como histórico.
 
 Es una prueba sintética del router local de desarrollo. No acredita Apache,

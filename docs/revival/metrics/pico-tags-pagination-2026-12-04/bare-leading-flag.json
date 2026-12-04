@@ -1,0 +1,2098 @@
+{
+  "status": "passed",
+  "contract_passed": true,
+  "input_archive_sha256": "5de2495c8433ea669f61dbb5fff679db31aa8681859e6267feb5836bf3ead7c7",
+  "preview_router_sha256": "62a7b0ae61d8e53ec9a9204275f790bc95e91906f1190cb3918b87abdc9944e3",
+  "profiles": [
+    {
+      "profile": "combined",
+      "input": {
+        "native_source_commit": "47356b562b1efcf1bc63eee04beb5ff61c496f51",
+        "native_source_dirty": false,
+        "native_files_verified": 379,
+        "native_dependencies": 7,
+        "installed_files_sha256": {
+          "PicoTags": {
+            "LICENSE": "587581f2e95b80aa8e40320c1ad4288ce7f1e0a0c74b3ddf3e6f1f16b1ae3f47",
+            "PicoTags.php": "2e8b2d3278eeae8ec094d4e4a7128f12a5702b2c520f7350482e3cccb965f716",
+            "README.md": "b5fcb003a53f84a3473da035c2b53d4d0d1208d5c815466cffad887568e1494d"
+          },
+          "Pagination": {
+            "NOTICE.md": "25ec049ede7826ba5b62d9c766999bde1f32aef1422531a0459c006ca9091c06",
+            "Pagination.php": "a430930c615eac4493dbb553381312a655367832b78d4df7642585de940aca58",
+            "README.md": "f69b328ab6003ce4a47f2115333e644db0046a31c6af7c45ed67533fce4f50ce",
+            "examples/archive.twig": "db8a9dfe15675ccdb048e628045a3a969992015deba560d7d83bb2afce886a12"
+          }
+        },
+        "example_sha256": "db8a9dfe15675ccdb048e628045a3a969992015deba560d7d83bb2afce886a12",
+        "actual_example_copied": true,
+        "plugin_sources_present": [
+          "PicoTags",
+          "Pagination"
+        ]
+      },
+      "observations": [
+        {
+          "label": "query:bare-preview:page-two",
+          "url": "http://127.0.0.1:52136/?tags%2Falpha&page=2&preview",
+          "final_url": "http://127.0.0.1:52136/?tags%2Falpha&page=2&preview",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "post_ids": [
+            "posts/alpha-6",
+            "posts/alpha-7"
+          ],
+          "current_page": 2,
+          "total_pages": 2,
+          "total_items": 7,
+          "links": {
+            "open-all": "http://127.0.0.1:52136/",
+            "open-alpha": "http://127.0.0.1:52136/?tags%2Falpha",
+            "open-beta": "http://127.0.0.1:52136/?tags%2Fbeta",
+            "prev": "http://127.0.0.1:52136/?tags%2Falpha&preview"
+          },
+          "unavailable": false,
+          "language": "es",
+          "language_key": "Language"
+        },
+        {
+          "label": "query:bare-preview:actual-prev",
+          "url": "http://127.0.0.1:52136/?tags%2Falpha&preview",
+          "final_url": "http://127.0.0.1:52136/?tags%2Falpha&preview",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "post_ids": [
+            "posts/alpha-1",
+            "posts/alpha-2",
+            "posts/alpha-3",
+            "posts/alpha-4",
+            "posts/alpha-5"
+          ],
+          "current_page": 1,
+          "total_pages": 2,
+          "total_items": 7,
+          "links": {
+            "open-all": "http://127.0.0.1:52136/",
+            "open-alpha": "http://127.0.0.1:52136/?tags%2Falpha",
+            "open-beta": "http://127.0.0.1:52136/?tags%2Fbeta",
+            "next": "http://127.0.0.1:52136/?tags%2Falpha&preview&page=2"
+          },
+          "unavailable": false,
+          "language": "es",
+          "language_key": "Language"
+        },
+        {
+          "label": "query:bare-preview:actual-next",
+          "url": "http://127.0.0.1:52136/?tags%2Falpha&preview&page=2",
+          "final_url": "http://127.0.0.1:52136/?tags%2Falpha&preview&page=2",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "post_ids": [
+            "posts/alpha-6",
+            "posts/alpha-7"
+          ],
+          "current_page": 2,
+          "total_pages": 2,
+          "total_items": 7,
+          "links": {
+            "open-all": "http://127.0.0.1:52136/",
+            "open-alpha": "http://127.0.0.1:52136/?tags%2Falpha",
+            "open-beta": "http://127.0.0.1:52136/?tags%2Fbeta",
+            "prev": "http://127.0.0.1:52136/?tags%2Falpha&preview"
+          },
+          "unavailable": false,
+          "language": "es",
+          "language_key": "Language"
+        },
+        {
+          "label": "query:bare-encoded:page-two",
+          "url": "http://127.0.0.1:52136/?tags%2Falpha&page=2&%70review&%6cater&x=%2f&view.mode=cards&tag=alpha&tag=beta",
+          "final_url": "http://127.0.0.1:52136/?tags%2Falpha&page=2&%70review&%6cater&x=%2f&view.mode=cards&tag=alpha&tag=beta",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "post_ids": [
+            "posts/alpha-6",
+            "posts/alpha-7"
+          ],
+          "current_page": 2,
+          "total_pages": 2,
+          "total_items": 7,
+          "links": {
+            "open-all": "http://127.0.0.1:52136/",
+            "open-alpha": "http://127.0.0.1:52136/?tags%2Falpha",
+            "open-beta": "http://127.0.0.1:52136/?tags%2Fbeta",
+            "prev": "http://127.0.0.1:52136/?tags%2Falpha&%70review&%6cater&x=%2f&view.mode=cards&tag=alpha&tag=beta"
+          },
+          "unavailable": false,
+          "language": "es",
+          "language_key": "Language"
+        },
+        {
+          "label": "query:bare-encoded:actual-prev",
+          "url": "http://127.0.0.1:52136/?tags%2Falpha&%70review&%6cater&x=%2f&view.mode=cards&tag=alpha&tag=beta",
+          "final_url": "http://127.0.0.1:52136/?tags%2Falpha&%70review&%6cater&x=%2f&view.mode=cards&tag=alpha&tag=beta",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "post_ids": [
+            "posts/alpha-1",
+            "posts/alpha-2",
+            "posts/alpha-3",
+            "posts/alpha-4",
+            "posts/alpha-5"
+          ],
+          "current_page": 1,
+          "total_pages": 2,
+          "total_items": 7,
+          "links": {
+            "open-all": "http://127.0.0.1:52136/",
+            "open-alpha": "http://127.0.0.1:52136/?tags%2Falpha",
+            "open-beta": "http://127.0.0.1:52136/?tags%2Fbeta",
+            "next": "http://127.0.0.1:52136/?tags%2Falpha&%70review&%6cater&x=%2f&view.mode=cards&tag=alpha&tag=beta&page=2"
+          },
+          "unavailable": false,
+          "language": "es",
+          "language_key": "Language"
+        },
+        {
+          "label": "query:bare-encoded:actual-next",
+          "url": "http://127.0.0.1:52136/?tags%2Falpha&%70review&%6cater&x=%2f&view.mode=cards&tag=alpha&tag=beta&page=2",
+          "final_url": "http://127.0.0.1:52136/?tags%2Falpha&%70review&%6cater&x=%2f&view.mode=cards&tag=alpha&tag=beta&page=2",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "post_ids": [
+            "posts/alpha-6",
+            "posts/alpha-7"
+          ],
+          "current_page": 2,
+          "total_pages": 2,
+          "total_items": 7,
+          "links": {
+            "open-all": "http://127.0.0.1:52136/",
+            "open-alpha": "http://127.0.0.1:52136/?tags%2Falpha",
+            "open-beta": "http://127.0.0.1:52136/?tags%2Fbeta",
+            "prev": "http://127.0.0.1:52136/?tags%2Falpha&%70review&%6cater&x=%2f&view.mode=cards&tag=alpha&tag=beta"
+          },
+          "unavailable": false,
+          "language": "es",
+          "language_key": "Language"
+        },
+        {
+          "label": "query:bare-later:page-two",
+          "url": "http://127.0.0.1:52136/?tags%2Falpha&page=2&view.mode=cards&preview&%6cater&x=%2f",
+          "final_url": "http://127.0.0.1:52136/?tags%2Falpha&page=2&view.mode=cards&preview&%6cater&x=%2f",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "post_ids": [
+            "posts/alpha-6",
+            "posts/alpha-7"
+          ],
+          "current_page": 2,
+          "total_pages": 2,
+          "total_items": 7,
+          "links": {
+            "open-all": "http://127.0.0.1:52136/",
+            "open-alpha": "http://127.0.0.1:52136/?tags%2Falpha",
+            "open-beta": "http://127.0.0.1:52136/?tags%2Fbeta",
+            "prev": "http://127.0.0.1:52136/?tags%2Falpha&view.mode=cards&preview&%6cater&x=%2f"
+          },
+          "unavailable": false,
+          "language": "es",
+          "language_key": "Language"
+        },
+        {
+          "label": "query:bare-later:actual-prev",
+          "url": "http://127.0.0.1:52136/?tags%2Falpha&view.mode=cards&preview&%6cater&x=%2f",
+          "final_url": "http://127.0.0.1:52136/?tags%2Falpha&view.mode=cards&preview&%6cater&x=%2f",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "post_ids": [
+            "posts/alpha-1",
+            "posts/alpha-2",
+            "posts/alpha-3",
+            "posts/alpha-4",
+            "posts/alpha-5"
+          ],
+          "current_page": 1,
+          "total_pages": 2,
+          "total_items": 7,
+          "links": {
+            "open-all": "http://127.0.0.1:52136/",
+            "open-alpha": "http://127.0.0.1:52136/?tags%2Falpha",
+            "open-beta": "http://127.0.0.1:52136/?tags%2Fbeta",
+            "next": "http://127.0.0.1:52136/?tags%2Falpha&view.mode=cards&preview&%6cater&x=%2f&page=2"
+          },
+          "unavailable": false,
+          "language": "es",
+          "language_key": "Language"
+        },
+        {
+          "label": "query:bare-later:actual-next",
+          "url": "http://127.0.0.1:52136/?tags%2Falpha&view.mode=cards&preview&%6cater&x=%2f&page=2",
+          "final_url": "http://127.0.0.1:52136/?tags%2Falpha&view.mode=cards&preview&%6cater&x=%2f&page=2",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "post_ids": [
+            "posts/alpha-6",
+            "posts/alpha-7"
+          ],
+          "current_page": 2,
+          "total_pages": 2,
+          "total_items": 7,
+          "links": {
+            "open-all": "http://127.0.0.1:52136/",
+            "open-alpha": "http://127.0.0.1:52136/?tags%2Falpha",
+            "open-beta": "http://127.0.0.1:52136/?tags%2Fbeta",
+            "prev": "http://127.0.0.1:52136/?tags%2Falpha&view.mode=cards&preview&%6cater&x=%2f"
+          },
+          "unavailable": false,
+          "language": "es",
+          "language_key": "Language"
+        },
+        {
+          "label": "query:bare-zero:tags/alpha:page-two",
+          "url": "http://127.0.0.1:52136/?tags%2Falpha&page=2&0",
+          "final_url": "http://127.0.0.1:52136/?tags%2Falpha&page=2&0",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "post_ids": [
+            "posts/alpha-6",
+            "posts/alpha-7"
+          ],
+          "current_page": 2,
+          "total_pages": 2,
+          "total_items": 7,
+          "links": {
+            "open-all": "http://127.0.0.1:52136/",
+            "open-alpha": "http://127.0.0.1:52136/?tags%2Falpha",
+            "open-beta": "http://127.0.0.1:52136/?tags%2Fbeta",
+            "prev": "http://127.0.0.1:52136/?tags%2Falpha&0"
+          },
+          "unavailable": false,
+          "language": "es",
+          "language_key": "Language"
+        },
+        {
+          "label": "query:bare-zero:tags/alpha:actual-prev",
+          "url": "http://127.0.0.1:52136/?tags%2Falpha&0",
+          "final_url": "http://127.0.0.1:52136/?tags%2Falpha&0",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "post_ids": [
+            "posts/alpha-1",
+            "posts/alpha-2",
+            "posts/alpha-3",
+            "posts/alpha-4",
+            "posts/alpha-5"
+          ],
+          "current_page": 1,
+          "total_pages": 2,
+          "total_items": 7,
+          "links": {
+            "open-all": "http://127.0.0.1:52136/",
+            "open-alpha": "http://127.0.0.1:52136/?tags%2Falpha",
+            "open-beta": "http://127.0.0.1:52136/?tags%2Fbeta",
+            "next": "http://127.0.0.1:52136/?tags%2Falpha&0&page=2"
+          },
+          "unavailable": false,
+          "language": "es",
+          "language_key": "Language"
+        },
+        {
+          "label": "query:bare-empty:tags/alpha:page-two",
+          "url": "http://127.0.0.1:52136/?tags%2Falpha&page=2&&preview",
+          "final_url": "http://127.0.0.1:52136/?tags%2Falpha&page=2&&preview",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "post_ids": [
+            "posts/alpha-6",
+            "posts/alpha-7"
+          ],
+          "current_page": 2,
+          "total_pages": 2,
+          "total_items": 7,
+          "links": {
+            "open-all": "http://127.0.0.1:52136/",
+            "open-alpha": "http://127.0.0.1:52136/?tags%2Falpha",
+            "open-beta": "http://127.0.0.1:52136/?tags%2Fbeta",
+            "prev": "http://127.0.0.1:52136/?tags%2Falpha&&preview"
+          },
+          "unavailable": false,
+          "language": "es",
+          "language_key": "Language"
+        },
+        {
+          "label": "query:bare-empty:tags/alpha:actual-prev",
+          "url": "http://127.0.0.1:52136/?tags%2Falpha&&preview",
+          "final_url": "http://127.0.0.1:52136/?tags%2Falpha&&preview",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "post_ids": [
+            "posts/alpha-1",
+            "posts/alpha-2",
+            "posts/alpha-3",
+            "posts/alpha-4",
+            "posts/alpha-5"
+          ],
+          "current_page": 1,
+          "total_pages": 2,
+          "total_items": 7,
+          "links": {
+            "open-all": "http://127.0.0.1:52136/",
+            "open-alpha": "http://127.0.0.1:52136/?tags%2Falpha",
+            "open-beta": "http://127.0.0.1:52136/?tags%2Fbeta",
+            "next": "http://127.0.0.1:52136/?tags%2Falpha&&preview&page=2"
+          },
+          "unavailable": false,
+          "language": "es",
+          "language_key": "Language"
+        },
+        {
+          "label": "query:bare-zero:root:page-two",
+          "url": "http://127.0.0.1:52136/?page=2&0",
+          "final_url": "http://127.0.0.1:52136/?page=2&0",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "post_ids": [
+            "posts/alpha-4",
+            "posts/beta-3",
+            "posts/alpha-5",
+            "posts/beta-4",
+            "posts/alpha-6"
+          ],
+          "current_page": 2,
+          "total_pages": 3,
+          "total_items": 11,
+          "links": {
+            "open-all": "http://127.0.0.1:52136/",
+            "open-alpha": "http://127.0.0.1:52136/?tags%2Falpha",
+            "open-beta": "http://127.0.0.1:52136/?tags%2Fbeta",
+            "prev": "http://127.0.0.1:52136/?0=",
+            "next": "http://127.0.0.1:52136/?0=&page=3"
+          },
+          "unavailable": false,
+          "language": "en",
+          "language_key": "Language"
+        },
+        {
+          "label": "query:bare-zero:root:actual-prev",
+          "url": "http://127.0.0.1:52136/?0=",
+          "final_url": "http://127.0.0.1:52136/?0=",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "post_ids": [
+            "posts/alpha-1",
+            "posts/beta-1",
+            "posts/alpha-2",
+            "posts/beta-2",
+            "posts/alpha-3"
+          ],
+          "current_page": 1,
+          "total_pages": 3,
+          "total_items": 11,
+          "links": {
+            "open-all": "http://127.0.0.1:52136/",
+            "open-alpha": "http://127.0.0.1:52136/?tags%2Falpha",
+            "open-beta": "http://127.0.0.1:52136/?tags%2Fbeta",
+            "next": "http://127.0.0.1:52136/?0=&page=2"
+          },
+          "unavailable": false,
+          "language": "en",
+          "language_key": "Language"
+        },
+        {
+          "label": "query:bare-empty:root:page-two",
+          "url": "http://127.0.0.1:52136/?page=2&&preview",
+          "final_url": "http://127.0.0.1:52136/?page=2&&preview",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "post_ids": [
+            "posts/alpha-4",
+            "posts/beta-3",
+            "posts/alpha-5",
+            "posts/beta-4",
+            "posts/alpha-6"
+          ],
+          "current_page": 2,
+          "total_pages": 3,
+          "total_items": 11,
+          "links": {
+            "open-all": "http://127.0.0.1:52136/",
+            "open-alpha": "http://127.0.0.1:52136/?tags%2Falpha",
+            "open-beta": "http://127.0.0.1:52136/?tags%2Fbeta",
+            "prev": "http://127.0.0.1:52136/?=&preview",
+            "next": "http://127.0.0.1:52136/?=&preview&page=3"
+          },
+          "unavailable": false,
+          "language": "en",
+          "language_key": "Language"
+        },
+        {
+          "label": "query:bare-empty:root:actual-prev",
+          "url": "http://127.0.0.1:52136/?=&preview",
+          "final_url": "http://127.0.0.1:52136/?=&preview",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "post_ids": [
+            "posts/alpha-1",
+            "posts/beta-1",
+            "posts/alpha-2",
+            "posts/beta-2",
+            "posts/alpha-3"
+          ],
+          "current_page": 1,
+          "total_pages": 3,
+          "total_items": 11,
+          "links": {
+            "open-all": "http://127.0.0.1:52136/",
+            "open-alpha": "http://127.0.0.1:52136/?tags%2Falpha",
+            "open-beta": "http://127.0.0.1:52136/?tags%2Fbeta",
+            "next": "http://127.0.0.1:52136/?=&preview&page=2"
+          },
+          "unavailable": false,
+          "language": "en",
+          "language_key": "Language"
+        },
+        {
+          "label": "rewrite:bare-preview:page-two",
+          "url": "http://127.0.0.1:52136/tags/alpha?page=2&preview",
+          "final_url": "http://127.0.0.1:52136/tags/alpha?page=2&preview",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "post_ids": [
+            "posts/alpha-6",
+            "posts/alpha-7"
+          ],
+          "current_page": 2,
+          "total_pages": 2,
+          "total_items": 7,
+          "links": {
+            "open-all": "http://127.0.0.1:52136/",
+            "open-alpha": "http://127.0.0.1:52136/tags/alpha",
+            "open-beta": "http://127.0.0.1:52136/tags/beta",
+            "prev": "http://127.0.0.1:52136/tags/alpha?preview="
+          },
+          "unavailable": false,
+          "language": "es",
+          "language_key": "language"
+        },
+        {
+          "label": "rewrite:bare-preview:actual-prev",
+          "url": "http://127.0.0.1:52136/tags/alpha?preview=",
+          "final_url": "http://127.0.0.1:52136/tags/alpha?preview=",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "post_ids": [
+            "posts/alpha-1",
+            "posts/alpha-2",
+            "posts/alpha-3",
+            "posts/alpha-4",
+            "posts/alpha-5"
+          ],
+          "current_page": 1,
+          "total_pages": 2,
+          "total_items": 7,
+          "links": {
+            "open-all": "http://127.0.0.1:52136/",
+            "open-alpha": "http://127.0.0.1:52136/tags/alpha",
+            "open-beta": "http://127.0.0.1:52136/tags/beta",
+            "next": "http://127.0.0.1:52136/tags/alpha?preview=&page=2"
+          },
+          "unavailable": false,
+          "language": "es",
+          "language_key": "language"
+        },
+        {
+          "label": "rewrite:bare-preview:actual-next",
+          "url": "http://127.0.0.1:52136/tags/alpha?preview=&page=2",
+          "final_url": "http://127.0.0.1:52136/tags/alpha?preview=&page=2",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "post_ids": [
+            "posts/alpha-6",
+            "posts/alpha-7"
+          ],
+          "current_page": 2,
+          "total_pages": 2,
+          "total_items": 7,
+          "links": {
+            "open-all": "http://127.0.0.1:52136/",
+            "open-alpha": "http://127.0.0.1:52136/tags/alpha",
+            "open-beta": "http://127.0.0.1:52136/tags/beta",
+            "prev": "http://127.0.0.1:52136/tags/alpha?preview="
+          },
+          "unavailable": false,
+          "language": "es",
+          "language_key": "language"
+        },
+        {
+          "label": "rewrite:bare-encoded:page-two",
+          "url": "http://127.0.0.1:52136/tags/alpha?page=2&%70review&%6cater&x=%2f&view.mode=cards&tag=alpha&tag=beta",
+          "final_url": "http://127.0.0.1:52136/tags/alpha?page=2&%70review&%6cater&x=%2f&view.mode=cards&tag=alpha&tag=beta",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "post_ids": [
+            "posts/alpha-6",
+            "posts/alpha-7"
+          ],
+          "current_page": 2,
+          "total_pages": 2,
+          "total_items": 7,
+          "links": {
+            "open-all": "http://127.0.0.1:52136/",
+            "open-alpha": "http://127.0.0.1:52136/tags/alpha",
+            "open-beta": "http://127.0.0.1:52136/tags/beta",
+            "prev": "http://127.0.0.1:52136/tags/alpha?%70review=&%6cater&x=%2f&view.mode=cards&tag=alpha&tag=beta"
+          },
+          "unavailable": false,
+          "language": "es",
+          "language_key": "language"
+        },
+        {
+          "label": "rewrite:bare-encoded:actual-prev",
+          "url": "http://127.0.0.1:52136/tags/alpha?%70review=&%6cater&x=%2f&view.mode=cards&tag=alpha&tag=beta",
+          "final_url": "http://127.0.0.1:52136/tags/alpha?%70review=&%6cater&x=%2f&view.mode=cards&tag=alpha&tag=beta",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "post_ids": [
+            "posts/alpha-1",
+            "posts/alpha-2",
+            "posts/alpha-3",
+            "posts/alpha-4",
+            "posts/alpha-5"
+          ],
+          "current_page": 1,
+          "total_pages": 2,
+          "total_items": 7,
+          "links": {
+            "open-all": "http://127.0.0.1:52136/",
+            "open-alpha": "http://127.0.0.1:52136/tags/alpha",
+            "open-beta": "http://127.0.0.1:52136/tags/beta",
+            "next": "http://127.0.0.1:52136/tags/alpha?%70review=&%6cater&x=%2f&view.mode=cards&tag=alpha&tag=beta&page=2"
+          },
+          "unavailable": false,
+          "language": "es",
+          "language_key": "language"
+        },
+        {
+          "label": "rewrite:bare-encoded:actual-next",
+          "url": "http://127.0.0.1:52136/tags/alpha?%70review=&%6cater&x=%2f&view.mode=cards&tag=alpha&tag=beta&page=2",
+          "final_url": "http://127.0.0.1:52136/tags/alpha?%70review=&%6cater&x=%2f&view.mode=cards&tag=alpha&tag=beta&page=2",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "post_ids": [
+            "posts/alpha-6",
+            "posts/alpha-7"
+          ],
+          "current_page": 2,
+          "total_pages": 2,
+          "total_items": 7,
+          "links": {
+            "open-all": "http://127.0.0.1:52136/",
+            "open-alpha": "http://127.0.0.1:52136/tags/alpha",
+            "open-beta": "http://127.0.0.1:52136/tags/beta",
+            "prev": "http://127.0.0.1:52136/tags/alpha?%70review=&%6cater&x=%2f&view.mode=cards&tag=alpha&tag=beta"
+          },
+          "unavailable": false,
+          "language": "es",
+          "language_key": "language"
+        },
+        {
+          "label": "rewrite:bare-later:page-two",
+          "url": "http://127.0.0.1:52136/tags/alpha?page=2&view.mode=cards&preview&%6cater&x=%2f",
+          "final_url": "http://127.0.0.1:52136/tags/alpha?page=2&view.mode=cards&preview&%6cater&x=%2f",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "post_ids": [
+            "posts/alpha-6",
+            "posts/alpha-7"
+          ],
+          "current_page": 2,
+          "total_pages": 2,
+          "total_items": 7,
+          "links": {
+            "open-all": "http://127.0.0.1:52136/",
+            "open-alpha": "http://127.0.0.1:52136/tags/alpha",
+            "open-beta": "http://127.0.0.1:52136/tags/beta",
+            "prev": "http://127.0.0.1:52136/tags/alpha?view.mode=cards&preview&%6cater&x=%2f"
+          },
+          "unavailable": false,
+          "language": "es",
+          "language_key": "language"
+        },
+        {
+          "label": "rewrite:bare-later:actual-prev",
+          "url": "http://127.0.0.1:52136/tags/alpha?view.mode=cards&preview&%6cater&x=%2f",
+          "final_url": "http://127.0.0.1:52136/tags/alpha?view.mode=cards&preview&%6cater&x=%2f",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "post_ids": [
+            "posts/alpha-1",
+            "posts/alpha-2",
+            "posts/alpha-3",
+            "posts/alpha-4",
+            "posts/alpha-5"
+          ],
+          "current_page": 1,
+          "total_pages": 2,
+          "total_items": 7,
+          "links": {
+            "open-all": "http://127.0.0.1:52136/",
+            "open-alpha": "http://127.0.0.1:52136/tags/alpha",
+            "open-beta": "http://127.0.0.1:52136/tags/beta",
+            "next": "http://127.0.0.1:52136/tags/alpha?view.mode=cards&preview&%6cater&x=%2f&page=2"
+          },
+          "unavailable": false,
+          "language": "es",
+          "language_key": "language"
+        },
+        {
+          "label": "rewrite:bare-later:actual-next",
+          "url": "http://127.0.0.1:52136/tags/alpha?view.mode=cards&preview&%6cater&x=%2f&page=2",
+          "final_url": "http://127.0.0.1:52136/tags/alpha?view.mode=cards&preview&%6cater&x=%2f&page=2",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "post_ids": [
+            "posts/alpha-6",
+            "posts/alpha-7"
+          ],
+          "current_page": 2,
+          "total_pages": 2,
+          "total_items": 7,
+          "links": {
+            "open-all": "http://127.0.0.1:52136/",
+            "open-alpha": "http://127.0.0.1:52136/tags/alpha",
+            "open-beta": "http://127.0.0.1:52136/tags/beta",
+            "prev": "http://127.0.0.1:52136/tags/alpha?view.mode=cards&preview&%6cater&x=%2f"
+          },
+          "unavailable": false,
+          "language": "es",
+          "language_key": "language"
+        },
+        {
+          "label": "rewrite:bare-zero:tags/alpha:page-two",
+          "url": "http://127.0.0.1:52136/tags/alpha?page=2&0",
+          "final_url": "http://127.0.0.1:52136/tags/alpha?page=2&0",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "post_ids": [
+            "posts/alpha-6",
+            "posts/alpha-7"
+          ],
+          "current_page": 2,
+          "total_pages": 2,
+          "total_items": 7,
+          "links": {
+            "open-all": "http://127.0.0.1:52136/",
+            "open-alpha": "http://127.0.0.1:52136/tags/alpha",
+            "open-beta": "http://127.0.0.1:52136/tags/beta",
+            "prev": "http://127.0.0.1:52136/tags/alpha?0="
+          },
+          "unavailable": false,
+          "language": "es",
+          "language_key": "language"
+        },
+        {
+          "label": "rewrite:bare-zero:tags/alpha:actual-prev",
+          "url": "http://127.0.0.1:52136/tags/alpha?0=",
+          "final_url": "http://127.0.0.1:52136/tags/alpha?0=",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "post_ids": [
+            "posts/alpha-1",
+            "posts/alpha-2",
+            "posts/alpha-3",
+            "posts/alpha-4",
+            "posts/alpha-5"
+          ],
+          "current_page": 1,
+          "total_pages": 2,
+          "total_items": 7,
+          "links": {
+            "open-all": "http://127.0.0.1:52136/",
+            "open-alpha": "http://127.0.0.1:52136/tags/alpha",
+            "open-beta": "http://127.0.0.1:52136/tags/beta",
+            "next": "http://127.0.0.1:52136/tags/alpha?0=&page=2"
+          },
+          "unavailable": false,
+          "language": "es",
+          "language_key": "language"
+        },
+        {
+          "label": "rewrite:bare-empty:tags/alpha:page-two",
+          "url": "http://127.0.0.1:52136/tags/alpha?page=2&&preview",
+          "final_url": "http://127.0.0.1:52136/tags/alpha?page=2&&preview",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "post_ids": [
+            "posts/alpha-6",
+            "posts/alpha-7"
+          ],
+          "current_page": 2,
+          "total_pages": 2,
+          "total_items": 7,
+          "links": {
+            "open-all": "http://127.0.0.1:52136/",
+            "open-alpha": "http://127.0.0.1:52136/tags/alpha",
+            "open-beta": "http://127.0.0.1:52136/tags/beta",
+            "prev": "http://127.0.0.1:52136/tags/alpha?=&preview"
+          },
+          "unavailable": false,
+          "language": "es",
+          "language_key": "language"
+        },
+        {
+          "label": "rewrite:bare-empty:tags/alpha:actual-prev",
+          "url": "http://127.0.0.1:52136/tags/alpha?=&preview",
+          "final_url": "http://127.0.0.1:52136/tags/alpha?=&preview",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "post_ids": [
+            "posts/alpha-1",
+            "posts/alpha-2",
+            "posts/alpha-3",
+            "posts/alpha-4",
+            "posts/alpha-5"
+          ],
+          "current_page": 1,
+          "total_pages": 2,
+          "total_items": 7,
+          "links": {
+            "open-all": "http://127.0.0.1:52136/",
+            "open-alpha": "http://127.0.0.1:52136/tags/alpha",
+            "open-beta": "http://127.0.0.1:52136/tags/beta",
+            "next": "http://127.0.0.1:52136/tags/alpha?=&preview&page=2"
+          },
+          "unavailable": false,
+          "language": "es",
+          "language_key": "language"
+        },
+        {
+          "label": "rewrite:bare-zero:root:page-two",
+          "url": "http://127.0.0.1:52136/?page=2&0",
+          "final_url": "http://127.0.0.1:52136/?page=2&0",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "post_ids": [
+            "posts/alpha-4",
+            "posts/beta-3",
+            "posts/alpha-5",
+            "posts/beta-4",
+            "posts/alpha-6"
+          ],
+          "current_page": 2,
+          "total_pages": 3,
+          "total_items": 11,
+          "links": {
+            "open-all": "http://127.0.0.1:52136/",
+            "open-alpha": "http://127.0.0.1:52136/tags/alpha",
+            "open-beta": "http://127.0.0.1:52136/tags/beta",
+            "prev": "http://127.0.0.1:52136/?0=",
+            "next": "http://127.0.0.1:52136/?0=&page=3"
+          },
+          "unavailable": false,
+          "language": "en",
+          "language_key": "language"
+        },
+        {
+          "label": "rewrite:bare-zero:root:actual-prev",
+          "url": "http://127.0.0.1:52136/?0=",
+          "final_url": "http://127.0.0.1:52136/?0=",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "post_ids": [
+            "posts/alpha-1",
+            "posts/beta-1",
+            "posts/alpha-2",
+            "posts/beta-2",
+            "posts/alpha-3"
+          ],
+          "current_page": 1,
+          "total_pages": 3,
+          "total_items": 11,
+          "links": {
+            "open-all": "http://127.0.0.1:52136/",
+            "open-alpha": "http://127.0.0.1:52136/tags/alpha",
+            "open-beta": "http://127.0.0.1:52136/tags/beta",
+            "next": "http://127.0.0.1:52136/?0=&page=2"
+          },
+          "unavailable": false,
+          "language": "en",
+          "language_key": "language"
+        },
+        {
+          "label": "rewrite:bare-empty:root:page-two",
+          "url": "http://127.0.0.1:52136/?page=2&&preview",
+          "final_url": "http://127.0.0.1:52136/?page=2&&preview",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "post_ids": [
+            "posts/alpha-4",
+            "posts/beta-3",
+            "posts/alpha-5",
+            "posts/beta-4",
+            "posts/alpha-6"
+          ],
+          "current_page": 2,
+          "total_pages": 3,
+          "total_items": 11,
+          "links": {
+            "open-all": "http://127.0.0.1:52136/",
+            "open-alpha": "http://127.0.0.1:52136/tags/alpha",
+            "open-beta": "http://127.0.0.1:52136/tags/beta",
+            "prev": "http://127.0.0.1:52136/?=&preview",
+            "next": "http://127.0.0.1:52136/?=&preview&page=3"
+          },
+          "unavailable": false,
+          "language": "en",
+          "language_key": "language"
+        },
+        {
+          "label": "rewrite:bare-empty:root:actual-prev",
+          "url": "http://127.0.0.1:52136/?=&preview",
+          "final_url": "http://127.0.0.1:52136/?=&preview",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "post_ids": [
+            "posts/alpha-1",
+            "posts/beta-1",
+            "posts/alpha-2",
+            "posts/beta-2",
+            "posts/alpha-3"
+          ],
+          "current_page": 1,
+          "total_pages": 3,
+          "total_items": 11,
+          "links": {
+            "open-all": "http://127.0.0.1:52136/",
+            "open-alpha": "http://127.0.0.1:52136/tags/alpha",
+            "open-beta": "http://127.0.0.1:52136/tags/beta",
+            "next": "http://127.0.0.1:52136/?=&preview&page=2"
+          },
+          "unavailable": false,
+          "language": "en",
+          "language_key": "language"
+        }
+      ],
+      "modes_passed": [
+        "query",
+        "rewrite"
+      ],
+      "server_pid": 41248,
+      "directory_index_alias_passed": true,
+      "diagnostic_log_lines": [],
+      "native_engine_and_default_theme_unchanged": true,
+      "http_checks_in_full_run": 112
+    },
+    {
+      "profile": "tags-only",
+      "input": {
+        "native_source_commit": "47356b562b1efcf1bc63eee04beb5ff61c496f51",
+        "native_source_dirty": false,
+        "native_files_verified": 379,
+        "native_dependencies": 7,
+        "installed_files_sha256": {
+          "PicoTags": {
+            "LICENSE": "587581f2e95b80aa8e40320c1ad4288ce7f1e0a0c74b3ddf3e6f1f16b1ae3f47",
+            "PicoTags.php": "2e8b2d3278eeae8ec094d4e4a7128f12a5702b2c520f7350482e3cccb965f716",
+            "README.md": "b5fcb003a53f84a3473da035c2b53d4d0d1208d5c815466cffad887568e1494d"
+          }
+        },
+        "example_sha256": "db8a9dfe15675ccdb048e628045a3a969992015deba560d7d83bb2afce886a12",
+        "actual_example_copied": true,
+        "plugin_sources_present": [
+          "PicoTags"
+        ]
+      },
+      "observations": [],
+      "modes_passed": [
+        "query",
+        "rewrite"
+      ],
+      "server_pid": 10756,
+      "diagnostic_log_lines": [],
+      "native_engine_and_default_theme_unchanged": true,
+      "http_checks_in_full_run": 12
+    },
+    {
+      "profile": "pagination-only",
+      "input": {
+        "native_source_commit": "47356b562b1efcf1bc63eee04beb5ff61c496f51",
+        "native_source_dirty": false,
+        "native_files_verified": 379,
+        "native_dependencies": 7,
+        "installed_files_sha256": {
+          "Pagination": {
+            "NOTICE.md": "25ec049ede7826ba5b62d9c766999bde1f32aef1422531a0459c006ca9091c06",
+            "Pagination.php": "a430930c615eac4493dbb553381312a655367832b78d4df7642585de940aca58",
+            "README.md": "f69b328ab6003ce4a47f2115333e644db0046a31c6af7c45ed67533fce4f50ce",
+            "examples/archive.twig": "db8a9dfe15675ccdb048e628045a3a969992015deba560d7d83bb2afce886a12"
+          }
+        },
+        "example_sha256": "db8a9dfe15675ccdb048e628045a3a969992015deba560d7d83bb2afce886a12",
+        "actual_example_copied": true,
+        "plugin_sources_present": [
+          "Pagination"
+        ]
+      },
+      "observations": [],
+      "modes_passed": [
+        "query",
+        "rewrite"
+      ],
+      "server_pid": 45668,
+      "diagnostic_log_lines": [],
+      "native_engine_and_default_theme_unchanged": true,
+      "http_checks_in_full_run": 52
+    },
+    {
+      "profile": "default-disabled",
+      "input": {
+        "native_source_commit": "47356b562b1efcf1bc63eee04beb5ff61c496f51",
+        "native_source_dirty": false,
+        "native_files_verified": 379,
+        "native_dependencies": 7,
+        "installed_files_sha256": {
+          "PicoTags": {
+            "LICENSE": "587581f2e95b80aa8e40320c1ad4288ce7f1e0a0c74b3ddf3e6f1f16b1ae3f47",
+            "PicoTags.php": "2e8b2d3278eeae8ec094d4e4a7128f12a5702b2c520f7350482e3cccb965f716",
+            "README.md": "b5fcb003a53f84a3473da035c2b53d4d0d1208d5c815466cffad887568e1494d"
+          },
+          "Pagination": {
+            "NOTICE.md": "25ec049ede7826ba5b62d9c766999bde1f32aef1422531a0459c006ca9091c06",
+            "Pagination.php": "a430930c615eac4493dbb553381312a655367832b78d4df7642585de940aca58",
+            "README.md": "f69b328ab6003ce4a47f2115333e644db0046a31c6af7c45ed67533fce4f50ce",
+            "examples/archive.twig": "db8a9dfe15675ccdb048e628045a3a969992015deba560d7d83bb2afce886a12"
+          }
+        },
+        "example_sha256": "db8a9dfe15675ccdb048e628045a3a969992015deba560d7d83bb2afce886a12",
+        "actual_example_copied": true,
+        "plugin_sources_present": [
+          "PicoTags",
+          "Pagination"
+        ]
+      },
+      "observations": [],
+      "modes_passed": [
+        "query",
+        "rewrite"
+      ],
+      "server_pid": 45692,
+      "diagnostic_log_lines": [],
+      "native_engine_and_default_theme_unchanged": true,
+      "http_checks_in_full_run": 12
+    },
+    {
+      "profile": "explicit-disabled",
+      "input": {
+        "native_source_commit": "47356b562b1efcf1bc63eee04beb5ff61c496f51",
+        "native_source_dirty": false,
+        "native_files_verified": 379,
+        "native_dependencies": 7,
+        "installed_files_sha256": {
+          "PicoTags": {
+            "LICENSE": "587581f2e95b80aa8e40320c1ad4288ce7f1e0a0c74b3ddf3e6f1f16b1ae3f47",
+            "PicoTags.php": "2e8b2d3278eeae8ec094d4e4a7128f12a5702b2c520f7350482e3cccb965f716",
+            "README.md": "b5fcb003a53f84a3473da035c2b53d4d0d1208d5c815466cffad887568e1494d"
+          },
+          "Pagination": {
+            "NOTICE.md": "25ec049ede7826ba5b62d9c766999bde1f32aef1422531a0459c006ca9091c06",
+            "Pagination.php": "a430930c615eac4493dbb553381312a655367832b78d4df7642585de940aca58",
+            "README.md": "f69b328ab6003ce4a47f2115333e644db0046a31c6af7c45ed67533fce4f50ce",
+            "examples/archive.twig": "db8a9dfe15675ccdb048e628045a3a969992015deba560d7d83bb2afce886a12"
+          }
+        },
+        "example_sha256": "db8a9dfe15675ccdb048e628045a3a969992015deba560d7d83bb2afce886a12",
+        "actual_example_copied": true,
+        "plugin_sources_present": [
+          "PicoTags",
+          "Pagination"
+        ]
+      },
+      "observations": [],
+      "modes_passed": [
+        "query",
+        "rewrite"
+      ],
+      "server_pid": 32544,
+      "diagnostic_log_lines": [],
+      "native_engine_and_default_theme_unchanged": true,
+      "http_checks_in_full_run": 12
+    }
+  ],
+  "browser": [
+    {
+      "status": "passed",
+      "contract_passed": true,
+      "mode": "query",
+      "javascriptEnabled": false,
+      "url": "http://127.0.0.1:52136/",
+      "versions": {
+        "node": "v24.19.0",
+        "playwright": "1.65.1",
+        "chromium": "159.0.8154.6"
+      },
+      "oracle": {
+        "alpha": [
+          "posts/alpha-1",
+          "posts/alpha-2",
+          "posts/alpha-3",
+          "posts/alpha-4",
+          "posts/alpha-5",
+          "posts/alpha-6",
+          "posts/alpha-7"
+        ],
+        "beta": [
+          "posts/beta-1",
+          "posts/beta-2",
+          "posts/beta-3",
+          "posts/beta-4"
+        ],
+        "global_order": [
+          "posts/alpha-1",
+          "posts/beta-1",
+          "posts/alpha-2",
+          "posts/beta-2",
+          "posts/alpha-3",
+          "posts/alpha-4",
+          "posts/beta-3",
+          "posts/alpha-5",
+          "posts/beta-4",
+          "posts/alpha-6",
+          "posts/alpha-7"
+        ],
+        "limit": 5
+      },
+      "viewports": [
+        {
+          "viewport": {
+            "name": "desktop",
+            "width": 1280,
+            "height": 900
+          },
+          "trace": [
+            {
+              "step": "bare-preview-page-two",
+              "url": "http://127.0.0.1:52136/?tags%2Falpha&page=2&preview",
+              "http_status": 200,
+              "post_ids": [
+                "posts/alpha-6",
+                "posts/alpha-7"
+              ],
+              "post_titles": [
+                "A6",
+                "A7"
+              ],
+              "current_page": 2,
+              "total_pages": 2,
+              "total_items": 7,
+              "next_href": null,
+              "previous_href": "http://127.0.0.1:52136/?tags%2Falpha&preview",
+              "screenshot": "desktop-bare-preview-page-two.png"
+            },
+            {
+              "step": "bare-preview-actual-prev",
+              "url": "http://127.0.0.1:52136/?tags%2Falpha&preview",
+              "http_status": 200,
+              "post_ids": [
+                "posts/alpha-1",
+                "posts/alpha-2",
+                "posts/alpha-3",
+                "posts/alpha-4",
+                "posts/alpha-5"
+              ],
+              "post_titles": [
+                "A1",
+                "A2",
+                "A3",
+                "A4",
+                "A5"
+              ],
+              "current_page": 1,
+              "total_pages": 2,
+              "total_items": 7,
+              "next_href": "http://127.0.0.1:52136/?tags%2Falpha&preview&page=2",
+              "previous_href": null,
+              "screenshot": "desktop-bare-preview-actual-prev.png"
+            },
+            {
+              "step": "bare-preview-actual-next",
+              "url": "http://127.0.0.1:52136/?tags%2Falpha&preview&page=2",
+              "http_status": 200,
+              "post_ids": [
+                "posts/alpha-6",
+                "posts/alpha-7"
+              ],
+              "post_titles": [
+                "A6",
+                "A7"
+              ],
+              "current_page": 2,
+              "total_pages": 2,
+              "total_items": 7,
+              "next_href": null,
+              "previous_href": "http://127.0.0.1:52136/?tags%2Falpha&preview",
+              "screenshot": "desktop-bare-preview-actual-next.png"
+            },
+            {
+              "step": "bare-encoded-page-two",
+              "url": "http://127.0.0.1:52136/?tags%2Falpha&page=2&%70review&%6cater&x=%2f&view.mode=cards&tag=alpha&tag=beta",
+              "http_status": 200,
+              "post_ids": [
+                "posts/alpha-6",
+                "posts/alpha-7"
+              ],
+              "post_titles": [
+                "A6",
+                "A7"
+              ],
+              "current_page": 2,
+              "total_pages": 2,
+              "total_items": 7,
+              "next_href": null,
+              "previous_href": "http://127.0.0.1:52136/?tags%2Falpha&%70review&%6cater&x=%2f&view.mode=cards&tag=alpha&tag=beta",
+              "screenshot": "desktop-bare-encoded-page-two.png"
+            },
+            {
+              "step": "bare-encoded-actual-prev",
+              "url": "http://127.0.0.1:52136/?tags%2Falpha&%70review&%6cater&x=%2f&view.mode=cards&tag=alpha&tag=beta",
+              "http_status": 200,
+              "post_ids": [
+                "posts/alpha-1",
+                "posts/alpha-2",
+                "posts/alpha-3",
+                "posts/alpha-4",
+                "posts/alpha-5"
+              ],
+              "post_titles": [
+                "A1",
+                "A2",
+                "A3",
+                "A4",
+                "A5"
+              ],
+              "current_page": 1,
+              "total_pages": 2,
+              "total_items": 7,
+              "next_href": "http://127.0.0.1:52136/?tags%2Falpha&%70review&%6cater&x=%2f&view.mode=cards&tag=alpha&tag=beta&page=2",
+              "previous_href": null,
+              "screenshot": "desktop-bare-encoded-actual-prev.png"
+            },
+            {
+              "step": "bare-encoded-actual-next",
+              "url": "http://127.0.0.1:52136/?tags%2Falpha&%70review&%6cater&x=%2f&view.mode=cards&tag=alpha&tag=beta&page=2",
+              "http_status": 200,
+              "post_ids": [
+                "posts/alpha-6",
+                "posts/alpha-7"
+              ],
+              "post_titles": [
+                "A6",
+                "A7"
+              ],
+              "current_page": 2,
+              "total_pages": 2,
+              "total_items": 7,
+              "next_href": null,
+              "previous_href": "http://127.0.0.1:52136/?tags%2Falpha&%70review&%6cater&x=%2f&view.mode=cards&tag=alpha&tag=beta",
+              "screenshot": "desktop-bare-encoded-actual-next.png"
+            },
+            {
+              "step": "bare-later-page-two",
+              "url": "http://127.0.0.1:52136/?tags%2Falpha&page=2&view.mode=cards&preview&%6cater&x=%2f",
+              "http_status": 200,
+              "post_ids": [
+                "posts/alpha-6",
+                "posts/alpha-7"
+              ],
+              "post_titles": [
+                "A6",
+                "A7"
+              ],
+              "current_page": 2,
+              "total_pages": 2,
+              "total_items": 7,
+              "next_href": null,
+              "previous_href": "http://127.0.0.1:52136/?tags%2Falpha&view.mode=cards&preview&%6cater&x=%2f",
+              "screenshot": "desktop-bare-later-page-two.png"
+            },
+            {
+              "step": "bare-later-actual-prev",
+              "url": "http://127.0.0.1:52136/?tags%2Falpha&view.mode=cards&preview&%6cater&x=%2f",
+              "http_status": 200,
+              "post_ids": [
+                "posts/alpha-1",
+                "posts/alpha-2",
+                "posts/alpha-3",
+                "posts/alpha-4",
+                "posts/alpha-5"
+              ],
+              "post_titles": [
+                "A1",
+                "A2",
+                "A3",
+                "A4",
+                "A5"
+              ],
+              "current_page": 1,
+              "total_pages": 2,
+              "total_items": 7,
+              "next_href": "http://127.0.0.1:52136/?tags%2Falpha&view.mode=cards&preview&%6cater&x=%2f&page=2",
+              "previous_href": null,
+              "screenshot": "desktop-bare-later-actual-prev.png"
+            },
+            {
+              "step": "bare-later-actual-next",
+              "url": "http://127.0.0.1:52136/?tags%2Falpha&view.mode=cards&preview&%6cater&x=%2f&page=2",
+              "http_status": 200,
+              "post_ids": [
+                "posts/alpha-6",
+                "posts/alpha-7"
+              ],
+              "post_titles": [
+                "A6",
+                "A7"
+              ],
+              "current_page": 2,
+              "total_pages": 2,
+              "total_items": 7,
+              "next_href": null,
+              "previous_href": "http://127.0.0.1:52136/?tags%2Falpha&view.mode=cards&preview&%6cater&x=%2f",
+              "screenshot": "desktop-bare-later-actual-next.png"
+            }
+          ],
+          "contract_passed": true,
+          "states_in_full_run": 28
+        },
+        {
+          "viewport": {
+            "name": "mobile",
+            "width": 390,
+            "height": 844
+          },
+          "trace": [
+            {
+              "step": "bare-preview-page-two",
+              "url": "http://127.0.0.1:52136/?tags%2Falpha&page=2&preview",
+              "http_status": 200,
+              "post_ids": [
+                "posts/alpha-6",
+                "posts/alpha-7"
+              ],
+              "post_titles": [
+                "A6",
+                "A7"
+              ],
+              "current_page": 2,
+              "total_pages": 2,
+              "total_items": 7,
+              "next_href": null,
+              "previous_href": "http://127.0.0.1:52136/?tags%2Falpha&preview",
+              "screenshot": "mobile-bare-preview-page-two.png"
+            },
+            {
+              "step": "bare-preview-actual-prev",
+              "url": "http://127.0.0.1:52136/?tags%2Falpha&preview",
+              "http_status": 200,
+              "post_ids": [
+                "posts/alpha-1",
+                "posts/alpha-2",
+                "posts/alpha-3",
+                "posts/alpha-4",
+                "posts/alpha-5"
+              ],
+              "post_titles": [
+                "A1",
+                "A2",
+                "A3",
+                "A4",
+                "A5"
+              ],
+              "current_page": 1,
+              "total_pages": 2,
+              "total_items": 7,
+              "next_href": "http://127.0.0.1:52136/?tags%2Falpha&preview&page=2",
+              "previous_href": null,
+              "screenshot": "mobile-bare-preview-actual-prev.png"
+            },
+            {
+              "step": "bare-preview-actual-next",
+              "url": "http://127.0.0.1:52136/?tags%2Falpha&preview&page=2",
+              "http_status": 200,
+              "post_ids": [
+                "posts/alpha-6",
+                "posts/alpha-7"
+              ],
+              "post_titles": [
+                "A6",
+                "A7"
+              ],
+              "current_page": 2,
+              "total_pages": 2,
+              "total_items": 7,
+              "next_href": null,
+              "previous_href": "http://127.0.0.1:52136/?tags%2Falpha&preview",
+              "screenshot": "mobile-bare-preview-actual-next.png"
+            },
+            {
+              "step": "bare-encoded-page-two",
+              "url": "http://127.0.0.1:52136/?tags%2Falpha&page=2&%70review&%6cater&x=%2f&view.mode=cards&tag=alpha&tag=beta",
+              "http_status": 200,
+              "post_ids": [
+                "posts/alpha-6",
+                "posts/alpha-7"
+              ],
+              "post_titles": [
+                "A6",
+                "A7"
+              ],
+              "current_page": 2,
+              "total_pages": 2,
+              "total_items": 7,
+              "next_href": null,
+              "previous_href": "http://127.0.0.1:52136/?tags%2Falpha&%70review&%6cater&x=%2f&view.mode=cards&tag=alpha&tag=beta",
+              "screenshot": "mobile-bare-encoded-page-two.png"
+            },
+            {
+              "step": "bare-encoded-actual-prev",
+              "url": "http://127.0.0.1:52136/?tags%2Falpha&%70review&%6cater&x=%2f&view.mode=cards&tag=alpha&tag=beta",
+              "http_status": 200,
+              "post_ids": [
+                "posts/alpha-1",
+                "posts/alpha-2",
+                "posts/alpha-3",
+                "posts/alpha-4",
+                "posts/alpha-5"
+              ],
+              "post_titles": [
+                "A1",
+                "A2",
+                "A3",
+                "A4",
+                "A5"
+              ],
+              "current_page": 1,
+              "total_pages": 2,
+              "total_items": 7,
+              "next_href": "http://127.0.0.1:52136/?tags%2Falpha&%70review&%6cater&x=%2f&view.mode=cards&tag=alpha&tag=beta&page=2",
+              "previous_href": null,
+              "screenshot": "mobile-bare-encoded-actual-prev.png"
+            },
+            {
+              "step": "bare-encoded-actual-next",
+              "url": "http://127.0.0.1:52136/?tags%2Falpha&%70review&%6cater&x=%2f&view.mode=cards&tag=alpha&tag=beta&page=2",
+              "http_status": 200,
+              "post_ids": [
+                "posts/alpha-6",
+                "posts/alpha-7"
+              ],
+              "post_titles": [
+                "A6",
+                "A7"
+              ],
+              "current_page": 2,
+              "total_pages": 2,
+              "total_items": 7,
+              "next_href": null,
+              "previous_href": "http://127.0.0.1:52136/?tags%2Falpha&%70review&%6cater&x=%2f&view.mode=cards&tag=alpha&tag=beta",
+              "screenshot": "mobile-bare-encoded-actual-next.png"
+            },
+            {
+              "step": "bare-later-page-two",
+              "url": "http://127.0.0.1:52136/?tags%2Falpha&page=2&view.mode=cards&preview&%6cater&x=%2f",
+              "http_status": 200,
+              "post_ids": [
+                "posts/alpha-6",
+                "posts/alpha-7"
+              ],
+              "post_titles": [
+                "A6",
+                "A7"
+              ],
+              "current_page": 2,
+              "total_pages": 2,
+              "total_items": 7,
+              "next_href": null,
+              "previous_href": "http://127.0.0.1:52136/?tags%2Falpha&view.mode=cards&preview&%6cater&x=%2f",
+              "screenshot": "mobile-bare-later-page-two.png"
+            },
+            {
+              "step": "bare-later-actual-prev",
+              "url": "http://127.0.0.1:52136/?tags%2Falpha&view.mode=cards&preview&%6cater&x=%2f",
+              "http_status": 200,
+              "post_ids": [
+                "posts/alpha-1",
+                "posts/alpha-2",
+                "posts/alpha-3",
+                "posts/alpha-4",
+                "posts/alpha-5"
+              ],
+              "post_titles": [
+                "A1",
+                "A2",
+                "A3",
+                "A4",
+                "A5"
+              ],
+              "current_page": 1,
+              "total_pages": 2,
+              "total_items": 7,
+              "next_href": "http://127.0.0.1:52136/?tags%2Falpha&view.mode=cards&preview&%6cater&x=%2f&page=2",
+              "previous_href": null,
+              "screenshot": "mobile-bare-later-actual-prev.png"
+            },
+            {
+              "step": "bare-later-actual-next",
+              "url": "http://127.0.0.1:52136/?tags%2Falpha&view.mode=cards&preview&%6cater&x=%2f&page=2",
+              "http_status": 200,
+              "post_ids": [
+                "posts/alpha-6",
+                "posts/alpha-7"
+              ],
+              "post_titles": [
+                "A6",
+                "A7"
+              ],
+              "current_page": 2,
+              "total_pages": 2,
+              "total_items": 7,
+              "next_href": null,
+              "previous_href": "http://127.0.0.1:52136/?tags%2Falpha&view.mode=cards&preview&%6cater&x=%2f",
+              "screenshot": "mobile-bare-later-actual-next.png"
+            }
+          ],
+          "contract_passed": true,
+          "states_in_full_run": 28
+        }
+      ],
+      "external_requests": [],
+      "errors": [],
+      "limits": [
+        "Synthetic native-copy blog, not a production or independent human usability test",
+        "Desktop and mobile CSS viewports; no physical-device, screen-reader or accessibility certification claim",
+        "The shipped example is copied unchanged; all archive navigation uses actual rendered links"
+      ]
+    },
+    {
+      "status": "passed",
+      "contract_passed": true,
+      "mode": "rewrite",
+      "javascriptEnabled": false,
+      "url": "http://127.0.0.1:52136/",
+      "versions": {
+        "node": "v24.19.0",
+        "playwright": "1.65.1",
+        "chromium": "159.0.8154.6"
+      },
+      "oracle": {
+        "alpha": [
+          "posts/alpha-1",
+          "posts/alpha-2",
+          "posts/alpha-3",
+          "posts/alpha-4",
+          "posts/alpha-5",
+          "posts/alpha-6",
+          "posts/alpha-7"
+        ],
+        "beta": [
+          "posts/beta-1",
+          "posts/beta-2",
+          "posts/beta-3",
+          "posts/beta-4"
+        ],
+        "global_order": [
+          "posts/alpha-1",
+          "posts/beta-1",
+          "posts/alpha-2",
+          "posts/beta-2",
+          "posts/alpha-3",
+          "posts/alpha-4",
+          "posts/beta-3",
+          "posts/alpha-5",
+          "posts/beta-4",
+          "posts/alpha-6",
+          "posts/alpha-7"
+        ],
+        "limit": 5
+      },
+      "viewports": [
+        {
+          "viewport": {
+            "name": "desktop",
+            "width": 1280,
+            "height": 900
+          },
+          "trace": [
+            {
+              "step": "bare-preview-page-two",
+              "url": "http://127.0.0.1:52136/tags/alpha?page=2&preview",
+              "http_status": 200,
+              "post_ids": [
+                "posts/alpha-6",
+                "posts/alpha-7"
+              ],
+              "post_titles": [
+                "A6",
+                "A7"
+              ],
+              "current_page": 2,
+              "total_pages": 2,
+              "total_items": 7,
+              "next_href": null,
+              "previous_href": "http://127.0.0.1:52136/tags/alpha?preview=",
+              "screenshot": "desktop-bare-preview-page-two.png"
+            },
+            {
+              "step": "bare-preview-actual-prev",
+              "url": "http://127.0.0.1:52136/tags/alpha?preview=",
+              "http_status": 200,
+              "post_ids": [
+                "posts/alpha-1",
+                "posts/alpha-2",
+                "posts/alpha-3",
+                "posts/alpha-4",
+                "posts/alpha-5"
+              ],
+              "post_titles": [
+                "A1",
+                "A2",
+                "A3",
+                "A4",
+                "A5"
+              ],
+              "current_page": 1,
+              "total_pages": 2,
+              "total_items": 7,
+              "next_href": "http://127.0.0.1:52136/tags/alpha?preview=&page=2",
+              "previous_href": null,
+              "screenshot": "desktop-bare-preview-actual-prev.png"
+            },
+            {
+              "step": "bare-preview-actual-next",
+              "url": "http://127.0.0.1:52136/tags/alpha?preview=&page=2",
+              "http_status": 200,
+              "post_ids": [
+                "posts/alpha-6",
+                "posts/alpha-7"
+              ],
+              "post_titles": [
+                "A6",
+                "A7"
+              ],
+              "current_page": 2,
+              "total_pages": 2,
+              "total_items": 7,
+              "next_href": null,
+              "previous_href": "http://127.0.0.1:52136/tags/alpha?preview=",
+              "screenshot": "desktop-bare-preview-actual-next.png"
+            },
+            {
+              "step": "bare-encoded-page-two",
+              "url": "http://127.0.0.1:52136/tags/alpha?page=2&%70review&%6cater&x=%2f&view.mode=cards&tag=alpha&tag=beta",
+              "http_status": 200,
+              "post_ids": [
+                "posts/alpha-6",
+                "posts/alpha-7"
+              ],
+              "post_titles": [
+                "A6",
+                "A7"
+              ],
+              "current_page": 2,
+              "total_pages": 2,
+              "total_items": 7,
+              "next_href": null,
+              "previous_href": "http://127.0.0.1:52136/tags/alpha?%70review=&%6cater&x=%2f&view.mode=cards&tag=alpha&tag=beta",
+              "screenshot": "desktop-bare-encoded-page-two.png"
+            },
+            {
+              "step": "bare-encoded-actual-prev",
+              "url": "http://127.0.0.1:52136/tags/alpha?%70review=&%6cater&x=%2f&view.mode=cards&tag=alpha&tag=beta",
+              "http_status": 200,
+              "post_ids": [
+                "posts/alpha-1",
+                "posts/alpha-2",
+                "posts/alpha-3",
+                "posts/alpha-4",
+                "posts/alpha-5"
+              ],
+              "post_titles": [
+                "A1",
+                "A2",
+                "A3",
+                "A4",
+                "A5"
+              ],
+              "current_page": 1,
+              "total_pages": 2,
+              "total_items": 7,
+              "next_href": "http://127.0.0.1:52136/tags/alpha?%70review=&%6cater&x=%2f&view.mode=cards&tag=alpha&tag=beta&page=2",
+              "previous_href": null,
+              "screenshot": "desktop-bare-encoded-actual-prev.png"
+            },
+            {
+              "step": "bare-encoded-actual-next",
+              "url": "http://127.0.0.1:52136/tags/alpha?%70review=&%6cater&x=%2f&view.mode=cards&tag=alpha&tag=beta&page=2",
+              "http_status": 200,
+              "post_ids": [
+                "posts/alpha-6",
+                "posts/alpha-7"
+              ],
+              "post_titles": [
+                "A6",
+                "A7"
+              ],
+              "current_page": 2,
+              "total_pages": 2,
+              "total_items": 7,
+              "next_href": null,
+              "previous_href": "http://127.0.0.1:52136/tags/alpha?%70review=&%6cater&x=%2f&view.mode=cards&tag=alpha&tag=beta",
+              "screenshot": "desktop-bare-encoded-actual-next.png"
+            },
+            {
+              "step": "bare-later-page-two",
+              "url": "http://127.0.0.1:52136/tags/alpha?page=2&view.mode=cards&preview&%6cater&x=%2f",
+              "http_status": 200,
+              "post_ids": [
+                "posts/alpha-6",
+                "posts/alpha-7"
+              ],
+              "post_titles": [
+                "A6",
+                "A7"
+              ],
+              "current_page": 2,
+              "total_pages": 2,
+              "total_items": 7,
+              "next_href": null,
+              "previous_href": "http://127.0.0.1:52136/tags/alpha?view.mode=cards&preview&%6cater&x=%2f",
+              "screenshot": "desktop-bare-later-page-two.png"
+            },
+            {
+              "step": "bare-later-actual-prev",
+              "url": "http://127.0.0.1:52136/tags/alpha?view.mode=cards&preview&%6cater&x=%2f",
+              "http_status": 200,
+              "post_ids": [
+                "posts/alpha-1",
+                "posts/alpha-2",
+                "posts/alpha-3",
+                "posts/alpha-4",
+                "posts/alpha-5"
+              ],
+              "post_titles": [
+                "A1",
+                "A2",
+                "A3",
+                "A4",
+                "A5"
+              ],
+              "current_page": 1,
+              "total_pages": 2,
+              "total_items": 7,
+              "next_href": "http://127.0.0.1:52136/tags/alpha?view.mode=cards&preview&%6cater&x=%2f&page=2",
+              "previous_href": null,
+              "screenshot": "desktop-bare-later-actual-prev.png"
+            },
+            {
+              "step": "bare-later-actual-next",
+              "url": "http://127.0.0.1:52136/tags/alpha?view.mode=cards&preview&%6cater&x=%2f&page=2",
+              "http_status": 200,
+              "post_ids": [
+                "posts/alpha-6",
+                "posts/alpha-7"
+              ],
+              "post_titles": [
+                "A6",
+                "A7"
+              ],
+              "current_page": 2,
+              "total_pages": 2,
+              "total_items": 7,
+              "next_href": null,
+              "previous_href": "http://127.0.0.1:52136/tags/alpha?view.mode=cards&preview&%6cater&x=%2f",
+              "screenshot": "desktop-bare-later-actual-next.png"
+            }
+          ],
+          "contract_passed": true,
+          "states_in_full_run": 28
+        },
+        {
+          "viewport": {
+            "name": "mobile",
+            "width": 390,
+            "height": 844
+          },
+          "trace": [
+            {
+              "step": "bare-preview-page-two",
+              "url": "http://127.0.0.1:52136/tags/alpha?page=2&preview",
+              "http_status": 200,
+              "post_ids": [
+                "posts/alpha-6",
+                "posts/alpha-7"
+              ],
+              "post_titles": [
+                "A6",
+                "A7"
+              ],
+              "current_page": 2,
+              "total_pages": 2,
+              "total_items": 7,
+              "next_href": null,
+              "previous_href": "http://127.0.0.1:52136/tags/alpha?preview=",
+              "screenshot": "mobile-bare-preview-page-two.png"
+            },
+            {
+              "step": "bare-preview-actual-prev",
+              "url": "http://127.0.0.1:52136/tags/alpha?preview=",
+              "http_status": 200,
+              "post_ids": [
+                "posts/alpha-1",
+                "posts/alpha-2",
+                "posts/alpha-3",
+                "posts/alpha-4",
+                "posts/alpha-5"
+              ],
+              "post_titles": [
+                "A1",
+                "A2",
+                "A3",
+                "A4",
+                "A5"
+              ],
+              "current_page": 1,
+              "total_pages": 2,
+              "total_items": 7,
+              "next_href": "http://127.0.0.1:52136/tags/alpha?preview=&page=2",
+              "previous_href": null,
+              "screenshot": "mobile-bare-preview-actual-prev.png"
+            },
+            {
+              "step": "bare-preview-actual-next",
+              "url": "http://127.0.0.1:52136/tags/alpha?preview=&page=2",
+              "http_status": 200,
+              "post_ids": [
+                "posts/alpha-6",
+                "posts/alpha-7"
+              ],
+              "post_titles": [
+                "A6",
+                "A7"
+              ],
+              "current_page": 2,
+              "total_pages": 2,
+              "total_items": 7,
+              "next_href": null,
+              "previous_href": "http://127.0.0.1:52136/tags/alpha?preview=",
+              "screenshot": "mobile-bare-preview-actual-next.png"
+            },
+            {
+              "step": "bare-encoded-page-two",
+              "url": "http://127.0.0.1:52136/tags/alpha?page=2&%70review&%6cater&x=%2f&view.mode=cards&tag=alpha&tag=beta",
+              "http_status": 200,
+              "post_ids": [
+                "posts/alpha-6",
+                "posts/alpha-7"
+              ],
+              "post_titles": [
+                "A6",
+                "A7"
+              ],
+              "current_page": 2,
+              "total_pages": 2,
+              "total_items": 7,
+              "next_href": null,
+              "previous_href": "http://127.0.0.1:52136/tags/alpha?%70review=&%6cater&x=%2f&view.mode=cards&tag=alpha&tag=beta",
+              "screenshot": "mobile-bare-encoded-page-two.png"
+            },
+            {
+              "step": "bare-encoded-actual-prev",
+              "url": "http://127.0.0.1:52136/tags/alpha?%70review=&%6cater&x=%2f&view.mode=cards&tag=alpha&tag=beta",
+              "http_status": 200,
+              "post_ids": [
+                "posts/alpha-1",
+                "posts/alpha-2",
+                "posts/alpha-3",
+                "posts/alpha-4",
+                "posts/alpha-5"
+              ],
+              "post_titles": [
+                "A1",
+                "A2",
+                "A3",
+                "A4",
+                "A5"
+              ],
+              "current_page": 1,
+              "total_pages": 2,
+              "total_items": 7,
+              "next_href": "http://127.0.0.1:52136/tags/alpha?%70review=&%6cater&x=%2f&view.mode=cards&tag=alpha&tag=beta&page=2",
+              "previous_href": null,
+              "screenshot": "mobile-bare-encoded-actual-prev.png"
+            },
+            {
+              "step": "bare-encoded-actual-next",
+              "url": "http://127.0.0.1:52136/tags/alpha?%70review=&%6cater&x=%2f&view.mode=cards&tag=alpha&tag=beta&page=2",
+              "http_status": 200,
+              "post_ids": [
+                "posts/alpha-6",
+                "posts/alpha-7"
+              ],
+              "post_titles": [
+                "A6",
+                "A7"
+              ],
+              "current_page": 2,
+              "total_pages": 2,
+              "total_items": 7,
+              "next_href": null,
+              "previous_href": "http://127.0.0.1:52136/tags/alpha?%70review=&%6cater&x=%2f&view.mode=cards&tag=alpha&tag=beta",
+              "screenshot": "mobile-bare-encoded-actual-next.png"
+            },
+            {
+              "step": "bare-later-page-two",
+              "url": "http://127.0.0.1:52136/tags/alpha?page=2&view.mode=cards&preview&%6cater&x=%2f",
+              "http_status": 200,
+              "post_ids": [
+                "posts/alpha-6",
+                "posts/alpha-7"
+              ],
+              "post_titles": [
+                "A6",
+                "A7"
+              ],
+              "current_page": 2,
+              "total_pages": 2,
+              "total_items": 7,
+              "next_href": null,
+              "previous_href": "http://127.0.0.1:52136/tags/alpha?view.mode=cards&preview&%6cater&x=%2f",
+              "screenshot": "mobile-bare-later-page-two.png"
+            },
+            {
+              "step": "bare-later-actual-prev",
+              "url": "http://127.0.0.1:52136/tags/alpha?view.mode=cards&preview&%6cater&x=%2f",
+              "http_status": 200,
+              "post_ids": [
+                "posts/alpha-1",
+                "posts/alpha-2",
+                "posts/alpha-3",
+                "posts/alpha-4",
+                "posts/alpha-5"
+              ],
+              "post_titles": [
+                "A1",
+                "A2",
+                "A3",
+                "A4",
+                "A5"
+              ],
+              "current_page": 1,
+              "total_pages": 2,
+              "total_items": 7,
+              "next_href": "http://127.0.0.1:52136/tags/alpha?view.mode=cards&preview&%6cater&x=%2f&page=2",
+              "previous_href": null,
+              "screenshot": "mobile-bare-later-actual-prev.png"
+            },
+            {
+              "step": "bare-later-actual-next",
+              "url": "http://127.0.0.1:52136/tags/alpha?view.mode=cards&preview&%6cater&x=%2f&page=2",
+              "http_status": 200,
+              "post_ids": [
+                "posts/alpha-6",
+                "posts/alpha-7"
+              ],
+              "post_titles": [
+                "A6",
+                "A7"
+              ],
+              "current_page": 2,
+              "total_pages": 2,
+              "total_items": 7,
+              "next_href": null,
+              "previous_href": "http://127.0.0.1:52136/tags/alpha?view.mode=cards&preview&%6cater&x=%2f",
+              "screenshot": "mobile-bare-later-actual-next.png"
+            }
+          ],
+          "contract_passed": true,
+          "states_in_full_run": 28
+        }
+      ],
+      "external_requests": [],
+      "errors": [],
+      "limits": [
+        "Synthetic native-copy blog, not a production or independent human usability test",
+        "Desktop and mobile CSS viewports; no physical-device, screen-reader or accessibility certification claim",
+        "The shipped example is copied unchanged; all archive navigation uses actual rendered links"
+      ]
+    }
+  ],
+  "fixture": {
+    "global_order": [
+      "posts/alpha-1",
+      "posts/beta-1",
+      "posts/alpha-2",
+      "posts/beta-2",
+      "posts/alpha-3",
+      "posts/alpha-4",
+      "posts/beta-3",
+      "posts/alpha-5",
+      "posts/beta-4",
+      "posts/alpha-6",
+      "posts/alpha-7"
+    ],
+    "alpha": [
+      "posts/alpha-1",
+      "posts/alpha-2",
+      "posts/alpha-3",
+      "posts/alpha-4",
+      "posts/alpha-5",
+      "posts/alpha-6",
+      "posts/alpha-7"
+    ],
+    "beta": [
+      "posts/beta-1",
+      "posts/beta-2",
+      "posts/beta-3",
+      "posts/beta-4"
+    ],
+    "limit": 5
+  },
+  "limits": [
+    "Synthetic eleven-post blog; no production, human-session or accessibility certification claim",
+    "Loopback PHP development router only; no Apache/Nginx/K4 profile claim",
+    "Native engine and default theme retained; only disposable content/config and a fixture wrapper are installed"
+  ],
+  "php_version": "8.4.28",
+  "input_archive_unchanged": true,
+  "http_checks": 200,
+  "browser_states_in_full_run": 112,
+  "receipt_context": {
+    "recorded_date": "2026-12-04",
+    "tested_plugin_and_harness_commit": "45dd4eb40137056b8965d0538eb0e840bba4edec",
+    "tested_checkout_clean": true,
+    "source_bytes_match_git_blobs": {
+      "plugins/Pagination/Pagination.php": "a430930c615eac4493dbb553381312a655367832b78d4df7642585de940aca58",
+      "plugins/PicoTags/PicoTags.php": "2e8b2d3278eeae8ec094d4e4a7128f12a5702b2c520f7350482e3cccb965f716",
+      "plugins/Pagination/examples/archive.twig": "db8a9dfe15675ccdb048e628045a3a969992015deba560d7d83bb2afce886a12",
+      "tests/tags-pagination.py": "884880b39ee327c615cd14f494607fb1dd85b3b04ec8cb219b49d62321e764f6",
+      "tests/browser/tag-archives.mjs": "40666f716ac850f4b4ce4d214d58f83736949e71d5025d4ec6666251c01b3c2f",
+      "scripts/preview.php": "62a7b0ae61d8e53ec9a9204275f790bc95e91906f1190cb3918b87abdc9944e3"
+    },
+    "environment": {
+      "os": "Microsoft Windows 11 Pro",
+      "version": "10.0.26300",
+      "build": "26300",
+      "architecture": "x64"
+    },
+    "selection": "Detailed HTTP observations and browser traces select the new bare-flag cases. Counts and profile verdicts cover the entire 200-HTTP/112-state run, including earlier dotted/repeated/encoded queries. The reproducible recipe generates full JSON and captures; complete CI output is retained as workflow artifacts.",
+    "baseline_red": {
+      "runtime_commit": "a84daa8fb994bfbf5a5f429430d35bc8e5a86bf2",
+      "runtime_sha256": "4b695ce233f50f453db5aa219769d6f92e068fb90850e36be3d05595c6017ac6",
+      "contract_passed": false,
+      "observations": [
+        {
+          "label": "query:bare-preview:page-two",
+          "url": "http://127.0.0.1:65350/?tags%2Falpha&page=2&preview",
+          "final_url": "http://127.0.0.1:65350/?tags%2Falpha&page=2&preview",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "post_ids": [
+            "posts/alpha-6",
+            "posts/alpha-7"
+          ],
+          "current_page": 2,
+          "total_pages": 2,
+          "total_items": 7,
+          "links": {
+            "open-all": "http://127.0.0.1:65350/",
+            "open-alpha": "http://127.0.0.1:65350/?tags%2Falpha",
+            "open-beta": "http://127.0.0.1:65350/?tags%2Fbeta",
+            "prev": "http://127.0.0.1:65350/?tags%2Falpha&preview"
+          },
+          "unavailable": false,
+          "language": "es",
+          "language_key": "Language"
+        },
+        {
+          "label": "query:bare-preview:actual-prev",
+          "url": "http://127.0.0.1:65350/?tags%2Falpha&preview",
+          "final_url": "http://127.0.0.1:65350/?tags%2Falpha&preview",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "post_ids": [
+            "posts/alpha-1",
+            "posts/alpha-2",
+            "posts/alpha-3",
+            "posts/alpha-4",
+            "posts/alpha-5"
+          ],
+          "current_page": 1,
+          "total_pages": 2,
+          "total_items": 7,
+          "links": {
+            "open-all": "http://127.0.0.1:65350/",
+            "open-alpha": "http://127.0.0.1:65350/?tags%2Falpha",
+            "open-beta": "http://127.0.0.1:65350/?tags%2Fbeta",
+            "next": "http://127.0.0.1:65350/?tags%2Falpha&preview&page=2"
+          },
+          "unavailable": false,
+          "language": "es",
+          "language_key": "Language"
+        },
+        {
+          "label": "query:bare-preview:actual-next",
+          "url": "http://127.0.0.1:65350/?tags%2Falpha&preview&page=2",
+          "final_url": "http://127.0.0.1:65350/?tags%2Falpha&preview&page=2",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "post_ids": [
+            "posts/alpha-6",
+            "posts/alpha-7"
+          ],
+          "current_page": 2,
+          "total_pages": 2,
+          "total_items": 7,
+          "links": {
+            "open-all": "http://127.0.0.1:65350/",
+            "open-alpha": "http://127.0.0.1:65350/?tags%2Falpha",
+            "open-beta": "http://127.0.0.1:65350/?tags%2Fbeta",
+            "prev": "http://127.0.0.1:65350/?tags%2Falpha&preview"
+          },
+          "unavailable": false,
+          "language": "es",
+          "language_key": "Language"
+        },
+        {
+          "label": "rewrite:bare-preview:page-two",
+          "url": "http://127.0.0.1:65350/tags/alpha?page=2&preview",
+          "final_url": "http://127.0.0.1:65350/tags/alpha?page=2&preview",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "post_ids": [
+            "posts/alpha-6",
+            "posts/alpha-7"
+          ],
+          "current_page": 2,
+          "total_pages": 2,
+          "total_items": 7,
+          "links": {
+            "open-all": "http://127.0.0.1:65350/",
+            "open-alpha": "http://127.0.0.1:65350/tags/alpha",
+            "open-beta": "http://127.0.0.1:65350/tags/beta",
+            "prev": "http://127.0.0.1:65350/tags/alpha?preview"
+          },
+          "unavailable": false,
+          "language": "es",
+          "language_key": "language"
+        },
+        {
+          "label": "rewrite:bare-preview:actual-prev",
+          "url": "http://127.0.0.1:65350/tags/alpha?preview",
+          "final_url": "http://127.0.0.1:65350/tags/alpha?preview",
+          "http_status": 404,
+          "content_type": "text/html; charset=UTF-8"
+        }
+      ],
+      "harness_error": "('rewrite:bare-preview:actual-prev', 'http://127.0.0.1:65350/tags/alpha?preview', 404, '<!doctype html>\\n<html lang=\"en\" data-language-key=\"language\">\\n<head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\\n<title>Not found</title><style>\\nbody{font:18px/1.5 system-ui;max-width:60rem;margin:2rem auto;padding:0 1rem}\\nnav{display:flex;flex-wrap:wrap;gap:1rem}li{margin:.5rem 0}main{border-top:1px solid;padding-top:1rem}\\n</style></head><body><h1>Not')"
+    }
+  }
+}
