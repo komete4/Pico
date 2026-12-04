@@ -123,10 +123,25 @@ class Pagination extends AbstractPicoPlugin
 
     private function pageUrl(string $archive, int $page, string $context): string
     {
+        $pico = $this->getPico();
+        // Without an explicit query route, Pico treats a leading bare flag as
+        // a page ID. Name only that first component, retaining all later bytes.
+        $needsNamedContext = $pico->isUrlRewritingEnabled() || in_array($archive, ['', 'index'], true);
+        if ($context !== '' && $needsNamedContext) {
+            $parts = explode('&', $context, 2);
+            if (!str_contains($parts[0], '=')) {
+                $context = $parts[0] . '=' . (isset($parts[1]) ? '&' . $parts[1] : '');
+            }
+        }
         // The first page has the archive's normal canonical route.
         if ($page > 1) {
             $context .= ($context !== '' ? '&' : '') . 'page=' . $page;
         }
-        return $this->getPico()->getPageUrl($archive, $context);
+        // getPageUrl() otherwise drops the falsey string '0'. The explicit
+        // query route makes this flag unambiguous; keep its original spelling.
+        if ($context === '0') {
+            return $pico->getPageUrl($archive) . '&0';
+        }
+        return $pico->getPageUrl($archive, $context);
     }
 }

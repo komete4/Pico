@@ -49,21 +49,22 @@ try {
       page.setDefaultTimeout(15000);
       page.on('pageerror', error => report.errors.push(String(error)));
 
-      function expectUrl(url, archive, number, contextFields = {}) {
+      function expectUrl(url, archive, number, contextFields = {}, bare = []) {
         const value = new URL(url);
         assert.equal(value.origin, base.origin, 'Navigation stays on this isolated loopback site');
         const raw = value.search.slice(1).split('&').filter(Boolean);
         const routes = raw.filter(part => !part.includes('='));
         if (values.mode === 'rewrite') {
           assert.equal(decodeURIComponent(value.pathname), '/' + archive, 'Path retains current archive');
-          assert.deepEqual(routes, [], 'Rewrite links do not duplicate Pico query-route keys');
+          assert.deepEqual(routes, bare, 'Only the expected raw context flags remain; no duplicate Pico route');
         } else if (archive) {
           assert.equal(value.pathname, '/');
-          assert.equal(routes.length, 1, 'Exactly one unnamed Pico query route');
+          assert.equal(routes.length, 1 + bare.length, 'One Pico route plus the explicitly expected bare context flags');
           assert.equal(decodeURIComponent(routes[0]), archive, 'Query retains current archive');
+          assert.deepEqual(routes.slice(1), bare, 'Later query-mode flags retain their bytes and order');
         } else {
           assert.equal(value.pathname, '/');
-          assert.deepEqual(routes, []);
+          assert.deepEqual(routes, bare);
         }
         assert.deepEqual(value.searchParams.getAll('page'), number === 1 ? [] : [String(number)],
           'Page one uses its canonical archive without a redundant page parameter');
@@ -79,9 +80,9 @@ try {
         return {href, url: href === null ? null : new URL(href, page.url()).href};
       }
 
-      async function capture(step, response, ids, items, total, number, archive, fields = {}) {
+      async function capture(step, response, ids, items, total, number, archive, fields = {}, bare = [], linkBare = bare) {
         assert(response && response.status() === 200, step + ' returns HTTP 200');
-        expectUrl(page.url(), archive, number, fields);
+        expectUrl(page.url(), archive, number, fields, bare);
         assert.equal(await page.locator('html').getAttribute('data-language-key'),
           values.mode === 'rewrite' ? 'language' : 'Language', 'Exercise both theme-registered and custom language metadata');
         const main = page.locator('main#archive');
@@ -100,8 +101,8 @@ try {
         const previous = await link('prev');
         assert.equal(next.href !== null, number < total, step + ': next appears only when available');
         assert.equal(previous.href !== null, number > 1, step + ': previous appears only when available');
-        if (next.url) expectUrl(next.url, archive, number + 1, fields);
-        if (previous.url) expectUrl(previous.url, archive, number - 1, fields);
+        if (next.url) expectUrl(next.url, archive, number + 1, fields, linkBare);
+        if (previous.url) expectUrl(previous.url, archive, number - 1, fields, linkBare);
         const state = {step, url: page.url(), http_status: response.status(), post_ids: actual, post_titles: titles,
           current_page: current, total_pages: count, total_items: totalItems,
           next_href: next.href, previous_href: previous.href, screenshot: `${viewport.name}-${step}.png`};
@@ -173,6 +174,41 @@ try {
           alpha.slice(0, 5), 7, 2, 1, 'tags/alpha', raw.fields);
         assert.equal(returned.url, initialUrl, 'Returning restores the exact original URL');
         assert.deepEqual(returned.post_ids, initial.post_ids, 'Returning restores exactly A1–A5');
+      }
+
+      // Removing page=2 must not expose a bare flag as Pico's query route.
+      // Only the first bare rewrite component gains '='; query-mode flags and
+      // later flags retain their spelling, order and percent encoding.
+      for (const raw of [
+        {name: 'bare-preview', context: 'preview', firstContext: 'preview=',
+          fields: {preview: ['']}},
+        {name: 'bare-encoded', context: '%70review&%6cater&x=%2f&view.mode=cards&tag=alpha&tag=beta',
+          firstContext: '%70review=&%6cater&x=%2f&view.mode=cards&tag=alpha&tag=beta',
+          fields: {preview: [''], later: [''], x: ['/'], 'view.mode': ['cards'], tag: ['alpha', 'beta']}},
+        {name: 'bare-later', context: 'view.mode=cards&preview&%6cater&x=%2f',
+          firstContext: 'view.mode=cards&preview&%6cater&x=%2f',
+          fields: {'view.mode': ['cards'], preview: [''], later: [''], x: ['/']}},
+      ]) {
+        const archiveUrl = new URL(values.mode === 'query' ? '?tags%2Falpha' : 'tags/alpha', base).href;
+        const separator = values.mode === 'query' ? '&' : '?';
+        const initialUrl = archiveUrl + separator + 'page=2&' + raw.context;
+        const firstContext = values.mode === 'rewrite' ? raw.firstContext : raw.context;
+        const expectedFirstUrl = archiveUrl + separator + firstContext;
+        const originalBare = raw.context.split('&').filter(part => !part.includes('='));
+        const expectedBare = firstContext.split('&').filter(part => !part.includes('='));
+        const second = await capture(raw.name + '-page-two', await page.goto(initialUrl, {waitUntil: 'load'}),
+          alpha.slice(5), 7, 2, 2, 'tags/alpha', raw.fields, originalBare, expectedBare);
+        assert.equal(second.url, initialUrl);
+        assert.equal(new URL(second.previous_href, second.url).href, expectedFirstUrl,
+          'Previous normalizes only the first bare rewrite component');
+        const first = await capture(raw.name + '-actual-prev', await click('#pagination a[rel="prev"]'),
+          alpha.slice(0, 5), 7, 2, 1, 'tags/alpha', raw.fields, expectedBare);
+        assert.equal(first.url, expectedFirstUrl, 'The previous link really serves Alpha page one');
+        assert.equal(new URL(first.next_href, first.url).href, expectedFirstUrl + '&page=2',
+          'Next preserves preview and appends only the owned page parameter');
+        const returned = await capture(raw.name + '-actual-next', await click('#pagination a[rel="next"]'),
+          alpha.slice(5), 7, 2, 2, 'tags/alpha', raw.fields, expectedBare);
+        assert.equal(returned.url, expectedFirstUrl + '&page=2');
       }
       receipt.contract_passed = true;
     } finally {await context.close();}

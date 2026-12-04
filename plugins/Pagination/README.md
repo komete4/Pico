@@ -95,6 +95,10 @@ normal canonical route. Other query components survive verbatim: dotted names
 such as `view.mode`, repeated `tag` values, their order, empty values and percent
 encoding are retained. Only the reserved `page` parameter is replaced; Pico's
 initial unnamed query-route does not become an extra named parameter.
+If a bare flag would become the first query component without an explicit route
+(rewrite or canonical-root URL), only that component gains `=`: `?preview=`
+keeps Pico from reading `preview` as a page ID. With an explicit query route,
+`?tags%2Falpha&preview` stays unchanged; later bare flags are never normalized.
 The first page omits `page=1`. These links require no
 JavaScript and no new server rewrite rules.
 
@@ -161,6 +165,11 @@ parámetro reservado `page`. Por ejemplo, `?tags%2Falpha&page=2` vuelve a
 `?tags%2Falpha`; con reescritura, `/tags/alpha?page=2` vuelve a `/tags/alpha`.
 No se genera `page=1`. Funcionan sin JavaScript y sin reglas nuevas del
 servidor. Escapa siempre títulos y URLs al incorporarlos a HTML.
+
+Si una bandera sin valor queda como primer componente de la query sin ruta
+explícita (reescritura o raíz canónica), solo se le añade `=`: `?preview=` evita
+que Pico la confunda con una página. Con ruta query explícita se conserva
+`?tags%2Falpha&preview`; las banderas posteriores no se normalizan.
 
 Para desactivar, usa `Pagination.enabled: false` o retira la carpeta. Conserva
 el ejemplo protegido si quieres que el archivo siga funcionando. Migra las

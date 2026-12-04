@@ -359,6 +359,50 @@ def exercise(base, rewrite, profile, observations):
             assert returning_url == initial_url, ("Previous restores the exact original query", initial_url, returning_url)
             returned, _ = request(returning_url, base, observations, prefix + label + ":prev")
             expect(returned, ids[:5], len(ids), (len(ids) + 4) // 5)
+    if options["tags"] and options["pagination"]:
+        # A first bare query component is Pico's query route. When removing
+        # page=2 exposes such a context flag in rewrite mode, only that first
+        # flag must gain '='. Later bare flags (and all query-mode context)
+        # must retain their original bytes, order and encoding.
+        for label, context, first_context in (
+            ("bare-preview", "preview", "preview="),
+            ("bare-encoded", "%70review&%6cater&x=%2f&view.mode=cards&tag=alpha&tag=beta",
+             "%70review=&%6cater&x=%2f&view.mode=cards&tag=alpha&tag=beta"),
+            ("bare-later", "view.mode=cards&preview&%6cater&x=%2f",
+             "view.mode=cards&preview&%6cater&x=%2f"),
+        ):
+            archive_url = canonical(base, "tags/alpha", rewrite)
+            initial_url = with_query(archive_url, "page=2&" + context)
+            second, second_record = request(initial_url, base, observations, prefix + label + ":page-two")
+            expect(second, ALPHA[5:], 7, 2, 2)
+            previous_url = urljoin(second_record["final_url"], second.links["prev"])
+            # Follow first: on the unfixed runtime the rendered rewrite link
+            # really returns 404; retain that HTTP observation in a red receipt.
+            first, first_record = request(previous_url, base, observations, prefix + label + ":actual-prev")
+            expect(first, ALPHA[:5], 7, 2)
+            expected_first_url = with_query(archive_url, first_context if rewrite else context)
+            assert previous_url == expected_first_url, ("Normalize only the leading bare rewrite context", previous_url, expected_first_url)
+            next_url = urljoin(first_record["final_url"], first.links["next"])
+            assert next_url == expected_first_url + "&page=2", ("Preserve preview and later raw flags when advancing", next_url)
+            returned, _ = request(next_url, base, observations, prefix + label + ":actual-next")
+            expect(returned, ALPHA[5:], 7, 2, 2)
+        # A literal '0' must survive PHP's falsey-string handling; an empty
+        # first component can also become a Pico route. Cover the root archive
+        # in query mode too, where there is no explicit unnamed route to guard it.
+        for route, ids in (("tags/alpha", ALPHA), ("", ORDER)):
+            for label, context, normalized in (("bare-zero", "0", "0="),
+                                                ("bare-empty", "&preview", "=&preview")):
+                archive_url = canonical(base, route, rewrite)
+                second, second_record = request(with_query(archive_url, "page=2&" + context), base,
+                    observations, prefix + label + ":" + (route or "root") + ":page-two")
+                expect(second, ids[5:10], len(ids), (len(ids) + 4) // 5, 2)
+                previous_url = urljoin(second_record["final_url"], second.links["prev"])
+                first, _ = request(previous_url, base, observations,
+                    prefix + label + ":" + (route or "root") + ":actual-prev")
+                expect(first, ids[:5], len(ids), (len(ids) + 4) // 5)
+                expected_context = normalized if rewrite or not route else context
+                assert previous_url == with_query(archive_url, expected_context), (
+                    "Only an unguarded first bare component is normalized, including zero/empty", previous_url, expected_context)
 
 
 def run(args):
