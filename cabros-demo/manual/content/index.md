@@ -30,16 +30,18 @@ Links:
 
 <section markdown="1">
 
-## Content sets the pace.
+## Pico Revival. Try it and tell us.
 
-An article, a technical reference, an image or a simple page: one visual
-language, room for different kinds of writing. The
-[type and layout specimen](%base_url%?en/specimen) exercises the same theme with
-real HTML generated from Markdown.
+This site runs **Pico Revival**, our independent, experimental fork of Pico.
+We preserve the original authorship, history and MIT license. Read
+[where Pico comes from](%base_url%?en/history) and explore
+[our fork on GitHub](https://github.com/komete4/Pico).
 
-Pico retains its history, original authorship and MIT license. This is an
-experimental independent revival. Check your package's manifest, installation
-instructions and support scope before using it.
+Try the [public beta](https://github.com/komete4/Pico/releases/tag/revival-v0.1.0-beta.1)
+on a separate copy and publish a page of your own. What was useful? Where did
+you get stuck? Would you keep using it?
+[Share your testing experience](https://github.com/komete4/Pico/issues/new/choose)
+or start with the [installation guide](%base_url%?en/install).
 
 </section>
 
@@ -52,6 +54,9 @@ structure and the files. No database. No administration panel. No external
 service to render a page.
 
 The handbook is available in English and Spanish. Start with your first Markdown page, then explore templates, plugins and how to maintain your site.
+
+Pico is one of the tools we are trying at [GKS](https://gks.es/), alongside
+BBS and IRC: independent spaces to publish, talk and share projects today.
 
 [Read the handbook →](%base_url%?manual)
 

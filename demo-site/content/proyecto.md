@@ -12,6 +12,16 @@ Translations:
 Pico es un CMS basado en archivos. Queremos conservar un motor pequeño y
 comprensible, que publique Markdown con pocas piezas alrededor.
 
+Esta web funciona con **Pico Revival**, el fork independiente y experimental
+que desarrollamos en [komete4/Pico](https://github.com/komete4/Pico). Queremos
+comprobar si una web hecha con archivos corrientes sigue siendo útil para
+publicar hoy. Pruébalo con una web personal, un cuaderno o la página de un
+proyecto y cuéntanos qué funciona, qué resulta confuso y si lo seguirías usando.
+
+**[Conoce el fork](https://github.com/komete4/Pico)** ·
+**[Prueba la beta pública](https://github.com/komete4/Pico/releases/tag/revival-v0.1.0-beta.1)** ·
+**[Cuéntanos tu experiencia](https://github.com/komete4/Pico/issues/new/choose)**
+
 ## Historia y autoría
 
 Pico fue creado por **Gilbert Pellegrom** y desarrollado por **Daniel Rudolf**
@@ -71,20 +81,23 @@ Contribuir no requiere adoptar un calendario de soporte ni autoriza despliegues.
 
 [0.1.0-beta.1](https://github.com/komete4/Pico/releases/tag/revival-v0.1.0-beta.1) incluye el paquete nativo, el de la web bilingüe y las sumas de comprobación de ambas descargas. La [guía de instalación](%base_url%?instalar) explica qué paquete elegir y cómo verificar su SHA-256. El [cuaderno](%base_url%?cuaderno) recoge las incorporaciones posteriores a la rama de desarrollo.
 
-El propietario editó `?hola`, pero su Markdown no está en este repositorio.
-La sesión asistida ha permitido reconstruir el origen de la primera imagen,
-pero los cambios posteriores del sitio necesitan un inventario real antes de
-actualizar. Esa sesión no equivale a aceptación de un principiante independiente;
-no inventamos el contenido del propietario ni su traducción.
-
 La [hoja de ruta única](https://github.com/komete4/Pico/blob/revival/ROADMAP.md)
-ordena el trabajo. El [estado actual](https://github.com/komete4/Pico/blob/revival/docs/revival/STATUS.md)
-separa los resultados medidos de la prueba humana y los canales todavía pendientes.
+y el [estado actual](https://github.com/komete4/Pico/blob/revival/docs/revival/STATUS.md)
+recogen el trabajo y sus comprobaciones. La beta sirve para evaluar en una copia
+separada; las pruebas automáticas no sustituyen las experiencias independientes
+de instalación y publicación. Si algo falla, utiliza las indicaciones anteriores.
+También nos interesan las primeras impresiones sobre el manual o la forma de publicar.
 
-R11 conserva el piloto real; R16, la prueba de principiante observada. R18 trata
-los compromisos de compatibilidad y continuidad; R19, la decisión de publicación;
-R20, una cadencia sostenible. Este resumen explica los temas, pero sus estados
-se mantienen únicamente en el roadmap. Registra cada sesión con la experiencia
-previa, ayuda, errores y resultado, distinguiendo asistencia y uso independiente.
+## Parte de GKS
+
+En [GKS](https://gks.es/) probamos herramientas para publicar y conversar en
+servicios propios: Pico para las webs, una BBS para las conversaciones que
+permanecen y un IRC para charlar en directo. También exploramos clientes como
+The Lounge. Queremos saber qué resulta útil hoy y qué podemos mantener con un
+esfuerzo razonable.
+
+Puedes [compartir un proyecto o tu experiencia en la BBS](https://bbs.gks.es/)
+o [conversar por IRC](https://irc.gks.es/). Los fallos y resultados de pruebas de
+Pico van en las incidencias de GitHub del fork, para conservarlos junto al código.
 
 [Prueba la publicación](%base_url%?publicar) · [Consulta el cuaderno](%base_url%?cuaderno)
