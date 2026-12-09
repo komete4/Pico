@@ -40,8 +40,10 @@ Conoce [de dónde viene Pico](%base_url%?historia) y consulta
 Prueba la [beta pública](https://github.com/komete4/Pico/releases/tag/revival-v0.1.0-beta.1)
 en una copia separada y publica una página tuya. ¿Qué te ha servido? ¿Dónde te
 has atascado? ¿Lo seguirías usando?
-[Cuéntanos tu experiencia](https://github.com/komete4/Pico/issues/new/choose)
-o empieza por la [guía de instalación](%base_url%?instalar).
+[Cuéntanos tu experiencia en el tablón de la BBS](https://bbs.gks.es/boards/8),
+en español o en inglés. Los fallos y resultados de pruebas van en
+[las incidencias de GitHub](https://github.com/komete4/Pico/issues/new/choose).
+Empieza por la [guía de instalación](%base_url%?instalar).
 
 </section>
 

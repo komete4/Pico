@@ -20,7 +20,7 @@ proyecto y cuéntanos qué funciona, qué resulta confuso y si lo seguirías usa
 
 **[Conoce el fork](https://github.com/komete4/Pico)** ·
 **[Prueba la beta pública](https://github.com/komete4/Pico/releases/tag/revival-v0.1.0-beta.1)** ·
-**[Cuéntanos tu experiencia](https://github.com/komete4/Pico/issues/new/choose)**
+**[Participa en la conversación (EN/ES)](https://bbs.gks.es/boards/8)**
 
 ## Historia y autoría
 
@@ -96,7 +96,7 @@ permanecen y un IRC para charlar en directo. También exploramos clientes como
 The Lounge. Queremos saber qué resulta útil hoy y qué podemos mantener con un
 esfuerzo razonable.
 
-Puedes [compartir un proyecto o tu experiencia en la BBS](https://bbs.gks.es/)
+Puedes [conversar sobre Pico en nuestro tablón bilingüe](https://bbs.gks.es/boards/8)
 o [conversar por IRC](https://irc.gks.es/). Los fallos y resultados de pruebas de
 Pico van en las incidencias de GitHub del fork, para conservarlos junto al código.
 

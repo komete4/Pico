@@ -20,7 +20,7 @@ what was confusing and whether you would keep using it.
 
 **[Explore the fork](https://github.com/komete4/Pico)** ·
 **[Try the public beta](https://github.com/komete4/Pico/releases/tag/revival-v0.1.0-beta.1)** ·
-**[Share your testing experience](https://github.com/komete4/Pico/issues/new/choose)**
+**[Join the conversation (EN/ES)](https://bbs.gks.es/boards/8)**
 
 ## History and authorship
 
@@ -96,7 +96,7 @@ services: Pico for websites, a BBS for conversations that remain available, and
 IRC for live chat. We also explore clients such as The Lounge. We want to learn
 what people find useful today and what we can keep running with reasonable effort.
 
-You can [share a project or experience in the BBS](https://bbs.gks.es/) or
+You can [discuss Pico on our English/Spanish board](https://bbs.gks.es/boards/8) or
 [talk on IRC](https://irc.gks.es/). Use this fork's GitHub Issues for Pico bug
 reports and testing results so they stay with the code.
 

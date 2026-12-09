@@ -40,8 +40,10 @@ We preserve the original authorship, history and MIT license. Read
 Try the [public beta](https://github.com/komete4/Pico/releases/tag/revival-v0.1.0-beta.1)
 on a separate copy and publish a page of your own. What was useful? Where did
 you get stuck? Would you keep using it?
-[Share your testing experience](https://github.com/komete4/Pico/issues/new/choose)
-or start with the [installation guide](%base_url%?en/install).
+[Join our English/Spanish discussion board](https://bbs.gks.es/boards/8).
+For bug reports and testing results, use
+[GitHub Issues](https://github.com/komete4/Pico/issues/new/choose).
+Start with the [installation guide](%base_url%?en/install).
 
 </section>
 
