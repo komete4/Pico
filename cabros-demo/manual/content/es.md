@@ -30,16 +30,20 @@ Links:
 
 <section markdown="1">
 
-## El contenido marca el ritmo.
+## Pico Revival. Pruébalo y cuéntanos.
 
-Un artículo, una referencia técnica, una imagen o una página sencilla: un
-lenguaje visual con espacio para distintas formas de escribir. La
-[muestra de tipografía y composición](%base_url%?specimen) prueba el mismo tema
-con HTML real generado a partir de Markdown.
+Esta web funciona con **Pico Revival**, nuestro fork independiente y experimental
+de Pico. Conservamos la autoría original, su historia y la licencia MIT.
+Conoce [de dónde viene Pico](%base_url%?historia) y consulta
+[nuestro fork en GitHub](https://github.com/komete4/Pico).
 
-Pico conserva su historia, autoría original y licencia MIT. Esta es una
-recuperación independiente y experimental. Comprueba el manifiesto de tu copia,
-las instrucciones de instalación y su alcance antes de utilizarla.
+Prueba la [beta pública](https://github.com/komete4/Pico/releases/tag/revival-v0.1.0-beta.1)
+en una copia separada y publica una página tuya. ¿Qué te ha servido? ¿Dónde te
+has atascado? ¿Lo seguirías usando?
+[Cuéntanos tu experiencia en el tablón de la BBS](https://bbs.gks.es/boards/8),
+en español o en inglés. Los fallos y resultados de pruebas van en
+[las incidencias de GitHub](https://github.com/komete4/Pico/issues/new/choose).
+Empieza por la [guía de instalación](%base_url%?instalar).
 
 </section>
 
@@ -52,6 +56,10 @@ la estructura y los archivos son tuyos. Sin base de datos. Sin panel de
 administración. Sin servicio externo para renderizar una página.
 
 El manual está disponible en español e inglés. Empieza por tu primera página en Markdown y sigue con las plantillas, los plugins y el mantenimiento de tu web.
+
+Pico es una de las herramientas que probamos en [GKS](https://gks.es/), junto
+con la BBS y el IRC: espacios propios para publicar, conversar y compartir
+proyectos hoy.
 
 [Leer el manual →](%base_url%?manual-es)
 
